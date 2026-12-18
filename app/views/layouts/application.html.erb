@@ -3,6 +3,7 @@
 <head>
   <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
   <title><%= controller_name %> - <%= action_name %></title>
+  <%= csrf_meta_tags %>
   <%= default_stylesheets %>
   <%= stylesheet_link_tag "treeview" %>
   <% if controller_name == "reports" %>

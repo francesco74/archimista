@@ -6,7 +6,9 @@ Devise.setup do |config|
   # confirmation, reset password and unlock tokens in the database.
   # Devise will use the `secret_key_base` on Rails 4+ applications as its `secret_key`
   # by default. You can change it below and use your own secret key.
-  config.secret_key = 'f64d1168d0b59421193bcb4c397eadb9abc61a27f1fdc8e2bdafeec20984d7a6568efd007878690ada96fdea97bed38cd6293695677351289ced98893b4d9670'
+  # La chiave era scritta qui in chiaro (repository pubblico). Senza DEVISE_SECRET_KEY
+  # Devise usa secret_key_base, che arriva da SECRET_KEY_BASE.
+  config.secret_key = ENV['DEVISE_SECRET_KEY'] if ENV['DEVISE_SECRET_KEY'].present?
 
   # ==> Mailer Configuration
   # Configure the e-mail address which will be shown in Devise::Mailer,
@@ -165,6 +167,12 @@ Devise.setup do |config|
   # :failed_attempts = Locks an account after a number of failed attempts to sign in.
   # :none            = No lock strategy. You should handle locking by yourself.
   # config.lock_strategy = :failed_attempts
+  # Archimista: blocco dopo LOGIN_MAX_ATTEMPTS tentativi falliti (default 10),
+  # sblocco automatico dopo LOGIN_UNLOCK_MINUTES minuti (default 15). Nessuna email.
+  config.lock_strategy    = :failed_attempts
+  config.unlock_strategy  = :time
+  config.maximum_attempts = Integer(ENV.fetch('LOGIN_MAX_ATTEMPTS', '10'))
+  config.unlock_in        = Integer(ENV.fetch('LOGIN_UNLOCK_MINUTES', '15')).minutes
 
   # Defines which key will be used when locking and unlocking an account
   # config.unlock_keys = [:email]

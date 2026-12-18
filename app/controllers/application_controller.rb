@@ -1,13 +1,31 @@
 class ApplicationController < ActionController::Base
   helper :all # Include all helpers, all the time
   helper_method :sort_direction # Make the method available to the view
-  #protect_from_forgery # See ActionController::RequestForgeryProtection for details
+  # Protezione CSRF (prima era disattivata). Le richieste senza token valido vengono rifiutate.
+  # Solo in emergenza, se qualche funzione non invia il token: CSRF_MODE=log registra
+  # l'errore nel log senza bloccare, in attesa della correzione.
+  # prepend: il controllo deve precedere quelli di Devise, che autenticano già in require_no_authentication
+  protect_from_forgery with: :exception, prepend: true
 
   before_filter :authenticate_user!
   layout :layout_by_resource
 
   rescue_from CanCan::AccessDenied do |exception|
     redirect_to(root_url, :alert => t('access_denied'))
+  end
+
+  # Token CSRF mancante o scaduto (es. pagina aperta da molto tempo): invece della pagina
+  # di errore si torna alla pagina precedente o al login con un messaggio.
+  rescue_from ActionController::InvalidAuthenticityToken do |exception|
+    logger.warn "CSRF: token non valido per #{request.method} #{request.path}"
+    if request.xhr? || request.format.json?
+      head :unprocessable_entity
+    else
+      # warden.authenticated? legge solo la sessione: user_signed_in? qui eseguirebbe il login
+      # con i parametri del form (Devise), annullando il blocco della richiesta.
+      redirect_to (warden.authenticated?(:user) ? (request.referer || root_url) : new_user_session_url),
+                  :alert => "Sessione scaduta o richiesta non valida: riprova."
+    end
   end
 
 # Upgrade 2.2.0 inizio
@@ -29,6 +47,18 @@ class ApplicationController < ActionController::Base
     return ivalue
   end
 # Upgrade 2.2.0 fine
+
+  protected
+
+  def handle_unverified_request
+    if ENV['CSRF_MODE'] == 'log'
+      logger.warn "CSRF (solo log): token non valido per #{request.method} #{request.path}"
+    else
+      super
+    end
+  end
+
+  public
 
   # --- Sicurezza: valori della richiesta che finiscono in SQL o in percorsi di file ---
   # Nome di colonna per ORDER BY: solo "colonna" o "tabella.colonna".

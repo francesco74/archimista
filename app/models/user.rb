@@ -4,7 +4,8 @@ class User < ActiveRecord::Base
 
 # Upgrade 2.0.0 inizio
 #  devise :database_authenticatable, :rememberable
-  devise :database_authenticatable, :rememberable, :encryptable
+  # :lockable blocca l'account per un po' dopo troppi tentativi falliti (vedi config/initializers/devise.rb)
+  devise :database_authenticatable, :rememberable, :encryptable, :lockable
 # Upgrade 2.0.0 fine
 
   ROLES = ['superadmin', 'admin', 'author', 'supervisor']

@@ -32,6 +32,8 @@ en:
       not_found_in_database: "Invalid email or password."
       inactive: "Inactive user"
       already_authenticated: "You are already signed in."
+      locked: "Your account is temporarily locked after too many failed attempts: try again in a few minutes."
+      last_attempt: "You have one more attempt before your account is temporarily locked."
 # Upgrade 2.0.0 fine
     registrations:
       link: 'Sign up'

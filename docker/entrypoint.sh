@@ -8,4 +8,10 @@ rm -f /usr/src/app/tmp/pids/server.pid
 mkdir -p public/digital_objects public/group_images public/downloads \
          public/imports public/exports tmp/pids log
 
+# DB_MIGRATE=true: applica le migrazioni del database prima di avviare il server
+# (usare con una sola replica). Nessun effetto se il database è già aggiornato.
+if [ "$DB_MIGRATE" = "true" ]; then
+  bundle exec rake db:migrate
+fi
+
 exec "$@"

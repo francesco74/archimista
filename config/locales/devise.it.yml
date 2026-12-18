@@ -32,6 +32,8 @@ it:
       not_found_in_database: "Email o password non validi."
       inactive: "Utente disattivato"
       already_authenticated: "Utente già autenticato."
+      locked: "Account bloccato temporaneamente per troppi tentativi falliti: riprova tra qualche minuto."
+      last_attempt: "Ultimo tentativo prima del blocco temporaneo dell'account."
 # Upgrade 2.0.0 fine
     registrations:
       link: 'Crea account'
