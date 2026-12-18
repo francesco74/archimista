@@ -5,7 +5,9 @@ class User < ActiveRecord::Base
 # Upgrade 2.0.0 inizio
 #  devise :database_authenticatable, :rememberable
   # :lockable blocca l'account per un po' dopo troppi tentativi falliti (vedi config/initializers/devise.rb)
-  devise :database_authenticatable, :rememberable, :encryptable, :lockable
+  # Le password sono salvate con bcrypt (default di Devise). Le vecchie password SHA1
+  # (modulo :encryptable, non più usato) vengono convertite al primo login riuscito.
+  devise :database_authenticatable, :rememberable, :lockable
 # Upgrade 2.0.0 fine
 
   ROLES = ['superadmin', 'admin', 'author', 'supervisor']
@@ -152,6 +154,28 @@ class User < ActiveRecord::Base
 
   def active_for_authentication?
     super && active?
+  end
+
+  # Parametri con cui erano calcolati gli hash SHA1 (devise-encryptable, config.stretches = 10, senza pepper)
+  LEGACY_SHA1_STRETCHES = 10
+
+  def valid_password?(password)
+    return super unless legacy_sha1_password?
+    return false if password.blank?
+
+    legacy_digest = Devise::Encryptable::Encryptors::Sha1.digest(password, LEGACY_SHA1_STRETCHES, password_salt, nil)
+    return false unless Devise.secure_compare(legacy_digest, encrypted_password)
+
+    # Password corretta: sostituisce l'hash SHA1 con bcrypt
+    self.password = password
+    self.password_salt = ""
+    save(:validate => false)
+    true
+  end
+
+  # true se l'hash è ancora quello SHA1 (40 caratteri esadecimali) e non bcrypt ($2a$...)
+  def legacy_sha1_password?
+    encrypted_password.present? && !encrypted_password.start_with?("$2")
   end
 # Upgrade 2.0.0 fine
 

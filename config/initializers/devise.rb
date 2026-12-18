@@ -218,6 +218,7 @@ Devise.setup do |config|
   # Require the `devise-encryptable` gem when using anything other than bcrypt
   # config.encryptor = :sha512
 # Upgrade 2.0.0 inizio
+  # Usato solo per verificare (e convertire a bcrypt) le vecchie password: vedi User#valid_password?
   config.encryptor = :sha1
 # Upgrade 2.0.0 fine
 

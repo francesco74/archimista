@@ -40,4 +40,8 @@ Rails.application.configure do
 
   # Raises error for missing translations
   # config.action_view.raise_on_missing_translations = true
+  # FORCE_SSL=true: redirect da HTTP a HTTPS, cookie con flag "secure" e header HSTS.
+  # Dietro l'Ingress (TLS terminato lì) serve l'header X-Forwarded-Proto: https,
+  # altrimenti Rails vede HTTP e reindirizza all'infinito. Default spento (test locali in HTTP).
+  config.force_ssl = (ENV['FORCE_SSL'] == 'true')
 end
