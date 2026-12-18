@@ -55,7 +55,7 @@ class AnagraphicsController < ApplicationController
 
   def index
     terms
-    conditions = params[:view] ? "anagraphic_type = '#{params[:view]}'" : ""
+    conditions = params[:view] ? {:anagraphic_type => params[:view].to_s} : ""
 
     @anagraphics = Anagraphic.list.accessible_by(current_ability, :read).where(conditions).order(sort_column + ' ' + sort_direction).page(params[:page])
 
@@ -70,14 +70,14 @@ class AnagraphicsController < ApplicationController
     term = params[:term] || ""
 
     unless params[:exclude].blank?
-      exclude_condition = " AND id NOT IN (#{params[:exclude].join(',')})"
+      exclude_condition = exclude_ids_condition(params[:exclude])
     end
 
     @anagraphics = Anagraphic.accessible_by(current_ability, :read).
-      where("(LOWER(anagraphic_type) LIKE '%#{term}%'
-                                  OR LOWER(name) LIKE '%#{term}%'
-                                  OR LOWER(surname) LIKE '%#{term}%')
-                                  #{exclude_condition}").order("name")
+      where(["(LOWER(anagraphic_type) LIKE :term
+                                  OR LOWER(name) LIKE :term
+                                  OR LOWER(surname) LIKE :term)
+                                  #{exclude_condition}", {:term => "%#{term}%"}]).order("name")
 
     ActiveRecord::Base.include_root_in_json = false
     response = @anagraphics.to_json(:methods => [:id, :value], :only => :methods)
@@ -129,14 +129,14 @@ class AnagraphicsController < ApplicationController
 
   def modal_link
     terms
-    model = params[:related_entity].singularize.camelize.constantize
+    model = safe_model_from_param(params[:related_entity], %w[Unit])
 
     @entity = model.includes(:anagraphics).find(params[:related_entity_id])
     render :partial => 'anagraphics/link_anagraphic', :object => @entity.anagraphic_ids, :layout => false, :as => "object"
   end
 
   def modal_create
-    model = params[:related_entity].singularize.camelize.constantize
+    model = safe_model_from_param(params[:related_entity], %w[Unit])
     @entity = model.find(params[:related_entity_id])
     @anagraphic = Anagraphic.new(anagraphic_params)
 
@@ -152,7 +152,7 @@ class AnagraphicsController < ApplicationController
   end
 
   def ajax_list
-    model = params[:related_entity].singularize.camelize.constantize
+    model = safe_model_from_param(params[:related_entity], %w[Unit])
 
     @entity = model.includes(:anagraphics).find(params[:related_entity_id])
     render :partial => 'anagraphics/list_for', :object => @entity.anagraphics, :layout => false, :as => "object"
@@ -160,7 +160,7 @@ class AnagraphicsController < ApplicationController
 
   def ajax_remove
     @anagraphic = Anagraphic.find(params[:anagraphic_id])
-    model = params[:related_entity].singularize.camelize.constantize
+    model = safe_model_from_param(params[:related_entity], %w[Unit])
     @entity = model.find(params[:related_entity_id])
     @entity.anagraphics.delete(@anagraphic)
 
@@ -175,7 +175,7 @@ class AnagraphicsController < ApplicationController
 
   def ajax_link
     @anagraphic = Anagraphic.find(params[:anagraphic_id])
-    model = params[:related_entity].singularize.camelize.constantize
+    model = safe_model_from_param(params[:related_entity], %w[Unit])
     @entity = model.find(params[:related_entity_id])
     @entity.anagraphics.push(@anagraphic) unless @entity.anagraphics.include? @anagraphic
     respond_to do |format|
@@ -284,7 +284,7 @@ class AnagraphicsController < ApplicationController
   private
 
   def sort_column
-    params[:sort] || "anagraphics.name"
+    safe_sort_column(params[:sort], "anagraphics.name")
   end
 
   def anagraphic_params

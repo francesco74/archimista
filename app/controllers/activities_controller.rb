@@ -13,7 +13,7 @@ class ActivitiesController < ApplicationController
     :order => 'activity_en')
 =end
     @activities = Activity.select("id, activity_en AS value").
-    where("lower(activity_en) LIKE '#{term}%'").
+    where(["lower(activity_en) LIKE ?", "#{term}%"]).
     order('activity_en')
 # Upgrade 2.0.0 fine
 

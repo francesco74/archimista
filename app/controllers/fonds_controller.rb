@@ -170,7 +170,7 @@ class FondsController < ApplicationController
     # results = Fond.autocomplete_search(term)
 
     unless params[:exclude].blank?
-      exclude_condition = " AND id NOT IN (#{params[:exclude].join(',')})"
+      exclude_condition = exclude_ids_condition(params[:exclude])
     end
 
 # Upgrade 2.0.0 inizio
@@ -181,7 +181,7 @@ class FondsController < ApplicationController
 =end
     @fonds = Fond.accessible_by(current_ability, :read).roots.
       select("id, name").includes(:preferred_event).
-      where("name LIKE '%#{term}%' #{exclude_condition}").order("name").limit(10)
+      where(["name LIKE :term #{exclude_condition}", {:term => "%#{term}%"}]).order("name").limit(10)
 # Upgrade 2.0.0 fine
 
     ActiveRecord::Base.include_root_in_json = false
@@ -643,8 +643,8 @@ class FondsController < ApplicationController
 
   def sort_column
 # Upgrade 2.2.0 inizio
-#    params[:sort] || "name"
-    params[:sort] || "fonds.name"
+#    safe_sort_column(params[:sort], "name")
+    safe_sort_column(params[:sort], "fonds.name")
 # Upgrade 2.2.0 fine
   end
 

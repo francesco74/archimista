@@ -83,7 +83,7 @@ class QualityChecksController < ApplicationController
 
     @projects = Project.
       joins(:rel_project_fonds)
-      .where("rel_project_fonds.fond_id IN (#{params[:id]})")
+      .where("rel_project_fonds.fond_id = ?", str2int(params[:id]))
 
     @fonds_with_sources = Fond.
       joins(:rel_fond_sources)

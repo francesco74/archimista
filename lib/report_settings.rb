@@ -60,7 +60,8 @@ class ReportSettings
 
     @entities.each do |ers|
       if params[ers.entity_control_names_basename].present?
-        selected_attribute_names = params[ers.entity_control_names_basename]
+        # solo attributi previsti dal report (i nomi vengono poi usati con send)
+        selected_attribute_names = Array(params[ers.entity_control_names_basename]).map(&:to_s).select { |a| ers.attribute_search?(a) }
       else
         selected_attribute_names = ers.default_attribute_names
       end

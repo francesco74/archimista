@@ -11,9 +11,10 @@ class Place < ActiveRecord::Base
 =end
   scope :list, ->(field) { select("id, #{field} AS value").limit(10) }
 
-  scope :by_qualifier, ->(qualifier) { where("qualifier = '#{qualifier}'") }
+  scope :by_qualifier, ->(qualifier) { where(:qualifier => qualifier.to_s) }
 
-  scope :search, ->(term, field) { where("lower(#{field}) LIKE '#{term}%'") }
+  # field è sempre un nome di colonna fisso scelto nel controller; term viene dall'utente
+  scope :search, ->(term, field) { where(["lower(#{connection.quote_column_name(field)}) LIKE ?", "#{term}%"]) }
 # Upgrade 2.0.0 fine
   
 end

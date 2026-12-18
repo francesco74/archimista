@@ -188,8 +188,8 @@ class CreatorsController < ApplicationController
 
   def sort_column
 # Upgrade 2.2.0 inizio
-#    params[:sort] || "name"
-    params[:sort] || "creator_names.name"
+#    safe_sort_column(params[:sort], "name")
+    safe_sort_column(params[:sort], "creator_names.name")
 # Upgrade 2.2.0 fine
   end
 

@@ -197,7 +197,7 @@ module UnitSupport
           "unit_events.start_date_display  AS preferred_start_date_display,
            unit_events.end_date_display    AS preferred_end_date_display,
            unit_events.order_date          AS preferred_order_date".squish
-        elsif column.nil?
+        elsif column.nil? || !column_names.include?(attribute.to_s)
           next
         else
           "#{table_name}.#{column.name}"
@@ -209,10 +209,14 @@ module UnitSupport
       if params[:sidx].blank?
         "#{quoted_table_name}.sequence_number"
       else
+        # sidx/sord arrivano dalla griglia: solo colonne esistenti e asc/desc
+        sord = %w[asc desc].include?(params[:sord].to_s.downcase) ? params[:sord].to_s.downcase : "asc"
         case params[:sidx]
-          when 'fond_name' then "fonds.name #{params[:sord]}"
-          when 'preferred_event' then "unit_events.order_date #{params[:sord]}"
-          else "#{quoted_table_name}.#{params[:sidx]} #{params[:sord]}"
+          when 'fond_name' then "fonds.name #{sord}"
+          when 'preferred_event' then "unit_events.order_date #{sord}"
+          else
+            column = column_names.include?(params[:sidx].to_s) ? params[:sidx].to_s : "sequence_number"
+            "#{quoted_table_name}.#{connection.quote_column_name(column)} #{sord}"
         end
       end
     end

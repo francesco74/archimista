@@ -149,8 +149,8 @@ class CustodiansController < ApplicationController
 
   def sort_column
 # Upgrade 2.2.0 inizio
-#    params[:sort] || "name"
-    params[:sort] || "custodian_names.name"
+#    safe_sort_column(params[:sort], "name")
+    safe_sort_column(params[:sort], "custodian_names.name")
 # Upgrade 2.2.0 fine
   end
 

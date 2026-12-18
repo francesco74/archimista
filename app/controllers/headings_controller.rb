@@ -65,7 +65,7 @@ class HeadingsController < ApplicationController
 
   def index
     terms
-    conditions = params[:view] ? "heading_type = '#{params[:view]}'" : ""
+    conditions = params[:view] ? {:heading_type => params[:view].to_s} : ""
 
 # Upgrade 2.0.0 inizio
 =begin
@@ -94,7 +94,7 @@ class HeadingsController < ApplicationController
     term = params[:term] || ""
 
     unless params[:exclude].blank?
-      exclude_condition = " AND id NOT IN (#{params[:exclude].join(',')})"
+      exclude_condition = exclude_ids_condition(params[:exclude])
     end
 
 # Upgrade 2.0.0 inizio
@@ -108,11 +108,11 @@ class HeadingsController < ApplicationController
            :order => "name", :limit => 20)
 =end
     @headings = Heading.accessible_by(current_ability, :read).
-      where("(LOWER(heading_type) LIKE '%#{term}%'
-                                  OR LOWER(name) LIKE '%#{term}%'
-                                  OR LOWER(dates) LIKE '%#{term}%'
-                                  OR LOWER(qualifier) LIKE '%#{term}%')
-                                  #{exclude_condition}").order("name")
+      where(["(LOWER(heading_type) LIKE :term
+                                  OR LOWER(name) LIKE :term
+                                  OR LOWER(dates) LIKE :term
+                                  OR LOWER(qualifier) LIKE :term)
+                                  #{exclude_condition}", {:term => "%#{term}%"}]).order("name")
 # Upgrade 2.0.0 fine
 
     ActiveRecord::Base.include_root_in_json = false
@@ -181,7 +181,7 @@ class HeadingsController < ApplicationController
 
   def modal_link
     terms
-    model = params[:related_entity].singularize.camelize.constantize
+    model = safe_model_from_param(params[:related_entity], %w[Fond Unit])
 # Upgrade 2.0.0 inizio
 =begin
     @entity = model.find(params[:related_entity_id], :include => :headings)
@@ -198,7 +198,7 @@ class HeadingsController < ApplicationController
     @heading = Heading.find_or_initialize(heading_params)
 # Upgrade 2.0.0 fine
 
-    model = params[:related_entity].singularize.camelize.constantize
+    model = safe_model_from_param(params[:related_entity], %w[Fond Unit])
     @entity = model.find(params[:related_entity_id])
     respond_to do |format|
       if @heading.new_record?
@@ -215,7 +215,7 @@ class HeadingsController < ApplicationController
   end
 
   def ajax_list
-    model = params[:related_entity].singularize.camelize.constantize
+    model = safe_model_from_param(params[:related_entity], %w[Fond Unit])
 # Upgrade 2.0.0 inizio
 =begin
     @entity = model.find(params[:related_entity_id], :include => :headings)
@@ -228,7 +228,7 @@ class HeadingsController < ApplicationController
 
   def ajax_remove
     @heading = Heading.find(params[:heading_id])
-    model = params[:related_entity].singularize.camelize.constantize
+    model = safe_model_from_param(params[:related_entity], %w[Fond Unit])
     @entity = model.find(params[:related_entity_id])
     @entity.headings.delete(@heading)
 
@@ -243,7 +243,7 @@ class HeadingsController < ApplicationController
 
   def ajax_link
     @heading = Heading.find(params[:heading_id])
-    model = params[:related_entity].singularize.camelize.constantize
+    model = safe_model_from_param(params[:related_entity], %w[Fond Unit])
     @entity = model.find(params[:related_entity_id])
     @entity.headings.push(@heading) unless @entity.headings.include? @heading
     respond_to do |format|
@@ -330,8 +330,8 @@ class HeadingsController < ApplicationController
 
   def sort_column
 # Upgrade 2.2.0 inizio
-#    params[:sort] || "name"
-    params[:sort] || "headings.name"
+#    safe_sort_column(params[:sort], "name")
+    safe_sort_column(params[:sort], "headings.name")
 # Upgrade 2.2.0 fine
   end
 

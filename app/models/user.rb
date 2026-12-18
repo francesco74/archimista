@@ -195,11 +195,9 @@ class User < ActiveRecord::Base
 
   def self.find_for_authentication(conditions={})
     login = conditions.delete(:login)
-    conditions = "username = '#{login}' OR email = '#{login}'"
-# Upgrade 2.0.0 inizio
-#    find(:first, :conditions => conditions)
-    find_by(conditions)
-# Upgrade 2.0.0 fine
+    # Parametri passati a parte: il valore digitato non deve mai entrare nel testo SQL
+    # (prima era interpolato nella stringa: SQL injection prima del login).
+    where("username = :login OR email = :login", :login => login.to_s).first
   end
 
 # Upgrade 2.2.0 inizio

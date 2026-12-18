@@ -809,17 +809,29 @@ class UnitsController < ApplicationController
   end
 
   def sort_column
-    params[:sort] || "sequence_number"
+    safe_sort_column(params[:sort], "sequence_number")
+  end
+
+  def allowed_grid_attributes(values)
+    allowed = Unit.column_names + %w[fond_name preferred_event]
+    Array(values).map(&:to_s).select { |a| allowed.include?(a) }
   end
 
   def selected_attributes
     return @selected_attributes if defined? @selected_attributes
 
+    # Il cookie è modificabile dall'utente: prima veniva letto con Marshal.load
+    # (esecuzione di codice sul server). Ora è JSON e accetta solo colonne note.
     @selected_attributes = if params[:selected_attributes].present?
-      cookies.permanent[:selected_attributes] = Marshal.dump(params[:selected_attributes])
-      params[:selected_attributes]
+      attributes = allowed_grid_attributes(params[:selected_attributes])
+      cookies.permanent[:selected_attributes] = JSON.generate(attributes)
+      attributes
     elsif cookies[:selected_attributes].present?
-      Marshal.load(cookies[:selected_attributes])
+      begin
+        allowed_grid_attributes(JSON.parse(cookies[:selected_attributes]))
+      rescue JSON::ParserError
+        nil
+      end
     end
 
     @selected_attributes

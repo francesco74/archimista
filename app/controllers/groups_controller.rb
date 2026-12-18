@@ -67,7 +67,7 @@ class GroupsController < ApplicationController
   private
 
   def sort_column
-    params[:sort] || "created_at"
+    safe_sort_column(params[:sort], "created_at")
   end
 
 # Upgrade 2.0.0 inizio Strong parameters

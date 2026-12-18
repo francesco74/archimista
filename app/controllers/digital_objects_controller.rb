@@ -286,11 +286,11 @@ class DigitalObjectsController < ApplicationController
   end
 
   def sort_column
-    params[:sort] || "updated_at"
+    safe_sort_column(params[:sort], "updated_at")
   end
 
   def sort_direction
-    params[:direction] || "desc"
+    safe_sort_direction(params[:direction], "desc")
   end
 
   def require_image_magick

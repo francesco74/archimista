@@ -144,7 +144,7 @@ class EditorsController < ApplicationController
 =end
     @fonds = Editor.accessible_by(current_ability, :read).
       select("id, first_name, last_name").
-      where("LOWER(first_name) LIKE '%#{term}%' OR LOWER(last_name) LIKE '%#{term}%'").
+      where(["LOWER(first_name) LIKE :term OR LOWER(last_name) LIKE :term", {:term => "%#{term}%"}]).
       order("first_name, last_name").limit(10)
 # Upgrade 2.0.0 fine
 

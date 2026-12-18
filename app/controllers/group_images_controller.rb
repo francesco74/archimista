@@ -133,13 +133,13 @@ class GroupImagesController < ApplicationController
 	end
 
   def sort_column
-    params[:sort] || "updated_at"
+    safe_sort_column(params[:sort], "updated_at")
   end
 	
 private
 
   def prv_sort_direction
-    params[:direction] || "desc"
+    safe_sort_direction(params[:direction], "desc")
   end
 
   def prv_require_image_magick

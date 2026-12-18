@@ -1,4 +1,5 @@
 class ExportsController < ApplicationController
+  EXPORT_TARGET_CLASSES = %w[fond custodian project creator source unit]
 # Upgrade 2.0.0 inizio
 require 'exportjson'
 require 'builder'
@@ -19,7 +20,8 @@ require 'builder'
     @creators = Creator.export_list.accessible_by(current_ability, :read)
     @sources = Source.export_list.accessible_by(current_ability, :read)
 
-    if params[:target_id].present? && params[:target_class].present?
+    # target_class finisce in constantize e nel nome del file: solo valori noti
+    if params[:target_id].present? && EXPORT_TARGET_CLASSES.include?(params[:target_class].to_s)
       suffix = Time.now.strftime("%Y%m%d%H%M%S")
 
       @export = Export.new
@@ -34,7 +36,7 @@ require 'builder'
 # Upgrade 3.0.0 fine
 # Upgrade 2.2.0 inizio
 #      @export.group_id = current_user.group_id
-      model = params[:target_class].singularize.camelize.constantize
+      model = safe_model_from_param(params[:target_class], EXPORT_TARGET_CLASSES.map(&:camelize))
       entity = model.find(params[:target_id])
       @export.group_id = entity.group_id
 # Upgrade 2.2.0 fine
@@ -64,7 +66,8 @@ require 'builder'
   end
 
   def xml
-    if params[:target_id].present? && params[:target_class].present?
+    # target_class finisce in constantize e nel nome del file: solo valori noti
+    if params[:target_id].present? && EXPORT_TARGET_CLASSES.include?(params[:target_class].to_s)
       suffix = Time.now.strftime("%Y%m%d%H%M%S")
       @export = Export.new
       @export.target_id = params[:target_id]
@@ -75,7 +78,7 @@ require 'builder'
       @export.dest_file = "#{Rails.root}/public/downloads/archimista-#{get_target_class_caption(@export.target_class)}-#{suffix}.zip"
       @export.inc_digit = params[:inc_digit]
 
-      model = params[:target_class].singularize.camelize.constantize
+      model = safe_model_from_param(params[:target_class], EXPORT_TARGET_CLASSES.map(&:camelize))
       entity = model.find(params[:target_id])
       @export.group_id = entity.group_id
       target_xml = params[:target_xml]
@@ -106,8 +109,9 @@ require 'builder'
     if @@is_icar_file
       file = @@icar_download_file
     else
-      file = "#{Rails.root}/public/downloads/#{params[:file]}"
+      file = safe_download_path(params[:file])
     end
+    return head(:not_found) if file.nil?
     send_file(file)
   end
 

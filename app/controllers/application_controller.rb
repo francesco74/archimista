@@ -30,6 +30,41 @@ class ApplicationController < ActionController::Base
   end
 # Upgrade 2.2.0 fine
 
+  # --- Sicurezza: valori della richiesta che finiscono in SQL o in percorsi di file ---
+  # Nome di colonna per ORDER BY: solo "colonna" o "tabella.colonna".
+  def safe_sort_column(value, default)
+    value.to_s =~ /\A[a-z_]+(\.[a-z_]+)?\z/i ? value.to_s : default
+  end
+
+  def safe_sort_direction(value, default = "asc")
+    %w[asc desc].include?(value.to_s.downcase) ? value.to_s.downcase : default
+  end
+
+  # Elenco di id interi (array o stringa separata da virgole); scarta il resto.
+  def safe_id_list(values)
+    Array(values).flat_map { |v| v.to_s.split(',') }.map { |v| Integer(v.strip, 10) rescue nil }.compact
+  end
+
+  # Condizione " AND id NOT IN (...)" per gli autocompletamenti, solo con id interi.
+  def exclude_ids_condition(values)
+    ids = safe_id_list(values)
+    ids.empty? ? "" : " AND id NOT IN (#{ids.join(',')})"
+  end
+
+  # Modello indicato da un parametro (es. related_entity): solo tra quelli ammessi.
+  def safe_model_from_param(value, allowed)
+    name = value.to_s.singularize.camelize
+    raise ActiveRecord::RecordNotFound, "Entità non ammessa" unless allowed.include?(name)
+    name.constantize
+  end
+
+  # File in public/downloads: solo il nome, niente percorsi (evita ../../config/...).
+  def safe_download_path(name)
+    dir = File.join(Rails.root.to_s, 'public', 'downloads')
+    path = File.expand_path(File.basename(name.to_s), dir)
+    (path.start_with?(dir + File::SEPARATOR) && File.file?(path)) ? path : nil
+  end
+
   # Sortable Columns
   def sort_direction
     %w[asc desc].include?(params[:direction]) ? params[:direction] : "asc"

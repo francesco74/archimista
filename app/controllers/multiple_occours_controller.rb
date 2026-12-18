@@ -23,8 +23,8 @@ class MultipleOccoursController < ApplicationController
   end
 
   def merge
-    @source_choosen = Source.find("#{params[:id]}")
-    @multiple_sources_ids = Source.where("id != #{params[:id]} AND short_title LIKE '#{@source_choosen.short_title}'").map(&:id)
+    @source_choosen = Source.find(params[:id])
+    @multiple_sources_ids = Source.where("id != ? AND short_title LIKE ?", @source_choosen.id, @source_choosen.short_title).map(&:id)
     @failed = false
     rel_creator_sources_merge
     rel_custodian_sources_merge

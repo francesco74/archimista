@@ -3,6 +3,7 @@
 # TODO: valutare l'utilizzo di simple_format nelle viste
 
 class ReportsController < ApplicationController
+  UNITS_REPORT_ORDERS = %w[sequence_number reference_number tmp_reference_string]
 
 # Upgrade 2.0.0 inizio
   class PDFKitWrapper < PDFKit
@@ -414,7 +415,8 @@ class ReportsController < ApplicationController
   end
 
   def download
-    file = "#{Rails.root}/public/downloads/#{params[:file]}"
+    file = safe_download_path(params[:file])
+    return head(:not_found) if file.nil?
     send_file(file)
   end
 
@@ -453,6 +455,8 @@ class ReportsController < ApplicationController
 =end
     conditionParam = "sequence_number IS NOT NULL"  # è inutile, viene poi riassegnato sempre
     includeParam = [:preferred_event]
+    # params[:order] finisce nell'ORDER BY e la vista lo usa con unit.send: solo valori ammessi
+    params[:order] = "sequence_number" unless UNITS_REPORT_ORDERS.include?(params[:order].to_s)
     orderParam = "units.#{params[:order]}"
 
     if params[:subtree] == "1"
