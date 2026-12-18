@@ -2,12 +2,12 @@ source 'https://rubygems.org'
 
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '4.2.1'
+gem 'rails', '4.2.11.3'
 
 gem 'mysql2', '~> 0.3.18'
 
 # Use sqlite3 as the database for Active Record
-gem 'sqlite3'
+#gem 'sqlite3'  # non usato (DB MySQL), allineato all'immagine ICAR e al Gemfile.lock
 
 # Use SCSS for stylesheets
 gem 'sass-rails', '~> 5.0'
@@ -25,7 +25,7 @@ gem 'turbolinks'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.0'
 # bundle exec rake doc:rails generates the API under doc/api.
-gem 'sdoc', '~> 0.4.0', group: :doc
+#gem 'sdoc', '~> 0.4.0', group: :doc  # solo per generare la documentazione; portava json 1.8 (CVE-2020-10663)
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
@@ -36,7 +36,7 @@ group :development, :test do
 end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
-gem 'tzinfo-data', platforms: [:mingw, :mswin]
+gem 'tzinfo-data'
 
 # ----------------------------------------------
 gem 'rubyzip'
@@ -61,3 +61,7 @@ gem 'rails-footnotes', '>=4.1.7'
 gem 'sneaky-save',  '>=0.1.0'
 
 gem 'thin'
+# Ultime versioni compatibili con nokogiri 1.10 (massimo per Ruby 2.3)
+gem 'loofah', '~> 2.19.1'
+gem 'rails-html-sanitizer', '~> 1.4.4'
+gem 'json', '~> 2.3'  # CVE-2020-10663

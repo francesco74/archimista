@@ -1,0 +1,18 @@
+# Configurazione database per i container Docker.
+# Copiata in config/database.yml durante la build: i valori arrivano
+# dalle variabili d'ambiente (vedi docker-compose.yml / .env).
+default: &default
+  adapter: mysql2
+  encoding: utf8
+  pool: <%= ENV.fetch('DB_POOL', 5) %>
+  host: <%= ENV.fetch('DB_HOST', 'db') %>
+  port: <%= ENV.fetch('DB_PORT', 3306) %>
+  database: <%= ENV.fetch('DB_NAME', 'archimista') %>
+  username: <%= ENV.fetch('DB_USERNAME', 'root') %>
+  password: <%= ENV['DB_PASSWORD'] %>
+
+production:
+  <<: *default
+
+development:
+  <<: *default

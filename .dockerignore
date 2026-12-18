@@ -1,0 +1,20 @@
+.git
+.gitignore
+.idea
+.byebug_history
+Dockerfile
+.dockerignore
+docker/docker-compose.yml
+docker/README.md
+log/*
+tmp/*
+config/database.yml
+config/secrets.yml
+# dati prodotti a runtime: stanno nei volumi, non nell'immagine
+public/assets/*
+public/digital_objects/*
+public/group_images/*
+public/downloads/*
+public/imports/*
+public/exports/*
+wkhtmltopdf
