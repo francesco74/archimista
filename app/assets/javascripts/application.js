@@ -24,4 +24,5 @@
 //= require markitup/jquery.markitup
 //= require markitup/settings
 //= require jquery.fancybox-1.3.4.pack
+//= require provincia
 /* Upgrade 2.0.0 fine */
