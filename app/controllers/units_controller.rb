@@ -102,7 +102,7 @@ class UnitsController < ApplicationController
   def reorder_rows
     @root_fond = Fond.find(params[:fond_id]).root
     options = Unit.build_order_options(params['reorder_attributes'])
-    filter = params['filter_ids']
+    filter = safe_id_list(params['filter_ids']).join(',') # finisce in "id IN (...)": solo interi
 
     valid_and_saved = false
     if options
@@ -124,7 +124,7 @@ class UnitsController < ApplicationController
   def reorder_rows
     @root_fond = Fond.find(params[:fond_id]).root
     options = Unit.build_order_options(params['reorder_attributes'])
-    filter = params['filter_ids']
+    filter = safe_id_list(params['filter_ids']).join(',') # finisce in "id IN (...)": solo interi
     if params['include_subtree'] == "include_subtree"
       is_include_subtree = true
     else

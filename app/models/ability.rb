@@ -12,26 +12,16 @@ class Ability
 
     if (targetGroupId == -1)
       roles = []
-      maxRole = ''
-      supervisorRole = false
       user.rel_user_groups.each do |rug|
         if !roles.include?(rug.role)
           roles << rug.role
         end
       end
-      if roles.include?('supervisor')
-        maxRole = 'supervisor'
-        supervisorRole = true
-      end
-      if roles.include?('author')
-        maxRole = 'author'
-      end
-      if roles.include?('admin')
-        maxRole = 'admin'
-      end
-      if roles.include?('superadmin')
-        maxRole = 'superadmin'
-      end
+      # Il superadmin vede tutto: le regole degli altri ruoli (es. i "cannot" dell'admin) non devono limitarlo.
+      roles = ['superadmin'] if roles.include?('superadmin')
+      # Ogni ruolo vale solo nei gruppi in cui l'utente lo ha. Prima, senza ruoli supervisor,
+      # il ruolo più alto veniva esteso a tutti i gruppi dell'utente (author in A e admin in B
+      # diventava admin anche in A, con la gestione degli utenti di A).
       roles.each do |r|
         userRelatedGroupIds = []
         user.rel_user_groups.each do |rug|
@@ -39,11 +29,7 @@ class Ability
             userRelatedGroupIds << rug.group_id
           end
         end
-        if supervisorRole
-          prv_initialize(user.id, r, -1, userRelatedGroupIds)
-        else
-          prv_initialize(user.id, maxRole, -1, userRelatedGroupIds)
-        end
+        prv_initialize(user.id, r, -1, userRelatedGroupIds)
       end
     else
       user.rel_user_groups.each do |rug|
@@ -70,6 +56,7 @@ class Ability
         can :manage, [Anagraphic, Fond, Creator, Custodian, Source, DigitalObject, Institution, DocumentForm, Project, Editor, Heading, Import, Unit], :group_id => userRelatedGroupIds
 
         can :manage, User, :rel_user_groups => { :group_id => userRelatedGroupIds }
+        cannot [:update, :destroy, :toggle_active], User, :rel_user_groups => { :role => 'superadmin' }
         can :manage, RelUserGroup, :group_id => userRelatedGroupIds
 
         can :manage, Group, :id => userRelatedGroupIds
@@ -79,7 +66,7 @@ class Ability
         can :manage, [Anagraphic, Fond, Creator, Custodian, Source, DigitalObject, Project, Editor, Heading, Import, Institution, DocumentForm, Unit], :group_id => group_id
 
         can :manage, User, :rel_user_groups => { :group_id => group_id }
-        cannot [:update, :destroy], User, :rel_user_groups => { :role => 'superadmin' }
+        cannot [:update, :destroy, :toggle_active], User, :rel_user_groups => { :role => 'superadmin' }
 
         can :manage, Group, :id => group_id
         cannot :create, Group

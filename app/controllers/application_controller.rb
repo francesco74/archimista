@@ -1,3 +1,6 @@
+# Caricato esplicitamente: lib/tasks/archimista_import.rake richiede questo file prima che l'autoload sia attivo
+require File.expand_path("../concerns/group_access", __FILE__)
+
 class ApplicationController < ActionController::Base
   helper :all # Include all helpers, all the time
   helper_method :sort_direction # Make the method available to the view
@@ -8,6 +11,8 @@ class ApplicationController < ActionController::Base
   protect_from_forgery with: :exception, prepend: true
 
   before_filter :authenticate_user!
+  # Dopo l'autenticazione: gruppo dei record indicati nei parametri (vedi concerns/group_access.rb)
+  include GroupAccess
   layout :layout_by_resource
 
   rescue_from CanCan::AccessDenied do |exception|
@@ -93,6 +98,33 @@ class ApplicationController < ActionController::Base
     dir = File.join(Rails.root.to_s, 'public', 'downloads')
     path = File.expand_path(File.basename(name.to_s), dir)
     (path.start_with?(dir + File::SEPARATOR) && File.file?(path)) ? path : nil
+  end
+
+  # Comandi rake costruiti dal codice (export batch): eseguiti senza shell. Prima system("...")
+  # con gli id della richiesta dentro la stringa: chiunque fosse autenticato poteva eseguire
+  # comandi sul server. Gli id vanno comunque passati da sql_int / sql_id_list.
+  def run_rake_command(command)
+    require 'shellwords'
+    logger.info "Esecuzione rake task: #{command}"
+    system(*Shellwords.split(command))
+  end
+
+  # Id intero per le query dei task rake (solleva ArgumentError se non lo è).
+  def sql_int(value)
+    Integer(value.to_s, 10).to_s
+  end
+
+  # "(1\,2\,3)" per le query dei task rake (la virgola separa gli argomenti di rake).
+  def sql_id_list(values)
+    ids = safe_id_list(values)
+    raise ArgumentError, "Nessun id valido" if ids.empty?
+    "(" + ids.join("\\,") + ")"
+  end
+
+  # Suffisso dei file generati in public/downloads: data e ora più una parte casuale,
+  # perché il nome non si possa indovinare (il download è per nome file).
+  def download_suffix
+    "#{Time.now.strftime('%Y%m%d%H%M%S')}-#{SecureRandom.hex(8)}"
   end
 
   # Sortable Columns

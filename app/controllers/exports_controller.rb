@@ -5,8 +5,8 @@ require 'exportjson'
 require 'builder'
 # Upgrade 2.0.0 fine
 
-  @@is_icar_file = false
-  @@icar_download_file = ""
+  # Il file ICAR da scaricare è in sessione (prima in variabili di classe condivise da tutti
+  # gli utenti: il download successivo di chiunque restituiva l'ultimo file ICAR generato).
 
   def index
     @fonds = Fond.list.
@@ -22,7 +22,7 @@ require 'builder'
 
     # target_class finisce in constantize e nel nome del file: solo valori noti
     if params[:target_id].present? && EXPORT_TARGET_CLASSES.include?(params[:target_class].to_s)
-      suffix = Time.now.strftime("%Y%m%d%H%M%S")
+      suffix = download_suffix
 
       @export = Export.new
       @export.target_id = params[:target_id]
@@ -68,7 +68,7 @@ require 'builder'
   def xml
     # target_class finisce in constantize e nel nome del file: solo valori noti
     if params[:target_id].present? && EXPORT_TARGET_CLASSES.include?(params[:target_class].to_s)
-      suffix = Time.now.strftime("%Y%m%d%H%M%S")
+      suffix = download_suffix
       @export = Export.new
       @export.target_id = params[:target_id]
       @export.target_class = params[:target_class]
@@ -83,12 +83,12 @@ require 'builder'
       @export.group_id = entity.group_id
       target_xml = params[:target_xml]
       if target_xml.include? "san"
-        @@is_icar_file = false
+        session.delete(:icar_download)
         @export.create_export_xml_san_file
       else
-        @@is_icar_file = true
         @export.stream_icar_import
-        @@icar_download_file = @export.get_icarimportfile
+        session[:icar_download] = { 'requested' => File.basename(@export.dest_file),
+                                    'file' => File.basename(@export.get_icarimportfile) }
       end
           
 
@@ -106,8 +106,10 @@ require 'builder'
   def download
     #File.delete("#{Export::TMP_EXPORTS}/#{params[:data]}")
     #File.delete("#{Export::TMP_EXPORTS}/#{params[:meta]}")    
-    if @@is_icar_file
-      file = @@icar_download_file
+    icar = session[:icar_download]
+    if icar && icar['requested'] == File.basename(params[:file].to_s)
+      session.delete(:icar_download)
+      file = safe_download_path(icar['file'])
     else
       file = safe_download_path(params[:file])
     end
@@ -120,7 +122,7 @@ require 'builder'
     # Upgrade 3.0.0 inizio
 	# Definizione dell'export in formato csv per unità
     if params[:unit_ids].present? && params[:ref_fond_id].present?
-	  suffix = Time.now.strftime("%Y%m%d%H%M%S")
+	  suffix = download_suffix
 	  @export = Export.new
 	  @export.target_id = -1
 	  @export.target_class = "unit"
@@ -176,14 +178,8 @@ require 'builder'
 
   def units_ead
     if params[:units].present?
-      ids = String.new
-      params[:units].each do |unit|
-        ids += unit.to_s + "\\,"
-      end
-      ids = ids[0...-2]
-      rake_req = "rake ead:build_xml[units,\"SELECT DISTINCT * from units where id IN (" + ids + ")\"]"
-      puts rake_req
-      system rake_req
+      rake_req = "rake ead:build_xml[units,\"SELECT DISTINCT * from units where id IN " + sql_id_list(params[:units]) + "\"]"
+      run_rake_command(rake_req)
     end
 =begin
 # Al momento solo le unita' vengono ricercate e quindi esportate in EAD
@@ -203,14 +199,8 @@ require 'builder'
 
   def fonds_aef
     if params[:fonds].present?
-      ids = String.new
-      params[:fonds].each do |fond|
-        ids += fond.to_s + "\\,"
-      end
-      ids = ids[0...-2]
-      rake_req = "rake aef:build_data[fonds,\"SELECT DISTINCT * from fonds where id IN (" + ids + ")\"]"
-      puts rake_req
-      system rake_req
+      rake_req = "rake aef:build_data[fonds,\"SELECT DISTINCT * from fonds where id IN " + sql_id_list(params[:fonds]) + "\"]"
+      run_rake_command(rake_req)
     end
     head :ok
   end

@@ -110,7 +110,46 @@ class UsersController < ApplicationController
       params = wrk_params
 =end
 # Upgrade 2.2.0 fine
-      params.require(:user).permit!
+      # Prima: permit! (qualsiasi attributo, compresi i ruoli): ogni utente poteva darsi il ruolo
+      # di superadmin modificando il proprio profilo. Ora solo i campi del form, e i ruoli
+      # secondo le stesse regole del form (vedi rel_user_group_change_allowed?).
+      p = params.require(:user).permit(:username, :first_name, :last_name, :qualifier, :email,
+                                       :password, :password_confirmation,
+                                       :rel_user_groups_attributes => [:id, :group_id, :role, :_destroy])
+      if p.key?(:rel_user_groups_attributes)
+        target = (@user && @user.persisted?) ? @user : nil
+        allowed = {}
+        (p[:rel_user_groups_attributes] || {}).each do |key, attrs|
+          if attrs.is_a?(Hash) && rel_user_group_change_allowed?(target, attrs)
+            allowed[key] = attrs
+          else
+            logger.warn "Permessi: #{current_user.username} - modifica ai gruppi dell'utente #{target ? target.id : 'nuovo'} ignorata: #{attrs.inspect}"
+          end
+        end
+        p[:rel_user_groups_attributes] = allowed
+      end
+      p
+    end
+
+    # Stesse regole del form utenti:
+    # - nessuno modifica i propri ruoli;
+    # - il superadmin assegna qualsiasi ruolo;
+    # - l'admin di un gruppo assegna author o admin in quel gruppo, e non tocca i superadmin.
+    def rel_user_group_change_allowed?(target, attrs)
+      return false if target && target.id == current_user.id
+      existing = nil
+      if attrs[:id].present?
+        return false unless target
+        existing = target.rel_user_groups.detect { |r| r.id == attrs[:id].to_i }
+        return false unless existing
+      end
+      group_ids = [existing && existing.group_id, attrs[:group_id].presence && str2int(attrs[:group_id])].compact.uniq
+      return false if group_ids.empty? || group_ids.include?(-1)
+      return true if superadmin_user?
+      return false if existing && existing.role == 'superadmin'
+      return false unless group_ids.all? { |g| group_roles[g] == 'admin' }
+      return true if %w[1 true].include?(attrs[:_destroy].to_s)
+      attrs[:role].blank? || User.filter_roles_for('admin').include?(attrs[:role])
     end
 # Upgrade 2.0.0 fine
 

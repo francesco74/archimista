@@ -24,7 +24,10 @@ class MultipleOccoursController < ApplicationController
 
   def merge
     @source_choosen = Source.find(params[:id])
-    @multiple_sources_ids = Source.where("id != ? AND short_title LIKE ?", @source_choosen.id, @source_choosen.short_title).map(&:id)
+    # Solo i duplicati dello stesso gruppo e con lo stesso titolo (prima LIKE e nessun filtro sul gruppo:
+    # l'unione cancellava anche le fonti omonime degli altri gruppi).
+    @multiple_sources_ids = Source.where("id != ? AND short_title = ?", @source_choosen.id, @source_choosen.short_title).
+      where(:group_id => @source_choosen.group_id).map(&:id)
     @failed = false
     rel_creator_sources_merge
     rel_custodian_sources_merge

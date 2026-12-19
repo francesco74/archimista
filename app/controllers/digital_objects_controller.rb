@@ -242,10 +242,11 @@ class DigitalObjectsController < ApplicationController
   end
 
   def sort
-    params["list"].each_with_index do |id, position|
+    # solo id interi (prima finivano nel testo SQL)
+    safe_id_list(params["list"]).each_with_index do |id, position|
 # Upgrade 2.0.0 inizio
 #      DigitalObject.update_all("position = #{position + 1}", "id = #{id}")
-      DigitalObject.where("id = #{id}").update_all("position = #{position + 1}")
+      DigitalObject.where(:id => id).update_all(:position => position + 1)
 # Upgrade 2.0.0 fine
     end
     render :nothing => true
@@ -276,10 +277,14 @@ class DigitalObjectsController < ApplicationController
 
   private
 
+  # Solo dai parametri del percorso (/fonds/1/digital_objects...) e tra i modelli ammessi:
+  # prima qualsiasi parametro *_id, anche nella query string, sceglieva la classe da caricare.
+  ATTACHABLE_MODELS = %w[Fond Unit Creator Custodian Source].freeze
   def find_attachable
-    params.each do |name, value|
-      if name =~ /(.+)_id$/
-        return $1.classify.constantize.find(value)
+    request.path_parameters.each do |name, value|
+      if name.to_s =~ /\A(.+)_id\z/
+        model = $1.classify
+        return model.constantize.find(value) if ATTACHABLE_MODELS.include?(model)
       end
     end
     nil

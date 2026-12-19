@@ -11,10 +11,9 @@ class Export < ActiveRecord::Base
   TMP_EXPORTS = "#{Rails.root}/tmp/exports"
   PUBLIC_DOWNLOADS = "#{Rails.root}/public/downloads"
 
-  @@icarimportfile = ""
 
   def get_icarimportfile
-    @@icarimportfile
+    @icarimportfile
   end
 
   def self.columns() @columns ||= []; end
@@ -772,9 +771,10 @@ class Export < ActiveRecord::Base
     set_fonds(self.target_id)
     fond = @fonds.first
 
-    prefix = Time.now.strftime("%Y-%m-%d-%H-%M-%S-")
+    # parte casuale: il file finisce in public/downloads e si scarica per nome
+    prefix = Time.now.strftime("%Y-%m-%d-%H-%M-%S-") + SecureRandom.hex(8) + "-"
     zip_file_name = PUBLIC_DOWNLOADS + "/#{prefix}icar-import-#{fond.id}.zip"
-    @@icarimportfile = zip_file_name
+    @icarimportfile = zip_file_name
     File.delete(zip_file_name) if File.exist?(zip_file_name)
     
     file_name = "#{prefix}icar-import-#{fond.id}.xml"

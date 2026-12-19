@@ -99,8 +99,9 @@ class GroupImagesController < ApplicationController
   end
 
   def sort
-    params["list"].each_with_index do |id, position|
-      GroupImage.where("id = #{id}").update_all("position = #{position + 1}")
+    # solo id interi (prima finivano nel testo SQL)
+    safe_id_list(params["list"]).each_with_index do |id, position|
+      GroupImage.where(:id => id).update_all(:position => position + 1)
     end
     render :nothing => true
   end

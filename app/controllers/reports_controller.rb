@@ -175,7 +175,7 @@ class ReportsController < ApplicationController
         render :json => {:file => "#{filename}.pdf"}
       end
       format.rtf do
-        filename = "inventory-#{Time.now.strftime('%Y%m%d%H%M%S')}"
+        filename = "inventory-#{download_suffix}"
         @builder = RtfBuilder.new
         @builder.target_id = params[:id]
         @builder.dest_file = "#{Rails.root}/public/downloads/#{filename}.rtf"
@@ -347,7 +347,7 @@ class ReportsController < ApplicationController
         render :json => {:file => "#{filename}.pdf"}
       end
       format.rtf do
-        filename = "project-#{Time.now.strftime('%Y%m%d%H%M%S')}"
+        filename = "project-#{download_suffix}"
         @builder = RtfBuilder.new
         @builder.target_id = params[:id]
         @builder.dest_file = "#{Rails.root}/public/downloads/#{filename}.rtf"
@@ -404,7 +404,7 @@ class ReportsController < ApplicationController
         render :json => {:file => "#{filename}.pdf"}
       end
       format.rtf do
-        filename = "custodian-#{Time.now.strftime('%Y%m%d%H%M%S')}"
+        filename = "custodian-#{download_suffix}"
         @builder = RtfBuilder.new
         @builder.target_id = params[:id]
         @builder.dest_file = "#{Rails.root}/public/downloads/#{filename}.rtf"
@@ -475,7 +475,7 @@ class ReportsController < ApplicationController
     end
 # Upgrade 2.0.0 fine
 
-    filename = "#{File.basename(action,'.*')}-#{Time.now.strftime('%Y%m%d%H%M%S')}"
+    filename = "#{File.basename(action,'.*')}-#{download_suffix}"
     respond_to do |format|
       format.html
       format.pdf do
@@ -528,7 +528,7 @@ class ReportsController < ApplicationController
       options.merge!({:dpi => '300'})
     end
 
-    filename = "#{prefix}-#{Time.now.strftime('%Y%m%d%H%M%S')}"
+    filename = "#{prefix}-#{download_suffix}"
     html = render_to_string(:action => action)
     kit = PDFKit.new(html, options)
     kit.stylesheets << "#{Rails.root}/public/stylesheets/reports-print.css"
@@ -564,7 +564,7 @@ class ReportsController < ApplicationController
       options.merge!({:dpi => '300'})
     end
 
-    filename = "#{prefix}-#{Time.now.strftime('%Y%m%d%H%M%S')}"
+    filename = "#{prefix}-#{download_suffix}"
     html = render_to_string(:action => action, :layout => false)
     kit = PDFKitWrapper.new(html, options)
     kit.stylesheets << "#{Rails.root}/public/stylesheets/reports-print.css"

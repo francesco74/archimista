@@ -47,10 +47,9 @@ class ExportsBatchController < ApplicationController
         return
       end
 
-      rake_req = 'rake ead:build_xml[icar-import,"' + fond_id + '"]'
+      rake_req = 'rake ead:build_xml[icar-import,"' + sql_int(fond_id) + '"]'
 
-      Rails.logger.info "Esecuzione rake task: " + rake_req
-      system rake_req
+      run_rake_command(rake_req)
       redirect_to({ :action=>'index' }, :notice => OK_EXPORT_MESSAGE) 
     rescue Exception => e
       Rails.logger.warn "ECCEZIONE in exports_batch_controller: #{e.message}"
@@ -67,10 +66,9 @@ class ExportsBatchController < ApplicationController
         return
       end
 
-      rake_req = 'rake aef:build_data[fonds,"SELECT DISTINCT f.* from fonds f\, rel_project_fonds r\, projects p where p.id=r.project_id and f.id=r.fond_id and f.published is true and p.id=' + project_id + ' and trashed is false and f.ancestry_depth=0 and p.published is true"]'
+      rake_req = 'rake aef:build_data[fonds,"SELECT DISTINCT f.* from fonds f\, rel_project_fonds r\, projects p where p.id=r.project_id and f.id=r.fond_id and f.published is true and p.id=' + sql_int(project_id) + ' and trashed is false and f.ancestry_depth=0 and p.published is true"]'
 
-      Rails.logger.info "Esecuzione rake task: " + rake_req
-      system rake_req
+      run_rake_command(rake_req)
       redirect_to({ :action=>'index' }, :notice => OK_EXPORT_MESSAGE) 
     rescue Exception => e
       Rails.logger.warn "ECCEZIONE in exports_batch_controller: #{e.message}"
@@ -87,12 +85,11 @@ class ExportsBatchController < ApplicationController
         return
       end
 
-      fond_ids_list = fond_ids.to_s.gsub("[", "(").gsub("]", ")").gsub("\"", "").gsub(" ", "").gsub(",", "\\,")
+      fond_ids_list = sql_id_list(fond_ids)
 
       rake_req = 'rake aef:build_data[fonds,"SELECT DISTINCT * from fonds where id IN ' + fond_ids_list + ' and ancestry_depth=0"]'
 
-      Rails.logger.info "Esecuzione rake task: " + rake_req
-      system rake_req
+      run_rake_command(rake_req)
       redirect_to({ :action=>'index' }, :notice => OK_EXPORT_MESSAGE) 
     rescue Exception => e
       Rails.logger.warn "ECCEZIONE in exports_batch_controller: #{e.message}"
@@ -103,8 +100,7 @@ class ExportsBatchController < ApplicationController
   def aefallfondsnoancestry
     begin
       rake_req = 'rake aef:build_data[fonds,"SELECT DISTINCT * from fonds where ancestry_depth=0"]'
-      Rails.logger.info "Esecuzione rake task: " + rake_req
-      system rake_req
+      run_rake_command(rake_req)
       redirect_to({ :action=>'index' }, :notice => OK_EXPORT_MESSAGE) 
     rescue Exception => e
       Rails.logger.warn "ECCEZIONE in exports_batch_controller: #{e.message}"
@@ -121,12 +117,11 @@ class ExportsBatchController < ApplicationController
         return
       end
 
-      project_ids_list = project_ids.to_s.gsub("[", "(").gsub("]", ")").gsub("\"", "").gsub(" ", "").gsub(",", "\\,")
+      project_ids_list = sql_id_list(project_ids)
 
       rake_req = 'rake aef:build_data[projects,"SELECT DISTINCT * from projects where id IN ' + project_ids_list + ' and published is true"]'
 
-      Rails.logger.info "Esecuzione rake task: " + rake_req
-      system rake_req
+      run_rake_command(rake_req)
       redirect_to({ :action=>'index' }, :notice => OK_EXPORT_MESSAGE)  
     rescue Exception => e
       Rails.logger.warn "ECCEZIONE in exports_batch_controller: #{e.message}"
@@ -137,8 +132,7 @@ class ExportsBatchController < ApplicationController
   def aefallprojects
     begin
       rake_req = 'rake aef:build_data[projects,"SELECT DISTINCT * from projects where published is true"]'
-      Rails.logger.info "Esecuzione rake task: " + rake_req
-      system rake_req
+      run_rake_command(rake_req)
       redirect_to({ :action=>'index' }, :notice => OK_EXPORT_MESSAGE) 
     rescue Exception => e
       Rails.logger.warn "ECCEZIONE in exports_batch_controller: #{e.message}"
@@ -155,10 +149,9 @@ class ExportsBatchController < ApplicationController
         return
       end
 
-      rake_req = 'rake aef:build_data[custodians,"SELECT * from custodians where id IN (SELECT DISTINCT custodian_id FROM rel_custodian_fonds WHERE fond_id IN (SELECT DISTINCT f.id from rel_project_fonds r\, fonds f\, projects p where p.id=r.project_id and f.id=r.fond_id and f.published is true and p.id=' + project_id + ' and trashed is false and f.ancestry_depth=0 and p.published is true))"]'
+      rake_req = 'rake aef:build_data[custodians,"SELECT * from custodians where id IN (SELECT DISTINCT custodian_id FROM rel_custodian_fonds WHERE fond_id IN (SELECT DISTINCT f.id from rel_project_fonds r\, fonds f\, projects p where p.id=r.project_id and f.id=r.fond_id and f.published is true and p.id=' + sql_int(project_id) + ' and trashed is false and f.ancestry_depth=0 and p.published is true))"]'
 
-      Rails.logger.info "Esecuzione rake task: " + rake_req
-      system rake_req
+      run_rake_command(rake_req)
       redirect_to({ :action=>'index' }, :notice => OK_EXPORT_MESSAGE) 
     rescue Exception => e
       Rails.logger.warn "ECCEZIONE in exports_batch_controller: #{e.message}"
@@ -175,12 +168,11 @@ class ExportsBatchController < ApplicationController
         return
       end
 
-      custodian_ids_list = custodian_ids.to_s.gsub("[", "(").gsub("]", ")").gsub("\"", "").gsub(" ", "").gsub(",", "\\,")
+      custodian_ids_list = sql_id_list(custodian_ids)
 
       rake_req = 'rake aef:build_data[custodians,"SELECT DISTINCT * from custodians where id IN ' + custodian_ids_list + '"]'
 
-      Rails.logger.info "Esecuzione rake task: " + rake_req
-      system rake_req
+      run_rake_command(rake_req)
       redirect_to({ :action=>'index' }, :notice => OK_EXPORT_MESSAGE)  
     rescue Exception => e
       Rails.logger.warn "ECCEZIONE in exports_batch_controller: #{e.message}"
@@ -191,8 +183,7 @@ class ExportsBatchController < ApplicationController
   def aefallcustodians
     begin
       rake_req = 'rake aef:build_data[custodians,"SELECT DISTINCT * from custodians"]'
-      Rails.logger.info "Esecuzione rake task: " + rake_req
-      system rake_req
+      run_rake_command(rake_req)
       redirect_to({ :action=>'index' }, :notice => OK_EXPORT_MESSAGE) 
     rescue Exception => e
       Rails.logger.warn "ECCEZIONE in exports_batch_controller: #{e.message}"
@@ -209,10 +200,9 @@ class ExportsBatchController < ApplicationController
         return
       end
 
-      rake_req = 'rake ead:build_xml[fonds,"SELECT DISTINCT f.* from rel_project_fonds r\, fonds f\, projects p where p.id=r.project_id and f.id=r.fond_id and f.published is true and p.id=' + project_id + ' and trashed is false and f.ancestry_depth=0"]'
+      rake_req = 'rake ead:build_xml[fonds,"SELECT DISTINCT f.* from rel_project_fonds r\, fonds f\, projects p where p.id=r.project_id and f.id=r.fond_id and f.published is true and p.id=' + sql_int(project_id) + ' and trashed is false and f.ancestry_depth=0"]'
 
-      Rails.logger.info "Esecuzione rake task: " + rake_req
-      system rake_req
+      run_rake_command(rake_req)
       redirect_to({ :action=>'index' }, :notice => OK_EXPORT_MESSAGE) 
     rescue Exception => e
       Rails.logger.warn "ECCEZIONE in exports_batch_controller: #{e.message}"
@@ -229,12 +219,11 @@ class ExportsBatchController < ApplicationController
         return
       end
 
-      fond_ids_list = fond_ids.to_s.gsub("[", "(").gsub("]", ")").gsub("\"", "").gsub(" ", "").gsub(",", "\\,")
+      fond_ids_list = sql_id_list(fond_ids)
 
       rake_req = 'rake ead:build_xml[fonds,"SELECT DISTINCT * from fonds where id IN ' + fond_ids_list + ' and ancestry_depth=0"]'
 
-      Rails.logger.info "Esecuzione rake task: " + rake_req
-      system rake_req
+      run_rake_command(rake_req)
       redirect_to({ :action=>'index' }, :notice => OK_EXPORT_MESSAGE) 
     rescue Exception => e
       Rails.logger.warn "ECCEZIONE in exports_batch_controller: #{e.message}"
@@ -245,8 +234,7 @@ class ExportsBatchController < ApplicationController
   def xmlallfondsnoancestry
     begin
       rake_req = 'rake ead:build_xml[fonds,"SELECT DISTINCT * from fonds where ancestry_depth=0"]'
-      Rails.logger.info "Esecuzione rake task: " + rake_req
-      system rake_req
+      run_rake_command(rake_req)
       redirect_to({ :action=>'index' }, :notice => OK_EXPORT_MESSAGE) 
     rescue Exception => e
       Rails.logger.warn "ECCEZIONE in exports_batch_controller: #{e.message}"
@@ -263,11 +251,10 @@ class ExportsBatchController < ApplicationController
         return
       end
 
-      rake_req = 'rake ead:build_xml[sources,"SELECT * from sources where id IN (SELECT DISTINCT source_id FROM rel_fond_sources WHERE fond_id IN (SELECT DISTINCT f.id from rel_project_fonds r\, fonds f\, projects p where p.id=r.project_id and f.id=r.fond_id and f.published is true and p.id=' + project_id + ' and trashed is false and f.ancestry_depth=0))"]'
+      rake_req = 'rake ead:build_xml[sources,"SELECT * from sources where id IN (SELECT DISTINCT source_id FROM rel_fond_sources WHERE fond_id IN (SELECT DISTINCT f.id from rel_project_fonds r\, fonds f\, projects p where p.id=r.project_id and f.id=r.fond_id and f.published is true and p.id=' + sql_int(project_id) + ' and trashed is false and f.ancestry_depth=0))"]'
       # cambiato: rel_source_fonds -> rel_fond_sources
 
-      Rails.logger.info "Esecuzione rake task: " + rake_req
-      system rake_req
+      run_rake_command(rake_req)
       redirect_to({ :action=>'index' }, :notice => OK_EXPORT_MESSAGE) 
     rescue Exception => e
       Rails.logger.warn "ECCEZIONE in exports_batch_controller: #{e.message}"
@@ -284,12 +271,11 @@ class ExportsBatchController < ApplicationController
         return
       end
 
-      source_ids_list = source_ids.to_s.gsub("[", "(").gsub("]", ")").gsub("\"", "").gsub(" ", "").gsub(",", "\\,")
+      source_ids_list = sql_id_list(source_ids)
 
       rake_req = 'rake ead:build_xml[sources,"SELECT DISTINCT * from sources where id IN ' + source_ids_list + '"]'
 
-      Rails.logger.info "Esecuzione rake task: " + rake_req
-      system rake_req
+      run_rake_command(rake_req)
       redirect_to({ :action=>'index' }, :notice => OK_EXPORT_MESSAGE) 
     rescue Exception => e
       Rails.logger.warn "ECCEZIONE in exports_batch_controller: #{e.message}"
@@ -300,8 +286,7 @@ class ExportsBatchController < ApplicationController
   def xmlallsources
     begin
       rake_req = 'rake ead:build_xml[sources,"SELECT DISTINCT * from sources"]'
-      Rails.logger.info "Esecuzione rake task: " + rake_req
-      system rake_req
+      run_rake_command(rake_req)
       redirect_to({ :action=>'index' }, :notice => OK_EXPORT_MESSAGE) 
     rescue Exception => e
       Rails.logger.warn "ECCEZIONE in exports_batch_controller: #{e.message}"
