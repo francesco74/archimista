@@ -152,7 +152,7 @@
               <% depth = @fond.blank? ? 0 : 1 %>
               <span class="light">
 <%# TAI aggiunto raw() %>
-                <%= raw(unit.fond.path_items(depth).map(&:name).join(path_separator)) %>
+                <%= safe_path(unit.fond.path_items(depth).map(&:name)) %>
               </span>
             </div>
           <% end %>

@@ -21,7 +21,7 @@
 
 		<% ####################################### %>
 		<h2><%= @custodian.display_name %></h2>
-		<%= raw(make_html(@report_settings, :custodian, @custodian)) %>
+		<%= sanitize(make_html(@report_settings, :custodian, @custodian)) %>
 
 		<% ####################################### %>
 		<% if @projects.size > 0 %>
@@ -29,7 +29,7 @@
 			<% @projects.each do |project| %>
 				<% ####################################### %>
 				<h4><%= project.name %></h4>
-				<%= raw(make_html(@report_settings, :project, project)) %>
+				<%= sanitize(make_html(@report_settings, :project, project)) %>
 			<% end %>
 		<% end %>
 
@@ -46,14 +46,14 @@
 					<% creators = fond.creators.sort{|a,b| a.display_name <=> b.display_name} %>
 					<% creators.each do |creator| %>
 						<h4><%= creator.display_name %></h4>
-						<%= raw(make_html(@report_settings, :creator, creator)) %>
+						<%= sanitize(make_html(@report_settings, :creator, creator)) %>
 					<% end %>
 				<% end %>
 
 				<% ####################################### %>
 				<hr>
 				<h4><%= fond.name %></h4>
-				<%= raw(make_html(@report_settings, :fond, fond)) %>
+				<%= sanitize(make_html(@report_settings, :fond, fond)) %>
 
 				<% if fond.units.present? %>
           <% display_sequence_numbers = Unit.display_sequence_numbers_of(fond) %>
@@ -66,7 +66,7 @@
 								<span class="pull-left"><strong><%= u.display_sequence_number_from_hash(display_sequence_numbers) %></strong></span>
 							</p>
 							<h4><%= u.formatted_title %></h4>
-							<%= raw(make_html(@report_settings, :unit, u)) %>
+							<%= sanitize(make_html(@report_settings, :unit, u)) %>
 						</div>
 					<% end %>
 				<% end %>

@@ -1,11 +1,11 @@
 <% content_for :status_bar do %>
   <h2>
 <%# TAI aggiunto raw() %>
-    <%= raw([
+    <%= safe_path([
       'Report complesso archivistico',
       link_to(@fond.root.name, dashboard_report_path(@fond.root.id)),
       "Lista unità"
-    ].join(path_separator)) %>
+    ]) %>
   </h2>
   <div id="links">
     <%= link_to_index "Report", reports_path %>

@@ -15,7 +15,7 @@
       </span>
     </div>
 <%# TAI aggiunto raw() %>
-    <p><%= raw(@fond.path_items.map(&:name).join(path_separator)) %></p>
+    <p><%= safe_path(@fond.path_items.map(&:name)) %></p>
     <div id="unit-path-tree-wrapper" class="hide" style="padding-bottom: 10px;">
       <div id="unit-path-tree" style="height: 380px; overflow: auto;">
       </div>

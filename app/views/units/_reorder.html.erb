@@ -14,7 +14,7 @@
 <%# Upgrade 2.1.0 inizio %>
       <div style="line-height: 1;">
         <%= check_box_tag "include_subtree", "include_subtree", false, { id: "chkIncludeSubTree" } %>
-        <%= label_tag "chkIncludeSubTree", raw("Ordina anche tutte le unità dei complessi archivistici discendenti dal complesso archivistico <strong>" + @fond.name + "</strong>"), :style => "display: inline-block;" %>
+        <%= label_tag "chkIncludeSubTree", raw("Ordina anche tutte le unità dei complessi archivistici discendenti dal complesso archivistico <strong>" + h(@fond.name) + "</strong>"), :style => "display: inline-block;" %>
       </div>
 <%# Upgrade 2.1.0 fine %>
       

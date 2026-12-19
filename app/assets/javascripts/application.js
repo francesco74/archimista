@@ -14,6 +14,8 @@
 //= require jquery
 //= require jquery_ujs
 //#= require_tree .
+// ATTENZIONE: la riga sopra NON è commentata per Sprockets ("//#=" è una direttiva valida):
+// tutti i file di questa cartella vengono inclusi qui, prima di jquery-1.7.1.
 
 //= require jquery-1.7.1.min
 //= require bootstrap.min

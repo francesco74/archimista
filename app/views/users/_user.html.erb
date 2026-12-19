@@ -1,8 +1,8 @@
 <tr>
   <td><%= link_to_unless(user.is_superadmin?, user.username, edit_user_path(user)) %></td>
-  <td><%= mail_to user.email, raw('<i class="icon-envelope" style="opacity: 0.7;" title="' + user.email + '"></i>') %>
+  <td><%= mail_to user.email, raw('<i class="icon-envelope" style="opacity: 0.7;" title="' + h(user.email) + '"></i>') %>
   <%= user.full_name %> <%#= "(#{user.qualifier})" if user.qualifier.present? %></td>
-  <td><%= raw(user.name_and_role_of_groups("<br/>")) %></td>
+  <td><%= sanitize(user.name_and_role_of_groups("<br/>")) %></td>
   <td>
     <% if user.active? %>
       <%= link_to_unless(current_user == user || user.is_superadmin?, t('deactivate'), toggle_active_user_path(user), :method => :put, :class => "btn btn-mini") do |text| '' end %>

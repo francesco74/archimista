@@ -368,6 +368,11 @@ $(document).ready(function(){
       }
       // Id has already been added
       if (attribute_name !== 'id') {
+        // Colonne senza formatter: mostrate come testo (escape HTML), non come HTML
+        if (!final_column_config.formatter) {
+          final_column_config.formatter = $.archigrid.formatters.plain_text;
+          final_column_config.unformat  = $.archigrid.formatters.plain_text_unformat;
+        }
         col_model.push(final_column_config);
       }
     });

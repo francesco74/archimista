@@ -33,7 +33,7 @@
           <h3><%= Project.model_name.human({:count => fond.projects.size}) %></h3>
           <% fond.projects.each do |project| %>
             <h4><%= project.display_name %></h4>
-            <%= raw(make_html(@report_settings, :project, project)) %>
+            <%= sanitize(make_html(@report_settings, :project, project)) %>
           <% end %>
           <% insert_separator = true %>
         <% end %>
@@ -45,7 +45,7 @@
           <h3><%= Custodian.model_name.human({:count => fond.custodians.size}) %></h3>
           <% fond.custodians.each do |custodian| %>
             <h4><%= custodian.display_name %></h4>
-            <%= raw(make_html(@report_settings, :custodian, custodian)) %>
+            <%= sanitize(make_html(@report_settings, :custodian, custodian)) %>
           <% end %>
           <% insert_separator = true %>
         <% end %>
@@ -59,14 +59,14 @@
           <% creators = fond.creators.sort{|a,b| a.display_name <=> b.display_name} %>
           <% creators.each do |creator| %>
             <h4><%= creator.display_name %></h4>
-            <%= raw(make_html(@report_settings, :creator, creator)) %>
+            <%= sanitize(make_html(@report_settings, :creator, creator)) %>
           <% end %>
         <% end %>
 
         <% if insert_separator %>
           <hr />
         <% end %>
-        <%= raw(make_html(@report_settings, :fond, fond)) %>
+        <%= sanitize(make_html(@report_settings, :fond, fond)) %>
 
         <% if fond.units.present? %>
           <% if insert_separator %>
@@ -81,7 +81,7 @@
                 <span class="pull-left"><strong><%= u.display_sequence_number_from_hash(@display_sequence_numbers) %></strong></span>
               </p>
               <h4><%= u.formatted_title %></h4>
-              <%= raw(make_html(@report_settings, :unit, u)) %>
+              <%= sanitize(make_html(@report_settings, :unit, u)) %>
             </div>
           <% end %>
         <% end %>

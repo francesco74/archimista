@@ -38,6 +38,18 @@ module ApplicationHelper
 # Upgrade 2.0.0 fine
   end
 
+  # Percorso "a / b / c": ogni elemento passa da sanitize (niente script, entità e formattazione
+  # semplice conservate), il separatore resta HTML.
+  def safe_path(items)
+    safe_join(Array(items).map { |i| i.nil? || i.html_safe? ? i : sanitize(i.to_s) }, path_separator)
+  end
+
+  # Testo Textile (RedCloth) -> HTML ripulito con sanitize, marcato come sicuro.
+  def textilize(text)
+    return "" if text.nil?
+    sanitize(RedCloth.new(text.to_s).to_html)
+  end
+
   def status_bar_context
     label = case action_name
     when 'index' then nil
@@ -223,7 +235,9 @@ module ApplicationHelper
     if value.present?
 # Upgrade 2.0.0 inizio
 #      options == "t" ? t(value) : value
-      options == "t" ? raw(t(value)) : raw(value)
+      # Le traduzioni sono testo dell'applicazione; i valori inseriti dagli utenti passano da
+      # sanitize (resta la formattazione semplice, spariscono script e attributi on*)
+      options == "t" ? raw(t(value)) : (value.html_safe? ? value : sanitize(value.to_s))
 # Upgrade 2.0.0 fine
     else
       blank_field
@@ -247,7 +261,8 @@ module ApplicationHelper
       string = translate.present? ? t(item) : item
       string = options[0] + string + options[1]
       if is_apply_raw
-        string = raw(string)
+        # options contiene markup dell'applicazione, item dati degli utenti: si ripulisce il tutto
+        string = sanitize(string)
       end
     else
       string = ""
