@@ -34,6 +34,7 @@ it:
       already_authenticated: "Utente già autenticato."
       locked: "Account bloccato temporaneamente per troppi tentativi falliti: riprova tra qualche minuto."
       last_attempt: "Ultimo tentativo prima del blocco temporaneo dell'account."
+      timeout: "Sessione scaduta per inattività: accedi di nuovo."
 # Upgrade 2.0.0 fine
     registrations:
       link: 'Crea account'

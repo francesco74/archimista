@@ -133,7 +133,7 @@ Devise.setup do |config|
 
   # ==> Configuration for :rememberable
   # The time the user will be remembered without asking for credentials again.
-  config.remember_for = 2.weeks
+  config.remember_for = Integer(ENV.fetch('REMEMBER_ME_DAYS', '14')).days
 
   # Invalidates all the remember me tokens when the user signs out.
   config.expire_all_remember_me_on_sign_out = true
@@ -157,7 +157,10 @@ Devise.setup do |config|
   # ==> Configuration for :timeoutable
   # The time you want to timeout the user session without activity. After this
   # time the user will be asked for credentials again. Default is 30 minutes.
-  # config.timeout_in = 30.minutes
+  # SESSION_TIMEOUT_MINUTES=0 disattiva la scadenza. Chi accede con "Ricordami" non scade
+  # finché vale il cookie (REMEMBER_ME_DAYS): è il comportamento di Devise.
+  session_timeout = Integer(ENV.fetch('SESSION_TIMEOUT_MINUTES', '60'))
+  config.timeout_in = session_timeout > 0 ? session_timeout.minutes : nil
 
   # If true, expires auth token on session timeout.
   # config.expire_auth_token_on_timeout = false

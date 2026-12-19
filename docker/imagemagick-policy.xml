@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policymap [
+  <!ELEMENT policymap (policy)+>
+  <!ATTLIST policymap xmlns CDATA #FIXED ''>
+  <!ELEMENT policy EMPTY>
+  <!ATTLIST policy xmlns CDATA #FIXED '' domain NMTOKEN #REQUIRED
+    name NMTOKEN #IMPLIED pattern CDATA #IMPLIED rights NMTOKEN #IMPLIED
+    stealth NMTOKEN #IMPLIED value CDATA #IMPLIED>
+]>
+<!--
+  Archimista: ImageMagick genera solo le miniature delle immagini caricate (JPEG).
+  Si bloccano i formati che possono leggere altri file, eseguire comandi o scaricare URL
+  (MVG, MSL, SVG, PS/PDF tramite ghostscript, TEXT, URL, EPHEMERAL...) e tutti i programmi
+  esterni (delegate). Nella 6.9.7 di Debian 9 una regola "none" su "*" non si può
+  scavalcare con eccezioni successive: per questo è una lista di formati vietati.
+-->
+<policymap>
+  <policy domain="resource" name="memory" value="256MiB"/>
+  <policy domain="resource" name="map" value="512MiB"/>
+  <policy domain="resource" name="width" value="16KP"/>
+  <policy domain="resource" name="height" value="16KP"/>
+  <policy domain="resource" name="area" value="128MP"/>
+  <policy domain="resource" name="disk" value="1GiB"/>
+  <policy domain="resource" name="time" value="120"/>
+  <policy domain="delegate" rights="none" pattern="*" />
+  <policy domain="coder" rights="none" pattern="{EPHEMERAL,URL,HTTP,HTTPS,FTP,MVG,MSL,TEXT,TXT,LABEL,CAPTION,PANGO,SHOW,WIN,X,VID,PLT,INLINE,MAGICK}" />
+  <policy domain="coder" rights="none" pattern="{PS,PS2,PS3,EPS,EPI,EPSF,EPSI,EPT,PDF,PDFA,XPS,PCL,AI}" />
+  <policy domain="coder" rights="none" pattern="{SVG,SVGZ,MSVG,RSVG}" />
+  <policy domain="path" rights="none" pattern="@*" />
+</policymap>

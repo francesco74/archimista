@@ -34,6 +34,7 @@ en:
       already_authenticated: "You are already signed in."
       locked: "Your account is temporarily locked after too many failed attempts: try again in a few minutes."
       last_attempt: "You have one more attempt before your account is temporarily locked."
+      timeout: "Your session expired after a period of inactivity: please sign in again."
 # Upgrade 2.0.0 fine
     registrations:
       link: 'Sign up'

@@ -7,7 +7,7 @@ class User < ActiveRecord::Base
   # :lockable blocca l'account per un po' dopo troppi tentativi falliti (vedi config/initializers/devise.rb)
   # Le password sono salvate con bcrypt (default di Devise). Le vecchie password SHA1
   # (modulo :encryptable, non più usato) vengono convertite al primo login riuscito.
-  devise :database_authenticatable, :rememberable, :lockable
+  devise :database_authenticatable, :rememberable, :lockable, :timeoutable
 # Upgrade 2.0.0 fine
 
   ROLES = ['superadmin', 'admin', 'author', 'supervisor']

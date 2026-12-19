@@ -52,6 +52,9 @@ RUN bundle install --frozen --jobs 4 --retry 3 --without development:test \
 COPY . .
 COPY docker/database.yml config/database.yml
 COPY docker/secrets.yml  config/secrets.yml
+# ImageMagick (già nell'immagine base, usato da Paperclip per le miniature):
+# niente formati che leggono file, eseguono comandi o scaricano URL
+COPY docker/imagemagick-policy.xml /etc/ImageMagick-6/policy.xml
 COPY docker/entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 

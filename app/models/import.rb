@@ -128,6 +128,30 @@ class Import < ActiveRecord::Base
     File.delete(metadata_file) if File.exists?(metadata_file)
   end
 
+  DIGITAL_OBJECT_ZIP_ENTRY = %r{\Apublic/digital_objects/([A-Za-z0-9_-]{1,64})/((?:original|large|medium|thumb)\.(?:jpe?g|pjpeg|png|pdf|mp4|m4v|mpeg4))\z}i
+
+  # Solo i modelli dei dati archivistici (tabelle con db_source) possono arrivare da un file
+  # importato (aef o csv): mai utenti, gruppi o ruoli.
+  def aef_importable_model(key)
+    model = key.to_s.camelize.safe_constantize
+    unless model.is_a?(Class) && model < ActiveRecord::Base && model.table_exists? &&
+           model.column_names.include?('db_source')
+      raise "Tipo di dato non ammesso nel file importato: #{key.to_s[0, 64].inspect}"
+    end
+    model
+  end
+
+  # Percorso di destinazione sicuro per una voce dello zip con un oggetto digitale, o nil se non ammessa.
+  def safe_digital_object_path(entry)
+    return nil unless entry.file?
+    m = DIGITAL_OBJECT_ZIP_ENTRY.match(entry.name.to_s)
+    return nil if m.nil?
+    base = File.expand_path("#{Rails.root}/public/digital_objects")
+    path = File.expand_path(File.join(base, m[1], m[2]))
+    return nil unless path.start_with?(base + File::SEPARATOR)
+    path
+  end
+
   def delete_tmp_zip_files
     @extracted_files.each do |efd|
       File.delete(efd) if File.exists?(efd)
@@ -210,7 +234,7 @@ class Import < ActiveRecord::Base
             end
             key = (elem[0..pos_last].join('_'))[0..-2]
             key = key.to_s
-            model = key.camelize.constantize
+            model = aef_importable_model(key)
             headers = []
             row.each do |elem|
               if !elem.nil?
@@ -3567,7 +3591,7 @@ class Import < ActiveRecord::Base
             key = prv_adjust_ante_210_project(key, ipdata)
             key = prv_adjust_ante_210_project_credits(key, ipdata)
           end
-          model = key.camelize.constantize
+          model = aef_importable_model(key)
           #data[key].delete_if{|k, v| not model.column_names.include? k}
           #object = model.new(data[key])
           ipdata.delete_if { |k, v| not model.column_names.include? k }
@@ -4047,10 +4071,16 @@ class Import < ActiveRecord::Base
 
     # Upgrade 3.0.0 inizio
     # Copia degli oggetti digitali dall'aef alla destinazione fisica
+    # Si estraggono solo file con percorso public/digital_objects/<token>/<stile>.<estensione>:
+    # qualunque altro nome (es. con "..") potrebbe scrivere fuori dalla cartella (zip slip).
     Zip::File.open("#{Rails.root}/public/imports/#{self.id}/#{self.data_file_name}") { |zip_file|
       zip_file.each { |f|
         if (f.name.include? "public") && (f.name.include? "digital_objects")
-          f_path = File.join("#{Rails.root}/", f.name)
+          f_path = safe_digital_object_path(f)
+          if f_path.nil?
+            Rails.logger.warn "Import #{self.id}: voce dello zip ignorata (percorso non ammesso): #{f.name.inspect}"
+            next
+          end
           FileUtils.mkdir_p(File.dirname(f_path))
           zip_file.extract(f, f_path) { true } unless File.exist?(f_path)
         end
