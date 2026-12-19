@@ -1,4 +1,4 @@
-class UpdateLangs < ActiveRecord::Migration
+class UpdateLangs < ActiveRecord::Migration[4.2]
   def up
     Lang.update_all(active: 1)
     Lang.where(it_name: "").update_all("it_name=en_name")

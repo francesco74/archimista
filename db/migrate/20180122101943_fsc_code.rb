@@ -1,4 +1,4 @@
-class FscCode < ActiveRecord::Migration
+class FscCode < ActiveRecord::Migration[4.2]
   def change
   	create_table :fsc_codes, force: :cascade do |t|
     	t.integer  "unit_id",       limit: 4

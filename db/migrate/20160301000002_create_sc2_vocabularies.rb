@@ -1,7 +1,7 @@
 # Upgrade 2.1.0 inizio
 require 'date'
 
-class CreateSc2Vocabularies < ActiveRecord::Migration
+class CreateSc2Vocabularies < ActiveRecord::Migration[4.2]
   def self.up
     #
     create_table "sc2_vocabularies", force: :cascade do |t|

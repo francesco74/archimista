@@ -1,4 +1,4 @@
-class FscOpen < ActiveRecord::Migration
+class FscOpen < ActiveRecord::Migration[4.2]
   def change
   	create_table :fsc_opens, force: :cascade do |t|
       t.integer  "unit_id",       limit: 4

@@ -1,4 +1,4 @@
-class ChangeLegacyFieldsToString < ActiveRecord::Migration
+class ChangeLegacyFieldsToString < ActiveRecord::Migration[4.2]
   def self.up
     tables = ["creator_editors", "custodian_editors", "document_form_editors", "fond_editors", "institution_editors", "unit_editors"]
     tables.each do |table|

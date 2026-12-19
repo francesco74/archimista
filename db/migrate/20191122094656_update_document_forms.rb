@@ -1,4 +1,4 @@
-class UpdateDocumentForms < ActiveRecord::Migration
+class UpdateDocumentForms < ActiveRecord::Migration[4.2]
   def up
     change_column :document_forms, :name, :text, :limit => 16777215
     change_column :document_forms, :description, :text, :limit => 16777215

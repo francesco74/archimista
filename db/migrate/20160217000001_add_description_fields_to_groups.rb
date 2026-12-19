@@ -1,4 +1,4 @@
-class AddDescriptionFieldsToGroups < ActiveRecord::Migration
+class AddDescriptionFieldsToGroups < ActiveRecord::Migration[4.2]
   def self.up
     add_column :groups, :short_name, :string, :limit => 30
     add_column :groups, :site_caption, :string, :limit => 255

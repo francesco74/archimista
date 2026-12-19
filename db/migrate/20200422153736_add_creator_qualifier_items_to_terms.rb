@@ -1,4 +1,4 @@
-class AddCreatorQualifierItemsToTerms < ActiveRecord::Migration
+class AddCreatorQualifierItemsToTerms < ActiveRecord::Migration[4.2]
   def change
     Term.connection.execute(
         "insert into terms (vocabulary_id, position, term_key, term_value, created_at, updated_at)

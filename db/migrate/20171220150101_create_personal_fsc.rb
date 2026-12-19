@@ -1,4 +1,4 @@
-class CreatePersonalFsc < ActiveRecord::Migration
+class CreatePersonalFsc < ActiveRecord::Migration[4.2]
   def change
     create_table :personal_fscs, force: :cascade do |t|
     	t.integer  "unit_id",       limit: 4

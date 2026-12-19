@@ -1,4 +1,4 @@
-class FeOpera < ActiveRecord::Migration
+class FeOpera < ActiveRecord::Migration[4.2]
   def change
   	create_table :fe_operas, force: :cascade do |t|
       t.integer  "unit_id"

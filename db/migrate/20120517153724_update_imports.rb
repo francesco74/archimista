@@ -1,4 +1,4 @@
-class UpdateImports < ActiveRecord::Migration
+class UpdateImports < ActiveRecord::Migration[4.2]
   def self.up
     imports = Import.all
     imports.each do |import|

@@ -1,4 +1,4 @@
-class FeFractLandParcel < ActiveRecord::Migration
+class FeFractLandParcel < ActiveRecord::Migration[4.2]
   def change
   	create_table :fe_fract_land_parcels, force: :cascade do |t|
       t.integer  "unit_id"

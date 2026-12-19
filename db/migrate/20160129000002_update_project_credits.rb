@@ -1,5 +1,5 @@
 # Upgrade 2.1.0 inizio
-class UpdateProjectCredits < ActiveRecord::Migration
+class UpdateProjectCredits < ActiveRecord::Migration[4.2]
   def self.up
     #
     voc = Vocabulary.where(:name => "project_credits.qualifier").first

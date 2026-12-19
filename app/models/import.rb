@@ -4264,7 +4264,7 @@ class Import < ActiveRecord::Base
               end
             end
             # Upgrade 3.0.0 fine
-            model.delete_all("db_source = '#{self.identifier}'")
+            model.where(:db_source => self.identifier).delete_all
           end
         end
       end

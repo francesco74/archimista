@@ -1,4 +1,4 @@
-class UpdateFonds < ActiveRecord::Migration
+class UpdateFonds < ActiveRecord::Migration[4.2]
   def up
     change_column :fonds, :name, :text, :limit => 16777215
     change_column :fonds, :extent, :text, :limit => 16777215

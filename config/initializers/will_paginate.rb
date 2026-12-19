@@ -1,3 +1,6 @@
+# Rails 5 carica i renderer di will_paginate solo con ActionView: qui serve subito la classe base
+require "will_paginate/view_helpers/link_renderer"
+
 # Some customization for Module: WillPaginate::ViewHelpers
 # Cfr. http://rdoc.info/github/mislav/will_paginate/master/WillPaginate/ViewHelpers:page_entries_info
 

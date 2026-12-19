@@ -1,4 +1,4 @@
-class UpdateFeOperas < ActiveRecord::Migration
+class UpdateFeOperas < ActiveRecord::Migration[4.2]
 def up
     change_column :fe_operas, :building_name, :text, :limit => 16777215
     change_column :fe_operas, :building_type, :text, :limit => 16777215

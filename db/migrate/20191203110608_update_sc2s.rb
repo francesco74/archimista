@@ -1,4 +1,4 @@
-class UpdateSc2s < ActiveRecord::Migration
+class UpdateSc2s < ActiveRecord::Migration[4.2]
 def up
     change_column :sc2s, :sgti, :text, :limit => 16777215
     change_column :sc2s, :cmmr, :text, :limit => 16777215

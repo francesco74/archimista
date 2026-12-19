@@ -2,7 +2,7 @@
 class GroupImagesController < ApplicationController
   helper_method :sort_column
   helper_method :group_image_type_is_carousel?
-  before_filter :prv_require_image_magick, :except => [:disabled]
+  before_action :prv_require_image_magick, :except => [:disabled]
 
 # Upgrade 2.2.0 inizio
   load_and_authorize_resource
@@ -103,12 +103,12 @@ class GroupImagesController < ApplicationController
     safe_id_list(params["list"]).each_with_index do |id, position|
       GroupImage.where(:id => id).update_all(:position => position + 1)
     end
-    render :nothing => true
+    head :ok
   end
 
   def bulk_destroy
-    GroupImage.destroy_all({:id => params["group_image_ids"]})
-    render :nothing => true
+    GroupImage.where(:id => safe_id_list(params["group_image_ids"])).destroy_all
+    head :ok
   end
 
   def destroy
@@ -122,7 +122,7 @@ class GroupImagesController < ApplicationController
     @group_image.destroy
 
     if request.xhr?
-      render :nothing => true
+      head :ok
     else
       redirect_to redirect, :notice => "Oggetto digitale eliminato"
     end

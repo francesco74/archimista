@@ -1,4 +1,4 @@
-class FeDesigner < ActiveRecord::Migration
+class FeDesigner < ActiveRecord::Migration[4.2]
   def change
   	create_table :fe_designers, force: :cascade do |t|
       t.integer  "unit_id"

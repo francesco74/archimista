@@ -15,12 +15,12 @@
 <div class="span12">
   <div id="index-controls">
 <%# Upgrade 2.0.0 inizio %>
-    <%#= link_to '<i class="icon-download-alt"></i> Genera CSV', units_report_path(@fond, params.merge({:format => "csv", :mode => nil})), {:class => "csv btn btn-small"} %>
-    <%#= link_to '<i class="icon-download-alt"></i> Genera XLS', units_report_path(@fond, params.merge({:format => "xls", :mode => nil})), {:class => "xls btn btn-small"} %>
-    <%#= link_to '<i class="icon-download-alt"></i> Genera PDF', units_report_path(@fond, params.merge({:format => "pdf", :mode => nil})), {:class => "btn btn-small pdf"} %>
-    <%= link_to raw('<i class="icon-download-alt"></i> Genera CSV'), units_report_path(@fond, params.merge({:format => "csv", :mode => nil})), {:class => "csv btn btn-small"} %>
-    <%= link_to raw('<i class="icon-download-alt"></i> Genera XLS'), units_report_path(@fond, params.merge({:format => "xls", :mode => nil})), {:class => "xls btn btn-small"} %>
-    <%= link_to raw('<i class="icon-download-alt"></i> Genera PDF'), units_report_path(@fond, params.merge({:format => "pdf", :mode => nil})), {:class => "btn btn-small pdf"} %>
+    <%#= link_to '<i class="icon-download-alt"></i> Genera CSV', units_report_path(@fond, current_query_params({:format => "csv", :mode => nil})), {:class => "csv btn btn-small"} %>
+    <%#= link_to '<i class="icon-download-alt"></i> Genera XLS', units_report_path(@fond, current_query_params({:format => "xls", :mode => nil})), {:class => "xls btn btn-small"} %>
+    <%#= link_to '<i class="icon-download-alt"></i> Genera PDF', units_report_path(@fond, current_query_params({:format => "pdf", :mode => nil})), {:class => "btn btn-small pdf"} %>
+    <%= link_to raw('<i class="icon-download-alt"></i> Genera CSV'), units_report_path(@fond, current_query_params({:format => "csv", :mode => nil})), {:class => "csv btn btn-small"} %>
+    <%= link_to raw('<i class="icon-download-alt"></i> Genera XLS'), units_report_path(@fond, current_query_params({:format => "xls", :mode => nil})), {:class => "xls btn btn-small"} %>
+    <%= link_to raw('<i class="icon-download-alt"></i> Genera PDF'), units_report_path(@fond, current_query_params({:format => "pdf", :mode => nil})), {:class => "btn btn-small pdf"} %>
 <%# Upgrade 2.0.0 fine %>
   </div>
 
@@ -32,9 +32,9 @@
     <div id="order-choice">
       <p>
         Ordina per:
-        <%= link_to_if params[:order] != "sequence_number", t("sequence_number").downcase,  units_report_path(@root_fond, params.merge({:order => "sequence_number"})) %> |
-        <%= link_to_if params[:order] != "reference_number",  t("reference_number").downcase, units_report_path(@root_fond, params.merge({:order => "reference_number"})) %> |
-        <%= link_to_if params[:order] != "tmp_reference_string",  t("tmp_reference_string").downcase, units_report_path(@root_fond, params.merge({:order => "tmp_reference_string"})) %>
+        <%= link_to_if params[:order] != "sequence_number", t("sequence_number").downcase,  units_report_path(params[:id], current_query_params({:order => "sequence_number"})) %> |
+        <%= link_to_if params[:order] != "reference_number",  t("reference_number").downcase, units_report_path(params[:id], current_query_params({:order => "reference_number"})) %> |
+        <%= link_to_if params[:order] != "tmp_reference_string",  t("tmp_reference_string").downcase, units_report_path(params[:id], current_query_params({:order => "tmp_reference_string"})) %>
       </p>
     </div>
     <table class="table table-bordered">

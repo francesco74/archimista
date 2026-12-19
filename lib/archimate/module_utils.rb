@@ -9,7 +9,13 @@ module Archimate
 
       conditions.each do |condition|
         unless condition.blank?
-          sql = sanitize_sql(condition)
+          # Rails 5: sanitize_sql non accetta più gli hash
+          sql = if condition.is_a?(Hash)
+                  full = unscoped.where(condition).to_sql
+                  full[(full.index(' WHERE ') + 7)..-1]
+                else
+                  sanitize_sql(condition)
+                end
           segments << sql unless sql.blank?
         end
       end

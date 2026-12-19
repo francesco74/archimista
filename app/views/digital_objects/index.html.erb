@@ -20,7 +20,7 @@
 
 <div class="span12">
   <div id="index-controls">
-    <%= link_to t('new_digital_object'), new_polymorphic_path([@attachable, "digital_object"]), :class => "btn btn-small new", :id => 'new-digital-object' %>
+    <%= link_to t('new_digital_object'), new_polymorphic_path([@attachable, :digital_object]), :class => "btn btn-small new", :id => 'new-digital-object' %>
     <div class="pull-right">
       <button id="bulk-destroy" type="button" class="btn btn-small delete disabled">
         <i class="icon-trash"></i>

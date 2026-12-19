@@ -7,6 +7,6 @@ class SiteController < ApplicationController
   end
 
   def parse_textile
-    render :text => RedCloth.new("#{params[:data]}").to_html
+    render :plain => RedCloth.new("#{params[:data]}").to_html
   end
 end

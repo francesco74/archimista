@@ -1,4 +1,4 @@
-class CreateAnagIdentifiers < ActiveRecord::Migration
+class CreateAnagIdentifiers < ActiveRecord::Migration[4.2]
   def change
     create_table :anag_identifiers do |t|
     	t.integer  "anagraphic_id",    limit: 4

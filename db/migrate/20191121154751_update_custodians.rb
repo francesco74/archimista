@@ -1,4 +1,4 @@
-class UpdateCustodians < ActiveRecord::Migration
+class UpdateCustodians < ActiveRecord::Migration[4.2]
   def up
     change_column :custodians, :history, :text, :limit => 16777215
     change_column :custodians, :holdings, :text, :limit => 16777215

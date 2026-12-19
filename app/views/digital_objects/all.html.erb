@@ -71,7 +71,7 @@
             </td>
             <td><%= digital_object.asset_file_name %>
               <p><span class="muted">Allegato a:</span>
-                <%= link_to t("activerecord.models.#{digital_object.attachable_type.downcase}.one"), polymorphic_path([digital_object.attachable, "digital_objects"]) %><br>
+                <%= link_to t("activerecord.models.#{digital_object.attachable_type.downcase}.one"), polymorphic_path([digital_object.attachable, :digital_objects]) %><br>
                 <%# FIXME: codice sporco e pesante. Vedi controller/all %>
                 <span class="light">
                 <% if digital_object.attachable_type == "Fond" %>

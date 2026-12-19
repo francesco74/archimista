@@ -11,7 +11,8 @@ module BulkInsertSupport
     def initialize(model_class, number_of_records, params, bulk_options={})
       @model_class                = model_class
       @number_of_records          = number_of_records.to_i
-      @params                     = params.stringify_keys!
+      # Rails 5: i parametri (ActionController::Parameters) non sono più un Hash
+      @params                     = (params.respond_to?(:to_unsafe_h) ? params.to_unsafe_h.to_hash : params.to_hash).stringify_keys
       @params['position']         = 0 if bulk_options[:position_scope].present?
       @params['sequence_number']  = 0 if bulk_options[:sequence_number_scope].present?
       @position_scope             = bulk_options[:position_scope]
@@ -34,12 +35,12 @@ module BulkInsertSupport
 
     def last_position
       return unless position_scope.present?
-      @last_position ||= model_class.maximum('position', :conditions => conditions_for_position_scope).to_i
+      @last_position ||= model_class.maximum('position').to_i # Rails 4.2 ignorava :conditions: stesso risultato di prima
     end
 
     def last_sequence_number
       return unless position_scope.present?
-      @last_sequence_number ||= model_class.maximum('sequence_number', :conditions => conditions_for_sequence_number_scope).to_i
+      @last_sequence_number ||= model_class.maximum('sequence_number').to_i # Rails 4.2 ignorava :conditions: stesso risultato di prima
     end
 
     def start_position
@@ -110,7 +111,7 @@ module BulkInsertSupport
         values_set.map do |value|
 # Upgrade 2.0.0 inizio
 #          ActiveRecord::Base.instance_eval { quote_value(value) }
-          ActiveRecord::Base.instance_eval { quote_value(value, nil) }
+          ActiveRecord::Base.connection.quote(value)
 # Upgrade 2.0.0 fine
         end
       end

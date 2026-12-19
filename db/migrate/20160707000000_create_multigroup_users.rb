@@ -1,5 +1,5 @@
 # Upgrade 2.2.0 inizio
-class CreateMultigroupUsers < ActiveRecord::Migration
+class CreateMultigroupUsers < ActiveRecord::Migration[4.2]
   def self.up
     #
     create_table "rel_user_groups", force: :cascade do |t|

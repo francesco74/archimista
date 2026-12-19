@@ -569,8 +569,7 @@ class FondsController < ApplicationController
 #      trashed_roots = @fond.descendants.trashed_roots.all(:select => :id)
       trashed_roots = @fond.descendants.trashed_roots.select(:id)
 # Upgrade 2.0.0 fine
-      ids = trashed_roots.map(&:id).join(',')
-      Fond.destroy_all("id IN (#{ids})")
+      Fond.where(:id => trashed_roots.map(&:id)).destroy_all
     else # Destroy single subtree
       @fond.destroy
     end

@@ -15,12 +15,12 @@
 <div class="span12">
   <div id="index-controls">
 <%# Upgrade 2.0.0 inizio %>
-    <%#= link_to '<i class="icon-download-alt"></i> Genera CSV', labels_report_path(@fond, params.merge({:format => "csv", :mode => nil})), {:class => "csv btn btn-small"} %>
-    <%#= link_to '<i class="icon-download-alt"></i> Genera XLS', labels_report_path(@fond, params.merge({:format => "xls", :mode => nil})), {:class => "xls btn btn-small"} %>
-    <%#= link_to '<i class="icon-download-alt"></i> Genera PDF', labels_report_path(@fond, params.merge({:format => "pdf", :mode => nil})), {:class => "pdf btn btn-small"} %>
-    <%= link_to raw('<i class="icon-download-alt"></i> Genera CSV'), labels_report_path(@fond, params.merge({:format => "csv", :mode => nil})), {:class => "csv btn btn-small"} %>
-    <%= link_to raw('<i class="icon-download-alt"></i> Genera XLS'), labels_report_path(@fond, params.merge({:format => "xls", :mode => nil})), {:class => "xls btn btn-small"} %>
-    <%= link_to raw('<i class="icon-download-alt"></i> Genera PDF'), labels_report_path(@fond, params.merge({:format => "pdf", :mode => nil})), {:class => "pdf btn btn-small"} %>
+    <%#= link_to '<i class="icon-download-alt"></i> Genera CSV', labels_report_path(@fond, current_query_params({:format => "csv", :mode => nil})), {:class => "csv btn btn-small"} %>
+    <%#= link_to '<i class="icon-download-alt"></i> Genera XLS', labels_report_path(@fond, current_query_params({:format => "xls", :mode => nil})), {:class => "xls btn btn-small"} %>
+    <%#= link_to '<i class="icon-download-alt"></i> Genera PDF', labels_report_path(@fond, current_query_params({:format => "pdf", :mode => nil})), {:class => "pdf btn btn-small"} %>
+    <%= link_to raw('<i class="icon-download-alt"></i> Genera CSV'), labels_report_path(@fond, current_query_params({:format => "csv", :mode => nil})), {:class => "csv btn btn-small"} %>
+    <%= link_to raw('<i class="icon-download-alt"></i> Genera XLS'), labels_report_path(@fond, current_query_params({:format => "xls", :mode => nil})), {:class => "xls btn btn-small"} %>
+    <%= link_to raw('<i class="icon-download-alt"></i> Genera PDF'), labels_report_path(@fond, current_query_params({:format => "pdf", :mode => nil})), {:class => "pdf btn btn-small"} %>
 <%# Upgrade 2.0.0 fine %>
   </div>
 

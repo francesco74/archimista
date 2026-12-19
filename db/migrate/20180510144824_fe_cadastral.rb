@@ -1,4 +1,4 @@
-class FeCadastral < ActiveRecord::Migration
+class FeCadastral < ActiveRecord::Migration[4.2]
   def change
   	create_table :fe_cadastrals, force: :cascade do |t|
       t.integer  "unit_id"

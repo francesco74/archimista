@@ -46,7 +46,7 @@
       <!-- The loading indicator is shown during file processing -->
       <div class="fileupload-loading"></div>
     </div>
-    <div id="fileupload-status" class="hide">Upload completato. Vedi la <%= link_to "lista oggetti", polymorphic_path([@attachable, "digital_objects"]) %>.</div>
+    <div id="fileupload-status" class="hide">Upload completato. Vedi la <%= link_to "lista oggetti", polymorphic_path([@attachable, :digital_objects]) %>.</div>
     <!-- The table listing the files available for upload/download -->
     <table id="files" role="presentation" class="table table-striped"><tbody class="files"></tbody></table>
   <% end %>
@@ -127,7 +127,7 @@
     <p>Lasciando questa pagina annullerai tutti gli upload in coda. Cosa vuoi fare?</p>
   </div>
   <div class="modal-footer">
-    <%= link_to "Annulla upload", new_polymorphic_path([@attachable, "digital_object"]), :class => "btn" %>
+    <%= link_to "Annulla upload", new_polymorphic_path([@attachable, :digital_object]), :class => "btn" %>
     <button class="btn btn-primary" data-dismiss="modal">Rimani sulla pagina</button>
   </div>
 </div>

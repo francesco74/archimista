@@ -1,4 +1,4 @@
-class FeContext < ActiveRecord::Migration
+class FeContext < ActiveRecord::Migration[4.2]
   def change
   	create_table :fe_contexts, force: :cascade do |t|
       t.integer  "unit_id"

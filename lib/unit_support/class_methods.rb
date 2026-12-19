@@ -154,9 +154,9 @@ module UnitSupport
         fond_ids =  select("DISTINCT fond_id").where(id: unit_ids).
                     map{|u|u.fond_id} # warning: must be found *before* deletion
 # Upgrade 2.0.0 fine
-        UnitEvent.delete_all({:unit_id => unit_ids})
-        DigitalObject.delete_all({:attachable_type => 'Unit', :attachable_id => unit_ids})
-        delete_all({:id => unit_ids})
+        UnitEvent.where(:unit_id => unit_ids).delete_all
+        DigitalObject.where(:attachable_type => 'Unit', :attachable_id => unit_ids).delete_all
+        where(:id => unit_ids).delete_all
         bulk_update_fonds_units_count(fond_ids) # warning: must be updated *after* deletion
         unit_ids.size
       end

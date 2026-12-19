@@ -58,7 +58,7 @@ module GroupAccess
   GROUP_RELATED_MODELS = %w[Fond Unit Creator Custodian Source Project].freeze
 
   included do
-    before_filter :authorize_group_params!, :unless => :devise_controller?
+    before_action :authorize_group_params!, :unless => :devise_controller?
     helper_method :group_roles, :superadmin_user?
   end
 
@@ -114,6 +114,7 @@ module GroupAccess
   end
 
   def collect_group_references(value, parent_key, refs)
+    value = value.to_unsafe_h if value.is_a?(ActionController::Parameters)  # Rails 5: non è più un Hash
     case value
     when Hash
       extra = GROUP_CONTROLLER_PARAM_MODELS[controller_name] || {}
@@ -125,7 +126,7 @@ module GroupAccess
         if model
           refs[model].concat(Array(v).select { |x| x.is_a?(String) || x.is_a?(Integer) })
         end
-        collect_group_references(v, key, refs) if v.is_a?(Hash) || v.is_a?(Array)
+        collect_group_references(v, key, refs) if v.is_a?(Hash) || v.is_a?(Array) || v.is_a?(ActionController::Parameters)
       end
       # coppie tipo/id: oggetti digitali, entità collegate, export
       [%w[attachable_type attachable_id], %w[related_entity related_entity_id], %w[target_class target_id]].each do |type_key, id_key|
@@ -134,7 +135,7 @@ module GroupAccess
         refs[name] << value[id_key].to_s if GROUP_RELATED_MODELS.include?(name)
       end
     when Array
-      value.each { |v| collect_group_references(v, parent_key, refs) if v.is_a?(Hash) || v.is_a?(Array) }
+      value.each { |v| collect_group_references(v, parent_key, refs) if v.is_a?(Hash) || v.is_a?(Array) || v.is_a?(ActionController::Parameters) }
     end
   end
 
@@ -144,11 +145,11 @@ module GroupAccess
     when 'Group'
       ids
     when 'Unit'
-      Fond.joins("INNER JOIN units ON units.fond_id = fonds.id").where("units.id" => ids).uniq.pluck(:group_id)
+      Fond.joins("INNER JOIN units ON units.fond_id = fonds.id").where("units.id" => ids).distinct.pluck(:group_id)
     else
       model = model_name.safe_constantize
       raise ArgumentError, "Modello senza gruppo: #{model_name}" unless model && model.column_names.include?('group_id')
-      model.where(:id => ids).uniq.pluck(:group_id)
+      model.where(:id => ids).distinct.pluck(:group_id)
     end
   end
 end

@@ -94,7 +94,7 @@ class UnitsController < ApplicationController
       flash[:alert] = "Errore: non è stato possibile rimuovere alcuna unità"
     end
     # OPTIMIZE: rivedere redirect: un po' spiazzante quando l'azione è innescata da page > 1
-    redirect_to request.referrer
+    redirect_back(fallback_location: root_path)
   end
 
 # Upgrade 2.1.0 inizio
@@ -118,7 +118,7 @@ class UnitsController < ApplicationController
       flash[:alert] = "Errore durante l'aggiornamento dell'ordine delle unità"
     end
 
-    redirect_to request.referrer
+    redirect_back(fallback_location: root_path)
   end
 =end
   def reorder_rows
@@ -152,7 +152,7 @@ class UnitsController < ApplicationController
       flash[:alert] = "Errore durante l'aggiornamento dell'ordine delle unità"
     end
 
-    redirect_to request.referrer
+    redirect_back(fallback_location: root_path)
   end
 
   def reorder_fond_rows(root_fond, options, filter)
@@ -222,7 +222,7 @@ class UnitsController < ApplicationController
     end
 
     flash[:notice] = "Unità spostata correttamente"
-    redirect_to :back
+    redirect_back(fallback_location: root_path)
   end
 
   def move_down
@@ -243,7 +243,7 @@ class UnitsController < ApplicationController
     end
 
     flash[:notice] = "Unità spostata correttamente"
-    redirect_to :back
+    redirect_back(fallback_location: root_path)
   end
 
   def preferred_event
@@ -733,10 +733,16 @@ class UnitsController < ApplicationController
   def ajax_update
 # Upgrade 2.0.0 inizio Strong parameters
 #    attribute, value = *params[:unit].to_a.flatten[0..1]
-    attribute, value = *unit_params.to_a.flatten[0..1]
+    attribute, value = unit_params.to_h.first
+    # Il nome della colonna arriva dalla richiesta e finiva nel testo SQL: solo colonne
+    # descrittive dell'unità (niente struttura dell'albero, gruppo, date, autori).
+    attribute = attribute.to_s
+    unless GRID_EDITABLE_COLUMNS.call.include?(attribute)
+      return head(:unprocessable_entity)
+    end
 
 #    Unit.update_all(["#{attribute} = ?", value], {:id => params[:id]})
-    Unit.where({:id => params[:id]}).update_all(["#{attribute} = ?", value])
+    Unit.where({:id => params[:id]}).update_all(attribute => value)
 # Upgrade 2.0.0 fine
 
     respond_to do |format|
@@ -811,6 +817,12 @@ class UnitsController < ApplicationController
   def sort_column
     safe_sort_column(params[:sort], "sequence_number")
   end
+
+  # Colonne modificabili da ajax_update (celle della griglia)
+  GRID_PROTECTED_COLUMNS = %w[id fond_id root_fond_id ancestry ancestry_depth position sequence_number
+                              created_at updated_at created_by updated_by db_source legacy_id
+                              legacy_parent_unit_id legacy_root_fond_id legacy_parent_fond_id].freeze
+  GRID_EDITABLE_COLUMNS = lambda { Unit.column_names - GRID_PROTECTED_COLUMNS }
 
   def allowed_grid_attributes(values)
     allowed = Unit.column_names + %w[fond_name preferred_event]

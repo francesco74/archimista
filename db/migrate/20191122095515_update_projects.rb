@@ -1,4 +1,4 @@
-class UpdateProjects < ActiveRecord::Migration
+class UpdateProjects < ActiveRecord::Migration[4.2]
   def up
     change_column :projects, :name, :text, :limit => 16777215
     change_column :projects, :description, :text, :limit => 16777215

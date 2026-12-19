@@ -1,5 +1,5 @@
 # Upgrade 2.2.0 inizio
-class Sc2AddLegacyCurrentIdField < ActiveRecord::Migration
+class Sc2AddLegacyCurrentIdField < ActiveRecord::Migration[4.2]
   def self.up
     add_column :sc2_authors, :legacy_current_id, :integer
     add_column :sc2_commissions, :legacy_current_id, :integer

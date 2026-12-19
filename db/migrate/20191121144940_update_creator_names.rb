@@ -1,4 +1,4 @@
-class UpdateCreatorNames < ActiveRecord::Migration
+class UpdateCreatorNames < ActiveRecord::Migration[4.2]
  def up
     change_column :creator_names, :name, :text, :limit => 16777215
     change_column :creator_names, :first_name, :text, :limit => 16777215

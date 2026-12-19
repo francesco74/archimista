@@ -1,4 +1,4 @@
-class UpdateHeadingsGroupId < ActiveRecord::Migration
+class UpdateHeadingsGroupId < ActiveRecord::Migration[4.2]
   def up
     change_column_default(:headings, :group_id, '1')
     Term.connection.execute("UPDATE headings SET group_id = '1' WHERE ISNULL(group_id)")

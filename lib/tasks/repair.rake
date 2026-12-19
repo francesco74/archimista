@@ -31,7 +31,7 @@ namespace :repair do
 
     tables.each do |table, foreign_keys|
       puts "- #{table}"
-      table.classify.constantize.delete_all("#{foreign_keys[0]} IS NULL OR #{foreign_keys[1]} IS NULL")
+      table.classify.constantize.where("#{foreign_keys[0]} IS NULL OR #{foreign_keys[1]} IS NULL").delete_all
     end
   end
 

@@ -1,4 +1,4 @@
-class CreateAnagraphics < ActiveRecord::Migration
+class CreateAnagraphics < ActiveRecord::Migration[4.2]
   def change
     create_table :anagraphics do |t|
 	    t.string   "anagraphic_type",         limit: 255

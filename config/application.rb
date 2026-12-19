@@ -39,10 +39,6 @@ module SampleApp
     # Upgrade 2.0.0 fine
 
     # Upgrade 2.0.0 inizio
-    if defined?(Footnotes) && Rails.env.development?
-      Footnotes.enabled = true
-      Footnotes::Filter.prefix = 'txmt://open?url=file://%s&amp;line=%d&amp;column=%d'
-    end
     # Upgrade 2.0.0 fine
 
   end

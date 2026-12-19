@@ -120,7 +120,7 @@ class UsersController < ApplicationController
         target = (@user && @user.persisted?) ? @user : nil
         allowed = {}
         (p[:rel_user_groups_attributes] || {}).each do |key, attrs|
-          if attrs.is_a?(Hash) && rel_user_group_change_allowed?(target, attrs)
+          if (attrs.is_a?(Hash) || attrs.is_a?(ActionController::Parameters)) && rel_user_group_change_allowed?(target, attrs)
             allowed[key] = attrs
           else
             logger.warn "Permessi: #{current_user.username} - modifica ai gruppi dell'utente #{target ? target.id : 'nuovo'} ignorata: #{attrs.inspect}"

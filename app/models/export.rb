@@ -1,6 +1,6 @@
-class Export < ActiveRecord::Base
-  # See: http://railscasts.com/episodes/193-tableless-model
-  # See: http://codetunes.com/2008/07/20/tableless-models-in-rails
+class Export
+  # Rails 5: modello senza tabella (prima simulato con ActiveRecord e colonne finte)
+  include ActiveModel::Model
 # Upgrade 2.0.0 inizio
 #  require 'zip/zip'
 # nella versione rubyzip-1.1.6 zip.rb non è nella sottocartella zip dove invece era nella rubyzip-0.9.9 usata prima
@@ -16,20 +16,6 @@ class Export < ActiveRecord::Base
     @icarimportfile
   end
 
-  def self.columns() @columns ||= []; end
-
-  def self.column(name, sql_type = nil, default = nil, null = true)
-    columns << ActiveRecord::ConnectionAdapters::Column.new(name.to_s, default, sql_type.to_s, null)
-  end
-
-  column :metadata_file, :string
-  column :data_file, :string
-  column :dest_file, :string
-  column :target_id, :integer
-  column :target_class, :string
-  column :mode, :string
-  column :group_id, :integer
-  column :inc_digit, :boolean
 
 # Upgrade 2.0.0 inizio
 #  attr_accessor :fond_ids, :unit_ids, :creator_ids, :custodian_ids, :document_form_ids, :project_ids, :institution_ids, :source_ids, :group_id

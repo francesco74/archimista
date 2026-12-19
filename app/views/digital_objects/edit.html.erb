@@ -2,7 +2,7 @@
 <%# TAI aggiunto raw() %>
     <h2><%= safe_path([t(@attachable.class.name.underscore.pluralize), @attachable.display_name, status_bar_context]) %></h2>
   <div id="links">
-    <%= link_to_index t('index_digital_objects'), polymorphic_path([@attachable, "digital_objects"]) %>
+    <%= link_to_index t('index_digital_objects'), polymorphic_path([@attachable, :digital_objects]) %>
   </div>
 <% end %>
 

@@ -1,5 +1,5 @@
 # Upgrade 2.2.0 inizio
-class UpdateUnitsSc2TskVocabulary < ActiveRecord::Migration
+class UpdateUnitsSc2TskVocabulary < ActiveRecord::Migration[4.2]
   def self.up
     vocId = prv_get_target_sc2_vocabulary_id
     #

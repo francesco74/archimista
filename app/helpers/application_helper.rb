@@ -96,9 +96,9 @@ module ApplicationHelper
 
   def link_to_digital_objects_by_count(digital_objects_count, name, object, html_options = {})
     target_link = if digital_objects_count > 0
-      polymorphic_path([object, "digital_objects"])
+      polymorphic_path([object, :digital_objects])
     else
-      new_polymorphic_path([object, "digital_object"])
+      new_polymorphic_path([object, :digital_object])
     end
     link_to(name, target_link, html_options)
   end
@@ -127,7 +127,16 @@ module ApplicationHelper
     title ||= column.titleize
     css_class = (column == sort_column) ? "current #{sort_direction}" : nil
     direction = (column == sort_column && sort_direction == "asc") ? "desc" : "asc"
-    link_to title, params.merge({:sort => column, :direction => direction}), {:class => css_class}
+    link_to title, url_for(request.path_parameters.merge(current_query_params(:sort => column, :direction => direction))), {:class => css_class}
+  end
+
+  # Parametri della query string attuale, per i link "stessa pagina con un'opzione diversa".
+  # Rails 5 non accetta più params (non filtrati) negli helper di URL: si prendono solo i
+  # parametri della query, senza le opzioni che cambierebbero host o protocollo del link.
+  URL_OPTION_KEYS = %w[host protocol port domain subdomain tld_length only_path script_name
+                       anchor trailing_slash user password params controller action].freeze
+  def current_query_params(extra = {})
+    request.query_parameters.except(*URL_OPTION_KEYS).symbolize_keys.merge(extra)
   end
 
   # Inline CSS

@@ -10,7 +10,7 @@ class ApplicationController < ActionController::Base
   # prepend: il controllo deve precedere quelli di Devise, che autenticano già in require_no_authentication
   protect_from_forgery with: :exception, prepend: true
 
-  before_filter :authenticate_user!
+  before_action :authenticate_user!
   # Dopo l'autenticazione: gruppo dei record indicati nei parametri (vedi concerns/group_access.rb)
   include GroupAccess
   layout :layout_by_resource

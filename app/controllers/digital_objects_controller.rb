@@ -1,6 +1,6 @@
 class DigitalObjectsController < ApplicationController
   helper_method :sort_column
-  before_filter :require_image_magick, :except => [:disabled]
+  before_action :require_image_magick, :except => [:disabled]
   load_and_authorize_resource
 
 # Upgrade 2.2.0 inizio
@@ -227,14 +227,14 @@ class DigitalObjectsController < ApplicationController
 =begin
     if @digital_object.update_attributes(params[:digital_object])
       flash[:notice] = "Oggetto digitale modificato"
-      redirect_to polymorphic_url([@attachable, "digital_objects"])
+      redirect_to polymorphic_url([@attachable, :digital_objects])
     else
       render :action => "edit"
     end
 =end
     if @digital_object.update_attributes(digital_object_params)
       flash[:notice] = "Oggetto digitale modificato"
-      redirect_to polymorphic_url([@attachable, "digital_objects"])
+      redirect_to polymorphic_url([@attachable, :digital_objects])
     else
       render :action => "edit"
     end
@@ -249,26 +249,26 @@ class DigitalObjectsController < ApplicationController
       DigitalObject.where(:id => id).update_all(:position => position + 1)
 # Upgrade 2.0.0 fine
     end
-    render :nothing => true
+    head :ok
   end
 
   def bulk_destroy
-    DigitalObject.destroy_all({:id => params["digital_object_ids"]})
-    render :nothing => true
+    DigitalObject.where(:id => safe_id_list(params["digital_object_ids"])).destroy_all
+    head :ok
   end
 
   def destroy
     @digital_object = DigitalObject.find(params[:id])
     redirect = if request.referrer.split("/").last == "edit"
       @attachable = @digital_object.attachable
-      polymorphic_url([@attachable, "digital_objects"])
+      polymorphic_url([@attachable, :digital_objects])
     else
       request.referrer
     end
     @digital_object.destroy
 
     if request.xhr?
-      render :nothing => true
+      head :ok
     else
       redirect_to redirect, :notice => "Oggetto digitale eliminato"
     end

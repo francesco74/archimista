@@ -2,7 +2,9 @@
 
 require 'rtfwriter'
 
-class RtfBuilder < ActiveRecord::Base
+class RtfBuilder
+  # Rails 5: modello senza tabella (prima simulato con ActiveRecord e colonne finte)
+  include ActiveModel::Model
 	CCstylesheetArchimistaLabel = "archimista_label"
 	CCstylesheetArchimistaSectionHeader = "archimista_section_header"
 	CCstylesheetArchimistaProject = "archimista_project"
@@ -13,16 +15,6 @@ class RtfBuilder < ActiveRecord::Base
 	CCstylesheetUnitSequenceNumber = "unit_sequence_number"
 	CCstylesheetSeparator = "separator"
 
-  # See: http://railscasts.com/episodes/193-tableless-model
-  # See: http://codetunes.com/2008/07/20/tableless-models-in-rails
-  def self.columns() @columns ||= []; end
-
-  def self.column(name, sql_type = nil, default = nil, null = true)
-    columns << ActiveRecord::ConnectionAdapters::Column.new(name.to_s, default, sql_type.to_s, null)
-  end
-
-  column :dest_file, :string
-  column :target_id, :integer
   attr_accessor :dest_file, :target_id
 
   def build_fond_rtf_file(params, cookies)

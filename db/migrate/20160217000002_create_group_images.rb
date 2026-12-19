@@ -1,5 +1,5 @@
 # Upgrade 2.1.0 inizio
-class CreateGroupImages < ActiveRecord::Migration
+class CreateGroupImages < ActiveRecord::Migration[4.2]
   def self.up
     #
     create_table "group_images", force: :cascade do |t|

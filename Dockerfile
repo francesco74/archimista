@@ -1,27 +1,25 @@
-# Archimista - immagine riproducibile
+# Archimista - immagine riproducibile (4.1)
 #
-# Stesso stack delle immagini in produzione (archimista-plu:3.1.1-1):
-# Debian 9 "stretch", Ruby 2.3.8, Bundler 1.17.3, Rails 4.2.1.
+# Debian 11 "bullseye", Ruby 2.7.8, Bundler 2.4, Rails 5.2.
 # Le versioni delle gemme sono bloccate dal Gemfile.lock.
 #
 # Build:  docker build -t <registry>/archimista-plu:<versione> .
 
-FROM ruby:2.3.8-stretch
+FROM ruby:2.7.8-bullseye
 
-# Debian stretch è fuori supporto: i repository sono stati spostati su archive.debian.org,
-# che oggi è firmato con chiavi più recenti di quelle presenti in stretch.
-# Le chiavi ufficiali (buster, bullseye, bookworm) vengono prese dall'immagine Debian bullseye.
-COPY --from=debian:bullseye-slim /usr/share/keyrings/debian-archive-keyring.gpg \
-     /etc/apt/trusted.gpg.d/debian-archive-keyring-bullseye.gpg
+# Debian 11 è fuori supporto (LTS terminato ad agosto 2026) e i pacchetti stanno passando
+# su archive.debian.org: si usa l'archivio, che resta stabile (build riproducibile).
+# Tappa intermedia: la versione da mettere in produzione sarà su Debian 12 con Ruby 3.
 RUN printf '%s\n' \
-      'deb http://archive.debian.org/debian stretch main' \
-      'deb http://archive.debian.org/debian-security stretch/updates main' \
+      'deb http://archive.debian.org/debian bullseye main' \
+      'deb http://archive.debian.org/debian-security bullseye-security main' \
       > /etc/apt/sources.list \
+ && rm -f /etc/apt/sources.list.d/* \
  && printf 'Acquire::Check-Valid-Until "false";\n' > /etc/apt/apt.conf.d/99archive
 
 # - shared-mime-info: richiesto dalla gemma mimemagic (paperclip)
 # - font e librerie X: richiesti da wkhtmltopdf per i report PDF
-# - nodejs: runtime JavaScript per execjs (execjs 2.8 non supporta più therubyracer);
+# - nodejs: runtime JavaScript per execjs (coffee-script, uglifier);
 #   gli asset vengono compilati a runtime (config.assets.compile non è disattivato)
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
@@ -31,9 +29,9 @@ RUN apt-get update \
       xfonts-75dpi xfonts-base fonts-freefont-ttf \
  && rm -rf /var/lib/apt/lists/*
 
-# wkhtmltopdf 0.12.6 (Qt patchato), stesso pacchetto usato nelle immagini originali
-ARG WKHTMLTOX_URL=https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6-1/wkhtmltox_0.12.6-1.stretch_amd64.deb
-ARG WKHTMLTOX_SHA256=02f63766d6acddceaa8b1d911d8188b82d910326b1d9d8f783ae03aa5010b22d
+# wkhtmltopdf 0.12.6 (Qt patchato), pacchetto ufficiale per bullseye
+ARG WKHTMLTOX_URL=https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-2/wkhtmltox_0.12.6.1-2.bullseye_amd64.deb
+ARG WKHTMLTOX_SHA256=50a3c5334d1fb21349f8ec965fc233840026c376185e3aa75373e6e7aa3ff74d
 RUN curl -fsSL -o /tmp/wkhtmltox.deb "$WKHTMLTOX_URL" \
  && echo "$WKHTMLTOX_SHA256  /tmp/wkhtmltox.deb" | sha256sum -c - \
  && apt-get update \
@@ -48,10 +46,13 @@ RUN groupadd --gid 1000 app \
 WORKDIR /usr/src/app
 
 # Prima solo Gemfile/Gemfile.lock: lo strato delle gemme resta in cache
-# finché non cambiano le dipendenze. --frozen fa fallire la build se
+# finché non cambiano le dipendenze. BUNDLE_FROZEN fa fallire la build se
 # Gemfile e Gemfile.lock non sono allineati invece di risolvere versioni nuove.
+ENV BUNDLE_FROZEN=true \
+    BUNDLE_WITHOUT=development:test
 COPY Gemfile Gemfile.lock ./
-RUN bundle install --frozen --jobs 4 --retry 3 --without development:test \
+RUN gem install bundler -v "$(tail -1 Gemfile.lock | tr -d ' ')" -N \
+ && bundle install --jobs 4 --retry 3 \
  && rm -rf /usr/local/bundle/cache/*.gem
 
 COPY . .

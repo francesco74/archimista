@@ -1,5 +1,5 @@
 # Upgrade 2.1.0 inizio
-class UpdateProjectVocStatus < ActiveRecord::Migration
+class UpdateProjectVocStatus < ActiveRecord::Migration[4.2]
   def self.up
     vocId = prv_get_target_vocabulary_id
     #

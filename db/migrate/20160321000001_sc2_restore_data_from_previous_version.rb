@@ -1,5 +1,4 @@
-class Sc2RestoreDataFromPreviousVersion < ActiveRecord::Migration
-
+class Sc2RestoreDataFromPreviousVersion < ActiveRecord::Migration[4.2]
   extend Sc2Restore
 
   def self.up

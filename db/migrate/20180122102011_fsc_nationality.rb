@@ -1,4 +1,4 @@
-class FscNationality < ActiveRecord::Migration
+class FscNationality < ActiveRecord::Migration[4.2]
   def change
   	create_table :fsc_nationalities, force: :cascade do |t|
     	t.integer  "unit_id",       limit: 4
