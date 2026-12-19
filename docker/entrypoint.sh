@@ -9,6 +9,16 @@ rm -f /usr/src/app/tmp/pids/server.pid
 mkdir -p public/digital_objects public/group_images public/downloads \
          public/imports public/exports tmp/pids tmp/imports tmp/exports log
 
+# L'applicazione gira come utente senza privilegi: un volume con file di root (creati dalle
+# versioni precedenti) va sistemato prima, altrimenti upload, report ed export fallirebbero.
+for d in public/digital_objects public/group_images public/downloads public/imports public/exports tmp log; do
+  if [ ! -w "$d" ]; then
+    echo "ERRORE: $(pwd)/$d non è scrivibile dall'utente $(id -u). Assegnare la cartella" \
+         "(e il volume montato) a uid/gid 1000: vedi DOCKER.md, 'Container senza root'." >&2
+    exit 1
+  fi
+done
+
 # DB_MIGRATE=true: applica le migrazioni del database prima di avviare il server
 # (usare con una sola replica). Nessun effetto se il database è già aggiornato.
 if [ "$DB_MIGRATE" = "true" ]; then

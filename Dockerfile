@@ -40,6 +40,11 @@ RUN curl -fsSL -o /tmp/wkhtmltox.deb "$WKHTMLTOX_URL" \
  && apt-get install -y --no-install-recommends /tmp/wkhtmltox.deb \
  && rm -rf /var/lib/apt/lists/* /tmp/wkhtmltox.deb
 
+# Utente senza privilegi che esegue l'applicazione (uid/gid 1000). Il codice resta di root
+# e non è modificabile dall'applicazione; sono scrivibili solo le cartelle dei dati.
+RUN groupadd --gid 1000 app \
+ && useradd --uid 1000 --gid app --create-home --shell /usr/sbin/nologin app
+
 WORKDIR /usr/src/app
 
 # Prima solo Gemfile/Gemfile.lock: lo strato delle gemme resta in cache
@@ -57,6 +62,15 @@ COPY docker/secrets.yml  config/secrets.yml
 COPY docker/imagemagick-policy.xml /etc/ImageMagick-6/policy.xml
 COPY docker/entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
+# Cartelle scritte dall'applicazione. I volumi nuovi ereditano questi proprietari; i volumi
+# creati dalle versioni precedenti (file di root) vanno sistemati una volta: vedi DOCKER.md
+RUN mkdir -p public/digital_objects public/group_images public/downloads public/imports \
+             public/exports tmp/pids tmp/cache tmp/imports tmp/exports log \
+ && chown -R app:app public/digital_objects public/group_images public/downloads \
+                     public/imports public/exports tmp log
+
+USER 1000:1000
 
 ENV RAILS_ENV=production
 

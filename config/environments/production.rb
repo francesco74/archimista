@@ -28,6 +28,10 @@ Rails.application.configure do
   # Raise an error on page load if there are pending migrations.
   config.active_record.migration_error = :page_load
 
+  # rake db:migrate (DB_MIGRATE=true) non riscrive db/schema.rb: nel container il codice
+  # non è scrivibile dall'utente dell'applicazione (default di Rails 4.2 in produzione).
+  config.active_record.dump_schema_after_migration = false
+
   # Debug mode disables concatenation and preprocessing of assets.
   # This option may cause significant delays in view rendering with a large
   # number of complex assets.
