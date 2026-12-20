@@ -1,21 +1,13 @@
 # Archimista - immagine riproducibile (4.1)
 #
-# Debian 11 "bullseye", Ruby 2.7.8, Bundler 2.4, Rails 5.2.
+# Debian 12 "bookworm", Ruby 3.4, Bundler 2.6, Rails 6.1.
 # Le versioni delle gemme sono bloccate dal Gemfile.lock.
 #
 # Build:  docker build -t <registry>/archimista-plu:<versione> .
 
-FROM ruby:2.7.8-bullseye
-
-# Debian 11 è fuori supporto (LTS terminato ad agosto 2026) e i pacchetti stanno passando
-# su archive.debian.org: si usa l'archivio, che resta stabile (build riproducibile).
-# Tappa intermedia: la versione da mettere in produzione sarà su Debian 12 con Ruby 3.
-RUN printf '%s\n' \
-      'deb http://archive.debian.org/debian bullseye main' \
-      'deb http://archive.debian.org/debian-security bullseye-security main' \
-      > /etc/apt/sources.list \
- && rm -f /etc/apt/sources.list.d/* \
- && printf 'Acquire::Check-Valid-Until "false";\n' > /etc/apt/apt.conf.d/99archive
+# Debian 12 è supportata (aggiornamenti di sicurezza fino a giugno 2026, LTS fino a giugno 2028):
+# si usano i repository standard dell'immagine.
+FROM ruby:3.4.13-bookworm
 
 # - shared-mime-info: richiesto dalla gemma mimemagic (paperclip)
 # - font e librerie X: richiesti da wkhtmltopdf per i report PDF
@@ -29,9 +21,9 @@ RUN apt-get update \
       xfonts-75dpi xfonts-base fonts-freefont-ttf \
  && rm -rf /var/lib/apt/lists/*
 
-# wkhtmltopdf 0.12.6 (Qt patchato), pacchetto ufficiale per bullseye
-ARG WKHTMLTOX_URL=https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-2/wkhtmltox_0.12.6.1-2.bullseye_amd64.deb
-ARG WKHTMLTOX_SHA256=50a3c5334d1fb21349f8ec965fc233840026c376185e3aa75373e6e7aa3ff74d
+# wkhtmltopdf 0.12.6 (Qt patchato), pacchetto ufficiale per bookworm
+ARG WKHTMLTOX_URL=https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.bookworm_amd64.deb
+ARG WKHTMLTOX_SHA256=98ba0d157b50d36f23bd0dedf4c0aa28c7b0c50fcdcdc54aa5b6bbba81a3941d
 RUN curl -fsSL -o /tmp/wkhtmltox.deb "$WKHTMLTOX_URL" \
  && echo "$WKHTMLTOX_SHA256  /tmp/wkhtmltox.deb" | sha256sum -c - \
  && apt-get update \

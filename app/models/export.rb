@@ -1092,9 +1092,9 @@ class Export
         subdir =Dir.entries(diskFilePath); subdir.delete("."); subdir.delete("..")
         writeEntries(subdir, zipFilePath, io)
       else
-        if Dir.exists?(diskFilePath) 
+        if Dir.exist?(diskFilePath) 
           io.get_output_stream(destZipFilePath) { |f| f.puts(File.open(diskFilePath, "rb").read())}
-        elsif File.exists?(diskFilePath)
+        elsif File.exist?(diskFilePath)
           io.get_output_stream(destZipFilePath) { |f| f.puts(File.open(diskFilePath, "rb").read())}
         else
           next

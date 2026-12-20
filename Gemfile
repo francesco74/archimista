@@ -1,14 +1,14 @@
 source 'https://rubygems.org'
 
-# 4.1: Ruby 2.7, Rails 6.1 (tappa intermedia verso Ruby 3 e Debian 12)
-ruby '~> 2.7.0'
+# 4.1: Ruby 3.4, Rails 6.1, Debian 12
+ruby '~> 3.4.0'
 
 gem 'rails', '~> 6.1.7'
 
 gem 'mysql2', '~> 0.5.3'
 
 # Asset pipeline (Sprockets 3). Il runtime JavaScript per execjs è nodejs, installato nell'immagine
-# (therubyracer non compila più con Ruby 2.7).
+# (therubyracer non compila più con Ruby recenti).
 gem 'sass-rails', '~> 5.0'
 gem 'uglifier', '>= 1.3.0'
 gem 'coffee-rails', '~> 4.2'
@@ -24,6 +24,15 @@ end
 
 gem 'tzinfo-data'
 gem 'json', '~> 2.7'
+
+# Librerie non più incluse di default in Ruby 3.4, usate da Rails 6.1 e dall'applicazione
+gem 'base64'
+gem 'benchmark'
+gem 'bigdecimal'
+gem 'csv'
+gem 'drb'
+gem 'mutex_m'
+gem 'rexml'
 
 # ----------------------------------------------
 gem 'rubyzip', '~> 1.3'

@@ -8,7 +8,7 @@ class ImportsController < ApplicationController
   
   # Upgrade 2.2.0 inizio
   def current_ability
-    current_user_tmp = NIL
+    current_user_tmp = nil
     if !@is_batch_import
       current_user_tmp = current_user
     else
@@ -52,7 +52,7 @@ class ImportsController < ApplicationController
 
   def create
     if import_params.present?
-      current_user_tmp = NIL
+      current_user_tmp = nil
       if !@is_batch_import
         @import = Import.new(import_params)
         current_user_tmp = current_user

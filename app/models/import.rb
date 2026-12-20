@@ -124,8 +124,8 @@ class Import < ActiveRecord::Base
   end
 
   def delete_tmp_files
-    File.delete(data_file) if File.exists?(data_file)
-    File.delete(metadata_file) if File.exists?(metadata_file)
+    File.delete(data_file) if File.exist?(data_file)
+    File.delete(metadata_file) if File.exist?(metadata_file)
   end
 
   DIGITAL_OBJECT_ZIP_ENTRY = %r{\Apublic/digital_objects/([A-Za-z0-9_-]{1,64})/((?:original|large|medium|thumb)\.(?:jpe?g|pjpeg|png|pdf|mp4|m4v|mpeg4))\z}i
@@ -154,13 +154,13 @@ class Import < ActiveRecord::Base
 
   def delete_tmp_zip_files
     @extracted_files.each do |efd|
-      File.delete(efd) if File.exists?(efd)
+      File.delete(efd) if File.exist?(efd)
     end
-    File.delete(TMP_IMPORTS + "/data.json") if File.exists?(TMP_IMPORTS + "/data.json")
+    File.delete(TMP_IMPORTS + "/data.json") if File.exist?(TMP_IMPORTS + "/data.json")
   end
 
   def delete_digital_folder(folder)
-    if Dir.exists?(DIGITAL_FOLDER_PATH + "/" + folder)
+    if Dir.exist?(DIGITAL_FOLDER_PATH + "/" + folder)
       FileUtils.remove_dir(DIGITAL_FOLDER_PATH + "/" + folder)
     end
   end

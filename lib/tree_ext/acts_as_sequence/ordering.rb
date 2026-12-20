@@ -78,7 +78,7 @@ module TreeExt
         list =  if prepared_nodes.size == 1
                   [prepared_nodes.first.id]
                 else
-                  nest_groups_by_key(grouped_ids, structural_parent_ids).delete_if{|id| id =~ /^F/ }
+                  nest_groups_by_key(grouped_ids, structural_parent_ids).delete_if{|id| id.to_s.start_with?("F") } # gli id veri sono interi: Integer#=~ non esiste più da Ruby 3.2
                 end
 
         return list if opts[:ids_only]
