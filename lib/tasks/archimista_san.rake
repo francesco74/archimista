@@ -45,11 +45,11 @@ namespace :san do
 
       File.delete(zip_file_name) if File.exist?(zip_file_name)
 
-      Zip::File.open(zip_file_name, Zip::File::CREATE) do |zipfile|
+      Zip::File.open(zip_file_name, create: true) do |zipfile|
       	zipfile.add(file, file_dest_path)
       end
       File.delete(data_file_name) if File.exist?(data_file_name)
-	  part_zips_count = Zip::File.split(zip_file_name, 1_152, false) 
+	  part_zips_count = Zip::File.split(zip_file_name, segment_size: 1_152, delete_original: false) 
 
       puts "File creato: #{zip_file_name}"
     else
@@ -84,11 +84,11 @@ namespace :san do
 
       File.delete(zip_file_name) if File.exist?(zip_file_name)
 
-      Zip::File.open(zip_file_name, Zip::File::CREATE) do |zipfile|
+      Zip::File.open(zip_file_name, create: true) do |zipfile|
       	zipfile.add(file, file_dest_path)
       end
 
-	  part_zips_count = Zip::File.split(zip_file_name, 1_152, false) 
+	  part_zips_count = Zip::File.split(zip_file_name, segment_size: 1_152, delete_original: false) 
 
       puts "File creato: #{zip_file_name}"
     else

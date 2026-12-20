@@ -780,7 +780,7 @@ class Export
     formatter.write(doc, xml_formatted)
     
     File.open(file_dest, 'w+') { |f| f.write(xml_formatted) }
-    Zip::File.open(zip_file_name, Zip::File::CREATE) do |zipfile|
+    Zip::File.open(zip_file_name, create: true) do |zipfile|
       zipfile.add(file_name, file_dest.path)
     end
 
@@ -804,7 +804,7 @@ class Export
     unit_ids = Unit.where(fond_id: fonds_id).pluck(:id)
     digital_objects = DigitalObject.where(attachable_id: unit_ids)
     if !digital_objects.empty?
-      Zip::File.open(zip_file_name, false) do |zipfile|
+      Zip::File.open(zip_file_name) do |zipfile|
         digital_objects.each do |digital_object|
           begin
           dob_files = Dir.entries("#{Rails.root}/public/digital_objects/#{digital_object.access_token}").select {|f| !File.directory? f}
@@ -911,7 +911,7 @@ class Export
     files = {"metadata.json" => self.metadata_file, "data.json" => self.data_file}
 # Upgrade 2.0.0 inizio
 #    Zip::ZipFile.open(self.dest_file, Zip::ZipFile::CREATE) do |zipfile|
-    Zip::File.open(self.dest_file, Zip::File::CREATE) do |zipfile|
+    Zip::File.open(self.dest_file, create: true) do |zipfile|
 # Upgrade 2.0.0 fine
       files.each do |dst, src|
         zipfile.add(dst, src)
@@ -991,7 +991,7 @@ class Export
 
 # Upgrade 2.0.0 inizio
 #    Zip::ZipFile.open(self.dest_file, Zip::ZipFile::CREATE) do |zipfile|
-    Zip::File.open(self.dest_file, Zip::File::CREATE) do |zipfile|
+    Zip::File.open(self.dest_file, create: true) do |zipfile|
 # Upgrade 2.0.0 fine
       files.each do |dst, src|
         zipfile.add(dst, src)
@@ -1034,7 +1034,7 @@ class Export
 
 # Upgrade 2.0.0 inizio
 #    Zip::ZipFile.open(self.dest_file, Zip::ZipFile::CREATE) do |zipfile|
-    Zip::File.open(self.dest_file, Zip::File::CREATE) do |zipfile|
+    Zip::File.open(self.dest_file, create: true) do |zipfile|
 # Upgrade 2.0.0 fine
       files.each do |dst, src|
         zipfile.add(dst, src)
@@ -1063,7 +1063,7 @@ class Export
 
 # Upgrade 2.0.0 inizio
 #    Zip::ZipFile.open(self.dest_file, Zip::ZipFile::CREATE) do |zipfile|
-    Zip::File.open(self.dest_file, Zip::File::CREATE) do |zipfile|
+    Zip::File.open(self.dest_file, create: true) do |zipfile|
 # Upgrade 2.0.0 fine
       files.each do |dst, src|
         zipfile.add(dst, src)

@@ -4022,7 +4022,8 @@ class Import < ActiveRecord::Base
             next
           end
           FileUtils.mkdir_p(File.dirname(f_path))
-          zip_file.extract(f, f_path) { true } unless File.exist?(f_path)
+          # rubyzip 3: percorso relativo alla cartella di destinazione (non più un percorso assoluto)
+          zip_file.extract(f, File.basename(f_path), destination_directory: File.dirname(f_path)) { true } unless File.exist?(f_path)
         end
       }
     }
@@ -4102,10 +4103,7 @@ class Import < ActiveRecord::Base
     begin
       extension = File.extname(data_file_name).downcase.gsub('.', '')
       # Upgrade 3.0.0 inizio     
-      raise Zip::ZipInternalError unless ['aef', 'csv', 'xml'].include? extension
-
-    rescue Zip::ZipInternalError
-      raise 'Formato file non supportato.'
+      raise 'Formato file non supportato.' unless ['aef', 'csv', 'xml'].include? extension
     end
       # Upgrade 3.0.0 fine  
     if ['aef'].include? extension
@@ -4124,21 +4122,23 @@ class Import < ActiveRecord::Base
               if (entry.to_s.include? "public")
                 next
               else
-                raise Zip::ZipEntryNameError unless files.include? entry.to_s
-                zipfile.extract(entry, TMP_IMPORTS + "/#{self.id}_#{entry.to_s}")
+                raise Zip::EntryNameError unless files.include? entry.to_s
+                zipfile.extract(entry, "#{self.id}_#{entry.to_s}", destination_directory: TMP_IMPORTS)
               end
             end
           end
           # Upgrade 3.0.0 fine
         end
-      rescue Zip::ZipInternalError
-        raise 'Il file fornito non è di formato <code>aef</code>'
-      rescue Zip::ZipEntryNameError
+      # rubyzip 3: classi di errore senza il prefisso Zip (alias rimossi); Zip::Error, la classe
+      # base, copre gli altri errori dello zip (es. file che non è uno zip) e va per ultima
+      rescue Zip::EntryNameError
         raise 'Il file fornito contiene dati non validi'
-      rescue Zip::ZipCompressionMethodError
+      rescue Zip::CompressionMethodError
         raise 'Il file <code>aef</code> è danneggiato'
-      rescue Zip::ZipDestinationFileExistsError
+      rescue Zip::DestinationExistsError
         raise "Errore interno di #{APP_NAME}, <em>stale files</em> nella directory tmp"
+      rescue Zip::Error
+        raise 'Il file fornito non è di formato <code>aef</code>'
       rescue StandardError => e
         Rails.logger.error e.inspect
         raise "Si è verificato un errore nell'elaborazione del file <code>aef</code>"

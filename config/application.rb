@@ -1,14 +1,13 @@
 require File.expand_path('../boot', __FILE__)
 
-# Solo le parti di Rails usate dall'applicazione (prima 'rails/all'): Active Storage, Action Cable,
-# Action Mailbox e Action Text non servono e non vengono caricati. Action Mailer serve solo
-# perché Devise definisce la sua classe Devise::Mailer (nessuna mail viene inviata).
+# Solo le parti di Rails usate dall'applicazione (prima 'rails/all'): Active Storage, Action Mailer,
+# Action Cable, Action Mailbox, Action Text e Active Job non servono e non vengono caricati
+# (Devise 5 funziona anche senza Action Mailer; l'applicazione non invia mail).
 require "rails"
 require "active_model/railtie"
 require "active_record/railtie"
 require "action_controller/railtie"
 require "action_view/railtie"
-require "action_mailer/railtie"
 require "sprockets/railtie"
 
 # Require the gems listed in Gemfile, including any gems

@@ -9,7 +9,6 @@ gem 'railties',     '~> 8.1.4'
 gem 'activerecord', '~> 8.1.4'
 gem 'actionpack',   '~> 8.1.4'
 gem 'actionview',   '~> 8.1.4'
-gem 'actionmailer', '~> 8.1.4'   # solo per Devise::Mailer, nessuna mail inviata
 
 gem 'mysql2', '~> 0.5.3'
 
@@ -41,9 +40,9 @@ gem 'mutex_m'
 gem 'rexml'
 
 # ----------------------------------------------
-gem 'rubyzip', '~> 1.3'
+gem 'rubyzip', '~> 3.8'
 
-gem 'devise',        '~> 4.9'
+gem 'devise',        '~> 5.0'
 gem 'devise-encryptable', '0.2.0'
 gem 'cancancan',     '~> 3.2'
 

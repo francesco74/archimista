@@ -70,7 +70,7 @@ namespace :aef do
     @dir_digital = "#{Rails.root}/public/digital_objects"
     @dir_digital.sub!(%r[/$],'')
     include_digital_objects = @export.inc_digit
-    Zip::File.open(@export.dest_file, Zip::File::CREATE) do |zipfile|
+    Zip::File.open(@export.dest_file, create: true) do |zipfile|
       files.each do |dst, src|
         zipfile.add(dst, src)
       end

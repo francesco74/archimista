@@ -51,7 +51,7 @@ namespace :ead do
         file_dest_path = file_dest.path
         file_dest.close
 
-        Zip::File.open(zip_file_name, Zip::File::CREATE) do |zipfile|
+        Zip::File.open(zip_file_name, create: true) do |zipfile|
           zipfile.add(file_name, file_dest_path)
         end
 
@@ -87,7 +87,7 @@ namespace :ead do
     formatter.write(doc, xml_formatted)
     
     File.open(file_dest, 'w+') { |f| f.write(xml_formatted) }
-    Zip::File.open(zip_file_name, Zip::File::CREATE) do |zipfile|
+    Zip::File.open(zip_file_name, create: true) do |zipfile|
       zipfile.add(file_name, file_dest.path)
     end
 
@@ -112,7 +112,7 @@ namespace :ead do
       unit_ids = Unit.where(fond_id: fonds_id).pluck(:id)
       digital_objects = DigitalObject.where(attachable_id: unit_ids)
       if !digital_objects.empty?
-        Zip::File.open(zip_file_name, false) do |zipfile|
+        Zip::File.open(zip_file_name) do |zipfile|
           digital_objects.each do |digital_object|
             begin
               dob_files = Dir.entries("#{Rails.root}/public/digital_objects/#{digital_object.access_token}").select {|f| !File.directory? f}
@@ -151,7 +151,7 @@ namespace :ead do
             @fonds.each do |f|
               stream_ead(f, [], zip_file_name)            
             end
-            part_zips_count = Zip::File.split(zip_file_name, 1_152, false) 
+            part_zips_count = Zip::File.split(zip_file_name, segment_size: 1_152, delete_original: false) 
             puts "File creato: #{zip_file_name}"
 			
             Dir.glob("#{TMP_RAKE_EAD_EXPORTS}/ca-*.xml").each { |file| File.delete(file)}
@@ -177,7 +177,7 @@ namespace :ead do
             @creators.each do |c|
               stream_ead(c, selected_fond_ids, zip_file_name)            
             end
-            part_zips_count = Zip::File.split(zip_file_name, 1_152, false) 
+            part_zips_count = Zip::File.split(zip_file_name, segment_size: 1_152, delete_original: false) 
             puts "File creato: #{zip_file_name}"
 			
             Dir.glob("#{zip_file_name}.*").each { |file| File.delete(file)}
@@ -203,7 +203,7 @@ namespace :ead do
             @institutions.each do |c|
               stream_ead(c, [], zip_file_name)
             end
-            part_zips_count = Zip::File.split(zip_file_name, 1_152, false) 
+            part_zips_count = Zip::File.split(zip_file_name, segment_size: 1_152, delete_original: false) 
             puts "File creato: #{zip_file_name}"
 			
             Dir.glob("#{zip_file_name}.*").each { |file| File.delete(file)}
@@ -229,7 +229,7 @@ namespace :ead do
             @custodians.each do |c|
               stream_ead(c, [], zip_file_name)            
             end
-            part_zips_count = Zip::File.split(zip_file_name, 1_152, false) 
+            part_zips_count = Zip::File.split(zip_file_name, segment_size: 1_152, delete_original: false) 
             puts "File creato: #{zip_file_name}"
 			
             Dir.glob("#{zip_file_name}.*").each { |file| File.delete(file)}
@@ -256,7 +256,7 @@ namespace :ead do
             @sources.each do |s|
               stream_ead(s, [], zip_file_name)            
             end
-            part_zips_count = Zip::File.split(zip_file_name, 1_152, false) 
+            part_zips_count = Zip::File.split(zip_file_name, segment_size: 1_152, delete_original: false) 
             puts "File creato: #{zip_file_name}"
 			
             Dir.glob("#{zip_file_name}.*").each { |file| File.delete(file)}
@@ -282,7 +282,7 @@ namespace :ead do
             @units.each do |s|
               stream_ead(s, [], zip_file_name)
             end
-            part_zips_count = Zip::File.split(zip_file_name, 1_152, false)
+            part_zips_count = Zip::File.split(zip_file_name, segment_size: 1_152, delete_original: false)
             puts "File creato: #{zip_file_name}"
 			
             Dir.glob("#{zip_file_name}.*").each { |file| File.delete(file)}
@@ -315,7 +315,7 @@ namespace :ead do
               s = Anagraphic.find(anagraphic_id)
               stream_ead(s, [], zip_file_name)
             end
-            part_zips_count = Zip::File.split(zip_file_name, 1_152, false)
+            part_zips_count = Zip::File.split(zip_file_name, segment_size: 1_152, delete_original: false)
             puts "File creato: #{zip_file_name}"
 			
             Dir.glob("#{zip_file_name}.*").each { |file| File.delete(file)}
