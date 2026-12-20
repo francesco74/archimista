@@ -59,9 +59,11 @@ class GroupsController < ApplicationController
 
   def destroy
     @group = Group.find(params[:id])
-    @group.destroy
-
-    redirect_to(groups_url, :notice => "Eliminato il gruppo: #{@group.name}")
+    if @group.destroy
+      redirect_to(groups_url, :notice => "Eliminato il gruppo: #{@group.name}")
+    else
+      redirect_to(groups_url, :alert => "Il gruppo #{@group.name} ha ancora utenti associati: non è stato eliminato")
+    end
   end
 
   private

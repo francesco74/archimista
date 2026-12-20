@@ -2,7 +2,9 @@ class Group < ActiveRecord::Base
 
   extend Cleaner
 
-  before_destroy :is_empty?
+  # Da Rails 5 un callback che restituisce false non blocca più l'operazione: throw :abort.
+  # Deve restare prima di has_many ... dependent: :destroy, che altrimenti svuota il gruppo.
+  before_destroy :ensure_empty
 # Upgrade 2.2.0 inizio
 #  has_many :users
   has_many :rel_user_groups, dependent: :destroy
@@ -24,6 +26,10 @@ class Group < ActiveRecord::Base
   validates_uniqueness_of :short_name, :message => :not_unique_value
   validates_format_of :short_name, :with => /\A[a-zA-Z]([a-zA-Z0-9_-]*)\z/, :message => :illegal_format
 # Upgrade 2.1.0 fine
+
+  def ensure_empty
+    throw :abort unless is_empty?
+  end
 
   def is_empty?
 # Upgrade 2.2.0 inizio
