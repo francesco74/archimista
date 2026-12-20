@@ -23,7 +23,7 @@ namespace :ead do
     if records.present?
       begin
         file = "#{records.class.name.tableize}_ead.xml"
-        view = ActionView::Base.new(views_path(records.class.name.tableize))
+        view = ExporterView.new(views_path(records.class.name.tableize))
         if records.class.name.tableize == 'creators'
           data_file_name = TMP_RAKE_EAD_EXPORTS + "/sp-#{records.id}.xml"
           file_name = "sp-#{records.id}.xml"
@@ -73,7 +73,7 @@ namespace :ead do
     file_name = "#{prefix}icar-import-#{fond.id}.xml"
     data_file_name = TMP_RAKE_EAD_EXPORTS + "/" + file_name
     file_dest = File.new(data_file_name, 'w+')
-    view = ActionView::Base.new(views_path("icar-import"))
+    view = ExporterView.new(views_path("icar-import"))
     xml = ::Builder::XmlMarkup.new(target: file_dest, :indent => 2)
     digital_objects = Array.new
     xml =  view.render(:file => "icar-import.xml.builder", :locals => {:fond => fond})

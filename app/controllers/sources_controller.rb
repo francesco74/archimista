@@ -131,7 +131,7 @@ class SourcesController < ApplicationController
 
 # Upgrade 2.0.0 inizio Strong parameters
 =begin
-    if @source.update_attributes(params[:source])
+    if @source.update(params[:source])
       redirect_to(edit_source_url(@source), :notice => 'Scheda aggiornata')
     else
       terms
@@ -140,14 +140,14 @@ class SourcesController < ApplicationController
 =end
 
 =begin
-    if @source.update_attributes(source_params)
+    if @source.update(source_params)
       redirect_to(edit_source_url(@source), :notice => 'Scheda aggiornata')
     else
       terms
       render :action => "edit"
     end
 =end
-    @source.update_attributes(source_params)
+    @source.update(source_params)
 # TAI fonti
     setup_relation_collections
     if @source.valid?

@@ -101,8 +101,8 @@ class CustodiansController < ApplicationController
   def update
     @custodian = Custodian.find(params[:id]).tap {|custodian| custodian.updated_by = current_user.id}
 # Upgrade 2.0.0 inizio Strong parameters
-#    @custodian.update_attributes(params[:custodian])
-    @custodian.update_attributes(custodian_params)
+#    @custodian.update(params[:custodian])
+    @custodian.update(custodian_params)
 # Upgrade 2.0.0 fine
     setup_relation_collections
 

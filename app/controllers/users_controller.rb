@@ -46,7 +46,7 @@ class UsersController < ApplicationController
 # Upgrade 2.0.0 inizio Strong parameters
 =begin
     @user = User.find(params[:id])
-    if @user.update_attributes(params[:user])
+    if @user.update(params[:user])
       if current_user.is_at_least_admin?
         redirect_to(users_url, :notice => t('devise.messages.save_ok'))
       else
@@ -58,7 +58,7 @@ class UsersController < ApplicationController
 =end
 #    @user.update(user_params)
     @user = User.find(params[:id])
-    if @user.update_attributes(user_params)
+    if @user.update(user_params)
 # Upgrade 2.2.0 inizio
 =begin
       if current_user.is_at_least_admin?

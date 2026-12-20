@@ -225,14 +225,14 @@ class DigitalObjectsController < ApplicationController
 
 # Upgrade 2.0.0 inizio Strong parameters
 =begin
-    if @digital_object.update_attributes(params[:digital_object])
+    if @digital_object.update(params[:digital_object])
       flash[:notice] = "Oggetto digitale modificato"
       redirect_to polymorphic_url([@attachable, :digital_objects])
     else
       render :action => "edit"
     end
 =end
-    if @digital_object.update_attributes(digital_object_params)
+    if @digital_object.update(digital_object_params)
       flash[:notice] = "Oggetto digitale modificato"
       redirect_to polymorphic_url([@attachable, :digital_objects])
     else

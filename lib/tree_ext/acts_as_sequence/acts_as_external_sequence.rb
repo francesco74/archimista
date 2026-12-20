@@ -135,6 +135,10 @@ module TreeExt
                                     #{table_name}.sequence_number".squish
     end
 
+    # Usati dentro gli scope (prepare_external_ordered_nodes): da Rails 6.1 una relazione
+    # delega alla classe solo i metodi pubblici.
+    public :order_for_tree_options, :select_for_tree_options
+
   end # ActsAsExternalNodes
 end
 

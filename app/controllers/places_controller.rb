@@ -69,13 +69,13 @@ class PlacesController < ApplicationController
 
 # Upgrade 2.0.0 inizio Strong parameters
 =begin
-    if @place.update_attributes(params[:place])
+    if @place.update(params[:place])
       redirect_to(@place, :notice => 'Scheda aggiornata')
     else
       render :action => "edit"
     end
 =end
-    if @place.update_attributes(place_params)
+    if @place.update(place_params)
       redirect_to(@place, :notice => 'Scheda aggiornata')
     else
       render :action => "edit"

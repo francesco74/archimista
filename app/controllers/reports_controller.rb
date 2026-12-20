@@ -565,7 +565,8 @@ class ReportsController < ApplicationController
     end
 
     filename = "#{prefix}-#{download_suffix}"
-    html = render_to_string(:action => action, :layout => false)
+    # "inventory.html" -> azione "inventory" in formato html (formato nel nome deprecato da Rails 6.1)
+    html = render_to_string(:action => action.to_s.sub(/\.html\z/, ''), :formats => [:html], :layout => false)
     kit = PDFKitWrapper.new(html, options)
     kit.stylesheets << "#{Rails.root}/public/stylesheets/reports-print.css"
 	Rails.logger.info(kit.command("#{Rails.root}/public/downloads/#{filename}.pdf"))

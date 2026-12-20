@@ -268,7 +268,7 @@ xml.c attributes do
     end
   end
 
-  if unit.unit_type.include? "unità documentaria"
+  if unit.unit_type.to_s.include? "unità documentaria"
     sc2_textual_elements = unit.sc2_textual_elements
     sc2_textual_elements.each do |ste|
       xml.odd :localtype => "ElementiTestuali" do

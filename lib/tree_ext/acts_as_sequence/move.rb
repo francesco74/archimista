@@ -36,7 +36,7 @@ module TreeExt
       def move_to_new_parent
         transaction do
           remove_from_list
-          update_attributes(:parent_id => new_parent_id)
+          update(:parent_id => new_parent_id)
           insert_at(new_position) if new_position.present?
         end
       end

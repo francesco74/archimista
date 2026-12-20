@@ -90,7 +90,7 @@ class GroupImagesController < ApplicationController
       group_image.updated_by = current_user.id
     end
 
-    if @group_image.update_attributes(prv_group_image_params)
+    if @group_image.update(prv_group_image_params)
       flash[:notice] = "Scheda modificata"
       redirect_to @group_image.group_group_images_path(@group)
     else

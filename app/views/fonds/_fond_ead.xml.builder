@@ -170,7 +170,7 @@ xml.archdesc tags do
     end
     
     fond.fond_identifiers.each do |id|
-      xml.unitid "CA-#{ca_id_str}", { :localtype => "#{fond.fond_type}", :repositorycode => "#{id.identifier}" }
+      xml.unitid "CA-#{ca_id_str}", { :localtype => "#{fond.fond_type}", :repositorycode => "#{id.try(:identifier)}" }
     end
 
     # Estensione 2018

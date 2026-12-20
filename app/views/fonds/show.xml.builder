@@ -121,7 +121,7 @@ xml.ead :"xsi:schemaLocation" => "http://ead3.archivists.org/schema/ http://www.
         #xml.unitid identifier.identifier, { :encodinganalog => "1.1", :countrycode => "it", :repositorycode => "#{identifier.identifier_source}" }
       #end
       id = @fond.fond_identifiers.first
-      xml.unitid "CA-#{@fond.id}", { :localtype => "#{@fond.fond_type}", :repositorycode => "#{id.identifier}" }
+      xml.unitid "CA-#{@fond.id}", { :localtype => "#{@fond.fond_type}", :repositorycode => "#{id.try(:identifier)}" }
       xml.unittitle @fond.name, {:localtype => "Denominazione"}
       other_names = @fond.other_names
       other_names.each do |on|

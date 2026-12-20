@@ -37,7 +37,7 @@ xml.tag! "icar-import:icar-import", {
         xml.tag! "icar-import:lastUpdate", fond.updated_at.strftime("%Y-%m-%dT%H:%M:%S")
       end
       xml.tag! "icar-import:recordBody" do
-        view = ActionView::Base.new(views_path("fonds"))
+        view = ExporterView.new(views_path("fonds"))
         xml << view.render(:file => "fonds_ii.xml.builder", :locals => {:fond => fond})
       end
     end
@@ -67,7 +67,7 @@ xml.tag! "icar-import:icar-import", {
           xml.tag! "icar-import:lastUpdate", custodian.updated_at.strftime("%Y-%m-%dT%H:%M:%S")
         end
         xml.tag! "icar-import:recordBody" do
-          view = ActionView::Base.new(views_path("custodians"))
+          view = ExporterView.new(views_path("custodians"))
           xml << view.render(:file => "custodians_ead.xml.builder", :locals => {:records => [custodian], :is_icar_import => true})
         end
       end
@@ -86,7 +86,7 @@ xml.tag! "icar-import:icar-import", {
           xml.tag! "icar-import:lastUpdate", creator.updated_at.strftime("%Y-%m-%dT%H:%M:%S")
         end
         xml.tag! "icar-import:recordBody" do
-          view = ActionView::Base.new(views_path("creators"))
+          view = ExporterView.new(views_path("creators"))
           xml << view.render(:file => "creators_ead.xml.builder", :locals => {:records => [creator], :is_icar_import => true})
         end
       end
@@ -102,7 +102,7 @@ xml.tag! "icar-import:icar-import", {
           xml.tag! "icar-import:lastUpdate", institution.updated_at.strftime("%Y-%m-%dT%H:%M:%S")
         end
         xml.tag! "icar-import:recordBody" do
-          view = ActionView::Base.new(views_path("institutions"))
+          view = ExporterView.new(views_path("institutions"))
           xml << view.render(:file => "institutions_ead.xml.builder", :locals => {:records => [institution], :is_icar_import => true})
         end
       end
@@ -118,7 +118,7 @@ xml.tag! "icar-import:icar-import", {
           xml.tag! "icar-import:lastUpdate", anagraphic.updated_at.strftime("%Y-%m-%dT%H:%M:%S")
         end
         xml.tag! "icar-import:recordBody" do
-          view = ActionView::Base.new(views_path("anagraphics"))
+          view = ExporterView.new(views_path("anagraphics"))
           xml << view.render(:file => "anagraphics_ead.xml.builder", :locals => {:records => [anagraphic], :is_icar_import => true})
         end
       end
@@ -135,7 +135,7 @@ xml.tag! "icar-import:icar-import", {
           xml.tag! "icar-import:lastUpdate", source.updated_at.strftime("%Y-%m-%dT%H:%M:%S")
         end
         xml.tag! "icar-import:recordBody" do
-          view = ActionView::Base.new(views_path("sources"))
+          view = ExporterView.new(views_path("sources"))
           xml << view.render(:file => "sources_ead.xml.builder", :locals => {:records => [source], :is_icar_import => true})
         end
       end

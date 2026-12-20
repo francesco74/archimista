@@ -15,7 +15,7 @@ class RelCreatorCreator < ActiveRecord::Base
     else
       # puts "SI: esiste il reciproco"
       if record.changed?
-        record.inverse_association.update_attributes(:creator_association_type_id => record.creator_association_type.inverse_type_id)
+        record.inverse_association.update(:creator_association_type_id => record.creator_association_type.inverse_type_id)
       end
     end
   end

@@ -8,7 +8,7 @@ class GroupsController < ApplicationController
 #    @groups = Group.accessible_by(current_ability, :manage).all(:order => lower_sort_column + ' ' + sort_direction)
 #    @assets = DigitalObject.sum(:asset_file_size, :group => "group_id")
 
-    @groups = Group.accessible_by(current_ability, :manage).order(lower_sort_column + ' ' + sort_direction)
+    @groups = Group.accessible_by(current_ability, :manage).order(Arel.sql(lower_sort_column + ' ' + sort_direction))
     @assets = DigitalObject.group("group_id").sum(:asset_file_size)
 # Upgrade 2.0.0 fine
   end
@@ -43,13 +43,13 @@ class GroupsController < ApplicationController
 
 # Upgrade 2.0.0 inizio Strong parameters
 =begin
-    if @group.update_attributes(params[:group])
+    if @group.update(params[:group])
       redirect_to(groups_url, :notice => "Gruppo aggiornato.")
     else
       render :action => "edit"
     end
 =end
-    if @group.update_attributes(group_params)
+    if @group.update(group_params)
       redirect_to(groups_url, :notice => "Gruppo aggiornato.")
     else
       render :action => "edit"

@@ -86,7 +86,9 @@ module HasArchidate
         #:dependent => :destroy
 =end
       has_one :preferred_event,
-        -> { where :preferred == true, readonly },
+        # Prima "where :preferred == true": Ruby lo valutava come where(false), cioè nessun
+        # filtro (veniva preso un evento qualsiasi); Rails 6.1 rifiuta where(false).
+        -> { where(:preferred => true).readonly },
         :class_name => archidate_class_name,
         :foreign_key => archidate_class_name.to_s.constantize.entity_foreign_key
         # TODO: [Luca] non dovrebbero più servire essendo readonly, verificare ed eliminare
@@ -112,7 +114,7 @@ module HasArchidate
           #:dependent => :destroy
 =end
         has_many :other_events,
-        -> { where :preferred == false, readonly },
+        -> { where(:preferred => false).readonly },
           :class_name => archidate_class_name,
           :foreign_key => archidate_class_name.to_s.constantize.entity_foreign_key
           #:autosave => true,

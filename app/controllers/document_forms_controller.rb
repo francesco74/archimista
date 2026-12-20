@@ -103,13 +103,13 @@ class DocumentFormsController < ApplicationController
 
 # Upgrade 2.0.0 inizio Strong parameters
 =begin
-    if @document_form.update_attributes(params[:document_form])
+    if @document_form.update(params[:document_form])
       redirect_to(edit_document_form_url(@document_form), :notice => 'Scheda aggiornata')
     else
       render :action => "edit"
     end
 =end
-    if @document_form.update_attributes(document_form_params)
+    if @document_form.update(document_form_params)
 # Upgrade 2.2.0 inizio
 #      redirect_to(edit_document_form_url(@document_form), :notice => 'Scheda aggiornata')
       if params[:save_and_continue]

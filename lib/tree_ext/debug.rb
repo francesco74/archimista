@@ -121,13 +121,13 @@ module TreeExt
 
       def restore_original_params
         original_params.each do |params|
-          find(params[:id]).update_attributes(params)
+          find(params[:id]).update(params)
         end
       end
 
       def restore_units_original_params
         unit_original_params.each do |params|
-          Unit.find(params[:id]).update_attributes(params)
+          Unit.find(params[:id]).update(params)
         end
       end
 

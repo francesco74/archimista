@@ -28,7 +28,7 @@ namespace :san do
                     'DL_HAPROGETTO' => DL_HAPROGETTO, 'DL_HACOMPLESSO' => DL_HACOMPLESSO,
                     'DL_UNITID' => DL_UNITID, 'DL_UNITTITLE' => DL_UNITTITLE
                   }
-      view = ActionView::Base.new(views_path(records[0].class.name.tableize))
+      view = ExporterView.new(views_path(records[0].class.name.tableize))
 
       data_file_name = TMP_RAKE_EXPORTS + "/" + file
 
@@ -67,7 +67,7 @@ namespace :san do
                     'DL_UNITID' => DL_UNITID, 'DL_UNITTITLE' => DL_UNITTITLE
                   }
 
-      view = ActionView::Base.new(views_path("digital_objects"))
+      view = ExporterView.new(views_path("digital_objects"))
 
       data_file_name = TMP_RAKE_EXPORTS + "/" + file
 

@@ -79,6 +79,6 @@
   </div>
 
   <div id="read-license">
-    <pre class="pre-scrollable"><%= render :file => "LICENSE" %></pre>
+    <pre class="pre-scrollable"><%= File.read(Rails.root.join("LICENSE")) %></pre>
   </div>
 </div>

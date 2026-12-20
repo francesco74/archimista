@@ -245,7 +245,7 @@ class FondsController < ApplicationController
     respond_to do |format|
       format.html
       format.xml do
-        stream = render_to_string(:template => "fonds/show.xml.builder")
+        stream = render_to_string(:template => "fonds/show", :formats => [:xml], :handlers => [:builder], :layout => false)
         send_data(stream, :type => "text/xml", :filename => "#{@fond.name.parameterize.underscore}.xml")
       end
     end
@@ -368,8 +368,8 @@ class FondsController < ApplicationController
     @fond = Fond.find(params[:id]).tap {|fond| fond.updated_by = current_user.id }
     @events = @fond.events.sort_by(&:order_date)
 # Upgrade 2.0.0 inizio Strong parameters
-#    @fond.update_attributes(params[:fond])
-    @fond.update_attributes(fond_params)
+#    @fond.update(params[:fond])
+    @fond.update(fond_params)
 # Upgrade 2.0.0 fine
 
     if @fond.valid?
@@ -482,8 +482,8 @@ class FondsController < ApplicationController
     langs
     @fond = Fond.find(params[:id]).tap {|fond| fond.updated_by = current_user.id }
 # Upgrade 2.0.0 inizio Strong parameters
-#    @fond.update_attributes(params[:fond])
-    @fond.update_attributes(fond_params)
+#    @fond.update(params[:fond])
+    @fond.update(fond_params)
 # Upgrade 2.0.0 fine
     @events = @fond.events.sort_by(&:order_date)
     setup_relation_collections

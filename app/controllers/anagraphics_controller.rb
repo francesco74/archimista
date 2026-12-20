@@ -187,7 +187,7 @@ class AnagraphicsController < ApplicationController
     terms
     @anagraphic = Anagraphic.find(params[:id])
 
-    if @anagraphic.update_attributes(anagraphic_params)
+    if @anagraphic.update(anagraphic_params)
       redirect_to(anagraphics_url(:view => @anagraphic.anagraphic_type), :notice => 'Anagrafica aggiornata')
     else
       render :action => "edit"

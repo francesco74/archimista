@@ -80,13 +80,13 @@ class EditorsController < ApplicationController
     @editor = Editor.find(params[:id])
 # Upgrade 2.0.0 inizio Strong parameters
 =begin
-    if @editor.update_attributes(params[:editor])
+    if @editor.update(params[:editor])
       redirect_to(editors_url, :notice => 'Scheda aggiornata')
     else
       render :action => "edit"
     end
 =end
-    if @editor.update_attributes(editor_params)
+    if @editor.update(editor_params)
       redirect_to(editors_url, :notice => 'Scheda aggiornata')
     else
       render :action => "edit"

@@ -121,8 +121,8 @@ class CreatorsController < ApplicationController
     @creator = Creator.find(params[:id]).tap {|creator| creator.updated_by = current_user.id }
     @events = @creator.events.sort_by(&:order_date)
 # Upgrade 2.0.0 inizio Strong parameters
-#    @creator.update_attributes(params[:creator])
-    @creator.update_attributes(creator_params)
+#    @creator.update(params[:creator])
+    @creator.update(creator_params)
 # Upgrade 2.0.0 fine
     setup_relation_collections  # must be called after validation, otherwise records
     # marked for destruction won't be processed

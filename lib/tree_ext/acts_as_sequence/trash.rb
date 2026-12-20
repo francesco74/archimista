@@ -4,7 +4,7 @@ module TreeExt
 
       def trash_subtree
         transaction do
-          update_attributes(trash_self_statement)
+          update(trash_self_statement)
 # Upgrade 2.0.0 inizio
 #          self.class.update_all(trash_descendants_statement, trash_descendants_conditions)
           self.class.where(trash_descendants_conditions).update_all(trash_descendants_statement)

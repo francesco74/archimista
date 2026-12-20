@@ -6,9 +6,9 @@
     <%# OPTIMIZE: aggiungere errors di events %>
 <%# Upgrade 2.1.0 inizio %>
     <ul>
-      <% object.errors.each do |key, message| %>
-        <li><%= t(key) %></li>
-        <li><%= message.to_s %></li>
+      <% object.errors.each do |error| %>
+        <li><%= t(error.attribute) %></li>
+        <li><%= error.message.to_s %></li>
       <% end %>
     </ul>
 <%# Upgrade 2.1.0 fine %>

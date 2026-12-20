@@ -217,15 +217,18 @@
               xml.part editor.name, :localtype => "compilatore"
               xml.part editor.qualifier, :localtype => "qualifica"
             end
-            dateTime = editor.edited_at.strftime("%Y-%m-%dT%H:%M:%S") #Time.now.strftime("%Y-%m-%dT%H:%M:%S")
-            xml.date dateTime, :localtype => "dataIntervento"
+            # compilatori senza data di intervento: niente data (prima l'export si interrompeva)
+            if editor.edited_at.present?
+              dateTime = editor.edited_at.strftime("%Y-%m-%dT%H:%M:%S")
+              xml.date dateTime, :localtype => "dataIntervento"
+            end
           end
         end
       end
     end
   end
 
-  if unit.unit_type.include? "unità documentaria"
+  if unit.unit_type.to_s.include? "unità documentaria"
     sc2_textual_elements = unit.sc2_textual_elements
     sc2_textual_elements.each do |ste|
       xml.odd :localtype => "ElementiTestuali" do

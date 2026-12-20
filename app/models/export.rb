@@ -766,7 +766,7 @@ class Export
     file_name = "#{prefix}icar-import-#{fond.id}.xml"
     data_file_name = PUBLIC_DOWNLOADS + "/" + file_name
     file_dest = File.new(data_file_name, 'w+')
-    view = ActionView::Base.new(views_path("icar-import"))
+    view = ExporterView.new(views_path("icar-import"))
     xml = ::Builder::XmlMarkup.new(target: file_dest, :indent => 2)
     digital_objects = Array.new
     xml =  view.render(:file => "icar-import.xml.builder", :locals => {:fond => fond})
@@ -825,7 +825,7 @@ class Export
       
       suffix = Time.now.strftime("%Y%m%d%H%M%S")
       file = "#{records[0].class.name.tableize}_ead.xml"
-      view = ActionView::Base.new(views_path(records[0].class.name.tableize))
+      view = ExporterView.new(views_path(records[0].class.name.tableize))
       if records[0].class.name.tableize == 'creators'
         data_file_name = TMP_EXPORTS + "/sp-#{records[0].id}-#{suffix}.xml"
       elsif records[0].class.name.tableize == 'fonds'
@@ -861,7 +861,7 @@ class Export
 
       suffix = Time.now.strftime("%Y%m%d%H%M%S")
       file = "#{records[0].class.name.tableize}.xml"
-      view = ActionView::Base.new(views_path(records[0].class.name.tableize))
+      view = ExporterView.new(views_path(records[0].class.name.tableize))
       
       #file_dest = File.new(self.data_file, 'w+')
       data_file_name = TMP_EXPORTS + "/data-#{records[0].class.name.tableize}-#{suffix}.xml"
@@ -891,7 +891,7 @@ class Export
       file = "digital_objects.xml"
       file_mets = TMP_EXPORTS + "/digital_objects_CL.xml"
       @data_names.push(file_mets)
-      view = ActionView::Base.new(views_path("digital_objects"))
+      view = ExporterView.new(views_path("digital_objects"))
 
       file_dest_mets = File.new(file_mets, 'w+')
       xml_mets = ::Builder::XmlMarkup.new(target: file_dest_mets, :indent => 2)

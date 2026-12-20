@@ -32,7 +32,7 @@ class InstitutionsController < ApplicationController
     terms
 # Upgrade 2.0.0 inizio
 #    @institutions = Institution.accessible_by(current_ability, :read).paginate :page => params[:page], :order => 'lower(name)'
-    @institutions = Institution.accessible_by(current_ability, :read).order('lower(name)').page(params[:page])
+    @institutions = Institution.accessible_by(current_ability, :read).order(Arel.sql('lower(name)')).page(params[:page])
 # Upgrade 2.0.0 fine
   end
 
@@ -106,13 +106,13 @@ class InstitutionsController < ApplicationController
 
 # Upgrade 2.0.0 inizio Strong parameters
 =begin
-    if @institution.update_attributes(params[:institution])
+    if @institution.update(params[:institution])
       redirect_to(@institution, :notice => 'Scheda aggiornata')
     else
       render :action => "edit"
     end
 =end
-    if @institution.update_attributes(institution_params)
+    if @institution.update(institution_params)
 # Upgrade 2.2.0 inizio
 #      redirect_to(@institution, :notice => 'Scheda aggiornata')
       if params[:save_and_continue]

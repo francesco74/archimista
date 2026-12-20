@@ -37,13 +37,13 @@ class LangsController < ApplicationController
 
 # Upgrade 2.0.0 inizio Strong parameters
 =begin
-    if @lang.update_attributes(params[:lang])
+    if @lang.update(params[:lang])
       redirect_to(@lang, :notice => 'Scheda aggiornata')
     else
       render :action => "edit"
     end
 =end
-    if @lang.update_attributes(lang_params)
+    if @lang.update(lang_params)
       redirect_to(@lang, :notice => 'Scheda aggiornata')
     else
       render :action => "edit"

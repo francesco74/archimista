@@ -128,7 +128,7 @@ class ImportsController < ApplicationController
           if @import.import_aef_file(current_user, current_ability)
         # Upgrade 2.2.0 fine
             @import.delete_tmp_files
-            @import.update_attributes :importable_id => @import.importable_id, :importable_type => @import.importable_type
+            @import.update :importable_id => @import.importable_id, :importable_type => @import.importable_type
             msg = "File importato correttamente."
             if !@is_batch_import
               redirect_to redirect_url, :notice => msg
@@ -150,7 +150,7 @@ class ImportsController < ApplicationController
         elsif ['xml'].include? extens
           result = @import.import_xml_file(current_user, current_ability)
           if result == 1
-            @import.update_attributes :importable_id => @import.importable_id, :importable_type => @import.importable_type
+            @import.update :importable_id => @import.importable_id, :importable_type => @import.importable_type
             if @import.does_source_have_fonds
               msg_notice = "File importato correttamente."
               msg_alert = "Fonte importata collegata a dei complessi.\n I complessi collegati devono essere riassociati manualmente"

@@ -367,15 +367,15 @@ class Unit < ActiveRecord::Base
     :allowed_ancestry_depth
 
   def matching_parent_and_fond
-    errors[:base] << :not_matching_parent_and_fond if parent && fond_id != parent.fond_id
+    errors.add(:base, :not_matching_parent_and_fond) if parent && fond_id != parent.fond_id
   end
 
   def matching_fond_and_root_fond
-    errors[:base] << :not_matching_fond_and_root_fond unless fond_id && root_fond_id && root_fond_id == fond.root_id
+    errors.add(:base, :not_matching_fond_and_root_fond) unless fond_id && root_fond_id && root_fond_id == fond.root_id
   end
 
   def allowed_ancestry_depth
-    errors[:base] << :not_allowed_ancestry_depth if ancestry_depth > MAX_LEVEL_OF_NODES
+    errors.add(:base, :not_allowed_ancestry_depth) if ancestry_depth > MAX_LEVEL_OF_NODES
   end
 
   # Scopes  

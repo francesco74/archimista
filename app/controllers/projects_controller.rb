@@ -101,8 +101,8 @@ class ProjectsController < ApplicationController
   def update
     @project = Project.find(params[:id]).tap {|project| project.updated_by = current_user.id}
 # Upgrade 2.0.0 inizio Strong parameters
-#    @project.update_attributes(params[:project])
-    @project.update_attributes(project_params)
+#    @project.update(params[:project])
+    @project.update(project_params)
 # Upgrade 2.0.0 fine
     setup_relation_collections
 

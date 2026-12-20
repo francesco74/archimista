@@ -257,13 +257,13 @@ class HeadingsController < ApplicationController
 
 # Upgrade 2.0.0 inizio Strong parameters
 =begin
-    if @heading.update_attributes(params[:heading])
+    if @heading.update(params[:heading])
       redirect_to(headings_url(:view => @heading.heading_type), :notice => 'Lemma aggiornato')
     else
       render :action => "edit"
     end
 =end
-    if @heading.update_attributes(heading_params)
+    if @heading.update(heading_params)
       redirect_to(headings_url(:view => @heading.heading_type), :notice => 'Lemma aggiornato')
     else
       render :action => "edit"

@@ -1,4 +1,4 @@
-view = ActionView::Base.new(views_path("units"))
+view = ExporterView.new(views_path("units"))
 fond.units.where(ancestry: nil).order(:sequence_number).each do |unit|
   xml << view.render(:file => "unit_ii.xml.builder", :locals => {
     :unit => unit,

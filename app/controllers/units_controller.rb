@@ -677,8 +677,8 @@ class UnitsController < ApplicationController
     valid_and_saved = false
     Unit.transaction do
 # Upgrade 2.0.0 inizio Strong parameters
-#      @unit.update_attributes(params[:unit])
-      @unit.update_attributes(unit_params)
+#      @unit.update(params[:unit])
+      @unit.update(unit_params)
 # Upgrade 2.0.0 fine
       valid_and_saved = @unit.update_sequence_for_structural_root if @unit.valid?
     end
