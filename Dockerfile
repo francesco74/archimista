@@ -1,6 +1,6 @@
 # Archimista - immagine riproducibile (4.1)
 #
-# Debian 12 "bookworm", Ruby 3.4, Bundler 2.6, Rails 7.2.
+# Debian 12 "bookworm", Ruby 3.4, Bundler 2.6, Rails 8.1.
 # Le versioni delle gemme sono bloccate dal Gemfile.lock.
 #
 # Build:  docker build -t <registry>/archimista-plu:<versione> .

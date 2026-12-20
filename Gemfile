@@ -3,7 +3,13 @@ source 'https://rubygems.org'
 # 4.1: Ruby 3.4, Rails 6.1, Debian 12
 ruby '~> 3.4.0'
 
-gem 'rails', '~> 7.2.4'
+# Solo i componenti di Rails usati (la gemma 'rails' installerebbe anche Active Storage,
+# Action Cable, Action Mailbox, Action Text, non caricati: vedi config/application.rb)
+gem 'railties',     '~> 8.1.4'
+gem 'activerecord', '~> 8.1.4'
+gem 'actionpack',   '~> 8.1.4'
+gem 'actionview',   '~> 8.1.4'
+gem 'actionmailer', '~> 8.1.4'   # solo per Devise::Mailer, nessuna mail inviata
 
 gem 'mysql2', '~> 0.5.3'
 
