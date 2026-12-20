@@ -1,7 +1,6 @@
 class ExportsController < ApplicationController
   EXPORT_TARGET_CLASSES = %w[fond custodian project creator source unit]
 # Upgrade 2.0.0 inizio
-require 'exportjson'
 require 'builder'
 # Upgrade 2.0.0 fine
 

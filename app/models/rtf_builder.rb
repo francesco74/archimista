@@ -1,6 +1,5 @@
 # Upgrade 2.0.0 inizio
 
-require 'rtfwriter'
 
 class RtfBuilder
   # Rails 5: modello senza tabella (prima simulato con ActiveRecord e colonne finte)

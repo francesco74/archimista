@@ -4,11 +4,6 @@ require 'csv'
 
 class Unit < ActiveRecord::Base
 
-    # INIZIO - require richiesti per l'import batch
-    require File.join(File.dirname(__FILE__), ".", "unit_event.rb")
-    require File.join(File.dirname(__FILE__), ".", "term.rb")
-    require File.join(File.dirname(__FILE__), ".", "vocabulary.rb")
-    # FINE - require richiesti per l'import batch
 
   MAX_LEVEL_OF_NODES = 2
 

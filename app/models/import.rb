@@ -4,67 +4,7 @@ class Import < ActiveRecord::Base
   require 'open-uri'
   require 'zip'
   require 'active_support'
-  
-  # INIZIO - require richiesti per l'import batch
-  require File.join(File.dirname(__FILE__), ".", "fond.rb")
-  require File.join(File.dirname(__FILE__), ".", "creator_event.rb")
-  require File.join(File.dirname(__FILE__), ".", "creator.rb")
-  require File.join(File.dirname(__FILE__), ".", "fond_lang.rb")
-  require File.join(File.dirname(__FILE__), ".", "rel_custodian_fond.rb")
-  require File.join(File.dirname(__FILE__), ".", "rel_fond_source.rb")
-  require File.join(File.dirname(__FILE__), ".", "digital_object.rb")
-  require File.join(File.dirname(__FILE__), ".", "source.rb")
-  require File.join(File.dirname(__FILE__), ".", "source_url.rb")
-  require File.join(File.dirname(__FILE__), ".", "creator_corporate_type.rb")
-  require File.join(File.dirname(__FILE__), ".", "rel_creator_fond.rb")
-  require File.join(File.dirname(__FILE__), ".", "creator_url.rb")
-  require File.join(File.dirname(__FILE__), ".", "creator_editor.rb")
-  require File.join(File.dirname(__FILE__), ".", "creator_name.rb")
-  require File.join(File.dirname(__FILE__), ".", "creator_legal_status.rb")
-  require File.join(File.dirname(__FILE__), ".", "rel_creator_source.rb")
-  require File.join(File.dirname(__FILE__), ".", "rel_creator_institution.rb")
-  require File.join(File.dirname(__FILE__), ".", "institution.rb")
-  require File.join(File.dirname(__FILE__), ".", "institution_editor.rb")
-  require File.join(File.dirname(__FILE__), ".", "custodian.rb")
-  require File.join(File.dirname(__FILE__), ".", "custodian_type.rb")
-  require File.join(File.dirname(__FILE__), ".", "custodian_name.rb")
-  require File.join(File.dirname(__FILE__), ".", "custodian_url.rb")
-  require File.join(File.dirname(__FILE__), ".", "rel_custodian_source.rb")
-  require File.join(File.dirname(__FILE__), ".", "custodian_identifier.rb")
-  require File.join(File.dirname(__FILE__), ".", "custodian_building.rb")
-  require File.join(File.dirname(__FILE__), ".", "custodian_contact.rb")
-  require File.join(File.dirname(__FILE__), ".", "custodian_editor.rb")
-  require File.join(File.dirname(__FILE__), ".", "source_type.rb")
-  require File.join(File.dirname(__FILE__), ".", "unit_identifier.rb")
-  require File.join(File.dirname(__FILE__), ".", "sc2.rb")
-  require File.join(File.dirname(__FILE__), ".", "unit_editor.rb")
-  require File.join(File.dirname(__FILE__), ".", "heading.rb")
-  require File.join(File.dirname(__FILE__), ".", "rel_unit_heading.rb")
-  
-  require File.join(File.dirname(__FILE__), ".", "unit_url.rb")
-  require File.join(File.dirname(__FILE__), ".", "unit_event.rb")
-  require File.join(File.dirname(__FILE__), ".", "anagraphic.rb")
-  require File.join(File.dirname(__FILE__), ".", "rel_unit_anagraphic.rb")
-  require File.join(File.dirname(__FILE__), ".", "anag_identifier.rb")
-  require File.join(File.dirname(__FILE__), ".", "fond_editor.rb")
-  require File.join(File.dirname(__FILE__), ".", "fond_name.rb")
-  require File.join(File.dirname(__FILE__), ".", "fond_event.rb")
-  require File.join(File.dirname(__FILE__), ".", "fond_identifier.rb")
-  require File.join(File.dirname(__FILE__), ".", "creator_identifier.rb")
-  require File.join(File.dirname(__FILE__), ".", "document_form.rb")
-  require File.join(File.dirname(__FILE__), ".", "rel_fond_document_form.rb")
-  require File.join(File.dirname(__FILE__), ".", "term.rb")
-  require File.join(File.dirname(__FILE__), ".", "vocabulary.rb")
-  require File.join(File.dirname(__FILE__), ".", "sc2_scale.rb")
-  require File.join(File.dirname(__FILE__), ".", "sc2_technique.rb")
-  require File.join(File.dirname(__FILE__), ".", "sc2_textual_element.rb")
-  require File.join(File.dirname(__FILE__), ".", "sc2_visual_element.rb")
-  require File.join(File.dirname(__FILE__), ".", "sc2_author.rb")
-  require File.join(File.dirname(__FILE__), ".", "sc2_attribution_reason.rb")
-  require File.join(File.dirname(__FILE__), ".", "fe_context.rb")
-  require File.join(File.dirname(__FILE__), ".", "fe_identification.rb")
-  # FINE - require richiesti per l'import batch
-  
+
   extend Sc2Restore
   attr_accessor :imported_file_version, :does_source_have_fonds
   attr_accessor :ref_fond_id, :ref_root_fond_id, :is_icar_import, :is_batch_import, :batch_import_filename

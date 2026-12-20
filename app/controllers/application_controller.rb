@@ -1,6 +1,3 @@
-# Caricato esplicitamente: lib/tasks/archimista_import.rake richiede questo file prima che l'autoload sia attivo
-require File.expand_path("../concerns/group_access", __FILE__)
-
 class ApplicationController < ActionController::Base
   helper :all # Include all helpers, all the time
   helper_method :sort_direction # Make the method available to the view

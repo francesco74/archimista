@@ -24,13 +24,6 @@ NB: non inserire spazi prima, dopo e tra i valori dei parametri
     per evitare l'errore: "Don't know how to build task"
 
 =end
-require File.join(File.dirname(__FILE__), "../../app/controllers", "application_controller.rb")
-require File.join(File.dirname(__FILE__), "../../app/controllers", "imports_controller.rb")
-require File.join(File.dirname(__FILE__), "../../config/initializers", "devise.rb")
-require File.join(File.dirname(__FILE__), "../../app/models", "user.rb")
-require File.join(File.dirname(__FILE__), "../../app/models", "rel_user_group.rb")
-require File.join(File.dirname(__FILE__), "../../app/models", "digital_object.rb")
-require File.join(File.dirname(__FILE__), "../../config/initializers", "metadata.rb")
 require 'fileutils'
 require 'active_record'
 
@@ -40,7 +33,7 @@ DEBUG_MODE = false
 
 USO_DEL_TASK = "\n>>> Il task Esegue l'importazione batch di file aef o in formato XML\n    secondo i tracciati EAD3, EAC-CPF, SCONS2, ICAR-IMPORT\n\n    USO DEL TASK:\n    RAILS_ENV=production rake import[<username>,<import_filename>]\n\n    Esempio:\n    RAILS_ENV=production rake import[\"admin_archimista\",\"Complesso.xml\"]\n\n    NB: il file da importare deve essere preventivamente copiato nella cartella:\n        #{Rails.root}/public/imports/batch_import/"
 
-task :import, [:username, :import_filename] do |task, args|
+task :import, [:username, :import_filename] => :environment do |task, args|
 
     puts "\n> Esecuzione task di importazione"
     
@@ -141,8 +134,6 @@ task :import, [:username, :import_filename] do |task, args|
     @imports_controller.is_batch_import = true
     @imports_controller.batch_import_user = batch_import_user
     @imports_controller.batch_import_filename = batch_import_filename
-
-    require File.join(File.dirname(__FILE__), "../../app/models", "import.rb")
 
     @imports_controller.new
     @imports_controller.create

@@ -1,6 +1,15 @@
 require File.expand_path('../boot', __FILE__)
 
-require 'rails/all'
+# Solo le parti di Rails usate dall'applicazione (prima 'rails/all'): Active Storage, Action Cable,
+# Action Mailbox e Action Text non servono e non vengono caricati. Action Mailer serve solo
+# perché Devise definisce la sua classe Devise::Mailer (nessuna mail viene inviata).
+require "rails"
+require "active_model/railtie"
+require "active_record/railtie"
+require "action_controller/railtie"
+require "action_view/railtie"
+require "action_mailer/railtie"
+require "sprockets/railtie"
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
@@ -10,7 +19,7 @@ module SampleApp
   class Application < Rails::Application
     # Autoloader classico (senza load_defaults resta quello predefinito in Rails 6.1):
     # il passaggio a Zeitwerk, obbligatorio da Rails 7, richiede di rinominare file di lib/.
-    config.autoloader = :classic
+    config.autoloader = :zeitwerk
     # Settings in config/environments/* take precedence over those specified here.
     # Application configuration should go into files in config/initializers
     # -- all .rb files in that directory are automatically loaded.

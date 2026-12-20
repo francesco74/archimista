@@ -1,12 +1,5 @@
 class Fond < ActiveRecord::Base
 
-  # INIZIO - require richiesti per l'import batch
-  require File.join(File.dirname(__FILE__), ".", "fond_event.rb")
-  require File.join(File.dirname(__FILE__), ".", "unit.rb")
-  require File.join(File.dirname(__FILE__), ".", "fond_editor.rb")
-  require File.join(File.dirname(__FILE__), ".", "fond_name.rb")
-  require File.join(File.dirname(__FILE__), ".", "fond_identifier.rb")
-  # FINE - require richiesti per l'import batch
   
   # Modules
 
