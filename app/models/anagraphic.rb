@@ -39,7 +39,10 @@ class Anagraphic < ActiveRecord::Base
       join(", ")
   end
 
-  alias_attribute :value, :full_string
+  # alias_attribute vale solo per le colonne da Rails 7.2: full_string è un metodo
+  def value
+    full_string
+  end
 
   # Callbacks
   squished_fields :name, :dates, :qualifier

@@ -6,6 +6,6 @@ xml.tag! "ead", {
   :"xmlns:xlink"        => "http://www.w3.org/1999/xlink"
 } do
   records.each do |source|
-    xml << render(:partial => "source_ead.xml", :locals => {:source => source})
+    xml << render(:partial => "source_ead", :locals => {:source => source})
   end
 end

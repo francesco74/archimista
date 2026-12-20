@@ -24,9 +24,9 @@
 <%# Upgrade 2.0.0 fine %>
   </div>
 
-  <%= render :partial => 'subtree_selector.html', :locals => {:root_id => @fond.root.id, :fond_id => @fond.id} %>
+  <%= render :partial => 'subtree_selector', :locals => {:root_id => @fond.root.id, :fond_id => @fond.id} %>
 
-  <%= render :partial => 'preview_disclaimer.html', :locals => {:count => @units_count} %>
+  <%= render :partial => 'preview_disclaimer', :locals => {:count => @units_count} %>
 
   <% if @units.any? %>
     <div id="order-choice">

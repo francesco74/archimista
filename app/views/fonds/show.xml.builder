@@ -194,10 +194,10 @@ xml.ead :"xsi:schemaLocation" => "http://ead3.archivists.org/schema/ http://www.
       end
     end
     xml.dsc do
-      xml << render(:partial => "ead_units.xml", :locals => { :start_from => @fond.ancestry_depth, :units => @fond.units })
+      xml << render(:partial => "ead_units", :locals => { :start_from => @fond.ancestry_depth, :units => @fond.units })
       if @fond.has_children?
-        #xml << render(:partial => "ead_fonds.xml", :locals => { :fonds => @fond.children.all(:conditions => "id != #{@fond.id}", :order => :sequence_number)})
-        xml << render(:partial => "ead_fonds.xml", :locals => { :fonds => @fond.children.where("id != #{@fond.id}").order(:sequence_number) } )
+        #xml << render(:partial => "ead_fonds", :locals => { :fonds => @fond.children.all(:conditions => "id != #{@fond.id}", :order => :sequence_number)})
+        xml << render(:partial => "ead_fonds", :locals => { :fonds => @fond.children.where("id != #{@fond.id}").order(:sequence_number) } )
       end
     end
   end

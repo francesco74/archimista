@@ -271,7 +271,7 @@ xml.archdesc tags do
   
   xml.dsc do
     if fond.has_children?
-      xml << render(:partial => "ead_fonds.xml", :locals => { :fonds => fond.children.where("id != #{fond.id} AND trashed = 0").order(:sequence_number) } )
+      xml << render(:partial => "ead_fonds", :locals => { :fonds => fond.children.where("id != #{fond.id} AND trashed = 0").order(:sequence_number) } )
     end
   end
 end

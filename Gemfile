@@ -3,7 +3,7 @@ source 'https://rubygems.org'
 # 4.1: Ruby 3.4, Rails 6.1, Debian 12
 ruby '~> 3.4.0'
 
-gem 'rails', '~> 6.1.7'
+gem 'rails', '~> 7.2.4'
 
 gem 'mysql2', '~> 0.5.3'
 

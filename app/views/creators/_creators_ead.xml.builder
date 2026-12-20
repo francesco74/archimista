@@ -7,6 +7,6 @@ xml.tag! "eac-cpf", {
   :"xmlns:xlink"        => "http://www.w3.org/1999/xlink"
 } do
   records.each do |creator|
-    xml << render(:partial => "creator_ead.xml", :locals => {:creator => creator, :fond_ids => fond_ids})
+    xml << render(:partial => "creator_ead", :locals => {:creator => creator, :fond_ids => fond_ids})
   end
 end

@@ -10,11 +10,11 @@ xml.tag! "cat-import", {
   :"xsi:schemaLocation" => "http://san.mibac.it/cat-import http://www.san.beniculturali.it/tracciato/cat-import.xsd"
 } do
 
-  xml << render(:partial => "catheader.xml")
+  xml << render(:partial => "catheader")
 
   xml.catListRecords do
     records.each do |creator|
-      xml << render(:partial => "creator.xml", :locals => {:creator => creator, :fond_ids => fond_ids, :metadata => metadata})
+      xml << render(:partial => "creator", :locals => {:creator => creator, :fond_ids => fond_ids, :metadata => metadata})
     end
   end
 

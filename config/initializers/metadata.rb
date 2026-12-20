@@ -5,7 +5,14 @@ APP_STATUS = ""
 AEF_COMPATIBLE_VERSIONS = [110, 120, 121, 200, 210, 211, 220, 300, 301, 302, 310, 311]
 APP_CREATOR = "INGLOBA360 srl"
 APP_EDITION = "server" # server | standalone | hub
-IM_ENABLED = DigitalObject.is_enabled?
+# ImageMagick disponibile (stessa verifica di DigitalObject.is_enabled?): da Rails 7 gli
+# initializer non possono usare le classi caricate automaticamente come DigitalObject
+IM_ENABLED = begin
+  Paperclip.run("identify", "\"#{Rails.root.join('public', 'images', 'image_magick.jpg')}\"")
+  true
+rescue StandardError
+  false
+end
 
 DEST_DIR = "."
 

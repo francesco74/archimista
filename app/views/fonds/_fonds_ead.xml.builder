@@ -6,7 +6,7 @@ xml.ead :"xsi:schemaLocation" => "http://ead3.archivists.org/schema/ http://www.
   :"xmlns:xlink"        => "http://www.w3.org/1999/xlink" do
 
   records.each do |fond|
-    xml << render(:partial => "fond_ead.xml", :locals => {:fond => fond})
+    xml << render(:partial => "fond_ead", :locals => {:fond => fond})
   end
 
 end

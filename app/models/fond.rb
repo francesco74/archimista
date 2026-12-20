@@ -250,7 +250,10 @@ class Fond < ActiveRecord::Base
   end
 
   alias_attribute :display_name, :name
-  alias_attribute :value, :name_with_preferred_date
+  # alias_attribute vale solo per le colonne da Rails 7.2: name_with_preferred_date è un metodo
+  def value
+    name_with_preferred_date
+  end
 
   def sorted_rel_creator_fonds
 # Upgrade 2.0.0 inizio

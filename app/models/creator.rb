@@ -208,7 +208,10 @@ class Creator < ActiveRecord::Base
     preferred_event ? "#{h preferred_name.name} (#{preferred_event.full_display_date})" : preferred_name.name
   end
 
-  alias_attribute :value, :name_with_preferred_date
+  # alias_attribute vale solo per le colonne da Rails 7.2: name_with_preferred_date è un metodo
+  def value
+    name_with_preferred_date
+  end
 
   # Custom validations and methods
 

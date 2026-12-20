@@ -20,7 +20,7 @@ xml.tag! "envelope:envelope", {
 
   xml.tag! "envelope:recordList" do
     records.each do |unit|
-      xml << render(:partial => "digital_object.xml", :locals => {:unit => unit, :metadata => metadata})
+      xml << render(:partial => "digital_object", :locals => {:unit => unit, :metadata => metadata})
     end
   end
 

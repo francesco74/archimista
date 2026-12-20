@@ -21,9 +21,16 @@ module SneakySave
     pk = self.class.primary_key
     values.delete(pk) if pk && values[pk].nil?
 
-    new_id = self.class._insert_record(values)
+    # API pubblica (prima _insert_record, privato, con firma diversa a ogni versione di Rails).
+    # insert! solleva un'eccezione sui duplicati come l'INSERT diretto; record_timestamps: false
+    # lascia created_at/updated_at come sono nel record.
+    self.class.insert!(values, returning: false, record_timestamps: false)
     @new_record = false
-    !!(self.id ||= new_id)
+    if pk && self.id.nil?
+      # MySQL non ha RETURNING: id generato dall'ultimo INSERT su questa connessione
+      self.id = self.class.connection.select_value("SELECT LAST_INSERT_ID()")
+    end
+    true
   end
 
   def sneaky_update
