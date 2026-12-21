@@ -5,44 +5,6 @@
 class ReportsController < ApplicationController
   UNITS_REPORT_ORDERS = %w[sequence_number reference_number tmp_reference_string]
 
-# Upgrade 2.0.0 inizio
-  class PDFKitWrapper < PDFKit
-    # Overwriting the command method.
-    # la funzione command() contenuta nella versione 0.7.0 di pdfkit non produce delle command line corrette se ci sono caratteri come spazi, " (doppiapici), [] (parentesi quadre) in alcuni dei parametri. Questa è un adattamento della versione di command() presente nella versione 0.5.1
-    def command(path = nil)
-      # da pdfkit-0.5.1 - inizio
-      # TAI 11/01/2016 per gestire correttamente i percorsi con eventuali spazi
-      # args = [executable]
-      strExe = executable
-      if strExe.include? " "
-        strExe = "\"" + strExe + "\""
-      end
-      args = [strExe]
-      #
-      args += @options.to_a.flatten.compact
-      args << '--quiet'
-
-      if @source.html?
-        args << '-' # Get HTML from stdin
-      else
-        args << @source.to_s
-      end
-      # TAI 11/01/2016 per gestire correttamente i percorsi con eventuali spazi
-      # args << (path || '-') # Write to file or stdout
-      strPath = (path || '-') # Write to file or stdout
-      if strPath.include? " "
-        strPath = "\"" + strPath + "\""
-      end
-      args << strPath
-      #
-      args.map {|arg| %Q{"#{arg.gsub('"', '\"')}"}}
-      # da pdfkit-0.5.1 - fine
-
-      args.join(' ')  # da array a stringa
-    end
-  end
-# Upgrade 2.0.0 fine
-
   LIMIT_FOR_PREVIEW = 100
 
   def index
@@ -498,81 +460,25 @@ class ReportsController < ApplicationController
     end
   end
 
+  # Report PDF con Chromium headless (app/services/pdf_renderer.rb). Stesso aspetto dei PDF
+  # prodotti finora con wkhtmltopdf: A4 verticale, margini di 10 mm, CSS di stampa
+  # reports-print.css, con due aggiustamenti per Chromium che riproducono wkhtmltopdf:
+  # - carattere DejaVu Sans (wkhtmltopdf ignorava il Georgia/serif del CSS);
+  # - "non spezzare" vale solo per i blocchi più interni (una singola unità): il blocco che
+  #   contiene un intero complesso è lungo molte pagine e Chromium lo sposterebbe a pagina
+  #   nuova lasciando la precedente quasi vuota.
+  PDF_EXTRA_CSS = 'body { font-family: "DejaVu Sans", sans-serif; } ' \
+                  '.pbi_avoid:has(.pbi_avoid) { page-break-inside: auto !important; }'
+
   def pdf_init(action)
-# Upgrade 2.0.0 inizio
-=begin
-    options = {
-      :margin_top    => '2.5cm',
-      :margin_right  => '2cm',
-      :margin_bottom => '2.5cm',
-      :margin_left   => '2cm',
-      :footer_font_size => 8,
-      :footer_spacing => 15,
-      :footer_center => "[page] di [toPage]"
-    }
-
-    if action == "labels.html"
-      options = {
-        :margin_top    => '0.25cm',
-        :margin_right  => '0cm',
-        :margin_bottom => '0cm',
-        :margin_left   => '0cm',
-      }
-    end
-
     prefix = File.basename(action, '.*')
-
-    unless ["labels", "inventory", "project", "custodian"].include? prefix
-      options.merge!({:orientation => 'Landscape', :dpi => '150'})
-    else
-      options.merge!({:dpi => '300'})
-    end
-
-    filename = "#{prefix}-#{download_suffix}"
-    html = render_to_string(:action => action)
-    kit = PDFKit.new(html, options)
-    kit.stylesheets << "#{Rails.root}/public/stylesheets/reports-print.css"
-    kit.to_file("#{Rails.root}/public/downloads/#{filename}.pdf")
-    filename
-=end
-    if action == "labels.html"
-      options =
-        {
-          :margin_top    => '0.25cm',
-          :margin_right  => '0cm',
-          :margin_bottom => '0cm',
-          :margin_left   => '0cm',
-        }
-    else
-      options = 
-        {
-          :margin_top    => '2.5cm',
-          :margin_right  => '2cm',
-          :margin_bottom => '2.5cm',
-          :margin_left   => '2cm',
-          :footer_font_size => 8,
-          :footer_spacing => 15,
-          :footer_center => '"[page] di [toPage]"'
-        }
-    end
-
-    prefix = File.basename(action, '.*')
-
-    unless ["labels", "inventory", "project", "custodian"].include? prefix
-      options.merge!({:orientation => 'Landscape', :dpi => '150'})
-    else
-      options.merge!({:dpi => '300'})
-    end
-
     filename = "#{prefix}-#{download_suffix}"
     # "inventory.html" -> azione "inventory" in formato html (formato nel nome deprecato da Rails 6.1)
-    html = render_to_string(:action => action.to_s.sub(/\.html\z/, ''), :formats => [:html], :layout => false)
-    kit = PDFKitWrapper.new(html, options)
-    kit.stylesheets << "#{Rails.root}/public/stylesheets/reports-print.css"
-	Rails.logger.info(kit.command("#{Rails.root}/public/downloads/#{filename}.pdf"))
-    kit.to_file("#{Rails.root}/public/downloads/#{filename}.pdf")
-	
+    body = render_to_string(:action => prefix, :formats => [:html], :layout => false)
+    css = File.read(Rails.root.join("public", "stylesheets", "reports-print.css"))
+    html = "<!DOCTYPE html>\n<html lang=\"it\"><head><meta charset=\"utf-8\">" \
+           "<style>#{css}\n#{PDF_EXTRA_CSS}</style></head><body>#{body}</body></html>"
+    PdfRenderer.render(html, Rails.root.join("public", "downloads", "#{filename}.pdf").to_s)
     filename
-# Upgrade 2.0.0 fine
   end
 end

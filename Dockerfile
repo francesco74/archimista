@@ -10,25 +10,22 @@
 FROM ruby:3.4.13-bookworm
 
 # - shared-mime-info: richiesto dalla gemma mimemagic (paperclip)
-# - font e librerie X: richiesti da wkhtmltopdf per i report PDF
 # - nodejs: runtime JavaScript per execjs (coffee-script, uglifier);
 #   gli asset vengono compilati a runtime (config.assets.compile non è disattivato)
+# - chromium: genera i report PDF (headless, pilotato dalla gemma ferrum; vedi
+#   app/services/pdf_renderer.rb). Pacchetto Debian: riceve gli aggiornamenti di
+#   sicurezza dal repository bookworm-security, basta ricostruire l'immagine.
+# - fonts-freefont-ttf, fontconfig: caratteri dei report (gli stessi usati in precedenza)
+# - tini: processo iniziale del container; raccoglie i processi di Chromium terminati
+#   (altrimenti restano "zombie" sotto Rails) e inoltra i segnali all'applicazione
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       nodejs \
       shared-mime-info \
-      fontconfig libxrender1 libxext6 libjpeg62-turbo \
-      xfonts-75dpi xfonts-base fonts-freefont-ttf \
+      chromium \
+      fontconfig fonts-freefont-ttf \
+      tini \
  && rm -rf /var/lib/apt/lists/*
-
-# wkhtmltopdf 0.12.6 (Qt patchato), pacchetto ufficiale per bookworm
-ARG WKHTMLTOX_URL=https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.bookworm_amd64.deb
-ARG WKHTMLTOX_SHA256=98ba0d157b50d36f23bd0dedf4c0aa28c7b0c50fcdcdc54aa5b6bbba81a3941d
-RUN curl -fsSL -o /tmp/wkhtmltox.deb "$WKHTMLTOX_URL" \
- && echo "$WKHTMLTOX_SHA256  /tmp/wkhtmltox.deb" | sha256sum -c - \
- && apt-get update \
- && apt-get install -y --no-install-recommends /tmp/wkhtmltox.deb \
- && rm -rf /var/lib/apt/lists/* /tmp/wkhtmltox.deb
 
 # Utente senza privilegi che esegue l'applicazione (uid/gid 1000). Il codice resta di root
 # e non è modificabile dall'applicazione; sono scrivibili solo le cartelle dei dati.
@@ -67,5 +64,5 @@ USER 1000:1000
 ENV RAILS_ENV=production
 
 EXPOSE 3000
-ENTRYPOINT ["docker-entrypoint.sh"]
+ENTRYPOINT ["/usr/bin/tini", "--", "docker-entrypoint.sh"]
 CMD ["bundle", "exec", "rails", "server", "-p", "3000", "-b", "0.0.0.0"]

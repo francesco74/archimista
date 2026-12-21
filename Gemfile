@@ -53,6 +53,7 @@ gem 'RedCloth',      '~> 4.3'
 # kt-paperclip: fork mantenuto di paperclip (abbandonato nel 2018), stessa API
 gem 'kt-paperclip',  '~> 7.2'
 
-gem 'pdfkit'
+# Report PDF: Chromium headless (pacchetto Debian) pilotato via DevTools, senza Node.js
+gem 'ferrum', '~> 0.22'
 
 gem 'thin'
