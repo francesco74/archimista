@@ -1,0 +1,48 @@
+<% content_for :status_bar do %>
+  <h2>Sito pubblico</h2>
+<% end %>
+
+<%= render :partial => "shared/generic_error_message", object: @site_setting, as: "object" %>
+
+<div class="span9">
+  <p class="muted">Logo e testi dell'intestazione di ArchiVista. Nelle pagine di un gruppo che ha un
+  proprio logo, ArchiVista mostra il logo del gruppo.</p>
+
+  <%= form_for @site_setting, :url => site_setting_path, :method => :patch, :html => { :multipart => true } do |f| %>
+    <fieldset>
+      <legend>Logo</legend>
+      <% if @site_setting.logo.present? && @site_setting.persisted? && !@site_setting.logo.dirty? %>
+        <p>
+          <%= image_tag @site_setting.logo.url(:header), :alt => "Logo attuale", :style => "max-height: 96px; background: #06c; padding: 8px;" %>
+        </p>
+        <label class="checkbox">
+          <%= f.check_box :remove_logo %> Togli il logo (ArchiVista torna al logo predefinito)
+        </label>
+      <% else %>
+        <p class="muted">Nessun logo caricato: ArchiVista usa il logo predefinito.</p>
+      <% end %>
+      <%= f.label :logo, "Nuovo logo" %>
+      <%= f.file_field :logo, :accept => "image/jpeg,image/png" %>
+      <p class="help-block muted">JPEG o PNG, al massimo 2 MB. Viene ridotto a 128 pixel di lato;
+      è mostrato su fondo blu, accanto al nome del sito.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Intestazione</legend>
+      <%= f.label :owner_name, "Ente di appartenenza" %>
+      <%= f.text_field :owner_name, :class => "span6", :maxlength => 150 %>
+      <p class="help-block muted">Nella barra sottile in cima alla pagina e nel piè di pagina. Vuoto = barra non mostrata.</p>
+
+      <%= f.label :owner_url, "Sito dell'ente" %>
+      <%= f.url_field :owner_url, :class => "span6", :maxlength => 255, :placeholder => "https://" %>
+
+      <%= f.label :tagline, "Sottotitolo" %>
+      <%= f.text_field :tagline, :class => "span6", :maxlength => 150 %>
+      <p class="help-block muted">Sotto il nome del sito, es. "Banca dati archivistica".</p>
+    </fieldset>
+
+    <div class="form-actions">
+      <%= f.submit "Salva", :class => "btn btn-primary" %>
+    </div>
+  <% end %>
+</div>

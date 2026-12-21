@@ -25,6 +25,9 @@ Rails.application.routes.draw do
     end
   end
 
+  # Logo e testi dell'intestazione di ArchiVista (solo superadmin)
+  resource :site_setting, :only => [:edit, :update]
+
   resources :groups do
     resources :group_carousel_images, :except => [:show, :destroy], :controller => "group_images", :type => "carousel"
     resources :group_logo_images, :except => [:show, :destroy], :controller => "group_images", :type => "logo"

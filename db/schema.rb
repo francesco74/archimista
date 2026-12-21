@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_18_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
   create_table "activities", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
     t.string "identifier"
     t.string "identifier_source"
@@ -1341,6 +1341,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_120000) do
     t.datetime "updated_at", precision: nil
     t.index ["db_source", "legacy_id"], name: "index_sc2s_on_db_source_and_legacy_id"
     t.index ["unit_id"], name: "index_sc2s_on_unit_id"
+  end
+
+  create_table "site_settings", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+    t.string "access_token"
+    t.datetime "created_at", precision: nil, null: false
+    t.string "logo_content_type"
+    t.string "logo_file_name"
+    t.integer "logo_file_size"
+    t.datetime "logo_updated_at", precision: nil
+    t.string "owner_name", limit: 150
+    t.string "owner_url"
+    t.string "tagline", limit: 150
+    t.datetime "updated_at", precision: nil, null: false
+    t.integer "updated_by"
   end
 
   create_table "source_types", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|

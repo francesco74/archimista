@@ -82,7 +82,7 @@ Sono scrivibili solo queste cartelle, da rendere persistenti:
 | Cartella | Contenuto | Accesso via web |
 |---|---|---|
 | `public/digital_objects` | oggetti digitali e miniature | pubblico (Archivista, server IIIF) |
-| `public/group_images` | loghi e immagini dei gruppi | pubblico |
+| `public/group_images` | loghi e immagini dei gruppi; in `site/` il logo di "Sito pubblico" | pubblico |
 | `public/downloads` | report ed export generati | solo tramite l'applicazione, con login |
 | `public/imports`, `public/exports` | file di import/export | solo tramite l'applicazione |
 
@@ -219,8 +219,9 @@ Indicazioni per un'installazione con Deployment, PVC e Ingress (ingress-nginx):
    validi.
 3. **Volumi**: se `public/` era montata per intero, montare solo le sottocartelle (i dati sono
    già lì); permessi per l'utente 1000 (sezione "Container senza root").
-4. **Avvio con `DB_MIGRATE=true`**: l'unica migrazione aggiunge a `users` le colonne
-   `failed_attempts` e `locked_at` (blocco dei login), ignorate dalla 3.1.1.
+4. **Avvio con `DB_MIGRATE=true`**: due migrazioni, entrambe ignorate dalla 3.1.1:
+   - aggiunge a `users` le colonne `failed_attempts` e `locked_at` (blocco dei login);
+   - crea la tabella `site_settings` (logo e testi dell'intestazione di Archivista).
 5. **Archivista**: aggiornarlo insieme (stesso database). La ricerca avanzata è integrata:
    archivista-ng e archimista-api si possono spegnere.
 6. **Export SAN**: compilare `lib/exporter/Configurazione_dl.rb` con i dati dell'ente.
@@ -283,6 +284,15 @@ MySQL 5.7 non riceve aggiornamenti di sicurezza dall'ottobre 2023. La 4.0 funzio
   accesso alla rete né ai file.
 - **Header HTTP**: `Content-Security-Policy` (niente inclusione in frame di altri siti, niente
   plugin, form solo verso lo stesso sito), `Referrer-Policy`, `Permissions-Policy`.
+
+## Sito pubblico
+
+Voce "Sito pubblico" nel menu Strumenti, solo per il superadmin: logo (JPEG o PNG, massimo
+2 MB, ridotto a 128 pixel di lato), ente di appartenenza con il suo sito, sottotitolo. Sono
+mostrati nell'intestazione di Archivista, che li legge dal database (tabella `site_settings`,
+una riga). Il logo è salvato in `public/group_images/site/<token>/` e servito come le immagini
+dei gruppi; il token cambia a ogni caricamento, così i browser non mostrano il logo vecchio.
+Nelle pagine di un gruppo con un proprio logo, Archivista mostra quello del gruppo.
 
 ## JavaScript e CSS
 
