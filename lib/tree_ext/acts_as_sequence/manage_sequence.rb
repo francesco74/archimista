@@ -189,7 +189,12 @@ module TreeExt
 #        case connection.adapter_name.downcase
         case self.class.connection.adapter_name.downcase
 # Upgrade 2.0.0 fine
-          when 'postgresql', 'mysql', 'mysql2'
+          when 'mysql', 'mysql2'
+            # "rank" è una parola riservata da MySQL 8: tra apici inversi
+            bulk_sql_values_sets.map do |sql_values_set|
+              "INSERT INTO tmp_ordered_nodes (node_id, `rank`) VALUES #{sql_values_set}"
+            end
+          when 'postgresql'
             bulk_sql_values_sets.map do |sql_values_set|
               "INSERT INTO tmp_ordered_nodes (node_id, rank) VALUES #{sql_values_set}"
             end
