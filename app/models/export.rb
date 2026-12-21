@@ -865,7 +865,9 @@ class Export < ActiveRecord::Base
 
   def stream(records, fond_ids = [])
     if records.present?
-      eval File.read('/usr/local/webapps/archimista/tmp/Configurazione_dl.rb')
+      # Configurazione dell'export SAN (DL_*): lib/exporter/Configurazione_dl.rb, come nell'immagine
+      # ICAR in produzione (prima un percorso fisso inesistente nel container)
+      require Rails.root.join('lib', 'exporter', 'Configurazione_dl.rb').to_s
       dl_metadata = {'DL_FOND_ID' => DL_FOND_ID, 'PROVIDER_DL' => PROVIDER_DL, 
                     'DL_HACONSERVATORE' => DL_HACONSERVATORE, 'DL_REPOSITORYID' => DL_REPOSITORYID,
                     'DL_ABBR' => DL_ABBR, 'DL_CORPNAME' => DL_CORPNAME,
@@ -894,7 +896,9 @@ class Export < ActiveRecord::Base
 
   def stream_mets(records)
     if records.present?
-      eval File.read('/usr/local/webapps/archimista/tmp/Configurazione_dl.rb')
+      # Configurazione dell'export SAN (DL_*): lib/exporter/Configurazione_dl.rb, come nell'immagine
+      # ICAR in produzione (prima un percorso fisso inesistente nel container)
+      require Rails.root.join('lib', 'exporter', 'Configurazione_dl.rb').to_s
       dl_metadata = {'DL_FOND_ID' => DL_FOND_ID, 'PROVIDER_DL' => PROVIDER_DL, 
                     'DL_HACONSERVATORE' => DL_HACONSERVATORE, 'DL_REPOSITORYID' => DL_REPOSITORYID,
                     'DL_ABBR' => DL_ABBR, 'DL_CORPNAME' => DL_CORPNAME,
