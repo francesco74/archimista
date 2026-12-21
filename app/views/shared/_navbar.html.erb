@@ -66,6 +66,7 @@
     </ul>
   </li>
   <li<%= active_if(controller_name == "vocabularies") %>><%= link_to 'Vocabolari', vocabularies_path %></li>
+  <li<%= active_if(controller_name == "search") %>><%= link_to 'Ricerca', search_path %></li>
 </ul>
 
   <%= render :partial => "shared/devise_status" %>

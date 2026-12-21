@@ -30,6 +30,8 @@ Rails.application.routes.draw do
     resources :group_logo_images, :except => [:show, :destroy], :controller => "group_images", :type => "logo"
   end
 
+  get "search" => "search#index", :as => :search
+
   resources :fonds, :except => [:new] do
     member do
       get    :tree

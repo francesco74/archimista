@@ -31,7 +31,8 @@ module GroupAccess
     'fonds' => { 'new_parent_id' => 'Fond', 'parent_id' => 'Fond' },
     'digital_objects' => { 'list' => 'DigitalObject' },
     'group_images' => { 'list' => 'GroupImage' },
-    'exports' => { 'units' => 'Unit', 'fonds' => 'Fond' }
+    'exports' => { 'units' => 'Unit', 'fonds' => 'Fond' },
+    'search' => { 'fond_ids' => 'Fond' }
   }.freeze
 
   # Modello di params[:id] per controller (stringa) o per azione (hash, 'default' per le altre).

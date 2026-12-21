@@ -18,3 +18,22 @@
 body {
   padding-top: 80px !important;
 }
+/* Ricerca nelle schede */
+#search-page h1 { font-size: 1.6em; margin-bottom: 12px; }
+#search-form .search-row { margin-bottom: 8px; }
+#search-form .search-row label { display: inline-block; margin: 0 4px 0 10px; }
+#search-form .search-row label.search-label { margin-left: 0; }
+#search-form .search-row select, #search-form .search-row input { margin-bottom: 0; }
+#search-fonds legend { font-size: 1em; font-weight: bold; line-height: 1.5; margin-bottom: 4px; border: 0; }
+#search-fonds legend small { font-weight: normal; color: #595959; }
+#search-fonds .search-fonds-list { max-height: 12em; overflow-y: auto; border: 1px solid #ccc; padding: 4px 10px; background: #fff; }
+#search-fonds .checkbox { margin: 2px 0 2px 20px; }
+#search-scopes { margin-top: 15px; }
+.search-results { margin-left: 2.5em; }
+.search-results li { margin-bottom: 12px; line-height: 1.5; }
+.search-results .search-title { font-weight: bold; }
+.search-results .search-path { color: #595959; font-size: 0.95em; }
+.search-results .search-path a { color: #595959; }
+.search-results .search-snippet { font-size: 0.95em; }
+.search-results .search-field { color: #595959; font-style: italic; }
+.search-results mark { background: #fff3a0; padding: 0 1px; }

@@ -92,6 +92,7 @@
 <%# Upgrade 2.2.0 fine %>
       <%= text_field_tag :q, params[:q], :size => "60", :class => "search-query", :placeholder => "Titolo" %>
       <%= submit_tag "cerca", :name => "", :class => "btn btn-small" %>
+      <%= link_to "ricerca avanzata", search_path(:fond_id => @fond.id), :class => "btn btn-small", :title => "Cerca in tutti i campi delle schede di questo complesso" %>
     <% end %>
   <% end %>
 </div>
