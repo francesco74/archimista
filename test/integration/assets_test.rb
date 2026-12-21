@@ -25,4 +25,15 @@ class AssetsTest < ActionDispatch::IntegrationTest
     assert_includes app, 'jQuery JavaScript Library v3.'
     assert_equal 1, app.scan('jQuery JavaScript Library v').size
   end
+
+  # Bootstrap 2 non ha più correzioni ufficiali: data-target, href e data-parent
+  # vanno cercati come selettori nel documento, mai passati a $() che li
+  # interpreterebbe come HTML (CVE-2018-14040/14041/14042, CVE-2019-8331).
+  test "bootstrap.min.js ha le correzioni XSS" do
+    js = File.read(Rails.root.join('vendor/assets/javascripts/bootstrap.min.js'))
+    assert_equal 8, js.scan('a(document).find(').size
+    assert_includes js, 'delete d.template;delete d.selector'
+    assert_includes js, 'delete d.menu;delete d.item'
+    refute_includes js, 'e=a(c.attr("data-target")'
+  end
 end

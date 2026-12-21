@@ -94,7 +94,7 @@
         selector = selector && selector.replace(/.*(?=#[^\s]*$)/, '') //strip for ie7
       }
 
-      $parent = $(selector)
+      $parent = $(document).find(selector)
       $parent.trigger('close')
 
       e && e.preventDefault()
@@ -393,7 +393,7 @@
   $(function () {
     $('body').on('click.carousel.data-api', '[data-slide]', function ( e ) {
       var $this = $(this), href
-        , $target = $($this.attr('data-target') || (href = $this.attr('href')) && href.replace(/.*(?=#[^\s]+$)/, '')) //strip for ie7
+        , $target = $(document).find($this.attr('data-target') || (href = $this.attr('href')) && href.replace(/.*(?=#[^\s]+$)/, '')) //strip for ie7
         , options = !$target.data('modal') && $.extend({}, $target.data(), $this.data())
       $target.carousel(options)
       e.preventDefault()
@@ -428,7 +428,7 @@
     this.options = $.extend({}, $.fn.collapse.defaults, options)
 
     if (this.options["parent"]) {
-      this.$parent = $(this.options["parent"])
+      this.$parent = $(document).find(this.options["parent"])
     }
 
     this.options.toggle && this.toggle()
@@ -532,8 +532,8 @@
         , target = $this.attr('data-target')
           || e.preventDefault()
           || (href = $this.attr('href')) && href.replace(/.*(?=#[^\s]+$)/, '') //strip for ie7
-        , option = $(target).data('collapse') ? 'toggle' : $this.data()
-      $(target).collapse(option)
+        , option = $(document).find(target).data('collapse') ? 'toggle' : $this.data()
+      $(document).find(target).collapse(option)
     })
   })
 
@@ -587,7 +587,7 @@
         selector = selector && selector.replace(/.*(?=#[^\s]*$)/, '') //strip for ie7
       }
 
-      $parent = $(selector)
+      $parent = $(document).find(selector)
       $parent.length || ($parent = $this.parent())
 
       isActive = $parent.hasClass('open')
@@ -829,7 +829,7 @@
   $(function () {
     $('body').on('click.modal.data-api', '[data-toggle="modal"]', function ( e ) {
       var $this = $(this), href
-        , $target = $($this.attr('data-target') || (href = $this.attr('href')) && href.replace(/.*(?=#[^\s]+$)/, '')) //strip for ie7
+        , $target = $(document).find($this.attr('data-target') || (href = $this.attr('href')) && href.replace(/.*(?=#[^\s]+$)/, '')) //strip for ie7
         , option = $target.data('modal') ? 'toggle' : $.extend({}, $target.data(), $this.data())
 
       e.preventDefault()
@@ -894,7 +894,7 @@
     }
 
   , getOptions: function ( options ) {
-      options = $.extend({}, $.fn[this.type].defaults, options, this.$element.data())
+      options = $.extend({}, $.fn[this.type].defaults, options, (function (d) { d = $.extend({}, d); delete d.template; delete d.selector; return d })(this.$element.data()))
 
       if (options.delay && typeof options.delay == 'number') {
         options.delay = {
@@ -1380,7 +1380,7 @@
       , relatedTarget: previous
       })
 
-      $target = $(selector)
+      $target = $(document).find(selector)
 
       this.activate($this.parent('li'), $ul)
       this.activate($target, $target.parent(), function () {
@@ -1719,7 +1719,7 @@
       var $this = $(this)
       if ($this.data('typeahead')) return
       e.preventDefault()
-      $this.typeahead($this.data())
+      $this.typeahead((function (d) { d = $.extend({}, d); delete d.menu; delete d.item; return d })($this.data()))
     })
   })
 
