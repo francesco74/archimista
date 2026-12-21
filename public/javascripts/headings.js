@@ -5,7 +5,7 @@ $(document).ready(function () {
     $.get('/headings/ajax_list', {
       related_entity_id: id,
       related_entity: controller
-    }).success(function (data) {
+    }).done(function (data) {
       $("#heading-list").html(data);
     });
     return false;
@@ -47,7 +47,7 @@ $(document).ready(function () {
     $.get('/headings/modal_new', {
       related_id: id,
       related_controller: controller
-    }).success(function (data) {
+    }).done(function (data) {
       $('#add-heading-container').html(data);
       $('#add-heading-container #add-heading-dialog').modal("show");
       if (controller == 'units') {
@@ -70,7 +70,7 @@ $(document).ready(function () {
     $.get('/headings/modal_link', {
       related_entity_id: id,
       related_entity: controller
-    }).success(function (data) {
+    }).done(function (data) {
       $('#link-heading-container').html(data);
       $('#link-heading-container #link-heading-dialog').modal("show");
     });
@@ -109,7 +109,7 @@ $(document).ready(function () {
       related_entity_id: related_entity_id,
       related_entity: related_entity,
       heading_id: heading_id
-    }).success(function (data) {
+    }).done(function (data) {
       if (data.status == 'success') {
         getHeadingList();
       } else {
@@ -119,7 +119,7 @@ $(document).ready(function () {
     event.stopImmediatePropagation();
   });
 
-  $(document).delegate(":input[@name='heading_id']", 'click', function () {
+  $(document).delegate(":input[name='heading_id']", 'click', function () {
     $("#link-heading-btn").removeClass('disabled').prop('disabled', false);
   });
 

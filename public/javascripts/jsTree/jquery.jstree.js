@@ -480,7 +480,9 @@
 				if(!is_callback) { 
 					this.data.core.reopen = false; 
 					this.data.core.refreshing = true; 
-					this.data.core.to_open = $.map($.makeArray(this.data.core.to_open), function (n) { return "#" + n.toString().replace(/^#/,"").replace(/\\\//g,"/").replace(/\//g,"\\\/").replace(/\\\./g,".").replace(/\./g,"\\.").replace(/\:/g,"\\:"); });
+					// archimista: un selettore di attributo ("[data-is-root='true']") resta com'è;
+					// "#[...]" era tollerato da jQuery 1.7 ma è un errore in jQuery 3
+					this.data.core.to_open = $.map($.makeArray(this.data.core.to_open), function (n) { n = n.toString(); if(n.charAt(0) === "[") { return n; } return "#" + n.replace(/^#/,"").replace(/\\\//g,"/").replace(/\//g,"\\\/").replace(/\\\./g,".").replace(/\./g,"\\.").replace(/\:/g,"\\:"); });
 					this.data.core.to_load = $.map($.makeArray(this.data.core.to_load), function (n) { return "#" + n.toString().replace(/^#/,"").replace(/\\\//g,"/").replace(/\//g,"\\\/").replace(/\\\./g,".").replace(/\./g,"\\.").replace(/\:/g,"\\:"); });
 					if(this.data.core.to_open.length) {
 						this.data.core.to_load = this.data.core.to_load.concat(this.data.core.to_open);

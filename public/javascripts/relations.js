@@ -166,7 +166,7 @@ $(document).ready(function(){
     $list         = $(list);
     $items        = $list.find(".suggested-item");
     $invite_text  = $list.parents(".relation-selection:first").find(".add-suggested-invite");
-    total_items   = $items.size();
+    total_items   = $items.length;
 
     $items.each(function(index, item){
       var $item;

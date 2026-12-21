@@ -173,7 +173,7 @@ $(document).ready(function () {
 
   // EVENTS
 
-  $("#tree ul li").live("dblclick", function() {
+  $(document).on("dblclick", "#tree ul li", function() {
     $("#tree").jstree("rename", this);
     return false;
   });
@@ -237,7 +237,7 @@ $(document).ready(function () {
     $(this).unblock();
   });
 
-  $("#tree ul li a").live("click", function() {
+  $(document).on("click", "#tree ul li a", function() {
     var $this               = $(this);
     var editing_record_id   = $this.parent("li").attr('id').split("-").pop();
     var edit_path           = "/fonds/"+ editing_record_id + "/edit";
@@ -277,7 +277,7 @@ $(document).ready(function () {
     });
 
     $.post(url, $form.serialize(), 'html')
-    .success(function(data, textStatus, jqXHR){
+    .done(function(data, textStatus, jqXHR){
       // gather description for the current tree node (data attribute)
       $html_response = $(data);
       $form = $html_response.filter(function(index, element){

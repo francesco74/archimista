@@ -287,7 +287,7 @@ $(document).ready(function() {
     else
       url = "/editors/modal_new";
 /* Upgrade 2.2.0 fine */
-    $.get(url).success(function(data){
+    $.get(url).done(function(data){
       $('#add-editor-container').html(data);
       $('#add-editor-container #add-editor-dialog').modal("show");
     });
@@ -480,7 +480,7 @@ $(document).ready(function() {
   });
 
   // COMMON FEATURES and ARCHIDATE
-  $('.disabled').attr("disabled", true);
+  $('.disabled').prop('disabled', true);
 
   $(".archidate-wrapper").archidate();
 
@@ -556,12 +556,12 @@ $(document).ready(function() {
     } );
 
     new_fields_$.find('input:text, select, input:file').attr('value', '');
-    new_fields_$.find('input:checkbox').attr('checked', false).attr('aria-pressed', false);
+    new_fields_$.find('input:checkbox').prop('checked', false).attr('aria-pressed', false);
 
     new_fields_$.find('select').each(function(){
       var options = $(this).find('option');
-      options.removeAttr('selected');
-      options.first().attr('selected', true);
+      options.prop('selected', false);
+      options.first().prop('selected', true);
     });
 
     new_fields_$.find('textarea').empty();
@@ -606,21 +606,18 @@ $(document).ready(function() {
 
   // DIGITAL OBJECTS
 
-  $("a.fancybox").fancybox({
-    'padding': 5,
-    'centerOnScroll': true
+  // Visualizzatore immagini: Magnific Popup (prima Fancybox 1.3.4, del 2010, non funziona con
+  // jQuery 3). Le classi "fancybox" nelle viste restano come segnaposto.
+  $.extend(true, $.magnificPopup.defaults, {
+    tClose: 'Chiudi (Esc)',
+    tLoading: 'Caricamento...',
+    gallery: { tPrev: 'Precedente', tNext: 'Successiva', tCounter: '%curr% / %total%' },
+    image: { tError: "Impossibile caricare l'immagine." }
   });
 
-  function fancyTitle(title, currentArray, currentIndex, currentOpts) {
-    return '<span id="fancybox-title-over">' + (currentIndex + 1) + ' / ' + currentArray.length + '</span>';
-  }
+  $("a.fancybox").magnificPopup({ type: 'image' });
 
-  $("a.fancybox-gallery").fancybox({
-    'padding': 5,
-    'titlePosition': 'over',
-    'titleFormat': fancyTitle,
-    'centerOnScroll': true
-  });
+  $("a.fancybox-gallery").magnificPopup({ type: 'image', gallery: { enabled: true } });
 
   $("#digital-objects-warning").popover({
     title: "Oggetti digitali non disponibili",
@@ -630,9 +627,5 @@ $(document).ready(function() {
 
 });
 
-/*
-  OPTIMIZE: quando c'è tempo e dopo attenta verifica, sostituire live() con delegate().
-  "As of jQuery 1.7, the .live() method is deprecated. Use .on() to attach event handlers.
-  Users of older versions of jQuery should use .delegate() in preference to .live()."
-*/
+
 

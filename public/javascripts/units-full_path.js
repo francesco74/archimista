@@ -4,7 +4,7 @@ $(document).ready(function () {
 
   $("#close-fonds-tree-wrapper").hide();
 
-  $("#confirm-new-fond").live('click', function(){
+  $(document).on('click', "#confirm-new-fond", function(){
     if($(".jstree-clicked").length == 0) {
       alert("Selezionare un complesso");
     } else {
@@ -74,7 +74,7 @@ $(document).ready(function () {
     return false;
   };
 
-  $("#load-fonds-tree").live('click', function(event){
+  $(document).on('click', "#load-fonds-tree", function(event){
     $("#load-fonds-tree-wrapper").hide();
     $("#close-fonds-tree-wrapper").show();
     $("#unit-path-tree-wrapper").slideDown('slow');
@@ -82,7 +82,7 @@ $(document).ready(function () {
     return false;
   });
 
-  $("#close-fonds-tree").live('click', function(){
+  $(document).on('click', "#close-fonds-tree", function(){
     $("#load-fonds-tree-wrapper").show();
     $("#close-fonds-tree-wrapper").hide();
     $("#unit-path-tree-wrapper").slideUp('slow');

@@ -5,7 +5,7 @@ $(document).ready(function () {
     $.get('/anagraphics/ajax_list', {
       related_entity_id: id,
       related_entity: controller
-    }).success(function (data) {
+    }).done(function (data) {
       $("#anagraphic-list").html(data);
     });
     return false;
@@ -47,7 +47,7 @@ $(document).ready(function () {
     $.get('/anagraphics/modal_new', {
       related_id: id,
       related_controller: controller
-    }).success(function (data) {
+    }).done(function (data) {
       $('#add-anagraphic-container').html(data);
       $('#add-anagraphic-container #add-anagraphic-dialog').modal("show");
       text = getSelectedText(['unit_content']);
@@ -66,7 +66,7 @@ $(document).ready(function () {
     $.get('/anagraphics/modal_link', {
       related_entity_id: id,
       related_entity: controller
-    }).success(function (data) {
+    }).done(function (data) {
       $('#link-anagraphic-container').html(data);
       $('#link-anagraphic-container #link-anagraphic-dialog').modal("show");
     });
@@ -105,7 +105,7 @@ $(document).ready(function () {
       related_entity_id: related_entity_id,
       related_entity: related_entity,
       anagraphic_id: anagraphic_id
-    }).success(function (data) {
+    }).done(function (data) {
       if (data.status == 'success') {
         getAnagraphicList();
       } else {
@@ -115,7 +115,7 @@ $(document).ready(function () {
     event.stopImmediatePropagation();
   });
 
-  $(document).delegate(":input[@name='anagraphic_id']", 'click', function () {
+  $(document).delegate(":input[name='anagraphic_id']", 'click', function () {
     $("#link-anagraphic-btn").removeClass('disabled').prop('disabled', false);
   });
 

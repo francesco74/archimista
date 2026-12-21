@@ -15,15 +15,14 @@
   <%= javascript_include_tag "jsTree/jquery.jstree.min" %>
 
   <%# archigrid/commons always first, initializes the $.archigrid object %>
-  <%# ?v=...: da cambiare quando si modificano formatters/config, così i browser non usano la copia in cache %>
   <%= javascript_include_tag "archigrid/commons",
     "archigrid/i18n",
     "archigrid/utils",
     "archigrid/editing",
     "archigrid/keyboard_nav",
     "archigrid/events",
-    "archigrid/formatters.js?v=4.0",
-    "archigrid/config.js?v=4.0",
+    "archigrid/formatters.js",
+    "archigrid/config.js",
     "archigrid/setup",
     "archigrid/boot",
     "archigrid",

@@ -64,8 +64,8 @@
 
     setup_more : function() {
       var self = this;
-      var $more = self.elements.results.find(self.settings.more);
-      $more.live('click', function(event){
+      // delegato sul contenitore dei risultati (prima .live, rimosso da jQuery 1.9)
+      self.elements.results.on('click', self.settings.more, function(event){
         var result_id = $(this).attr('data-result-id');
         // find details
         $details = self.elements.results.find(self.settings.details +'[data-result-id='+ result_id +']');
@@ -77,8 +77,7 @@
 
     setup_add_result : function() {
       var self              = this;
-      var $add_result       = self.elements.results.find(self.settings.add_result);
-      $add_result.live('click', function(event){
+      self.elements.results.on('click', self.settings.add_result, function(event){
         var result_id = $(this).attr('data-result-id');
         // TODO: finish this
         event.preventDefault();

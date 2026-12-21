@@ -5,7 +5,7 @@ $(document).ready(function () {
   $(document).delegate(".merge", 'click', function () {
 
     var id = $(this).attr('data-id');
-    $.get('fonds/' + id + '/merge_with').success(function (data) {
+    $.get('fonds/' + id + '/merge_with').done(function (data) {
 
       $('#merge-with-container').html(data);
       $('#merge-with-container #merge-fonds-modal').modal("show");
@@ -13,7 +13,7 @@ $(document).ready(function () {
     });
   });
 
-  $(document).delegate("#fonds-list input[@name='new_root_id']", 'click', function (event) {
+  $(document).delegate("#fonds-list input[name='new_root_id']", 'click', function (event) {
     var id = $(this).val();
 
     if($('#fondmerge-'+id).hasClass('open')){

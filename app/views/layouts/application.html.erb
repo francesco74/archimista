@@ -88,8 +88,8 @@
 <%# aggiunto controller_name == "group_images" %>
 <%# Upgrade 2.1.0 fine %>
   <% if (controller_name == "digital_objects" || controller_name == "group_images") && action_name == "new" %>
-    <%= javascript_include_tag "jqFileUpload/vendor/jquery.ui.widget",
-                               "jqFileUpload/tmpl.min",
+    <%# il widget factory è quello di jQuery UI (application.js): la vecchia copia 1.9.1 lo sostituiva %>
+    <%= javascript_include_tag "jqFileUpload/tmpl.min",
                                "jqFileUpload/load-image-patched.min",
                                "jqFileUpload/canvas-to-blob.min",
                                "jqFileUpload/jquery.iframe-transport",

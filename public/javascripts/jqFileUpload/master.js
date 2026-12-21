@@ -63,11 +63,6 @@ $(function () {
 
   $(document).on("click", "a.fancybox-live", function(e) {
     e.preventDefault();
-    $.fancybox({
-      href: this.href,
-      type: 'image',
-      'padding': 5,
-      'centerOnScroll': true
-    });
+    $.magnificPopup.open({ items: { src: this.href }, type: 'image' });
   });
 });

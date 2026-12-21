@@ -6,7 +6,7 @@ $(document).ready(function () {
   $(document).delegate(".fondsplit", 'click', function () {
 
     var id = $(this).attr('data-id');
-    $.get('fonds/' + id + '/split_fond').success(function (data) {
+    $.get('fonds/' + id + '/split_fond').done(function (data) {
       $('#split-fond-container').html(data);
       $('#split-fond-container #split-fonds-modal').modal("show");
       $.jump_to_fond.tree = $("#jump-to-tree");

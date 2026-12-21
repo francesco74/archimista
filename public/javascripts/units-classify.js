@@ -60,7 +60,7 @@ $(document).ready(function(){
       type      : 'POST',
       data      : params,
       url       : "/units/classify"
-    }).success(function(data, textStatus, jqXHR){
+    }).done(function(data, textStatus, jqXHR){
       var $checkboxes;
 
       $("input:checkbox#select-all-records").prop('checked', false);

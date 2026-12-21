@@ -7,12 +7,12 @@ $(document).ready(function(){
     $.archigrid.commons.jqgrid_table[0].clearToolbar();
   });
 
-  $("#save-text-field-dialog").live("click", function(){
+  $(document).on("click", "#save-text-field-dialog", function(){
     $(this).prop("disabled", true).addClass("disabled");
     $.archigrid.editing.process_text_field_form();
   });
 
-  $("#save-events-field-dialog").live("click", function(){
+  $(document).on("click", "#save-events-field-dialog", function(){
     $(this).prop("disabled", true).addClass("disabled");
     $.archigrid.editing.process_preferred_event_form();
   });
@@ -120,7 +120,7 @@ $(document).ready(function(){
       // Populate the form (this can be done immediately, because the content is static)
       var $list = $.archigrid.commons.select_columns_dialog.find("ul#columns-list");
       var $attr_template = $list.find("li");
-      $attr_template.find("input:checkbox").attr('disabled',true);
+      $attr_template.find("input:checkbox").prop('disabled', true);
       $.each($.archigrid.config.available_attributes(), function(index, attribute){
         // Create a new checkbox for the attribute
         var $new_attr_item = $attr_template.clone();

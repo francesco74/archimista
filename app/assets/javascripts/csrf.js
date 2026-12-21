@@ -1,9 +1,7 @@
 // Protezione CSRF: aggiunge il token di Rails (meta csrf-token) a tutte le richieste
 // che modificano dati.
-// Nella pagina convivono due jQuery: quello di jquery_ujs e jquery-1.7.1, caricato dopo,
-// che sostituisce window.jQuery / $. Questo file viene incluso (require_tree) prima di
-// jquery-1.7.1: per questo si configura sia il jQuery presente ora sia quello definitivo,
-// a pagina caricata. Ogni istanza viene configurata una sola volta.
+// La configurazione si ripete a pagina caricata nel caso un'altra copia di jQuery sostituisca
+// window.jQuery (fino alla 4.0 c'erano due jQuery); ogni istanza è configurata una sola volta.
 (function () {
   function csrfToken() {
     var meta = document.querySelector('meta[name="csrf-token"]');

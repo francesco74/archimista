@@ -119,7 +119,7 @@ jQuery.fn.liveUpdateFondMerge = function (list, options) {
     return false;
   });
 
-  $('.' + settings.targetClass).live('click', function () {
+  $(document).on('click', '.' + settings.targetClass, function () {
     removeSelectedClass();
     $(this).addClass(settings.selectedClass);
   });

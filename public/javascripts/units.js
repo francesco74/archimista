@@ -42,13 +42,13 @@ $(document).ready(function(){
 
    // Checkrecords
 
-   $("input:checkbox#select-all-records").live("click", function() {
+   $(document).on("click", "input:checkbox#select-all-records", function() {
      var $checkboxes = $("input:checkbox.selected-record-id");
      $checkboxes.prop('checked', $(this).prop('checked'));
      toggle_buttons($checkboxes);
    });
 
-   $("input:checkbox.selected-record-id").live("click", function() {
+   $(document).on("click", "input:checkbox.selected-record-id", function() {
      var $checkboxes = $("input:checkbox.selected-record-id");
      if ($(this).prop("checked") == false || !$checkboxes.is(":checked")) {
        $("input:checkbox#select-all-records").prop("checked", false);

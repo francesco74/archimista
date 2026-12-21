@@ -73,7 +73,7 @@ function setup_place_for_entity_type(){
   $type.change(function(){
     if ($(this).val() == 'P') {
       $places.css({opacity:0.0}).addClass('active').removeClass('inactive');
-      $places.not('.not-activable').find(o.field).removeAttr('disabled');
+      $places.not('.not-activable').find(o.field).prop('disabled', false);
       $places.not('.not-activable').show().animate({opacity:1.0},'fast');
     } else {
       $places.animate({opacity:0.0},'fast', function(){
@@ -176,7 +176,7 @@ function setup_format_togglers(){
       });
 
       $fields_to_disable.attr({disabled:"disabled"});
-      $fields_to_enable.removeAttr("disabled");
+      $fields_to_enable.prop('disabled', false);
     }
   })
   .trigger("change");
@@ -269,7 +269,7 @@ function setup_equal_bounds(){
       $elements.bounds.end.find(o.field).attr({disabled:"disabled"});
     } else {
       var $end_active_fields = $elements.bounds.end.find(o.format_wrapper  + o.active +" "+ o.field);
-      $end_active_fields.removeAttr("disabled");
+      $end_active_fields.prop('disabled', false);
       $elements.bounds.end.slideDown('fast');
       $elements.date_specs.start.append( $($elements.date_specs.start.data("post_option")) );
     }
@@ -285,9 +285,9 @@ function setup_preferred_command(){
   $current_preferred_command.change(function(event){
     var $other_preferred_commands = $(o.preferred_command).not($current_preferred_command);
     if ( $current_preferred_command.is(":checked") ) {
-      $other_preferred_commands.attr("checked", false);
+      $other_preferred_commands.prop('checked', false);
     } else {
-      $current_preferred_command.attr("checked", true);
+      $current_preferred_command.prop('checked', true);
     }
   });
 }
@@ -360,7 +360,7 @@ function setup_template_clone(){
 
     // this goes first, because re-enables some elements that
     // could be disabled by the init
-    $clone.find(o.template_active_fields.join(",")).removeAttr("disabled");
+    $clone.find(o.template_active_fields.join(",")).prop('disabled', false);
 
     // this goes after, because disables some elements that should be disabled
     // in an empty record (example: units with defaults equal bounds)

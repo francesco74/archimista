@@ -21,7 +21,7 @@ $(document).ready(function(){
       // Gather dom objects and params to set the form
       var $row              = $cell.parents("tr:first");
       var record_id         = $row.attr('id');
-      $.get("/units/"+ record_id +"/preferred_event").success(function(data){
+      $.get("/units/"+ record_id +"/preferred_event").done(function(data){
         $.archigrid.commons.jqgrid_table.unblock();
         $('#preferred-event-dialog-container').html(data);
         $('#preferred-event-dialog').modal("show");
@@ -31,7 +31,7 @@ $(document).ready(function(){
     process_preferred_event_form : function(){
       var $form = $('#preferred-event-dialog-container').find("form").first();
       var params = $form.get_params_object();
-      $.post($form.attr('action'), params).success(function(response, textStatus, jqXHR){
+      $.post($form.attr('action'), params).done(function(response, textStatus, jqXHR){
         var final_status = jQuery.parseJSON(jqXHR.responseText);
         if (final_status.status === 'success') {
           $.archigrid.commons.jqgrid_table.data('calling-cell').html(response.full_display_date).attr('title', response.full_display_date);

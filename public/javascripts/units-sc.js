@@ -484,7 +484,7 @@ function prv_hide_and_clean(jqCtl)
       jqCtl.find("input[type=checkbox]").each(
         function()
         {
-          $(this).attr('checked', 'checked');
+          $(this).prop('checked', true);
         }
       );
     }
@@ -551,7 +551,7 @@ function prv_show_and_build(jqCtl)
       jqCtl.find("input[type=checkbox]").each(
         function()
         {
-          $(this).removeAttr('checked');
+          $(this).prop('checked', false);
         }
       );
     }
@@ -615,7 +615,7 @@ function prv_closedvoc_update(jqCtlSelect, vocData)
       for (i = 0; i < vocData.values.length; i++)
       {
         if (curr_value == vocData.values[i].term_key)
-          jqCtlSelect.append($("<option></option>").attr("value", vocData.values[i].term_key).attr("selected", "selected").text(vocData.values[i].term_value));
+          jqCtlSelect.append($("<option></option>").attr("value", vocData.values[i].term_key).prop('selected', true).text(vocData.values[i].term_value));
         else
           jqCtlSelect.append($("<option></option>").attr("value", vocData.values[i].term_key).text(vocData.values[i].term_value));
       }

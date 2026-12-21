@@ -2,7 +2,7 @@ module ApplicationHelper
 
   # AssetTagHelper
   def default_stylesheets
-    stylesheet_link_tag "bootstrap.min", "jquery-ui-1.8.18", "master", "markitup", "fancybox", "pagination", :cache => "/assets/application"
+    stylesheet_link_tag "bootstrap.min", "jquery-ui-1.13.3", "master", "markitup", "magnific-popup", "pagination", :cache => "/assets/application"
   end
 
   # LayoutHelper
