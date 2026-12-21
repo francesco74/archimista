@@ -1,61 +1,71 @@
-## Archimista
-Archimista è un'applicazione web open source per la descrizione di archivi storici. È disponibile in due versioni: standalone e server.
-La versione adottata dalla Rete Documentaria Lucchese è la 3.1.1 in versione server ed è resa disponibile agli enti aderenti.
+# Archimista
 
-Nell'architettura implementata, Archimista assume un ruolo centrale in quanto è la banca dati unica della Rete all'interno della quale verranno inseriti i risultati delle varie progettualità. 
-La parte di backend ha modifiche minimali orientate alla sola generazione di link IIIF agli oggetti digitali, riutilizzabili all'interno di una istanza di Omeka-S, per la messa il linea di mostre virtuali in maniera da riutilizzare anche gli oggetti digitali presenti in Archimista.
-La parte di frontend attualmente utilizzata è Archivista [https://github.com/ProgettoArchimista/archivista] sulla quale abbiamo applicato, per adesso, una serie di minime modifiche per meglio integrarlo rispetto alle nostre necessità e lasciandoci aperta la strada ad eventuali aggiornamenti che il progetto originale volesse rilasciare ([https://github.com/francesco74/archivista], [https://github.com/francesco74/archivista-ng] e [https://github.com/francesco74/archimista-api]) e con l'obiettivo di avere la seguente infrastruttura complessiva:
+Archimista è un'applicazione web open source per la descrizione di archivi storici: complessi
+archivistici, unità, soggetti produttori, soggetti conservatori, strumenti di ricerca, fonti e
+oggetti digitali, secondo gli standard archivistici (ISAD, ISAAR, EAD, EAC, SAN, ICAR).
 
-![Alt text](https://sc.provincia.lucca.it/misc/archimista.png "Architettura complessiva del sistema Archimista")
+Questo repository contiene la versione adottata dalla **Rete Documentaria Lucchese** (Provincia di
+Lucca), derivata da Archimista 3.1.1 di ICAR e mantenuta dalla Provincia. Archimista è la banca
+dati unica della Rete: vi confluiscono i risultati dei vari progetti di inventariazione, e i
+professionisti incaricati vi lavorano via web, anche da remoto.
 
-## Requisiti
-Archimista funziona sui sistemi operativi GNU/Linux, Mac OS X, Windows Vista e superiori. Per Windows XP è necessario utilizzare una versione apposita che viene compilata allo scopo.
-I requisiti generali dell’applicazione sono i seguenti:
-* Ruby 2.1.5
-* Rails 4.2.1
-* Varie gemme Ruby dichiarate nel file Gemfile
-* Gemma rubyzip
-* ImageMagick (opzionale, per la gestione di oggetti digitali)
-* Database: MySQL (>= 5.1) o PostgreSQL (>= 9.1) o SQLite
-* Webserver configurato per applicazioni Rails
+## Come è fatto il sistema
+
+| Componente | Ruolo |
+|---|---|
+| **Archimista** (questo repository) | backoffice: inventariazione, gestione utenti e gruppi, import/export, report PDF |
+| [**Archivista**](https://github.com/francesco74/archivista) | sito pubblico di consultazione delle schede pubblicate, con ricerca |
+| **MySQL** | database unico, condiviso dalle due applicazioni |
+| **Cantaloupe** (opzionale) | server IIIF che espone gli oggetti digitali, riutilizzabili ad esempio in mostre virtuali con Omeka S |
+
+Ogni gruppo (ente aderente) vede e modifica solo le proprie schede; i ruoli sono superadmin,
+admin, author e supervisor (sola lettura).
+
+## Versione 4.0
+
+La 4.0 è un aggiornamento completo della 3.1.1, che si basava su software non più mantenuto da
+anni (Ruby 2.3, Rails 4.2, Debian 9). Il funzionamento per chi inventaria resta lo stesso.
+
+- **Piattaforma aggiornata**: Ruby 3.4, Rails 8.1, Debian 13, MySQL 5.7 o 8.4. Le immagini Docker
+  si costruiscono dai sorgenti, senza interventi manuali.
+- **Sicurezza**: corrette vulnerabilità di tipo SQL injection, cross-site scripting, escalation
+  dei privilegi tra gruppi e ruoli, esecuzione di comandi sul server, lettura di file arbitrari e
+  scrittura fuori cartella durante l'import di archivi. Aggiunti protezione CSRF, blocco
+  temporaneo dopo troppi login falliti, scadenza della sessione, password con bcrypt, solo HTTPS,
+  container senza privilegi di root, librerie JavaScript aggiornate.
+  **Chi usa ancora la 3.1.1 con accesso da Internet dovrebbe aggiornare.**
+- **Ricerca nel backoffice**: menu "Ricerca" su unità, complessi, soggetti produttori e
+  conservatori, per campo, con filtri per complesso e stato di pubblicazione; ognuno vede solo le
+  schede dei propri gruppi.
+- **Report PDF** prodotti con Chromium (wkhtmltopdf non è più mantenuto), con lo stesso aspetto di
+  prima; i report molto grandi (migliaia di pagine) vengono stampati a pezzi e uniti.
+- **Import/export ICAR** allineati alla versione in uso presso ICAR.
+- La ricerca avanzata, prima affidata ai progetti separati archivista-ng e archimista-api, è ora
+  integrata in Archivista: quei due componenti non servono più.
+
+Non sono più disponibili la versione *standalone*, i pacchetti per Windows e la macchina
+virtuale: per quelle si veda il [progetto ICAR](https://github.com/ProgettoArchimista/archimista).
 
 ## Installazione
-Sono disponibili le versioni standalone con un proprio pacchetto di installazione per le versioni windows XP e per le versioni superiori. I pacchetti di installazione sono disponibili su github nella directory releases.
-Per la versione server, nel caso di prima installazione:
-1. Predisporre il proprio computer con il software indicato nei Requisiti
-2. Creare un file di configurazione per il database: config/database.yml. Per maggiori informazioni leggi: [http://guides.rubyonrails.org/v2.3.11/getting_started.html#configuring-a-database](http://guides.rubyonrails.org/v2.3.11/getting_started.html#configuring-a-database)
-3. Eseguire il task rake gems:install
-4. Eseguire il task RAILS_ENV=production rake db:setup
-5. Nel file config/initializers/metadata.rb modificare la variabile BASE_URL inserendo il proprio url di archivista, modificare il file tmp/Configurazione_dl.rb con i dati da usare negli export SAN
-6. Avviare il webserver
 
-L'utente per il primo login è:
-* user: admin_archimista
-* pass: admin_archimista
+Serve Docker (o Kubernetes) e un database MySQL 5.7 o 8.4. Le istruzioni complete, compresi
+l'aggiornamento dalla 3.1.1 e la configurazione, sono in **[README-TECH.md](README-TECH.md)**.
 
-Nel caso di aggiornamento da versioni precedenti dell'applicazione:
-1. Eseguire il task RAILS_ENV=production rake db:migrate
-2. Eseguire il task RAILS_ENV=production rake assets:clean
+In un database nuovo vengono creati due utenti, `admin_archimista` e `guest`, con password uguale
+al nome utente: **cambiarle (o eliminare `guest`) al primo accesso.**
 
-## Macchina virtuale
-È possibile utilizzare una macchina virtuale già pronta per l'utilizzo di archimista e archivista scaricandola dal seguente url:
-[http://archimista.icar.beniculturali.it/downloads/2021-02-06-archimista.ova](http://archimista.icar.beniculturali.it/downloads/2021-02-06-archimista.ova) (*se si dovessero verificare problemi nell'apertura del link, è consigliato copiare e incollare l'url in un nuovo tab del browser manualmente*)
-
-Di seguito il link alla guida all'uso della macchina virtuale:
-[http://archimista.icar.beniculturali.it/downloads/VM-Archimista-manuale.pdf](http://archimista.icar.beniculturali.it/downloads/VM-Archimista-manuale.pdf)
-
-*NB: VirtualBox non è al momento compatibile con chip M1*
-
-## Supporto a Windows XP
-In considerazione dell'obsolescenza del sistema operativo Windows XP, non più supportato da Microsoft dal 2014, non è stato possibile verificare appieno le funzionalità della versione archimista 3.1.1 per XP, e quindi non se ne raccomanda l'installazione. A partire dalle versioni di archimista successive alla 3.1.1, Windows XP non sarà più supportato.
+Prima di usare l'export SAN inserire i dati del proprio ente in
+`lib/exporter/Configurazione_dl.rb` (ora contiene i valori d'esempio di ICAR).
 
 ## FAQ
-Consulta le FAQ per risolvere problemi comuni come ad esempio la gestione di export di dimensioni maggiori di 4GB o scoprire come utilizzare al meglio archimista.
-[https://github.com/ProgettoArchimista/archimista/blob/master/FAQ.md](https://github.com/ProgettoArchimista/archimista/blob/master/FAQ.md)
+
+Per l'uso di Archimista restano valide le
+[FAQ del progetto ICAR](https://github.com/ProgettoArchimista/archimista/blob/master/FAQ.md).
 
 ## Crediti
+
 Archimista è un progetto promosso da:
-* [Direzione Generale per gli Archivi](http://www.regione.lombardia.it)
+* [Direzione Generale per gli Archivi](http://www.archivi.beniculturali.it/)
 * [ICAR – Istituto Centrale per gli Archivi](http://www.icar.beniculturali.it/)
 * [Regione Lombardia, Direzione Generale Istruzione, Formazione e Cultura](http://www.regione.lombardia.it/wps/portal/istituzionale/HP/istituzione/direzioni-generali/direzione-generale-autonomia-e-cultura)
 * [Università degli Studi di Pavia](http://www.unipv.eu/site/home.html)
@@ -63,19 +73,16 @@ Archimista è un progetto promosso da:
 * [Regione Piemonte](https://www.regione.piemonte.it/)
 
 ## Autori
-Codex Società Cooperativa, Pavia ([http://www.codexcoop.it](http://www.codexcoop.it))
-TAI S.a.s. ([http://www.taisas.com](http://www.taisas.com))
-Lo sviluppo attuale è curato da INGLOBA360 s.r.l. ([http://www.ingloba360.it](http://www.ingloba360.it))
 
-Provincia di Lucca ([http://bibliolucca.it/SebinaOpacLUA/article/rete-archivistica-lucchese-sezione-archivi/archivi])
+* Codex Società Cooperativa, Pavia ([http://www.codexcoop.it](http://www.codexcoop.it))
+* TAI S.a.s. ([http://www.taisas.com](http://www.taisas.com))
+* INGLOBA360 s.r.l. ([http://www.ingloba360.it](http://www.ingloba360.it)), fino alla versione 3.1.1
+* Provincia di Lucca, Rete Documentaria Lucchese – sezione Archivi
+  ([sito](http://bibliolucca.it/SebinaOpacLUA/article/rete-archivistica-lucchese-sezione-archivi/archivi)):
+  integrazione IIIF e versione 4.0
 
 ## Licenza
+
 Archimista è rilasciato sotto licenza GNU General Public License v2.0 o successive.
 
-## Ulteriori informazioni
 Chiunque fosse interessato a contribuire è il benvenuto.
-
-## Immagine virtualizzata
-E' stata resa disponibile anche una immagine virtualizzata utilizzabile in ambiente Docker o Kubernetes prelevabile all'indirizzo 
-cisco74/provincia_lucca:archimista-3.1.1-1
-

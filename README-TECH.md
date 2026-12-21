@@ -1,0 +1,327 @@
+# Archimista 4.0 – documentazione tecnica
+
+Per chi installa, aggiorna e mantiene Archimista. Cos'è l'applicazione e cosa cambia nella 4.0:
+[README.md](README.md). Il sito pubblico ha una documentazione analoga nel repository
+[archivista](https://github.com/francesco74/archivista).
+
+## Componenti
+
+| | 3.1.1 | 4.0 |
+|---|---|---|
+| Sistema dell'immagine | Debian 9 (fuori supporto dal 2022) | Debian 13 (`ruby:3.4.13-trixie`) |
+| Ruby / Rails | 2.3 / 4.2.1 | 3.4 / 8.1 |
+| Autenticazione | devise 4.8, password SHA1 | devise 5, bcrypt (conversione automatica, vedi sotto) |
+| Report PDF | wkhtmltopdf (archiviato) | Chromium headless (pacchetto Debian) + qpdf |
+| Database | MySQL 5.7 | MySQL 5.7 o 8.4 LTS |
+| Utente nel container | root | `app`, uid/gid 1000 |
+| Librerie JavaScript | jQuery 1.7, jQuery UI 1.8, Fancybox 1.3 | jQuery 3.7, jQuery UI 1.13, Magnific Popup 1.2 |
+
+Le versioni delle gemme sono bloccate da `Gemfile.lock`, versionato.
+
+### File principali
+
+| Percorso | Contenuto |
+|---|---|
+| `Dockerfile`, `.dockerignore` | immagine dell'applicazione |
+| `docker/entrypoint.sh` | avvio: controlla le cartelle scrivibili, migrazioni facoltative (`DB_MIGRATE`) |
+| `docker/database.yml` | configurazione del database dalle variabili d'ambiente |
+| `docker/imagemagick-policy.xml` | formati e risorse ammessi per ImageMagick |
+| `docker/run-tests.sh`, `test/` | test automatici ([test/README.md](test/README.md)) |
+| `app/services/pdf_renderer.rb` | report PDF con Chromium |
+| `app/services/record_search.rb` | ricerca del backoffice |
+| `app/controllers/concerns/group_access.rb` | controllo del gruppo dei record di ogni richiesta |
+| `lib/exporter/Configurazione_dl.rb` | dati dell'ente per l'export SAN (da compilare) |
+
+## Costruire l'immagine
+
+```bash
+docker build -t <registry>/archimista-plu:4.0.0 .
+```
+
+La build fallisce se `Gemfile` e `Gemfile.lock` non sono allineati. Per cambiare una gemma si
+rigenera il lock con la stessa Ruby dell'immagine e lo si versiona:
+
+```bash
+docker run --rm -u 1000 -e HOME=/tmp -v "$PWD:/app" -w /app ruby:3.4.13-trixie bundle lock --update <gemma>
+```
+
+Controllo delle vulnerabilità note delle gemme (da ripetere periodicamente; ricostruire
+l'immagine porta anche gli aggiornamenti di sicurezza di Debian e Chromium):
+
+```bash
+docker run --rm -v "$PWD:/app" -w /app ruby:3.4.13-trixie \
+  sh -c 'gem install -N bundler-audit && bundle-audit check --update'
+```
+
+Prima di pubblicare un'immagine: `docker/run-tests.sh` (MySQL temporaneo, nessun dato reale).
+
+## Variabili d'ambiente
+
+| Variabile | Default | Uso |
+|---|---|---|
+| `SECRET_KEY_BASE` | (obbligatoria) | chiave di Rails per sessioni e cookie. Aggiornando dalla 3.1.1, riusare quella di `config/secrets.yml` della vecchia installazione per non chiudere le sessioni aperte |
+| `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`, `DB_POOL` | `db`, 3306, `archimista`, `root`, —, 5 | database. In alternativa si può montare un proprio `config/database.yml` |
+| `DB_MIGRATE` | (vuota) | `true`: `rake db:migrate` all'avvio. Una sola replica |
+| `FORCE_SSL` | (vuota) | `true` in produzione dietro un proxy HTTPS: redirect a HTTPS, cookie `secure`, HSTS di un anno. Il proxy deve inviare `X-Forwarded-Proto: https`, altrimenti redirect infinito |
+| `LOGIN_MAX_ATTEMPTS` | 10 | login falliti prima del blocco temporaneo dell'account |
+| `LOGIN_UNLOCK_MINUTES` | 15 | durata del blocco |
+| `SESSION_TIMEOUT_MINUTES` | 60 | scadenza della sessione per inattività; `0` = mai |
+| `REMEMBER_ME_DAYS` | 14 | durata di "Ricordami" (chi lo spunta non è soggetto alla scadenza per inattività) |
+| `DEVISE_SECRET_KEY` | `SECRET_KEY_BASE` | chiave dei token di Devise, se la si vuole separata |
+| `CSRF_MODE` | (vuota) | solo in emergenza: `log` registra le richieste senza token CSRF invece di bloccarle |
+| `IIIF_SERVER_URL` | (vuota) | indirizzo del server IIIF (es. Cantaloupe) per il visualizzatore degli oggetti digitali |
+| `PDF_TIMEOUT_SECONDS` | 900 | tempo massimo di un report PDF (11.000 unità, 3.500 pagine: circa un minuto) |
+| `PDF_SPLIT_MIN_BLOCKS` | 1000 | oltre questo numero di blocchi (unità/complessi) il report si stampa a pezzi |
+| `PDF_CHUNK_BLOCKS` | 600 | blocchi per pezzo; `0` = mai dividere |
+| `CHROMIUM_PATH`, `QPDF_PATH` | pacchetti Debian | percorsi dei programmi, se diversi |
+
+## Volumi
+
+Sono scrivibili solo queste cartelle, da rendere persistenti:
+
+| Cartella | Contenuto | Accesso via web |
+|---|---|---|
+| `public/digital_objects` | oggetti digitali e miniature | pubblico (Archivista, server IIIF) |
+| `public/group_images` | loghi e immagini dei gruppi | pubblico |
+| `public/downloads` | report ed export generati | solo tramite l'applicazione, con login |
+| `public/imports`, `public/exports` | file di import/export | solo tramite l'applicazione |
+
+**Non montare un volume su tutta `public/`**: nasconderebbe JavaScript, CSS e immagini della
+nuova immagine con la copia vecchia rimasta nel volume.
+
+Se archivista si serve degli oggetti digitali da questo server (`DIGIT_OBJ_HOST_URL`), i file
+statici non hanno restrizioni sui frame: i PDF si possono mostrare dentro le pagine di archivista.
+
+## Container senza root
+
+L'applicazione gira come utente `app` (uid/gid 1000). Il codice resta di root e non è modificabile
+dall'applicazione; sono scrivibili solo `tmp/`, `log/` e le cartelle della tabella precedente.
+
+I file scritti dalle versioni precedenti (che giravano come root) non sono modificabili
+dall'utente 1000. Se una cartella non è scrivibile il container non parte e il log lo dice
+(`ERRORE: ... non è scrivibile dall'utente 1000`). Rimedio, una volta sola:
+
+- **docker compose**:
+  ```bash
+  docker compose run --rm --no-deps -u 0 --entrypoint chown archimista -R 1000:1000 \
+    public/digital_objects public/group_images public/downloads public/imports public/exports
+  ```
+- **Kubernetes**: un initContainer eseguito come root, con la stessa immagine, che assegna le
+  cartelle dei volumi a uid 1000 solo se non lo sono già:
+  ```yaml
+  initContainers:
+  - name: volume-permissions
+    image: <registry>/archimista-plu:4.0.0
+    securityContext: { runAsUser: 0, runAsNonRoot: false }
+    command: ["sh", "-c", "for d in /data/files/downloads /data/files/imports /data/files/exports /data/files/group_images /data/digital-objects/digital_objects; do mkdir -p $d; [ \"$(stat -c %u $d)\" = 1000 ] || chown -R 1000:1000 $d; done"]
+    volumeMounts: [...]   # gli stessi volumi del container, montati sotto /data
+  ```
+  Al primo avvio il `chown` attraversa tutti gli oggetti digitali (qualche minuto). Il server
+  IIIF continua a leggere i file (permessi 644/755).
+
+## Avvio con docker compose
+
+Esempio con le due applicazioni e il database (i repository `archimista` e `archivista` nella
+stessa cartella del file):
+
+```yaml
+name: archimista
+services:
+  db:
+    image: mysql:8.4            # oppure mysql:5.7
+    # stessi parametri in produzione: tabelle utf8 (utf8mb3) come nel database esistente,
+    # altrimenti le tabelle nuove avrebbero un'altra collation ("Illegal mix of collations")
+    command: ["--sql-mode", "STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+              "--character-set-server", "utf8mb3", "--collation-server", "utf8mb3_unicode_ci"]
+    environment: { MYSQL_DATABASE: archimista, MYSQL_ROOT_PASSWORD: "${DB_PASSWORD}" }
+    volumes: [db:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      retries: 30
+  archimista:
+    build: ./archimista
+    environment: &env
+      DB_HOST: db
+      DB_PASSWORD: "${DB_PASSWORD}"
+      SECRET_KEY_BASE: "${SECRET_KEY_BASE}"
+      DB_MIGRATE: "true"
+    volumes:
+      - digital_objects:/usr/src/app/public/digital_objects
+      - group_images:/usr/src/app/public/group_images
+      - downloads:/usr/src/app/public/downloads
+      - imports:/usr/src/app/public/imports
+      - exports:/usr/src/app/public/exports
+    ports: ["3010:3000"]
+    depends_on: { db: { condition: service_healthy } }
+  archivista:
+    build: ./archivista
+    environment:
+      <<: *env
+      DB_MIGRATE: "false"
+      DIGIT_OBJ_HOST_URL: http://localhost:3010
+      GROUP_IMAGES_HOST_URL: http://localhost:3010
+    ports: ["3011:3000"]
+    depends_on: { db: { condition: service_healthy } }
+volumes: { db: {}, digital_objects: {}, group_images: {}, downloads: {}, imports: {}, exports: {} }
+```
+
+`SECRET_KEY_BASE` e `DB_PASSWORD` in un file `.env` accanto (da non versionare).
+
+**Database esistente** (dump della produzione):
+
+```bash
+docker compose up -d db
+docker compose exec -T db sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" --default-character-set=utf8mb4 archimista' < dump.sql
+docker compose up -d
+```
+
+**Database nuovo** (schema, vocabolari e utenti iniziali):
+
+```bash
+docker compose up -d db
+docker compose run --rm -e DB_MIGRATE=false -e DISABLE_DATABASE_ENVIRONMENT_CHECK=1 \
+  archimista bundle exec rake db:schema:load db:seed
+docker compose up -d
+```
+
+Crea gli utenti `admin_archimista` e `guest` con password uguale al nome: cambiarle subito.
+
+Archimista risponde su http://localhost:3010, Archivista su http://localhost:3011 (al primo avvio
+indicizza i dati per la ricerca, circa un minuto). In locale lasciare `FORCE_SSL` vuota.
+
+## Kubernetes
+
+Indicazioni per un'installazione con Deployment, PVC e Ingress (ingress-nginx):
+
+- `SECRET_KEY_BASE` da un Secret, non nell'immagine né nel manifest:
+  `kubectl create secret generic archimista-rails-secret --from-literal=secret-key-base='...'`.
+- Deployment con una replica e strategia `Recreate` (le migrazioni all'avvio con `DB_MIGRATE`
+  non vanno eseguite da più pod insieme).
+- `securityContext` con `runAsUser: 1000`, `runAsNonRoot: true`, `allowPrivilegeEscalation: false`,
+  `capabilities.drop: ["ALL"]`; initContainer per i permessi (vedi sopra).
+- Volumi montati con `subPath` sulle sole cartelle dei dati.
+- Ingress:
+  - `proxy-body-size` adeguato agli import `aef` con oggetti digitali (in uso: 512 MB) e timeout
+    lunghi per i report PDF molto grandi (in uso: 1800 secondi);
+  - deve inviare `X-Forwarded-Proto: https` (con `FORCE_SSL=true`);
+  - consigliato un Ingress separato per `/users/login` con un limite di richieste per IP
+    (`nginx.ingress.kubernetes.io/limit-rpm`), che funziona solo se ingress-nginx vede il vero IP
+    dei client (`externalTrafficPolicy: Local` o proxy protocol).
+- Memoria: l'immagine pesa circa 1,8 GB; durante un report PDF Chromium usa memoria in più
+  (circa 600 MB per 1000 pagine).
+
+## Aggiornamento dalla 3.1.1
+
+1. **Copia di sicurezza** del database e dei volumi.
+2. **`SECRET_KEY_BASE`**: recuperare quella attuale (`config/secrets.yml` nella vecchia immagine,
+   sezione `production`) e passarla come variabile, così sessioni e cookie "Ricordami" restano
+   validi.
+3. **Volumi**: se `public/` era montata per intero, montare solo le sottocartelle (i dati sono
+   già lì); permessi per l'utente 1000 (sezione "Container senza root").
+4. **Avvio con `DB_MIGRATE=true`**: l'unica migrazione aggiunge a `users` le colonne
+   `failed_attempts` e `locked_at` (blocco dei login), ignorate dalla 3.1.1.
+5. **Archivista**: aggiornarlo insieme (stesso database). La ricerca avanzata è integrata:
+   archivista-ng e archimista-api si possono spegnere.
+6. **Export SAN**: compilare `lib/exporter/Configurazione_dl.rb` con i dati dell'ente.
+
+**Password**: al primo login riuscito sulla 4.0 la password di ciascun utente passa da SHA1 a
+bcrypt (chi non accede resta con SHA1). La 3.1.1 non riconosce bcrypt: tornando indietro, questi
+utenti vanno reimpostati. Elenco, da eseguire sulla 4.0 prima del ritorno:
+
+```bash
+bundle exec rails runner 'puts User.where("encrypted_password LIKE ?", "$2%").pluck(:username)'
+```
+
+Reimpostazione, sulla 3.1.1 (la nuova password vale anche per la 4.0):
+
+```bash
+bundle exec rails runner -e production \
+  'u = User.find_by(username: "NOME"); u.password = u.password_confirmation = "NUOVA"; u.save(validate: false)'
+```
+
+Per il resto il ritorno alla 3.1.1 non richiede modifiche al database o ai volumi.
+
+## MySQL 8.4
+
+MySQL 5.7 non riceve aggiornamenti di sicurezza dall'ottobre 2023. La 4.0 funziona con 5.7 e 8.4
+(stessi risultati dei test; export AEF identico). Conviene passare a 8.4 dopo aver verificato la
+4.0 sul 5.7, un cambiamento alla volta.
+
+- Il passaggio si fa con **dump e ripristino** in un database nuovo: un volume 5.7 non si apre
+  direttamente con 8.4, e il vecchio database resta intatto per un eventuale ritorno.
+  ```bash
+  mysqldump -uroot -p --single-transaction --routines --triggers --events --hex-blob \
+    --default-character-set=utf8mb4 --databases archimista > archimista-57.sql
+  mysql -uroot -p --default-character-set=utf8mb4 < archimista-57.sql     # sul nuovo server
+  ```
+  Fermare le applicazioni durante la copia e confrontare i conteggi delle tabelle principali
+  (`units`, `fonds`, `creators`, `custodians`, `digital_objects`, `users`) sui due database.
+- Avviare 8.4 con gli stessi parametri del 5.7 (`--sql-mode` e `--character-set-server utf8mb3
+  --collation-server utf8mb3_unicode_ci`, vedi l'esempio compose).
+- **La 3.1.1 non si collega a MySQL 8.4** (client troppo vecchio per `caching_sha2_password`):
+  tornando alla 3.1.1 si torna anche al 5.7.
+- Archivista ricostruisce l'indice di ricerca al riavvio.
+
+## Sicurezza: note operative
+
+- **Sbloccare un utente** prima della scadenza del blocco:
+  `bundle exec rails runner 'User.find_by(username: "NOME").unlock_access!'`
+- **"Sessione scaduta o richiesta non valida"** dopo un aggiornamento: una richiesta non invia il
+  token CSRF. Impostare temporaneamente `CSRF_MODE=log` e cercare nel log `CSRF (solo log)` per
+  sapere quale URL correggere. Il token è aggiunto alle chiamate AJAX da
+  `app/assets/javascripts/csrf.js`.
+- **Permessi**: ogni richiesta verifica il gruppo dei record coinvolti (lettura: qualsiasi ruolo
+  nel gruppo; modifica: admin o author). Un accesso negato è registrato nel log con
+  `Permessi: ... senza accesso`. Nessun utente cambia i propri ruoli; l'admin assegna solo
+  author/admin nei propri gruppi; solo il superadmin assegna il ruolo superadmin.
+- **Import**: gli oggetti digitali di un file `aef` sono estratti solo nel percorso previsto; i
+  dati importati creano solo record archivistici, mai utenti, gruppi o ruoli.
+- **ImageMagick** (miniature): `docker/imagemagick-policy.xml` vieta i formati che leggono file,
+  eseguono comandi o scaricano URL, e limita le risorse.
+- **Report PDF**: Chromium riceve solo l'HTML del report, con JavaScript disattivato e senza
+  accesso alla rete né ai file.
+- **Header HTTP**: `Content-Security-Policy` (niente inclusione in frame di altri siti, niente
+  plugin, form solo verso lo stesso sito), `Referrer-Policy`, `Permissions-Policy`.
+
+## JavaScript e CSS
+
+Due posti diversi:
+
+- `app/assets/javascripts/application.js` (Sprockets): jQuery 3.7.1 (gemma `jquery-rails`),
+  jQuery UI 1.13.3, Bootstrap 2.0.2 (solo JavaScript, con correzioni), Magnific Popup 1.2.0,
+  blockUI 2.70, markItUp 1.1 e altri file in `vendor/assets/javascripts`.
+- `public/javascripts` e `public/stylesheets`: codice dell'applicazione e plugin vecchi (jsTree
+  1.0-rc3, jqGrid 4.3.1, jQuery File Upload 5.19), inclusi pagina per pagina. Il loro indirizzo
+  riceve `?v=<impronta del contenuto>` (`config/initializers/public_folder_assets.rb`): dopo un
+  aggiornamento i browser non usano la copia vecchia in cache.
+
+Da sapere prima di modificarli:
+
+- Non c'è jQuery Migrate. `vendor/assets/javascripts/jquery.browser-compat.js` reintroduce solo
+  quello che serve ai plugin vecchi (`$.browser`, `.andSelf()`, `.size()`, `.unload()`).
+- **Bootstrap 2** non ha più aggiornamenti: `bootstrap.min.js` (e il sorgente in
+  `public/javascripts/_src/bootstrap.js`) contiene a mano le correzioni XSS della 3.4.1
+  (CVE-2018-14040, -14041, -14042, CVE-2019-8331). Non sostituirlo con una copia originale;
+  `test/integration/assets_test.rb` lo verifica.
+- **jsTree**: `jquery.jstree.js` e `jquery.jstree.min.js` hanno la stessa piccola correzione
+  (`initially_open` con selettori che iniziano con `[`); il file non minimizzato ha fine riga CRLF.
+- jQuery UI 1.13 cerca le maniglie di `resizable` date come selettore solo tra i figli diretti:
+  passare l'elemento (`handles: { e: $("#handle") }`).
+
+## Test
+
+```bash
+docker/run-tests.sh                                   # tutti (56 test)
+docker/run-tests.sh test/integration/icar_test.rb     # un file
+```
+
+Usa un MySQL temporaneo (8.4 di default, `DB_IMAGE=...` per un'altra versione) e non legge né
+modifica dati reali. Dettagli e regole per scrivere un test: [test/README.md](test/README.md).
+
+## Versione dell'applicazione
+
+`APP_VERSION` (`config/initializers/metadata.rb`) è ancora `3.1.1`: è scritta nei metadati dei file
+`aef` esportati, e le installazioni 3.1.1 rifiutano all'import le versioni che non conoscono. Il
+formato dei dati non è cambiato, quindi resta `3.1.1` per mantenere lo scambio di file con le
+altre installazioni di Archimista.

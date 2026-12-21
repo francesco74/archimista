@@ -14,7 +14,7 @@ mkdir -p public/digital_objects public/group_images public/downloads \
 for d in public/digital_objects public/group_images public/downloads public/imports public/exports tmp log; do
   if [ ! -w "$d" ]; then
     echo "ERRORE: $(pwd)/$d non è scrivibile dall'utente $(id -u). Assegnare la cartella" \
-         "(e il volume montato) a uid/gid 1000: vedi DOCKER.md, 'Container senza root'." >&2
+         "(e il volume montato) a uid/gid 1000: vedi README-TECH.md, 'Container senza root'." >&2
     exit 1
   fi
 done

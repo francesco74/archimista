@@ -54,7 +54,7 @@ COPY docker/entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
 # Cartelle scritte dall'applicazione. I volumi nuovi ereditano questi proprietari; i volumi
-# creati dalle versioni precedenti (file di root) vanno sistemati una volta: vedi DOCKER.md
+# creati dalle versioni precedenti (file di root) vanno sistemati una volta: vedi README-TECH.md
 RUN mkdir -p public/digital_objects public/group_images public/downloads public/imports \
              public/exports tmp/pids tmp/cache tmp/imports tmp/exports log \
  && chown -R app:app public/digital_objects public/group_images public/downloads \
