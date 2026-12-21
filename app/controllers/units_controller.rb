@@ -278,9 +278,13 @@ class UnitsController < ApplicationController
 
   def textfield_form
     @unit = Unit.find(params[:id])
-    @field = params[:field]
+    # Solo "unit[colonna]" con una colonna modificabile: il nome finisce in
+    # @unit.send, quindi senza questo controllo si potevano chiamare metodi
+    # arbitrari (ad es. unit[destroy]).
+    column = params[:field].to_s[/\Aunit\[(\w+)\]\z/, 1]
+    return head(:bad_request) unless column && GRID_EDITABLE_COLUMNS.call.include?(column)
 
-    render :partial => 'units/gridview_textfield', :locals => {:field => @field}, :layout => false
+    render :partial => 'units/gridview_textfield', :locals => {:field => "unit[#{column}]", :column => column}, :layout => false
   end
 
   def index
@@ -402,8 +406,8 @@ class UnitsController < ApplicationController
       Unit.find(params[:id])
     end
 
-    unit.fond_id  = params[:fond_id]
-    full_path     = unit.full_path
+    unit.fond_id  = params[:fond_id] if params[:fond_id].present?
+    full_path     = unit.fond ? unit.full_path : []
 
     render :partial => "units/full_path", :locals => {:unit => unit, :full_path => full_path}
   end
@@ -824,6 +828,8 @@ class UnitsController < ApplicationController
                               legacy_parent_unit_id legacy_root_fond_id legacy_parent_fond_id].freeze
   GRID_EDITABLE_COLUMNS = lambda { Unit.column_names - GRID_PROTECTED_COLUMNS }
 
+  DEFAULT_GRID_ATTRIBUTES = %w[id sequence_number tmp_reference_string title preferred_event unit_type sc2_tsk].freeze
+
   def allowed_grid_attributes(values)
     allowed = Unit.column_names + %w[fond_name preferred_event]
     Array(values).map(&:to_s).select { |a| allowed.include?(a) }
@@ -845,6 +851,9 @@ class UnitsController < ApplicationController
         nil
       end
     end
+    # Senza parametro né cookie (o con cookie illeggibile) si usano le colonne
+    # predefinite della griglia (public/javascripts/archigrid/config.js).
+    @selected_attributes = allowed_grid_attributes(DEFAULT_GRID_ATTRIBUTES) if @selected_attributes.blank?
 
     @selected_attributes
   end

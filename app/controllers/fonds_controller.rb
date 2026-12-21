@@ -146,7 +146,8 @@ class FondsController < ApplicationController
 
   def trashed_subtree
     @fond = Fond.find(params[:id])
-    @nodes = @fond.fast_trashed_subtree_to_jstree_hash
+    # Un complesso non cestinato non ha un sottoalbero nel cestino
+    @nodes = @fond.trashed? ? @fond.fast_trashed_subtree_to_jstree_hash : []
 
     respond_to do |format|
       format.json { render :json => @nodes }

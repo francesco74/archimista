@@ -12,7 +12,7 @@ unless units.empty?
         xml.unitdate  unit.preferred_event.try(:full_display_date),
           {:normal => normalize_date_for_ead(unit.preferred_event)} if unit.preferred_event.present? && unit.preferred_event.valid?
       end
-      xml << render(:partial => "ead_units", :locals => { :start_from => start_from, :units => unit.descendants.all(:conditions => "id != #{unit.id}", :order => :sequence_number) })
+      xml << render(:partial => "ead_units", :locals => { :start_from => start_from.succ, :units => unit.children.order(:sequence_number) })
     end
   end
 end
