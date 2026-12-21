@@ -9,7 +9,10 @@ Rails.application.configure do
 # Upgrade 2.0.0 fine
 
   # Do not eager load code on boot.
-  config.eager_load = false
+  # Tutto il codice caricato all'avvio (verificato con rails zeitwerk:check): niente ritardi
+  # alla prima richiesta e route già pronte (con Rails 8 e eager_load spento le route si
+  # caricavano solo alla prima richiesta).
+  config.eager_load = true
 
   # Show full error reports and disable caching.
 # Upgrade 2.0.0 inizio

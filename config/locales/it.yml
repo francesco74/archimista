@@ -310,4 +310,6 @@ it:
 # Upgrade 2.0.0 inizio
   will_paginate:
     page_gap: "&hellip;"
+    previous_label: "&#8592;"
+    next_label: "&#8594;"
 # Upgrade 2.0.0 fine

@@ -12,16 +12,13 @@ gem 'actionview',   '~> 8.1.4'
 
 gem 'mysql2', '~> 0.5.3'
 
-# Asset pipeline (Sprockets 3). Il runtime JavaScript per execjs è nodejs, installato nell'immagine
-# (therubyracer non compila più con Ruby recenti).
-gem 'sass-rails', '~> 5.0'
-gem 'uglifier', '>= 1.3.0'
-gem 'coffee-rails', '~> 4.2'
+# Asset pipeline (Sprockets 3): solo file .js e .css, serviti senza compressione
+# (config.assets.debug). sass-rails, coffee-rails e uglifier servivano solo a due file vuoti
+# generati da Rails: tolti insieme a execjs e nodejs; turbolinks e jbuilder non erano usati.
 gem 'sprockets', '~> 3.7'
+gem 'sprockets-rails'
 
 gem 'jquery-rails'
-gem 'turbolinks', '~> 5'
-gem 'jbuilder', '~> 2.5'
 
 group :development, :test do
   gem 'byebug'

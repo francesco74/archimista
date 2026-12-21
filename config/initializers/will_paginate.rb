@@ -92,6 +92,8 @@ module WillPaginate
 # Upgrade 2.0.0 inizio
   # class BootstrapLinkRenderer < LinkRenderer
 # Upgrade 2.0.0 fine
+  # NON USATA (vedi in fondo al file): scritta per will_paginate 2, con la 3 fallirebbe
+  # (visible_page_numbers non esiste più). Le pagine usano il LinkRenderer standard.
   class BootstrapLinkRenderer < ViewHelpers::LinkRenderer
     # Override in Rails3 will be cleaner.
     # ==> https://gist.github.com/1248807
@@ -152,8 +154,8 @@ module WillPaginate
 end
 
 # Override default options on the global level
-WillPaginate::ViewHelpers.pagination_options[:previous_label] = '&#8592;'
-WillPaginate::ViewHelpers.pagination_options[:next_label] = '&#8594;'
 WillPaginate::ViewHelpers.pagination_options[:inner_window] = 2 # Default: 4
 WillPaginate::ViewHelpers.pagination_options[:outer_window] = 0 # Default: 1
-WillPaginate::ViewHelpers.pagination_options[:renderer] = 'WillPaginate::BootstrapLinkRenderer'
+# Etichette precedente/successiva: in config/locales/*.yml (will_paginate.previous_label/next_label).
+# Il renderer globale (pagination_options[:renderer], deprecato) non veniva comunque usato:
+# l'helper di will_paginate per ActionView imposta sempre il proprio LinkRenderer.

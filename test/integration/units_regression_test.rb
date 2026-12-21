@@ -121,6 +121,16 @@ class UnitsRegressionTest < ActionDispatch::IntegrationTest
 end
 
 class EditorsRegressionTest < ActionDispatch::IntegrationTest
+  test "elenco paginato con le frecce di will_paginate" do
+    group = create_group('Gruppo A')
+    25.times { |i| Editor.create!(first_name: "Nome#{i}", last_name: "Cognome#{i}", group_id: group.id) }
+    login create_user('admin_a', group => 'admin')
+    get '/editors', params: { page: 2 }
+    assert_response :success
+    assert_select '.current', text: '2'
+    assert_includes response.body, '&#8592;'
+  end
+
   test "scheda di un compilatore" do
     group  = create_group('Gruppo A')
     editor = Editor.create!(first_name: 'Mario', last_name: 'Rossi', group_id: group.id)

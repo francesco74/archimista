@@ -10,8 +10,8 @@
 FROM ruby:3.4.13-bookworm
 
 # - shared-mime-info: richiesto dalla gemma mimemagic (paperclip)
-# - nodejs: runtime JavaScript per execjs (coffee-script, uglifier);
-#   gli asset vengono compilati a runtime (config.assets.compile non è disattivato)
+# Gli asset (solo .js e .css, nessun preprocessore) sono serviti da Sprockets a runtime:
+# non serve un runtime JavaScript (nodejs).
 # - chromium: genera i report PDF (headless, pilotato dalla gemma ferrum; vedi
 #   app/services/pdf_renderer.rb). Pacchetto Debian: riceve gli aggiornamenti di
 #   sicurezza dal repository bookworm-security, basta ricostruire l'immagine.
@@ -20,7 +20,6 @@ FROM ruby:3.4.13-bookworm
 #   (altrimenti restano "zombie" sotto Rails) e inoltra i segnali all'applicazione
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
-      nodejs \
       shared-mime-info \
       chromium \
       fontconfig fonts-freefont-ttf \

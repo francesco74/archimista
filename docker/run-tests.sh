@@ -25,7 +25,8 @@ trap cleanup EXIT INT TERM
 docker network create "$RUN" >/dev/null
 # stesso sql-mode della produzione (misc/k8s/archimista-db.yaml)
 docker run -d --name "$RUN-db" --network "$RUN" --network-alias db --tmpfs /var/lib/mysql \
-  -e MYSQL_ROOT_PASSWORD="$DB_PASSWORD" "$DB_IMAGE" \
+  --ulimit nofile=262144:262144 \
+  -e MYSQL_ROOT_PASSWORD="$DB_PASSWORD" -e MYSQL_INITDB_SKIP_TZINFO=1 "$DB_IMAGE" \
   --sql-mode STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION >/dev/null
 
 printf 'Attesa del database'
@@ -33,6 +34,11 @@ printf 'Attesa del database'
 # si attende la fine dell'inizializzazione, poi che il server risponda
 until docker logs "$RUN-db" 2>&1 | grep -q 'init process done' &&
       docker exec "$RUN-db" mysqladmin ping -h 127.0.0.1 -uroot -p"$DB_PASSWORD" --silent >/dev/null 2>&1; do
+  if [ "$(docker inspect -f '{{.State.Running}}' "$RUN-db" 2>/dev/null)" != "true" ]; then
+    echo; echo "ERRORE: il database di test si è fermato:" >&2
+    docker logs --tail 20 "$RUN-db" >&2
+    exit 1
+  fi
   printf '.'; sleep 2
 done
 echo
