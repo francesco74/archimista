@@ -15,6 +15,7 @@ FROM ruby:3.4.13-bookworm
 # - chromium: genera i report PDF (headless, pilotato dalla gemma ferrum; vedi
 #   app/services/pdf_renderer.rb). Pacchetto Debian: riceve gli aggiornamenti di
 #   sicurezza dal repository bookworm-security, basta ricostruire l'immagine.
+# - qpdf: unisce i PDF dei report molto grandi, stampati a pezzi (vedi pdf_renderer.rb)
 # - fonts-freefont-ttf, fontconfig: caratteri dei report (gli stessi usati in precedenza)
 # - tini: processo iniziale del container; raccoglie i processi di Chromium terminati
 #   (altrimenti restano "zombie" sotto Rails) e inoltra i segnali all'applicazione
@@ -22,6 +23,7 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       shared-mime-info \
       chromium \
+      qpdf \
       fontconfig fonts-freefont-ttf \
       tini \
  && rm -rf /var/lib/apt/lists/*
