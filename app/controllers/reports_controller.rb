@@ -20,7 +20,10 @@ class ReportsController < ApplicationController
       args = [strExe]
       #
       args += @options.to_a.flatten.compact
-      args << '--quiet'
+      # Da pdfkit 0.8 le opzioni non sono più in @options (la riga sopra non aggiunge nulla):
+      # stesse opzioni fisse dell'immagine in produzione (ICAR 2022). Senza queste wkhtmltopdf
+      # non applica il CSS di stampa e legge l'HTML come Latin-1.
+      args << '--quiet --page-size A4 --encoding utf-8 --print-media-type --enable-smart-shrinking'
 
       if @source.html?
         args << '-' # Get HTML from stdin
