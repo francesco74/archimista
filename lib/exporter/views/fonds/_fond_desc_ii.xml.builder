@@ -121,6 +121,11 @@ if fond.description.present?
 	xml.p fond.description
   end
 end
+if fond.arrangement_note.present?
+    xml.arrangement do
+      xml.p fond.arrangement_note
+    end
+  end
 if fond.access_condition.present?
   xml.accessrestrict do
 	xml.p fond.access_condition_note

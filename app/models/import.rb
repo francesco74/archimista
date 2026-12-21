@@ -321,8 +321,30 @@ class Import < ActiveRecord::Base
     end
     unit.arrangement_note = unit_component.xpath("../processinfo[@localtype='noteDellArchivista']/p").text
     unit.content = unit_component.xpath("../../scopecontent/p").text
-    unit.extent = unit_component.xpath("../physdescstructured/quantity").text
-    unit.physical_type = unit_component.xpath("../physdescstructured/unittype").text
+
+    #unit.extent = unit_component.xpath("../physdescstructured/quantity").text
+    #unit.physical_type = unit_component.xpath("../physdescstructured/unittype").text
+    cum_quantity = ""
+    cum_unit_type = ""
+    unit_component.xpath("../physdescstructured").each do |pd|
+      quantity = pd.xpath("quantity").text.squish
+      unit_type = pd.xpath("unittype").text.squish
+
+      if cum_quantity == ""
+        cum_quantity = quantity
+      else
+        cum_quantity += (", " + quantity)
+      end
+
+      if cum_unit_type == ""
+        cum_unit_type = unit_type
+      else
+        cum_unit_type += (", " + unit_type)
+      end
+    end
+    unit.extent = cum_quantity
+    unit.physical_type = cum_unit_type
+
     unit.file_number = unit_component.xpath("../unitid[@localtype='numFascicolo']").text
     unit.folder_number = unit_component.xpath("../unitid[@localtype='busta']").text
     unit.medium = unit_component.xpath("../physdescstructured/physfacet[@localtype='Supporto']").text
@@ -331,8 +353,15 @@ class Import < ActiveRecord::Base
     unit.physical_container_type = unit_component.xpath("../container/@localtype").text
     unit.physical_description = unit_component.xpath("../physdescstructured/descriptivenote").text
     unit.preservation_note = unit_component.xpath("../physdescstructured/phystech").text
-    unit.reference_number = unit_component.xpath("../unitid[@localtype='segnaturaAttuale']").text
-    unit.title = unit_component.xpath("../unittitle[@localtype='denominazione']").text
+
+    # @label da specifiche ICAR-Import
+    # @localtype per fallback, presente in alcuni file non standard
+    unit.reference_number = unit_component.xpath("../unitid[@label='segnaturaAttuale']").text + unit_component.xpath("../unitid[@localtype='segnaturaAttuale']").text
+
+    # @titolo da specifiche ICAR-Import
+    # @denominazione per fallback, presente in alcuni file non standard
+    unit.title = unit_component.xpath("../unittitle[@localtype='titolo']").text + unit_component.xpath("../unittitle[@localtype='denominazione']").text
+
     unit.given_title = unit_component.xpath("../unittitle[@localtype='titoloAttribuito']").text
     unit.tmp_reference_number = unit_component.xpath("../unitid[@localtype='segnaturaProvvisoriaNumero']").text
     unit.tmp_reference_string = unit_component.xpath("../unitid[@localtype='segnaturaProvvisoriaTesto']").text
@@ -795,13 +824,13 @@ class Import < ActiveRecord::Base
 
     fond.history = path.xpath("custodhist/p").text
 
-    fond.extent = path.xpath("did/physdesc").text
+    fond.extent = path.xpath("did/physdescstructured/descriptivenote/p").text.squish
 
     path.xpath("did/physdescstructured").each do |pd|
       quantity = pd.xpath("quantity").text.squish
       unit_type = pd.xpath("unittype").text.squish
 
-      if unit_type == "metri lineari"
+      if unit_type == "ml" || unit_type == "metri lineari"
         begin
           fond.length = Float(quantity)
         rescue
@@ -2261,6 +2290,9 @@ class Import < ActiveRecord::Base
       custodian_type = "ente e associazione di culto acattolico"
     when "persona-famiglia"
       custodian_type = "persona o famiglia"
+    else
+      custodian_type = "stato"
+      Rails.logger.info "Tipologia conservatore: '#{description}' inattesa. Viene impostata la tipologia: 'stato'"
     end
     custodian_type_id = CustodianType.select(:id).where(:custodian_type => custodian_type).first.id
     custodian.custodian_type_id = custodian_type_id
@@ -2867,8 +2899,7 @@ class Import < ActiveRecord::Base
 
     fond.history = document.xpath("//ead/archdesc/custodhist/p").text.squish
     fond.length = document.xpath("//ead/archdesc/did/physdescstructured/quantity").text
-    #fond.extent = document.xpath("//ead/archdesc/did/physdescstructured/descriptivenote/p").text
-    fond.extent = document.xpath("//ead/archdesc/did/physdesc").text.squish
+    fond.extent = document.xpath("//ead/archdesc/did/physdescstructured/descriptivenote/p").text.squish
     fond.description = document.xpath("//ead/archdesc/scopecontent/p").text.squish
     fond.arrangement_note = document.xpath("//ead/archdesc/scopecontent/p").text.squish
 
