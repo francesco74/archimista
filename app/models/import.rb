@@ -330,16 +330,13 @@ class Import < ActiveRecord::Base
       quantity = pd.xpath("quantity").text.squish
       unit_type = pd.xpath("unittype").text.squish
 
-      if cum_quantity == ""
-        cum_quantity = quantity
-      else
-        cum_quantity += (", " + quantity)
+      # il physdescstructured delle informazioni SC2 ha quantity/unittype vuoti
+      if quantity.present?
+        cum_quantity = cum_quantity == "" ? quantity : cum_quantity + ", " + quantity
       end
 
-      if cum_unit_type == ""
-        cum_unit_type = unit_type
-      else
-        cum_unit_type += (", " + unit_type)
+      if unit_type.present?
+        cum_unit_type = cum_unit_type == "" ? unit_type : cum_unit_type + ", " + unit_type
       end
     end
     unit.extent = cum_quantity
@@ -836,11 +833,11 @@ class Import < ActiveRecord::Base
         rescue
           Rails.logger.info "ead/did/physdescstructured/quantity NON numerico"
         end
-      else
+      elsif quantity.present? || unit_type.present?
         if fond.extent != ""
           fond.extent += "\n"
         end
-        fond.extent += quantity + " " + unit_type
+        fond.extent += [quantity, unit_type].reject(&:blank?).join(" ")
       end
     end
 

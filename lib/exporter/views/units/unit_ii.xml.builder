@@ -130,7 +130,7 @@ xml.c attributes do
   
     xml.physdescstructured :physdescstructuredtype => "materialtype", :coverage => "whole" do
       xml.quantity unit.extent
-      xml.unittype ""
+      xml.unittype unit.physical_type.to_s
       xml.physfacet unit.medium, :localtype => "Supporto"
     end
 	  
