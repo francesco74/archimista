@@ -211,8 +211,10 @@ $(document).ready(function () {
   }
 
   $("#tree-wrapper").resizable({
-    handles : {
-      'e': "#handle"
+    // jQuery UI 1.13 cerca le maniglie date come selettore solo tra i figli
+    // diretti; #handle è più in basso, quindi si passa l'elemento
+    handles: {
+      'e': $("#handle")
     },
     minWidth : 280,
     maxWidth : 760,
