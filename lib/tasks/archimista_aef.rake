@@ -51,7 +51,7 @@ namespace :aef do
   def create_rake_metadata_file
     puts "Generazione dei metadati in formato json ..."
     metadata = Hash.new
-    metadata.store('version', APP_VERSION.gsub('.', '').to_i)
+    metadata.store('version', AEF_VERSION.gsub('.', '').to_i)
     metadata.store('checksum', Digest::SHA256.file(@export.data_file).hexdigest)
     metadata.store('date', Time.now)
     metadata.store('producer', RbConfig::CONFIG['host'])

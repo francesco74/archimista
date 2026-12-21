@@ -4181,7 +4181,7 @@ class Import < ActiveRecord::Base
             raise "Controllo di integrità fallito" unless data['checksum'] == Digest::SHA256.file(data_file).hexdigest
             unless AEF_COMPATIBLE_VERSIONS.include?(data['version'])
               aef_version = data['version'].to_s.scan(%r([0-9])).join(".")
-              raise "File incompatibile con questa versione di #{APP_NAME} (#{APP_VERSION}).<br>
+              raise "File incompatibile con questa versione di #{APP_NAME} (#{APP_VERSION}, formato aef #{AEF_VERSION}).<br>
               Il file <code>aef</code> è stato prodotto con la versione #{aef_version}."
             end
             self.importable_type = data['attached_entity']

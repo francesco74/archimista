@@ -1298,7 +1298,7 @@ class Export
 
   def create_metadata_file
     metadata = Hash.new
-    metadata.store('version', APP_VERSION.gsub('.', '').to_i)
+    metadata.store('version', AEF_VERSION.gsub('.', '').to_i)
     metadata.store('checksum', Digest::SHA256.file(self.data_file).hexdigest)
     metadata.store('date', Time.now)
     metadata.store('producer', RbConfig::CONFIG['host'])

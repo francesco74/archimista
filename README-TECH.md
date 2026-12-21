@@ -321,7 +321,10 @@ modifica dati reali. Dettagli e regole per scrivere un test: [test/README.md](te
 
 ## Versione dell'applicazione
 
-`APP_VERSION` (`config/initializers/metadata.rb`) è ancora `3.1.1`: è scritta nei metadati dei file
-`aef` esportati, e le installazioni 3.1.1 rifiutano all'import le versioni che non conoscono. Il
-formato dei dati non è cambiato, quindi resta `3.1.1` per mantenere lo scambio di file con le
-altre installazioni di Archimista.
+In `config/initializers/metadata.rb` ci sono due versioni:
+
+- `APP_VERSION` (`4.0.0`): quella mostrata nell'interfaccia (login, cruscotto, piè di pagina).
+- `AEF_VERSION` (`3.1.1`): quella scritta nei metadati dei file `aef` esportati. Le installazioni
+  3.1.1 rifiutano all'import le versioni che non conoscono; il formato dei dati non è cambiato,
+  quindi resta `3.1.1` per mantenere lo scambio di file con le altre installazioni di Archimista.
+  Va cambiata (e aggiunta ad `AEF_COMPATIBLE_VERSIONS`) solo se cambia il formato dei dati.
