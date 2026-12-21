@@ -1,0 +1,44 @@
+#!/bin/sh
+# Test automatici di archimista, in Docker, con un MySQL usa e getta.
+#
+#   docker/run-tests.sh                  # costruisce l'immagine e lancia tutti i test
+#   docker/run-tests.sh test/integration/authentication_test.rb   # solo alcuni file
+#   IMAGE=archimista-plu:4.0.0 docker/run-tests.sh                # immagine già pronta
+#
+# Il database (archimista_test) vive in un container temporaneo su tmpfs: nessun dato
+# reale viene toccato. La cartella test/ è montata, quindi i test si modificano senza rebuild.
+set -eu
+cd "$(dirname "$0")/.."
+
+IMAGE=${IMAGE:-archimista-plu:test}
+DB_IMAGE=${DB_IMAGE:-icar2021/mysql:5.7_archimista}
+RUN=archimista-test-$$
+DB_PASSWORD=test-$$
+
+if [ "$IMAGE" = "archimista-plu:test" ]; then
+  docker build -q -t "$IMAGE" . >/dev/null
+fi
+
+cleanup() { docker rm -f "$RUN-db" >/dev/null 2>&1 || true; docker network rm "$RUN" >/dev/null 2>&1 || true; }
+trap cleanup EXIT INT TERM
+
+docker network create "$RUN" >/dev/null
+# stesso sql-mode della produzione (misc/k8s/archimista-db.yaml)
+docker run -d --name "$RUN-db" --network "$RUN" --network-alias db --tmpfs /var/lib/mysql \
+  -e MYSQL_ROOT_PASSWORD="$DB_PASSWORD" "$DB_IMAGE" \
+  --sql-mode STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION >/dev/null
+
+printf 'Attesa del database'
+# il primo avvio inizializza i dati con un server temporaneo e poi riavvia MySQL:
+# si attende la fine dell'inizializzazione, poi che il server risponda
+until docker logs "$RUN-db" 2>&1 | grep -q 'init process done' &&
+      docker exec "$RUN-db" mysqladmin ping -h 127.0.0.1 -uroot -p"$DB_PASSWORD" --silent >/dev/null 2>&1; do
+  printf '.'; sleep 2
+done
+echo
+
+docker run --rm --network "$RUN" \
+  -e RAILS_ENV=test -e DB_HOST=db -e DB_PASSWORD="$DB_PASSWORD" \
+  -v "$PWD/test:/usr/src/app/test:ro" \
+  ${DOCKER_TEST_ARGS:-} \
+  "$IMAGE" sh -c 'bundle exec rake db:create db:schema:load db:seed >/dev/null && bundle exec rails test "$@"' rails-test "$@"

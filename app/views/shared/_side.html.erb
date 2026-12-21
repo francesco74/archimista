@@ -135,7 +135,7 @@
       <% else %>
         <dl id="updater">
           <dt><%= t('updated_by') %></dt>
-          <dd><%= object.updater.full_name %></dd>
+          <dd><%= object.updater.try(:full_name) %></dd>
           <dt><%= t('updated_at') %></dt>
           <dd><%= l object.updated_at, :format => :long %></dd>
         </dl>

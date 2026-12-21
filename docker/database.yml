@@ -16,3 +16,9 @@ production:
 
 development:
   <<: *default
+
+# Solo per i test automatici (docker/run-tests.sh): database separato, svuotato e
+# ricaricato a ogni esecuzione. Il nome deve finire con "_test" (controllo in test_helper.rb).
+test:
+  <<: *default
+  database: <%= ENV.fetch('DB_TEST_NAME', 'archimista_test') %>
