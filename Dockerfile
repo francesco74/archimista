@@ -1,20 +1,20 @@
 # Archimista - immagine riproducibile (4.0)
 #
-# Debian 12 "bookworm", Ruby 3.4, Bundler 2.6, Rails 8.1.
+# Debian 13 "trixie", Ruby 3.4, Bundler 2.6, Rails 8.1.
 # Le versioni delle gemme sono bloccate dal Gemfile.lock.
 #
 # Build:  docker build -t <registry>/archimista-plu:<versione> .
 
-# Debian 12 è supportata (aggiornamenti di sicurezza fino a giugno 2026, LTS fino a giugno 2028):
-# si usano i repository standard dell'immagine.
-FROM ruby:3.4.13-bookworm
+# Debian 13 (aggiornamenti di sicurezza fino al 2028, LTS fino al 2030): la 12 ha solo il
+# supporto LTS da giugno 2026, che non copre tutti i pacchetti (ad es. Chromium).
+FROM ruby:3.4.13-trixie
 
 # - shared-mime-info: richiesto dalla gemma mimemagic (paperclip)
 # Gli asset (solo .js e .css, nessun preprocessore) sono serviti da Sprockets a runtime:
 # non serve un runtime JavaScript (nodejs).
 # - chromium: genera i report PDF (headless, pilotato dalla gemma ferrum; vedi
 #   app/services/pdf_renderer.rb). Pacchetto Debian: riceve gli aggiornamenti di
-#   sicurezza dal repository bookworm-security, basta ricostruire l'immagine.
+#   sicurezza dal repository trixie-security, basta ricostruire l'immagine.
 # - qpdf: unisce i PDF dei report molto grandi, stampati a pezzi (vedi pdf_renderer.rb)
 # - fonts-freefont-ttf, fontconfig: caratteri dei report (gli stessi usati in precedenza)
 # - tini: processo iniziale del container; raccoglie i processi di Chromium terminati
