@@ -14,7 +14,7 @@ Per chi installa, aggiorna e mantiene Archimista. Cos'è l'applicazione e cosa c
 | Report PDF | wkhtmltopdf (archiviato) | Chromium headless (pacchetto Debian) + qpdf |
 | Database | MySQL 5.7 | MySQL 8.4 LTS (obbligatorio: con 5.7 il container non parte) |
 | Utente nel container | root | `app`, uid/gid 1000 |
-| Librerie JavaScript | jQuery 1.7, jQuery UI 1.8, Fancybox 1.3 | jQuery 3.7, jQuery UI 1.13, Magnific Popup 1.2 |
+| Librerie JavaScript | jQuery 1.7, jQuery UI 1.8, Fancybox 1.3 | jQuery 3.7, jQuery UI 1.13, Magnific Popup 1.2, Quill 2.0 (editor visuale) |
 
 Le versioni delle gemme sono bloccate da `Gemfile.lock`, versionato.
 
@@ -305,6 +305,16 @@ una riga). Il logo è salvato in `public/group_images/site/<token>/` e servito c
 dei gruppi; il token cambia a ogni caricamento, così i browser non mostrano il logo vecchio.
 Nelle pagine di un gruppo con un proprio logo, Archivista mostra quello del gruppo.
 
+## Editor visuale
+
+Descrizione e crediti del gruppo, mostrati in Archivista come HTML, si scrivono con un editor
+visuale (Quill 2.0.3, licenza BSD, in `public/javascripts/quill` e `public/stylesheets/quill`):
+titoli, grassetto, corsivo, elenchi, collegamenti. Il pulsante "HTML" mostra il codice, che si può
+correggere a mano. Il campo del form resta una textarea con `data-html-editor`
+(`public/javascripts/html-editor.js`): per usare l'editor su un altro campo basta aggiungere
+l'attributo e includere i due file come in `app/views/groups/_form.html.erb`. Senza JavaScript
+il campo funziona come prima. Archivista filtra l'HTML con `sanitize` (niente script né stili).
+
 ## JavaScript e CSS
 
 Due posti diversi:
@@ -313,7 +323,7 @@ Due posti diversi:
   jQuery UI 1.13.3, Bootstrap 2.0.2 (solo JavaScript, con correzioni), Magnific Popup 1.2.0,
   blockUI 2.70, markItUp 1.1 e altri file in `vendor/assets/javascripts`.
 - `public/javascripts` e `public/stylesheets`: codice dell'applicazione e plugin vecchi (jsTree
-  1.0-rc3, jqGrid 4.3.1, jQuery File Upload 5.19), inclusi pagina per pagina. Il loro indirizzo
+  1.0-rc3, jqGrid 4.3.1, jQuery File Upload 5.19, Quill 2.0.3), inclusi pagina per pagina. Il loro indirizzo
   riceve `?v=<impronta del contenuto>` (`config/initializers/public_folder_assets.rb`): dopo un
   aggiornamento i browser non usano la copia vecchia in cache.
 

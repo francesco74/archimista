@@ -25,13 +25,13 @@
   <%= f.text_field :site_caption, :class => "span6" %>
 
   <%= f.label :description, t('group_description') %>
-  <%= f.text_area :description, :class => "long-content span6" %>
+  <%= f.text_area :description, :class => "long-content span6", :data => { :html_editor => true } %>
 
   <%= f.label :credits_link_caption, t('group_credits_link_caption') %>
   <%= f.text_field :credits_link_caption, :class => "span6" %>
 
   <%= f.label :credits, t('group_credits') %>
-  <%= f.text_area :credits, :class => "long-content span6" %>
+  <%= f.text_area :credits, :class => "long-content span6", :data => { :html_editor => true } %>
 
   <% if IM_ENABLED %>
     <div class="well" style="padding-top: 5px; padding-bottom: 5px;">
@@ -68,3 +68,11 @@
   <p><%= f.submit @group.new_record? ? t('create_group') : t('save'), :class => "btn btn-primary" %></p>
 <% end %>
 </div>
+
+<%# editor visuale per descrizione e crediti (HTML mostrato in ArchiVista) %>
+<% content_for :stylesheets do %>
+  <%= stylesheet_link_tag "quill/quill.snow" %>
+<% end %>
+<% content_for :javascripts do %>
+  <%= javascript_include_tag "quill/quill", "html-editor" %>
+<% end %>

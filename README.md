@@ -40,6 +40,7 @@ anni (Ruby 2.3, Rails 4.2, Debian 9). Il funzionamento per chi inventaria resta 
 - **Report PDF** prodotti con Chromium (wkhtmltopdf non è più mantenuto), con lo stesso aspetto di
   prima; i report molto grandi (migliaia di pagine) vengono stampati a pezzi e uniti.
 - **Import/export ICAR** allineati alla versione in uso presso ICAR.
+- **Editor visuale** per descrizione e crediti dei gruppi (prima andavano scritti in HTML).
 - La ricerca avanzata, prima affidata ai progetti separati archivista-ng e archimista-api, è ora
   integrata in Archivista: quei due componenti non servono più.
 

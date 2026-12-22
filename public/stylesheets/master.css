@@ -733,3 +733,35 @@ Fine FIXME
 .empty-field {
   line-height: 28px;
 }
+/* Editor visuale dei campi HTML (html-editor.js, Quill) */
+.html-editor-field { width: 560px; max-width: 100%; margin-bottom: 12px; }
+.html-editor-field textarea { width: 100%; box-sizing: border-box; height: 260px; font-family: monospace; }
+.html-editor { background: #fff; clear: both; }
+.html-editor .ql-container { font-family: inherit; font-size: 14px; }
+.html-editor .ql-editor { min-height: 180px; max-height: 480px; overflow-y: auto; line-height: 1.5; }
+.html-editor .ql-editor h1 { font-size: 24px; line-height: 1.3; }
+.html-editor .ql-editor h2 { font-size: 20px; line-height: 1.3; }
+.html-editor .ql-editor h3 { font-size: 16px; line-height: 1.3; }
+.html-editor .ql-toolbar button:focus-visible,
+.html-editor .ql-toolbar .ql-picker-label:focus-visible { outline: 3px solid #ff9900; }
+.html-editor .ql-snow .ql-tooltip { z-index: 10; }
+.html-editor .ql-tooltip input[type=text] { height: auto; margin: 0; }
+.html-editor-toggle { float: right; margin: -22px 0 4px; }
+.html-editor .ql-editor p,
+.html-editor .ql-editor ol,
+.html-editor .ql-editor ul { margin-bottom: 0.7em; }
+.html-editor .ql-editor h1, .html-editor .ql-editor h2, .html-editor .ql-editor h3 { margin: 0.3em 0 0.5em; }
+.html-editor .ql-snow .ql-picker.ql-header { width: 110px; }
+.html-editor .ql-snow .ql-picker.ql-header .ql-picker-label::before,
+.html-editor .ql-snow .ql-picker.ql-header .ql-picker-item::before { content: 'Paragrafo'; }
+.html-editor .ql-snow .ql-picker.ql-header .ql-picker-label[data-value="1"]::before,
+.html-editor .ql-snow .ql-picker.ql-header .ql-picker-item[data-value="1"]::before { content: 'Titolo 1'; }
+.html-editor .ql-snow .ql-picker.ql-header .ql-picker-label[data-value="2"]::before,
+.html-editor .ql-snow .ql-picker.ql-header .ql-picker-item[data-value="2"]::before { content: 'Titolo 2'; }
+.html-editor .ql-snow .ql-picker.ql-header .ql-picker-label[data-value="3"]::before,
+.html-editor .ql-snow .ql-picker.ql-header .ql-picker-item[data-value="3"]::before { content: 'Titolo 3'; }
+.html-editor .ql-snow .ql-tooltip::before { content: 'Indirizzo:'; }
+.html-editor .ql-snow .ql-tooltip[data-mode=link]::before { content: 'Indirizzo del collegamento:'; }
+.html-editor .ql-snow .ql-tooltip.ql-editing a.ql-action::after { content: 'Salva'; }
+.html-editor .ql-snow .ql-tooltip a.ql-action::after { content: 'Modifica'; }
+.html-editor .ql-snow .ql-tooltip a.ql-remove::before { content: 'Togli'; }
