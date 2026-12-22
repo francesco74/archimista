@@ -231,23 +231,7 @@ Indicazioni per un'installazione con Deployment, PVC e Ingress (ingress-nginx):
 7. **Export SAN**: compilare `lib/exporter/Configurazione_dl.rb` con i dati dell'ente.
 
 **Password**: al primo login riuscito sulla 4.0 la password di ciascun utente passa da SHA1 a
-bcrypt (chi non accede resta con SHA1). La 3.1.1 non riconosce bcrypt: tornando indietro, questi
-utenti vanno reimpostati. Elenco, da eseguire sulla 4.0 prima del ritorno:
-
-```bash
-bundle exec rails runner 'puts User.where("encrypted_password LIKE ?", "$2%").pluck(:username)'
-```
-
-Reimpostazione, sulla 3.1.1 (la nuova password vale anche per la 4.0):
-
-```bash
-bundle exec rails runner -e production \
-  'u = User.find_by(username: "NOME"); u.password = u.password_confirmation = "NUOVA"; u.save(validate: false)'
-```
-
-Per il resto il ritorno alla 3.1.1 non richiede modifiche ai volumi; il database torna quello
-5.7, lasciato intatto dalla migrazione (la 3.1.1 non si collega a MySQL 8.4). Quello che è stato
-scritto sulla 4.0 nel frattempo non c'è.
+bcrypt; chi non accede resta con SHA1 e la vecchia password continua a valere.
 
 ## Database: MySQL 8.4
 
@@ -260,7 +244,7 @@ Dalla 3.1.1 il database si migra nella stessa finestra di fermo dell'aggiornamen
 la 4.0:
 
 - Il passaggio si fa con **dump e ripristino** in un database nuovo: un volume 5.7 non si apre
-  direttamente con 8.4, e il vecchio database resta intatto per un eventuale ritorno.
+  direttamente con 8.4; il vecchio database resta intatto come copia.
   ```bash
   mysqldump -uroot -p --single-transaction --routines --triggers --events --hex-blob \
     --default-character-set=utf8mb4 --databases archimista > archimista-57.sql
@@ -271,7 +255,7 @@ la 4.0:
 - Avviare 8.4 con gli stessi parametri del 5.7 (`--sql-mode` e `--character-set-server utf8mb3
   --collation-server utf8mb3_unicode_ci`, vedi l'esempio compose).
 - **La 3.1.1 non si collega a MySQL 8.4** (client troppo vecchio per `caching_sha2_password`):
-  tornando alla 3.1.1 si torna anche al 5.7, che la migrazione non tocca.
+  per questo database e applicazione si aggiornano nella stessa finestra di fermo.
 - Kubernetes: `misc/k8s/archimista-db-8.4.yaml` e la procedura passo passo in `DOCKER.md`.
 - Archivista ricostruisce l'indice di ricerca al riavvio.
 
