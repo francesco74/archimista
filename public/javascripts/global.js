@@ -54,10 +54,6 @@ $(document).ready(function() {
       return '';
     }
 
-    window.onerror = UnspecifiedErrorHandler;
-    function UnspecifiedErrorHandler() {
-      return true;
-    }
   });
 
   // Forms: prevent double-click of submit inputs (and buttons equivalent to submit inputs)
