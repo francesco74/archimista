@@ -307,9 +307,9 @@ class ReportsController < ApplicationController
 
     if params[:subtree] == "1"
       @subtree_ids = @fond.subtree.active.select("id").map(&:id)
-      conditionParam = "#{:fond_id} IN (#{@subtree_ids.join(',')})"
+      conditionParam = { :fond_id => @subtree_ids }
     else
-      conditionParam = "#{:fond_id} = #{@fond.id}"
+      conditionParam = { :fond_id => @fond.id }
     end
 
     @units_count = Unit.where(conditionParam).includes(includeParam).count()

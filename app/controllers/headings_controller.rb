@@ -209,6 +209,7 @@ class HeadingsController < ApplicationController
     if params[:upload].present?
       begin
         @csv = CSV.read(params[:upload][:csv].path(), :col_sep => ";", :headers => headers)
+        @csv_token = stash_csv_upload(params[:upload][:csv])
       rescue Exception => e
         flash.now[:alert] = "CSV non valido"
         render :action => "import_csv"
@@ -220,8 +221,9 @@ class HeadingsController < ApplicationController
 
   def save_csv
     terms
-    if File.exist?(params[:filename])
-      @file = File.new(params[:filename], "r")
+    csv_path = stashed_csv_path(params[:csv_token])
+    if csv_path
+      @file = File.new(csv_path, "r")
       @csv = CSV.new(@file, :col_sep => ";", :headers => headers)
       @csv.each do |row|
         @record = Heading.new(
@@ -234,6 +236,8 @@ class HeadingsController < ApplicationController
         )
         @record.save
       end
+      @file.close
+      discard_stashed_csv(params[:csv_token])
       redirect_to(headings_url, :notice => "Lemmi importati")
     else
       redirect_to(headings_url, :alert => "Si è verificato un errore durante l'importazione dei lemmi")

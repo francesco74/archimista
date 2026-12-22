@@ -1,7 +1,7 @@
 <% event = event_form.object %>
 
 <%
-  fields_wrapper_css_class = 'archidate-format-wrapper C'
+  fields_wrapper_css_class = +'archidate-format-wrapper C'
   fields_wrapper_css_class << (event.send("#{bound}_date_top_level_format") == 'C' ? ' active' : ' inactive')
 %>
 

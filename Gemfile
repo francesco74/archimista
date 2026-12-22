@@ -37,7 +37,7 @@ gem 'mutex_m'
 gem 'rexml'
 
 # ----------------------------------------------
-gem 'rubyzip', '~> 3.8'
+gem 'rubyzip', '~> 3.9'
 
 gem 'devise',        '~> 5.0'
 gem 'devise-encryptable', '0.2.0'

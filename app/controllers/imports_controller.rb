@@ -69,10 +69,10 @@ class ImportsController < ApplicationController
         if (params[:context].present? && params[:context] == "units_import")
           is_units_import = true
           if (params[:ref_fond_id].present?)
-            @import.ref_fond_id = params[:ref_fond_id]
+            @import.ref_fond_id = str2int(params[:ref_fond_id])
           end
           if (params[:ref_root_fond_id].present?)
-            @import.ref_root_fond_id = params[:ref_root_fond_id]
+            @import.ref_root_fond_id = str2int(params[:ref_root_fond_id])
           end
           if (params[:ref_fond_id].present?)
             redirect_url = fond_units_path(params[:ref_fond_id])
@@ -88,7 +88,9 @@ class ImportsController < ApplicationController
         end
       end
 
-      @import.identifier = Digest::SHA1.hexdigest("#{Time.now}")
+      # casuale: lo SHA1 dell'ora (al secondo) era uguale per due import nello stesso secondo,
+      # e annullare un import ne cancellava anche i dati dell'altro (db_source)
+      @import.identifier = SecureRandom.hex(20)
       if @import.save
         begin
           @import.is_valid_file?

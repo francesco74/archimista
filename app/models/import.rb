@@ -25,6 +25,10 @@ class Import < ActiveRecord::Base
   end
 
   before_create :sanitize_file_name
+
+  # Dimensione massima del contenuto di un file aef una volta decompresso (dati e oggetti digitali)
+  MAX_UNZIPPED_BYTES = Integer(ENV.fetch('IMPORT_MAX_UNZIPPED_MB', '4096')) * 1024 * 1024
+  class UnzippedTooLarge < StandardError; end
   
   begin
     validates_attachment_presence :data
@@ -1043,7 +1047,7 @@ class Import < ActiveRecord::Base
             title = relation.xpath("relationentry").text.squish
             source_new.title = title
             source_new.short_title = title.truncate(50, separator: /\s/)
-            if Source.where("short_title = '#{source_new.short_title.gsub(/'/, "''")}'").present?
+            if Source.where(:short_title => source_new.short_title).present?
               source_new.sneaky_save
               source_new.short_title << " - #{source_new.id.to_s}"
             end
@@ -1107,7 +1111,7 @@ class Import < ActiveRecord::Base
                 end
                 source.title = title
                 source.short_title = title.truncate(50, separator: /\s/)
-                if Source.where("short_title = '#{source.short_title.gsub(/'/, "''")}'").present?
+                if Source.where(:short_title => source.short_title).present?
                   source.sneaky_save
                   source.short_title << " - #{source.id.to_s}"
                 end
@@ -2045,7 +2049,7 @@ class Import < ActiveRecord::Base
               end
               source.title = title
               source.short_title = title.truncate(50, separator: /\s/)
-              if Source.where("short_title = '#{source.short_title.gsub(/'/, "''")}'").present?
+              if Source.where(:short_title => source.short_title).present?
                 source.sneaky_save
                 source.short_title << " - #{source.id.to_s}"
               end
@@ -2354,7 +2358,7 @@ class Import < ActiveRecord::Base
             end
             source.title = title
             source.short_title = title.truncate(50, separator: /\s/)
-            if Source.where("short_title = '#{source.short_title.gsub(/'/, "''")}'").present?
+            if Source.where(:short_title => source.short_title).present?
               source.sneaky_save
               source.short_title << " - #{source.id.to_s}"
             end
@@ -2710,7 +2714,7 @@ class Import < ActiveRecord::Base
     source.sneaky_save
 
     source.short_title = document.xpath("ead/control/filedesc/titlestmt/titleproper").text.truncate(50, separator: /\s/)
-    if Source.where("short_title = '#{source.short_title.gsub(/'/, "''")}'").present?
+    if Source.where(:short_title => source.short_title).present?
       source.short_title << " - #{source.id.to_s}"
     end
     Rails.logger.info "Import: Salvataggio sorgente #{source.id}"
@@ -4002,6 +4006,9 @@ class Import < ActiveRecord::Base
       begin
         #      Zip::ZipFile.open("#{Rails.root}/public/imports/#{self.id}/#{self.data_file_name}") do |zipfile|
         Zip::File.open("#{Rails.root}/public/imports/#{self.id}/#{self.data_file_name}") do |zipfile|
+          # zip bomb: le dimensioni dichiarate delle voci (rubyzip le fa rispettare all'estrazione)
+          # non devono superare IMPORT_MAX_UNZIPPED_MB in tutto
+          raise UnzippedTooLarge if zipfile.entries.sum(&:size) > MAX_UNZIPPED_BYTES
           # esclusi dal controllo di validità i file degli oggetti digitali
           zipfile.each do |entry|
             if (entry.directory?) && (entry.to_s.include? "public")
@@ -4018,6 +4025,8 @@ class Import < ActiveRecord::Base
         end
       # rubyzip 3: classi di errore senza il prefisso Zip (alias rimossi); Zip::Error, la classe
       # base, copre gli altri errori dello zip (es. file che non è uno zip) e va per ultima
+      rescue UnzippedTooLarge
+        raise "Il file <code>aef</code> supera, una volta decompresso, il limite di #{MAX_UNZIPPED_BYTES / 1024 / 1024} MB"
       rescue Zip::EntryNameError
         raise 'Il file fornito contiene dati non validi'
       rescue Zip::CompressionMethodError

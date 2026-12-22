@@ -3,7 +3,7 @@
 <%
   needs_editing = child_index || event.new_record? || event.invalid? || entity.class.cardinality == '1'
   completed     = !needs_editing
-  archidate_wrapper_css_class = 'archidate-wrapper'
+  archidate_wrapper_css_class = +'archidate-wrapper'
   archidate_wrapper_css_class << ' editing' if needs_editing
   archidate_wrapper_css_class << ' completed' if completed
 %>
@@ -43,7 +43,7 @@
         <%= render :partial => "events/bounds/end_date", :locals => {:event_form => event_form, :entity_form => entity_form} %>
         <p class="date-note-wrapper">
           <%
-            note_css_class = "archidate-note"
+            note_css_class = +"archidate-note"
             note_css_class << " active" if is_template
           %>
           <%# NOTA: per il momento decidiamo di non usare toggle di campo note (che per altro non stava funzionando) %>

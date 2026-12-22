@@ -11,7 +11,7 @@
   <p>Sei sicuro di voler importare i seguenti lemmi?</p>
   <p>
     <%= hidden_field_tag 'heading[group_id]', current_ability.target_group_id %>
-    <%= hidden_field_tag :filename, params[:upload][:csv].path -%>
+    <%= hidden_field_tag :csv_token, @csv_token -%>
     <%= submit_tag t('confirm'), :class => "btn btn-primary" -%> oppure
     <%= link_to t('cancel'), headings_path -%>
   </p>

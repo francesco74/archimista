@@ -83,7 +83,8 @@ class User < ActiveRecord::Base
 # validates_format_of :email, :with => Devise::EMAIL_REGEX
 # validates_format_of :username, :with => /^([a-zA-Z0-9_]+)$/
   validates_format_of :email, :with => Devise::email_regexp
-  validates_format_of :username, :with => /^([a-zA-Z0-9_]+)$/, :multiline => true
+  # \A e \z: con ^ e $ (multiline) passava anche "nome\n<altro testo>"
+  validates_format_of :username, :with => /\A[a-zA-Z0-9_]+\z/
 
   validates_exclusion_of :username, :in => roles
 

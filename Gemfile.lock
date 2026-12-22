@@ -158,7 +158,7 @@ GEM
       actionpack (>= 5.2)
       railties (>= 5.2)
     rexml (3.4.9)
-    rubyzip (3.8.0)
+    rubyzip (3.9.0)
     securerandom (0.4.1)
     sprockets (3.7.5)
       base64
@@ -221,7 +221,7 @@ DEPENDENCIES
   mysql2 (~> 0.5.3)
   railties (~> 8.1.4)
   rexml
-  rubyzip (~> 3.8)
+  rubyzip (~> 3.9)
   sprockets (~> 3.7)
   sprockets-rails
   thin

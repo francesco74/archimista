@@ -211,6 +211,7 @@ class AnagraphicsController < ApplicationController
       begin
 
         @csv = CSV.read(params[:upload][:csv].path(), :col_sep => ";", :headers => headers)
+        @csv_token = stash_csv_upload(params[:upload][:csv])
 
       rescue Exception => e
         flash.now[:alert] = "CSV non valido"
@@ -223,8 +224,9 @@ class AnagraphicsController < ApplicationController
 
   def save_csv
     terms
-    if File.exist?(params[:filename])
-      @file = File.new(params[:filename], "r")
+    csv_path = stashed_csv_path(params[:csv_token])
+    if csv_path
+      @file = File.new(csv_path, "r")
 
       @csv_anag = CSV.new(@file, :col_sep => ";", :headers => headers)
       
@@ -275,6 +277,8 @@ class AnagraphicsController < ApplicationController
           @record.save
         end
       end
+      @file.close
+      discard_stashed_csv(params[:csv_token])
       redirect_to(anagraphics_url, :notice => "Anagrafiche importate")
     else
       redirect_to(anagraphics_url, :alert => "Si è verificato un errore durante l'importazione delle anagrafiche")

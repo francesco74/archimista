@@ -74,6 +74,7 @@ Prima di pubblicare un'immagine: `docker/run-tests.sh` (MySQL temporaneo, nessun
 | `IIIF_SERVER_URL` | (vuota) | indirizzo del server IIIF (es. Cantaloupe) per il visualizzatore degli oggetti digitali |
 | `PDF_TIMEOUT_SECONDS` | 900 | tempo massimo di un report PDF (11.000 unità, 3.500 pagine: circa un minuto) |
 | `PDF_SPLIT_MIN_BLOCKS` | 1000 | oltre questo numero di blocchi (unità/complessi) il report si stampa a pezzi |
+| `IMPORT_MAX_UNZIPPED_MB` | 4096 | dimensione massima di un file `aef` decompresso (dati e oggetti digitali): oltre, l'import è rifiutato |
 | `PDF_CHUNK_BLOCKS` | 600 | blocchi per pezzo; `0` = mai dividere |
 | `CHROMIUM_PATH`, `QPDF_PATH` | pacchetti Debian | percorsi dei programmi, se diversi |
 

@@ -94,6 +94,37 @@ class ApplicationController < ActionController::Base
     end
   end
 
+  # Import CSV di voci d'indice e schede anagrafiche: anteprima e conferma sono due richieste.
+  # Prima la conferma riceveva in un campo nascosto il percorso del file da leggere: si poteva
+  # indicare qualsiasi file del server (anche /proc/self/environ, con chiavi e password).
+  # Ora il file caricato è copiato in tmp/csv_imports con un nome casuale, valido solo per
+  # la sessione che l'ha caricato.
+  CSV_IMPORT_DIR = Rails.root.join('tmp', 'csv_imports')
+  CSV_IMPORT_TOKEN = /\A\h{32}\z/
+
+  def stash_csv_upload(upload)
+    FileUtils.mkdir_p(CSV_IMPORT_DIR)
+    Dir.glob(CSV_IMPORT_DIR.join('*.csv')).each { |f| File.delete(f) if File.mtime(f) < 1.day.ago rescue nil }
+    token = SecureRandom.hex(16)
+    FileUtils.cp(upload.path, CSV_IMPORT_DIR.join("#{token}.csv"))
+    session[:csv_imports] = (Array(session[:csv_imports]) + [token]).last(5)
+    token
+  end
+
+  # Percorso del CSV caricato da questa sessione, o nil.
+  def stashed_csv_path(token)
+    token = token.to_s
+    return nil unless CSV_IMPORT_TOKEN.match?(token) && Array(session[:csv_imports]).include?(token)
+    path = CSV_IMPORT_DIR.join("#{token}.csv").to_s
+    File.file?(path) ? path : nil
+  end
+
+  def discard_stashed_csv(token)
+    path = stashed_csv_path(token)
+    File.delete(path) if path
+    session[:csv_imports] = Array(session[:csv_imports]) - [token.to_s]
+  end
+
   def safe_id_list(values)
     Array(values).flat_map { |v| v.to_s.split(',') }.map { |v| Integer(v.strip, 10) rescue nil }.compact
   end
@@ -225,19 +256,6 @@ class ApplicationController < ActionController::Base
     # @suggested_creators
     if suggested && available <= threshold && conditions
       instance_variable_set("@suggested_#{related}", suggested.call)
-    end
-  end
-
-  def call_rake(task, options = {})
-    options[:rails_env] ||= Rails.env
-    args = options.map { |n, v| "#{n.to_s.upcase}='#{v}'" }
-    bin_dir = RbConfig::CONFIG['bindir']
-
-    #TODO test windows, import da database non funziona (crewait non supporta sqlite3), teniamo per altri import se serve
-    if RbConfig::CONFIG['host_os'] == 'mingw32'
-      system "start cmd /c & #{bin_dir}/ruby #{bin_dir}/rake #{task} #{args.join(' ')} --trace --rakefile #{Rails.root}/Rakefile >> #{Rails.root}/log/rake.log 2>&1"
-    else
-      system "#{bin_dir}/rake #{task} #{args.join(' ')} --trace --rakefile #{Rails.root}/Rakefile >> #{Rails.root}/log/rake.log 2>&1 &"
     end
   end
 
