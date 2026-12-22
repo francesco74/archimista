@@ -94,7 +94,7 @@ class PlacesController < ApplicationController
   private
 
   def place_params
-    params.require(:place).permit!
+    without_server_managed(params.require(:place).permit!)
   end
 # Upgrade 2.0.0 fine
 

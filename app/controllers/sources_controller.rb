@@ -170,7 +170,7 @@ class SourcesController < ApplicationController
 # Upgrade 2.0.0 inizio Strong parameters
 private
     def source_params
-      params.require(:source).permit!
+      without_server_managed(params.require(:source).permit!)
     end
 # Upgrade 2.0.0 fine
 

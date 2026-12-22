@@ -62,7 +62,11 @@ class UnitsController < ApplicationController
   def add_rows
 # Upgrade 2.0.0 inizio Strong parameters
 #    first_created = Unit.bulk_create( params[:number_of_rows], params[:unit], :position_scope => [:fond_id, :ancestry], :sequence_number_scope => :fond_id )
-    first_created = Unit.bulk_create( params[:number_of_rows], unit_params, :position_scope => [:fond_id, :ancestry], :sequence_number_scope => :fond_id )
+    # autore e date dal server (prima arrivavano da campi nascosti del form)
+    now = Time.current
+    rows_params = unit_params.merge(:created_by => current_user.id, :updated_by => current_user.id,
+                                    :created_at => now, :updated_at => now)
+    first_created = Unit.bulk_create( params[:number_of_rows], rows_params, :position_scope => [:fond_id, :ancestry], :sequence_number_scope => :fond_id )
 # Upgrade 2.0.0 fine
 
     if first_created
@@ -73,7 +77,7 @@ class UnitsController < ApplicationController
       flash[:alert] = "Non è stato possibile creare le nuove unità"
     end
 
-    redirect_to request.referrer.split("?")[0]
+    redirect_to (request.referrer || gridview_fond_units_url(params[:unit] && params[:unit][:fond_id])).split("?")[0]
 
   end
 
@@ -860,7 +864,7 @@ class UnitsController < ApplicationController
 
 # Upgrade 2.0.0 inizio Strong parameters
     def unit_params
-      params.require(:unit).permit!
+      without_server_managed(params.require(:unit).permit!)
     end
 # Upgrade 2.0.0 fine
 

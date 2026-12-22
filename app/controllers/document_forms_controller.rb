@@ -142,7 +142,7 @@ class DocumentFormsController < ApplicationController
 
 # Upgrade 2.0.0 inizio Strong parameters
   def document_form_params
-    params.require(:document_form).permit!
+    without_server_managed(params.require(:document_form).permit!)
   end
 # Upgrade 2.0.0 fine
 

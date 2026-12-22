@@ -9,10 +9,6 @@
       <%= hidden_field_tag 'unit[root_fond_id]', @root_fond.id %>
       <%= hidden_field_tag 'unit[ancestry_depth]', 0 %>
       <%= hidden_field_tag 'unit[fond_id]', @fond.id %>
-      <%= hidden_field_tag 'unit[created_at]', Time.now %>
-      <%= hidden_field_tag 'unit[updated_at]', Time.now %>
-      <%= hidden_field_tag 'unit[created_by]', current_user.id %>
-      <%= hidden_field_tag 'unit[updated_by]', current_user.id %>
 
 <%# TAI aggiunto raw() %>
       <%= label_tag 'number_of_rows', raw(t('how_many_rows') + required_marker + content_tag(:span, "(#{t('rows_range')})", :class => "muted")) %>

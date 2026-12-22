@@ -158,7 +158,7 @@ class EditorsController < ApplicationController
 
 # Upgrade 2.0.0 inizio Strong parameters
   def editor_params
-    params.require(:editor).permit!
+    without_server_managed(params.require(:editor).permit!)
   end
 # Upgrade 2.0.0 fine
 

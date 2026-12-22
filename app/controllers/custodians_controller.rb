@@ -156,7 +156,7 @@ class CustodiansController < ApplicationController
 
 # Upgrade 2.0.0 inizio Strong parameters
     def custodian_params
-      params.require(:custodian).permit!
+      without_server_managed(params.require(:custodian).permit!)
     end
 # Upgrade 2.0.0 fine
 

@@ -287,6 +287,11 @@ la 4.0:
   nel gruppo; modifica: admin o author). Un accesso negato è registrato nel log con
   `Permessi: ... senza accesso`. Nessun utente cambia i propri ruoli; l'admin assegna solo
   author/admin nei propri gruppi; solo il superadmin assegna il ruolo superadmin.
+  Gli id nei parametri devono essere interi: un valore come `12abc` è rifiutato (nel log
+  `Permessi: ... id non valido`), perché le ricerche per id lo leggerebbero come 12.
+- **Campi dei form**: autore, date e origine dei dati di una scheda (`created_by`, `updated_by`,
+  `created_at`, `updated_at`, `db_source`) li assegna il server e i valori inviati dal form sono
+  ignorati (`without_server_managed` in `ApplicationController`).
 - **Import**: gli oggetti digitali di un file `aef` sono estratti solo nel percorso previsto; i
   dati importati creano solo record archivistici, mai utenti, gruppi o ruoli.
 - **ImageMagick** (miniature): `docker/imagemagick-policy.xml` vieta i formati che leggono file,

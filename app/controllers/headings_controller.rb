@@ -345,9 +345,9 @@ class HeadingsController < ApplicationController
       else
         group_id = current_user.rel_user_groups[0].group_id
       end
-      params.require(:heading).merge(group_id: group_id).permit!
+      without_server_managed(params.require(:heading).merge(group_id: group_id).permit!)
     else
-      params.require(:heading).permit!
+      without_server_managed(params.require(:heading).permit!)
     end
 # Upgrade 2.2.0 fine
   end

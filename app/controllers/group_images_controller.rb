@@ -163,7 +163,7 @@ private
 	end
 
 	def prv_group_image_params
-		params.require(:group_image).permit!
+		without_server_managed(params.require(:group_image).permit!)
 	end
 end
 # Upgrade 2.0.0 fine

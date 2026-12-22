@@ -24,7 +24,7 @@ require 'builder'
       suffix = download_suffix
 
       @export = Export.new
-      @export.target_id = params[:target_id]
+      @export.target_id = str2int(params[:target_id])
       @export.target_class = params[:target_class]
       @export.mode = params[:mode]
       @export.metadata_file = Export::TMP_EXPORTS + "/metadata-#{suffix}.json"
@@ -69,7 +69,7 @@ require 'builder'
     if params[:target_id].present? && EXPORT_TARGET_CLASSES.include?(params[:target_class].to_s)
       suffix = download_suffix
       @export = Export.new
-      @export.target_id = params[:target_id]
+      @export.target_id = str2int(params[:target_id])
       @export.target_class = params[:target_class]
       @export.mode = params[:mode]            
       @export.metadata_file = Export::TMP_EXPORTS + "/metadata-#{suffix}.json"
@@ -132,7 +132,7 @@ require 'builder'
         @export.data_file = Export::TMP_EXPORTS + "/data-#{suffix}.json"
         @export.dest_file = "#{Rails.root}/public/downloads/archimista-#{get_target_class_caption(@export.target_class)}-#{suffix}.aef"
 
-        @export.create_units_export_file(params[:unit_ids])
+        @export.create_units_export_file(safe_id_list(params[:unit_ids]))
 
         @exportjson = ExportJson.new
         @exportjson.metadata_file = @export.metadata_file
@@ -146,7 +146,7 @@ require 'builder'
         @export.dest_file = "#{Rails.root}/public/downloads/exports-#{suffix}.csv"
         dest_folder = "#{Rails.root}/public/downloads/"
         
-        @export.create_units_export_file_csv(params[:unit_ids], params[:ref_fond_id], dest_folder)
+        @export.create_units_export_file_csv(safe_id_list(params[:unit_ids]), str2int(params[:ref_fond_id]), dest_folder)
 
         @exportjson = ExportJson.new
         @exportjson.data_file = @export.data_file

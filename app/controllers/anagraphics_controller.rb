@@ -294,9 +294,9 @@ class AnagraphicsController < ApplicationController
       else
         group_id = current_user.rel_user_groups[0].group_id
       end
-      params.require(:anagraphic).merge(group_id: group_id).permit!
+      without_server_managed(params.require(:anagraphic).merge(group_id: group_id).permit!)
     else
-      params.require(:anagraphic).permit!
+      without_server_managed(params.require(:anagraphic).permit!)
     end
   end
 end

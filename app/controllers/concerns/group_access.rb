@@ -80,7 +80,7 @@ module GroupAccess
 
   # Solleva CanCan::AccessDenied se uno dei record (model, ids) è di un gruppo non consentito.
   def authorize_group_records!(model_name, ids, write)
-    ids = safe_id_list(ids)
+    ids = strict_group_ids(model_name, ids)
     return if ids.empty? || superadmin_user?
     groups_of_records(model_name, ids).each do |group_id|
       unless group_access?(group_id, write)
@@ -92,6 +92,22 @@ module GroupAccess
   end
 
   private
+
+  # Id interi dei parametri (anche liste separate da virgola). Un valore non vuoto che non è
+  # un intero è rifiutato: prima veniva scartato, ma find("12abc") e i where(id: "12abc")
+  # lo leggono come 12, così il record di un altro gruppo passava senza controllo, e il
+  # valore intero finiva in qualche query costruita come stringa ("12) OR (1=1").
+  GROUP_ID_FORMAT = /\A-?\d+\z/
+
+  def strict_group_ids(model_name, values)
+    Array(values).flat_map { |v| v.to_s.split(',') }.map(&:strip).reject(&:empty?).map do |v|
+      unless GROUP_ID_FORMAT.match?(v)
+        logger.warn "Permessi: #{current_user.username} ha indicato un id non valido per #{model_name}: #{v.inspect[0, 60]}"
+        raise CanCan::AccessDenied
+      end
+      v.to_i
+    end
+  end
 
   def authorize_group_params!
     return unless current_user
@@ -109,7 +125,8 @@ module GroupAccess
     refs = Hash.new { |h, k| h[k] = [] }
     id_model = GROUP_ID_MODELS[controller_name]
     id_model = id_model[action_name] || id_model['default'] if id_model.is_a?(Hash)
-    refs[id_model] << params[:id] if id_model && params[:id].present?
+    # 'new': percorsi come /units/new/render_full_path, per una scheda non ancora salvata
+    refs[id_model] << params[:id] if id_model && params[:id].present? && params[:id] != 'new'
     collect_group_references(params, nil, refs)
     refs
   end

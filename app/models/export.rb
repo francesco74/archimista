@@ -513,7 +513,7 @@ class Export
   end
 
   def related_to_fond
-    custodians = RelCustodianFond.where("fond_id IN (#{self.target_id})")
+    custodians = RelCustodianFond.where(:fond_id => self.target_id)
     custodians.each do |c|
       set_custodians(c.custodian_id)
       stream(@custodians, self.target_id)
@@ -526,7 +526,7 @@ class Export
   end
 
   def related_to_eadfond
-    custodians = RelCustodianFond.where("fond_id IN (#{self.target_id})")
+    custodians = RelCustodianFond.where(:fond_id => self.target_id)
     custodians.each do |c|
       set_custodians(c.custodian_id)
       stream_ead(@custodians, self.target_id)
@@ -722,25 +722,25 @@ class Export
   end
 
   def set_ead_creators(id)
-    creator = Creator.find("#{id}")
+    creator = Creator.find(id)
     rel_creator_ids = creator.related_creator_ids
     @rel_ead_creator_ids = [id.to_i] + rel_creator_ids
   end
 
   def set_creators(id)
-    creator = Creator.find("#{id}")
+    creator = Creator.find(id)
     rel_creator_ids = creator.related_creator_ids
     ids = [id.to_i] + rel_creator_ids
     @creators = Creator.where("id IN (?)", ids).sort_by { |u| ids.index(u.id) }
   end
 
   def set_custodians(id)
-    @custodians = Custodian.where("id = #{id}")
+    @custodians = Custodian.where(:id => id)
     custodian_ids = [id.to_i]
   end
 
   def set_sources(id)
-    @sources = Source.where("id = #{id}")
+    @sources = Source.where(:id => id)
     source_ids = [id.to_i]
   end
 
@@ -1378,7 +1378,7 @@ class Export
             model = table.singularize.camelize.constantize
 # Upgrade 2.0.0 inizio
 #            set = model.all(:conditions => "#{target_class}_id = #{self.target_id}")
-            set = model.where("#{target_class}_id = #{self.target_id}")
+            set = model.where("#{target_class}_id" => self.target_id)
 # Upgrade 2.0.0 fine
             set.each do |e|
               e.send("legacy_id=", e.send("#{target_class}_id"))

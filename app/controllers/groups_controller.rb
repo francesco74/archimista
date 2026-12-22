@@ -74,7 +74,7 @@ class GroupsController < ApplicationController
 
 # Upgrade 2.0.0 inizio Strong parameters
   def group_params
-    params.require(:group).permit!
+    without_server_managed(params.require(:group).permit!)
   end
 # Upgrade 2.0.0 fine
 

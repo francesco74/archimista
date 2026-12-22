@@ -62,7 +62,7 @@ class LangsController < ApplicationController
   private
 
   def lang_params
-    params.require(:lang).permit!
+    without_server_managed(params.require(:lang).permit!)
   end
 # Upgrade 2.0.0 fine
 

@@ -167,3 +167,41 @@ class CsrfTest < ActionDispatch::IntegrationTest
     assert_equal 'Titolo', unit.reload.title
   end
 end
+
+# Campi che assegna il server: permit! li accettava dal form.
+class ServerManagedAttributesTest < ActionDispatch::IntegrationTest
+  setup do
+    @group = create_group('Gruppo A')
+    @fond  = create_fond(@group, 'Fondo A')
+    @unit  = create_unit(@fond, 'Unità A')
+    login create_user('autore_a', @group => 'author')
+  end
+
+
+  test "autore e date della scheda non si impostano dal form" do
+    other = create_user('altro', @group => 'author')
+    put "/units/#{@unit.id}", params: { unit: { title: 'Titolo nuovo', created_by: other.id, updated_by: other.id,
+                                                created_at: '2001-01-01 00:00:00', db_source: 'falso' } }
+    @unit.reload
+    assert_equal 'Titolo nuovo', @unit.title
+    me = User.find_by(username: 'autore_a')
+    assert_equal me.id, @unit.updated_by
+    assert_not_equal other.id, @unit.created_by
+    assert @unit.created_at.year > 2001
+    assert_not_equal 'falso', @unit.db_source
+  end
+
+  test "aggiunta di più unità: autore e date dal server" do
+    other = create_user('altro', @group => 'author')
+    me = User.find_by(username: 'autore_a')
+    post "/fonds/#{@fond.id}/units/add_rows", params: { number_of_rows: 2,
+      unit: { root_fond_id: @fond.id, ancestry_depth: 0, fond_id: @fond.id, title: 'Nuova', created_by: other.id } }
+    units = Unit.where(fond_id: @fond.id, title: 'Nuova').to_a
+    assert_equal 2, units.size
+    units.each do |u|
+      assert_equal me.id, u.created_by
+      assert_equal me.id, u.updated_by
+      assert_in_delta Time.current, u.created_at, 120
+    end
+  end
+end

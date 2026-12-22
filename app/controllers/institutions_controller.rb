@@ -138,7 +138,7 @@ class InstitutionsController < ApplicationController
   private
 
   def institution_params
-    params.require(:institution).permit!
+    without_server_managed(params.require(:institution).permit!)
   end
 # Upgrade 2.0.0 fine
 

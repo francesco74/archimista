@@ -650,7 +650,7 @@ class FondsController < ApplicationController
 
 # Upgrade 2.0.0 inizio Strong parameters
     def fond_params
-      params.require(:fond).permit!
+      without_server_managed(params.require(:fond).permit!)
     end
 # Upgrade 2.0.0 fine
 

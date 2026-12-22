@@ -307,7 +307,7 @@ class DigitalObjectsController < ApplicationController
 # Upgrade 2.0.0 inizio Strong parameters
 private
     def digital_object_params
-      params.require(:digital_object).permit!
+      without_server_managed(params.require(:digital_object).permit!)
     end
 # Upgrade 2.0.0 fine
 

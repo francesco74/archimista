@@ -73,6 +73,29 @@ class ApplicationController < ActionController::Base
   end
 
   # Elenco di id interi (array o stringa separata da virgole); scarta il resto.
+  # Campi che assegna il server (autore e data della scheda, origine dei dati):
+  # i form li accettavano con permit! e una richiesta modificata poteva falsificarli.
+  SERVER_MANAGED_ATTRIBUTES = %w[created_by updated_by created_at updated_at db_source].freeze
+
+  # Parametri di un form accettati con permit! (i form hanno molti campi annidati), senza
+  # i campi del server e, al primo livello, senza l'id del record. Gruppo, complesso e
+  # altri riferimenti sono controllati da GroupAccess.
+  def without_server_managed(attrs, top_level = true)
+    attrs = attrs.to_h if attrs.is_a?(ActionController::Parameters)
+    case attrs
+    when Hash
+      attrs = attrs.with_indifferent_access
+      drop = top_level ? SERVER_MANAGED_ATTRIBUTES + ['id'] : SERVER_MANAGED_ATTRIBUTES
+      attrs.each_with_object(ActiveSupport::HashWithIndifferentAccess.new) do |(k, v), h|
+        h[k] = without_server_managed(v, false) unless drop.include?(k.to_s)
+      end
+    when Array
+      attrs.map { |v| without_server_managed(v, false) }
+    else
+      attrs
+    end
+  end
+
   def safe_id_list(values)
     Array(values).flat_map { |v| v.to_s.split(',') }.map { |v| Integer(v.strip, 10) rescue nil }.compact
   end

@@ -139,7 +139,7 @@ class ReportsController < ApplicationController
       format.rtf do
         filename = "inventory-#{download_suffix}"
         @builder = RtfBuilder.new
-        @builder.target_id = params[:id]
+        @builder.target_id = str2int(params[:id])
         @builder.dest_file = "#{Rails.root}/public/downloads/#{filename}.rtf"
         @builder.build_fond_rtf_file(params, cookies)
         render :json => {:file => "#{filename}.rtf"}
@@ -311,7 +311,7 @@ class ReportsController < ApplicationController
       format.rtf do
         filename = "project-#{download_suffix}"
         @builder = RtfBuilder.new
-        @builder.target_id = params[:id]
+        @builder.target_id = str2int(params[:id])
         @builder.dest_file = "#{Rails.root}/public/downloads/#{filename}.rtf"
         @builder.build_project_rtf_file(params, cookies)
         render :json => {:file => "#{filename}.rtf"}
@@ -368,7 +368,7 @@ class ReportsController < ApplicationController
       format.rtf do
         filename = "custodian-#{download_suffix}"
         @builder = RtfBuilder.new
-        @builder.target_id = params[:id]
+        @builder.target_id = str2int(params[:id])
         @builder.dest_file = "#{Rails.root}/public/downloads/#{filename}.rtf"
         @builder.build_custodian_rtf_file(params, cookies)
         render :json => {:file => "#{filename}.rtf"}

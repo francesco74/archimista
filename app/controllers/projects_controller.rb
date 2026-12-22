@@ -173,7 +173,7 @@ class ProjectsController < ApplicationController
 
 # Upgrade 2.0.0 inizio Strong parameters
   def project_params
-    params.require(:project).permit!
+    without_server_managed(params.require(:project).permit!)
   end
 # Upgrade 2.0.0 fine
 

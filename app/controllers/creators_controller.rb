@@ -196,7 +196,7 @@ class CreatorsController < ApplicationController
 # Upgrade 2.0.0 inizio Strong parameters
   private
     def creator_params
-      params.require(:creator).permit!
+      without_server_managed(params.require(:creator).permit!)
     end
 # Upgrade 2.0.0 fine
 

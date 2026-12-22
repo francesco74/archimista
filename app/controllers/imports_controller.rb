@@ -244,7 +244,7 @@ class ImportsController < ApplicationController
 
   def import_params
     if !@is_batch_import
-      imp_pars = params.require(:import).permit!
+      imp_pars = without_server_managed(params.require(:import).permit!)
     else
       imp_pars = {"is_import_batch" => true} 
     end

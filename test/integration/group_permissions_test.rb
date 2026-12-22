@@ -86,4 +86,31 @@ class GroupPermissionsTest < ActionDispatch::IntegrationTest
     assert_equal @fond_a.id, @unit_a.reload.fond_id
     assert_nil @unit_a.ancestry
   end
+
+  # find("12abc") cerca il record 12: un id con un suffisso non deve saltare il controllo
+  test "un id con suffisso non numerico non aggira il controllo del gruppo" do
+    login create_user('autore_a', @group_a => 'author')
+    get "/units/#{@unit_b.id}abc"
+    assert_denied
+    put "/units/#{@unit_b.id}x/ajax_update", params: { unit: { title: 'Manomesso' } }, headers: JSON_HEADERS
+    assert_denied
+    get "/reports/#{@fond_b.id}x/summary"
+    assert_denied
+    get "/reports/#{@fond_b.id}-1/dashboard"
+    assert_denied
+    put "/units/#{@unit_a.id}", params: { unit: { fond_id: "#{@fond_b.id}x" } }
+    assert_denied
+    assert_equal 'Unità B', @unit_b.reload.title
+    assert_equal @fond_a.id, @unit_a.reload.fond_id
+  end
+
+  test "export AEF e XML: niente dati di altri gruppi né SQL nel target_id" do
+    login create_user('autore_a', @group_a => 'author')
+    get "/exports", params: { target_class: 'fond', target_id: @fond_b.id, mode: 'full' }, headers: JSON_HEADERS
+    assert_denied
+    get "/exports", params: { target_class: 'fond', target_id: "#{@fond_b.id}) OR (1=1", mode: 'full' }, headers: JSON_HEADERS
+    assert_denied
+    get "/exports/xml", params: { target_class: 'fond', target_id: "#{@fond_a.id}) OR (1=1", target_xml: 'icar' }, headers: JSON_HEADERS
+    assert_denied
+  end
 end
