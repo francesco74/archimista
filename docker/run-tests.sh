@@ -4,7 +4,7 @@
 #   docker/run-tests.sh                  # costruisce l'immagine e lancia tutti i test
 #   docker/run-tests.sh test/integration/authentication_test.rb   # solo alcuni file
 #   IMAGE=archimista-plu:4.0.0 docker/run-tests.sh                # immagine già pronta
-#   DB_IMAGE=mysql:8.4 è il default (come in produzione dopo la migrazione)
+#   DB_IMAGE=mysql:8.4 è il default (la 4.0 richiede MySQL 8.4)
 #
 # Il database (archimista_test) vive in un container temporaneo su tmpfs: nessun dato
 # reale viene toccato. La cartella test/ è montata, quindi i test si modificano senza rebuild.

@@ -19,6 +19,9 @@ for d in public/digital_objects public/group_images public/downloads public/impo
   fi
 done
 
+# La 4.0 richiede MySQL 8.4 o successivo: con un database più vecchio il container non parte
+bundle exec ruby docker/check-db-version.rb
+
 # DB_MIGRATE=true: applica le migrazioni del database prima di avviare il server
 # (usare con una sola replica). Nessun effetto se il database è già aggiornato.
 if [ "$DB_MIGRATE" = "true" ]; then

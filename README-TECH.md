@@ -12,7 +12,7 @@ Per chi installa, aggiorna e mantiene Archimista. Cos'è l'applicazione e cosa c
 | Ruby / Rails | 2.3 / 4.2.1 | 3.4 / 8.1 |
 | Autenticazione | devise 4.8, password SHA1 | devise 5, bcrypt (conversione automatica, vedi sotto) |
 | Report PDF | wkhtmltopdf (archiviato) | Chromium headless (pacchetto Debian) + qpdf |
-| Database | MySQL 5.7 | MySQL 5.7 o 8.4 LTS |
+| Database | MySQL 5.7 | MySQL 8.4 LTS (obbligatorio: con 5.7 il container non parte) |
 | Utente nel container | root | `app`, uid/gid 1000 |
 | Librerie JavaScript | jQuery 1.7, jQuery UI 1.8, Fancybox 1.3 | jQuery 3.7, jQuery UI 1.13, Magnific Popup 1.2 |
 
@@ -23,7 +23,8 @@ Le versioni delle gemme sono bloccate da `Gemfile.lock`, versionato.
 | Percorso | Contenuto |
 |---|---|
 | `Dockerfile`, `.dockerignore` | immagine dell'applicazione |
-| `docker/entrypoint.sh` | avvio: controlla le cartelle scrivibili, migrazioni facoltative (`DB_MIGRATE`) |
+| `docker/entrypoint.sh` | avvio: controlla le cartelle scrivibili e la versione di MySQL, migrazioni facoltative (`DB_MIGRATE`) |
+| `docker/check-db-version.rb` | controllo della versione del database (MySQL 8.4 o successivo) |
 | `docker/database.yml` | configurazione del database dalle variabili d'ambiente |
 | `docker/imagemagick-policy.xml` | formati e risorse ammessi per ImageMagick |
 | `docker/run-tests.sh`, `test/` | test automatici ([test/README.md](test/README.md)) |
@@ -61,6 +62,7 @@ Prima di pubblicare un'immagine: `docker/run-tests.sh` (MySQL temporaneo, nessun
 |---|---|---|
 | `SECRET_KEY_BASE` | (obbligatoria) | chiave di Rails per sessioni e cookie. Aggiornando dalla 3.1.1, riusare quella di `config/secrets.yml` della vecchia installazione per non chiudere le sessioni aperte |
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`, `DB_POOL` | `db`, 3306, `archimista`, `root`, —, 5 | database. In alternativa si può montare un proprio `config/database.yml` |
+| `DB_WAIT_SECONDS` | 60 | attesa del database per il controllo di versione all'avvio; scaduta, il container prosegue con un avviso |
 | `DB_MIGRATE` | (vuota) | `true`: `rake db:migrate` all'avvio. Una sola replica |
 | `FORCE_SSL` | (vuota) | `true` in produzione dietro un proxy HTTPS: redirect a HTTPS, cookie `secure`, HSTS di un anno. Il proxy deve inviare `X-Forwarded-Proto: https`, altrimenti redirect infinito |
 | `LOGIN_MAX_ATTEMPTS` | 10 | login falliti prima del blocco temporaneo dell'account |
@@ -128,7 +130,7 @@ stessa cartella del file):
 name: archimista
 services:
   db:
-    image: mysql:8.4            # oppure mysql:5.7
+    image: mysql:8.4
     # stessi parametri in produzione: tabelle utf8 (utf8mb3) come nel database esistente,
     # altrimenti le tabelle nuove avrebbero un'altra collation ("Illegal mix of collations")
     command: ["--sql-mode", "STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
@@ -214,17 +216,19 @@ Indicazioni per un'installazione con Deployment, PVC e Ingress (ingress-nginx):
 ## Aggiornamento dalla 3.1.1
 
 1. **Copia di sicurezza** del database e dei volumi.
-2. **`SECRET_KEY_BASE`**: recuperare quella attuale (`config/secrets.yml` nella vecchia immagine,
+2. **Database da MySQL 5.7 a 8.4**, prima di avviare la 4.0: la 4.0 non parte con un database
+   più vecchio di 8.4 (sezione "Database: MySQL 8.4").
+3. **`SECRET_KEY_BASE`**: recuperare quella attuale (`config/secrets.yml` nella vecchia immagine,
    sezione `production`) e passarla come variabile, così sessioni e cookie "Ricordami" restano
    validi.
-3. **Volumi**: se `public/` era montata per intero, montare solo le sottocartelle (i dati sono
+4. **Volumi**: se `public/` era montata per intero, montare solo le sottocartelle (i dati sono
    già lì); permessi per l'utente 1000 (sezione "Container senza root").
-4. **Avvio con `DB_MIGRATE=true`**: due migrazioni, entrambe ignorate dalla 3.1.1:
+5. **Avvio con `DB_MIGRATE=true`**: due migrazioni, entrambe ignorate dalla 3.1.1:
    - aggiunge a `users` le colonne `failed_attempts` e `locked_at` (blocco dei login);
    - crea la tabella `site_settings` (logo e testi dell'intestazione di Archivista).
-5. **Archivista**: aggiornarlo insieme (stesso database). La ricerca avanzata è integrata:
+6. **Archivista**: aggiornarlo insieme (stesso database). La ricerca avanzata è integrata:
    archivista-ng e archimista-api si possono spegnere.
-6. **Export SAN**: compilare `lib/exporter/Configurazione_dl.rb` con i dati dell'ente.
+7. **Export SAN**: compilare `lib/exporter/Configurazione_dl.rb` con i dati dell'ente.
 
 **Password**: al primo login riuscito sulla 4.0 la password di ciascun utente passa da SHA1 a
 bcrypt (chi non accede resta con SHA1). La 3.1.1 non riconosce bcrypt: tornando indietro, questi
@@ -241,13 +245,19 @@ bundle exec rails runner -e production \
   'u = User.find_by(username: "NOME"); u.password = u.password_confirmation = "NUOVA"; u.save(validate: false)'
 ```
 
-Per il resto il ritorno alla 3.1.1 non richiede modifiche al database o ai volumi.
+Per il resto il ritorno alla 3.1.1 non richiede modifiche ai volumi; il database torna quello
+5.7, lasciato intatto dalla migrazione (la 3.1.1 non si collega a MySQL 8.4). Quello che è stato
+scritto sulla 4.0 nel frattempo non c'è.
 
-## MySQL 8.4
+## Database: MySQL 8.4
 
-MySQL 5.7 non riceve aggiornamenti di sicurezza dall'ottobre 2023. La 4.0 funziona con 5.7 e 8.4
-(stessi risultati dei test; export AEF identico). Conviene passare a 8.4 dopo aver verificato la
-4.0 sul 5.7, un cambiamento alla volta.
+La 4.0 richiede **MySQL 8.4 LTS** o successivo: MySQL 5.7 non riceve aggiornamenti di sicurezza
+dall'ottobre 2023. All'avvio archimista e archivista controllano la versione del database e, se
+è più vecchia (o è MariaDB), si fermano con un messaggio nel log. MySQL 8.4 inoltre non soffre del
+problema di memoria di 5.7 in Docker (molti GB occupati all'avvio con un limite di file aperti alto).
+
+Dalla 3.1.1 il database si migra nella stessa finestra di fermo dell'aggiornamento, prima di avviare
+la 4.0:
 
 - Il passaggio si fa con **dump e ripristino** in un database nuovo: un volume 5.7 non si apre
   direttamente con 8.4, e il vecchio database resta intatto per un eventuale ritorno.
@@ -261,7 +271,8 @@ MySQL 5.7 non riceve aggiornamenti di sicurezza dall'ottobre 2023. La 4.0 funzio
 - Avviare 8.4 con gli stessi parametri del 5.7 (`--sql-mode` e `--character-set-server utf8mb3
   --collation-server utf8mb3_unicode_ci`, vedi l'esempio compose).
 - **La 3.1.1 non si collega a MySQL 8.4** (client troppo vecchio per `caching_sha2_password`):
-  tornando alla 3.1.1 si torna anche al 5.7.
+  tornando alla 3.1.1 si torna anche al 5.7, che la migrazione non tocca.
+- Kubernetes: `misc/k8s/archimista-db-8.4.yaml` e la procedura passo passo in `DOCKER.md`.
 - Archivista ricostruisce l'indice di ricerca al riavvio.
 
 ## Sicurezza: note operative
@@ -322,11 +333,11 @@ Da sapere prima di modificarli:
 ## Test
 
 ```bash
-docker/run-tests.sh                                   # tutti (56 test)
+docker/run-tests.sh                                   # tutti
 docker/run-tests.sh test/integration/icar_test.rb     # un file
 ```
 
-Usa un MySQL temporaneo (8.4 di default, `DB_IMAGE=...` per un'altra versione) e non legge né
+Usa un MySQL 8.4 temporaneo e non legge né
 modifica dati reali. Dettagli e regole per scrivere un test: [test/README.md](test/README.md).
 
 ## Versione dell'applicazione

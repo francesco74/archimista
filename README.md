@@ -26,7 +26,7 @@ admin, author e supervisor (sola lettura).
 La 4.0 è un aggiornamento completo della 3.1.1, che si basava su software non più mantenuto da
 anni (Ruby 2.3, Rails 4.2, Debian 9). Il funzionamento per chi inventaria resta lo stesso.
 
-- **Piattaforma aggiornata**: Ruby 3.4, Rails 8.1, Debian 13, MySQL 5.7 o 8.4. Le immagini Docker
+- **Piattaforma aggiornata**: Ruby 3.4, Rails 8.1, Debian 13, MySQL 8.4 LTS. Le immagini Docker
   si costruiscono dai sorgenti, senza interventi manuali.
 - **Sicurezza**: corrette vulnerabilità di tipo SQL injection, cross-site scripting, escalation
   dei privilegi tra gruppi e ruoli, esecuzione di comandi sul server, lettura di file arbitrari e
@@ -48,7 +48,8 @@ virtuale: per quelle si veda il [progetto ICAR](https://github.com/ProgettoArchi
 
 ## Installazione
 
-Serve Docker (o Kubernetes) e un database MySQL 5.7 o 8.4. Le istruzioni complete, compresi
+Serve Docker (o Kubernetes) e un database MySQL 8.4 LTS: il MySQL 5.7 della 3.1.1 va migrato,
+perché la 4.0 non parte con un database più vecchio. Le istruzioni complete, compresi
 l'aggiornamento dalla 3.1.1 e la configurazione, sono in **[README-TECH.md](README-TECH.md)**.
 
 In un database nuovo vengono creati due utenti, `admin_archimista` e `guest`, con password uguale
