@@ -3,8 +3,6 @@ class DigitalObjectsController < ApplicationController
   before_action :require_image_magick, :except => [:disabled]
   load_and_authorize_resource
 
-# Upgrade 2.2.0 inizio
-
   skip_load_and_authorize_resource :only => [ :all ]
 
   def current_ability
@@ -44,7 +42,6 @@ class DigitalObjectsController < ApplicationController
     end
     return @current_ability
   end
-# Upgrade 2.2.0 fine
 
   def all
     #if params[:type].present?
@@ -53,36 +50,6 @@ class DigitalObjectsController < ApplicationController
     #  @selected_attachable = {:type => "Fond"}
     #end
 
-# Upgrade 2.0.0 inizio
-=begin
-    @digital_objects = DigitalObject.accessible_by(current_ability, :read).
-      paginate(:include => :attachable, :page => params[:page],
-      :order => sort_column + ' ' + sort_direction).
-      delete_if {|o| o.attachable.nil? || (o.attachable.has_attribute?("sequence_number") && o.attachable.sequence_number.nil?) }
-=end
-# Upgrade 2.2.0 inizio
-=begin
-    @digital_objects = DigitalObject.accessible_by(current_ability, :read).
-      includes(:attachable).
-      order(sort_column + ' ' + sort_direction).page(params[:page]).
-      to_a.
-      delete_if {|o| o.attachable.nil? || (o.attachable.has_attribute?("sequence_number") && o.attachable.sequence_number.nil?) }
-=end
-=begin
-    #Ricerca degli oggetti digitali appartenenti a  fondi che hanno come ROOT un fondo con il nome ricercato (like)
-
-        @digital_objects = DigitalObject.accessible_by(current_ability, :read).
-            joins(:group).
-            includes(:attachable).
-            where(attachable: Fond.roots.where("fonds.name LIKE ?", "%" + params[:q] + "%").
-                joins("INNER JOIN fonds f_child ON f_child.ancestry LIKE CONCAT(fonds.id, '/%') OR f_child.ancestry_depth = 0")).
-            order(sort_column + ' ' + sort_direction).
-            page(params[:page]).
-            to_a.
-            delete_if {
-                |o| o.attachable.nil? ||
-                  (o.attachable.has_attribute?("sequence_number") && o.attachable.sequence_number.nil?)}
-=end
     if params[:q].present? or params[:unit].present?
       if params[:unit] != "" && params[:q] != ""
         @digital_objects = DigitalObject.accessible_by(current_ability, :read).
@@ -149,9 +116,6 @@ class DigitalObjectsController < ApplicationController
         delete_if {|o| o.attachable.nil? || (o.attachable.has_attribute?("sequence_number") && o.attachable.sequence_number.nil?) }
     end
 
- #Upgrade 2.2.0 fine
- #Upgrade 2.0.0 fine
-
     # FIXME: retrieving del path di fonds/units è query intensive. Ma per ora teniamocelo...
   end
 
@@ -159,14 +123,7 @@ class DigitalObjectsController < ApplicationController
   # Riferimento: http://asciicasts.com/episodes/154-polymorphic-association
   def index
     @attachable = find_attachable
-# Upgrade 2.0.0 inizio
-=begin
-    @digital_objects = @attachable.digital_objects.accessible_by(current_ability, :read).
-      paginate(:page => params[:page],
-      :order => "position")
-=end
     @digital_objects = @attachable.digital_objects.accessible_by(current_ability, :read).order("position").page(params[:page])
-# Upgrade 2.0.0 fine
   end
 
   def new
@@ -181,28 +138,16 @@ class DigitalObjectsController < ApplicationController
 
   def create
     @attachable = find_attachable
-# Upgrade 2.0.0 inizio Strong parameters
-=begin
-    @digital_object = @attachable.digital_objects.build(params[:digital_object]).tap do |digital_object|
-      digital_object.created_by = current_user.id
-      digital_object.updated_by = current_user.id
-      digital_object.group_id = current_user.group_id
-    end
-=end
     @digital_object = @attachable.digital_objects.build(digital_object_params).tap do |digital_object|
       digital_object.created_by = current_user.id
       digital_object.updated_by = current_user.id
-# Upgrade 2.2.0 inizio
-#      digital_object.group_id = current_user.group_id
         if current_user.is_multi_group_user?()
           digital_object.group_id = current_ability.target_group_id
         else
           digital_object.group_id = current_user.rel_user_groups[0].group_id
         end
-# Upgrade 2.2.0 fine
 			
     end
-# Upgrade 2.0.0 fine
 
     respond_to do |format|
       if @digital_object.save
@@ -223,31 +168,18 @@ class DigitalObjectsController < ApplicationController
       digital_object.updated_by = current_user.id
     end
 
-# Upgrade 2.0.0 inizio Strong parameters
-=begin
-    if @digital_object.update(params[:digital_object])
-      flash[:notice] = "Oggetto digitale modificato"
-      redirect_to polymorphic_url([@attachable, :digital_objects])
-    else
-      render :action => "edit"
-    end
-=end
     if @digital_object.update(digital_object_params)
       flash[:notice] = "Oggetto digitale modificato"
       redirect_to polymorphic_url([@attachable, :digital_objects])
     else
       render :action => "edit"
     end
-# Upgrade 2.0.0 fine
   end
 
   def sort
     # solo id interi (prima finivano nel testo SQL)
     safe_id_list(params["list"]).each_with_index do |id, position|
-# Upgrade 2.0.0 inizio
-#      DigitalObject.update_all("position = #{position + 1}", "id = #{id}")
       DigitalObject.where(:id => id).update_all(:position => position + 1)
-# Upgrade 2.0.0 fine
     end
     head :ok
   end
@@ -304,11 +236,9 @@ class DigitalObjectsController < ApplicationController
     end
   end
 
-# Upgrade 2.0.0 inizio Strong parameters
 private
     def digital_object_params
       without_server_managed(params.require(:digital_object).permit!)
     end
-# Upgrade 2.0.0 fine
 
 end

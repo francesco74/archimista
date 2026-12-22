@@ -1,7 +1,6 @@
 class SourcesController < ApplicationController
   load_and_authorize_resource
 
-# Upgrade 2.2.0 inizio
   def current_ability
     if @current_ability.nil?
       if (current_user.is_multi_group_user?())
@@ -26,17 +25,10 @@ class SourcesController < ApplicationController
     end
     return @current_ability
   end
-# Upgrade 2.2.0 fine
 
   def index
-# Upgrade 2.0.0 inizio
-=begin
-    @sources = Source.accessible_by(current_ability, :read).search(params[:q]).
-      paginate(:page => params[:page], :order => "short_title", :include => :source_type)
-=end
     @sources = Source.accessible_by(current_ability, :read).search(params[:q]).
       includes(:source_type).order("short_title").page(params[:page])
-# Upgrade 2.0.0 fine
   end
 
   def list
@@ -81,37 +73,16 @@ class SourcesController < ApplicationController
   end
 
   def create
-# Upgrade 2.0.0 inizio Strong parameters
-=begin
-    @source = Source.new(params[:source]).tap do |source|
-      source.created_by = current_user.id
-      source.updated_by = current_user.id
-      source.group_id = current_user.group_id
-    end
-=end
     @source = Source.new(source_params).tap do |source|
       source.created_by = current_user.id
       source.updated_by = current_user.id
-# Upgrade 2.2.0 inizio
-#      source.group_id = current_user.group_id
         if current_user.is_multi_group_user?()
           source.group_id = current_ability.target_group_id
         else
           source.group_id = current_user.rel_user_groups[0].group_id
         end
-# Upgrade 2.2.0 fine
     end
-# Upgrade 2.0.0 fine
 
-# Upgrade 2.0.0 inizio
-=begin
-    if @source.save
-      redirect_to(edit_source_url(@source), :notice => 'Scheda creata')
-    else
-      terms
-      render :action => "new"
-    end
-=end
     @source.save
 # TAI fonti
     setup_relation_collections
@@ -121,7 +92,6 @@ class SourcesController < ApplicationController
       terms
       render :action => "new"
     end
-# Upgrade 2.0.0 fine
   end
 
   def update
@@ -129,24 +99,6 @@ class SourcesController < ApplicationController
       source.updated_by = current_user.id
     end
 
-# Upgrade 2.0.0 inizio Strong parameters
-=begin
-    if @source.update(params[:source])
-      redirect_to(edit_source_url(@source), :notice => 'Scheda aggiornata')
-    else
-      terms
-      render :action => "edit"
-    end
-=end
-
-=begin
-    if @source.update(source_params)
-      redirect_to(edit_source_url(@source), :notice => 'Scheda aggiornata')
-    else
-      terms
-      render :action => "edit"
-    end
-=end
     @source.update(source_params)
 # TAI fonti
     setup_relation_collections
@@ -157,7 +109,6 @@ class SourcesController < ApplicationController
       render :action => "edit"
     end
 
-# Upgrade 2.0.0 fine
   end
 
   def destroy
@@ -167,12 +118,10 @@ class SourcesController < ApplicationController
     redirect_to(sources_url, :notice => 'Scheda eliminata')
   end
 
-# Upgrade 2.0.0 inizio Strong parameters
 private
     def source_params
       without_server_managed(params.require(:source).permit!)
     end
-# Upgrade 2.0.0 fine
 
 
 # TAI fonti

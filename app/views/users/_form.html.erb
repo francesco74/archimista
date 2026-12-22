@@ -49,7 +49,6 @@
     </div>
   </div>
 
-<%# Upgrade 2.2.0 inizio %>
   <div class="row" style="margin-left: 10px;">
     <h3 class="row-header">Gruppi associati all'utente</h3>
     <div>
@@ -117,11 +116,9 @@
                     <input type="hidden" id="user_rel_user_groups_attributes_<%= target_inst_id%>_destroy" name="user[rel_user_groups_attributes][<%= target_inst_id%>][_destroy]" value =""/>
                   <% end %>
                 <% else %>
-                  <%#= f.text_field :role, :value => @user.role(group.id), :class => "disabled" %>
                   <input type="text" class="disabled" value="<%= @user.role(group.id) %>" disabled="disabled" />
                 <% end %>
               <% else %>
-                <%#= f.text_field :role, :value => @user.role(group.id), :class => "disabled" %>
                 <input type="text" class="disabled" value="<%= @user.role(group.id) %>" disabled="disabled" />
               <% end %>
             </td>
@@ -135,8 +132,6 @@
     <%= f.submit @user.new_record? ? t('create_user') : t('save'), :class => "btn btn-primary" %>
     oppure <%= link_to t('cancel'), current_user.is_at_least_admin?(current_user.rel_user_groups[0].group_id) ? users_path : root_path %>
   </div>
-
-<%# Upgrade 2.2.0 fine %>
 
 
 <% end %>

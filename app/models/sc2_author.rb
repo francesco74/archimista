@@ -1,4 +1,3 @@
-# Upgrade 2.1.0 inizio
 class Sc2Author < ActiveRecord::Base
   belongs_to :unit
 
@@ -14,4 +13,3 @@ class Sc2Author < ActiveRecord::Base
   end
 
 end
-# Upgrade 2.1.0 fine

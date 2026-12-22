@@ -1,4 +1,3 @@
-<%# Upgrade 2.1.0 inizio %>
 
 <%
   image_asset_missing_prefix = "group_image_"
@@ -40,15 +39,12 @@
     </div>
 
     <%= f.label :title, t('group_image_title') %>
-    <%#= f.text_field :title, :class => "span9" %>
     <%= text_field :group_image, :title, :class => "span9" %>
 
     <%= f.label :description, t(@group_image.group_image_description_field_key) %>
-    <%#= f.text_area :description, :class => "span9 short-content" %>
     <%= text_area :group_image, :description, :class => "span9 short-content" %>
 
     <%= render :partial => "shared/side", :object => @group_image, as: "object" %>
 
   </div>
 <% end %>
-<%# Upgrade 2.1.0 fine %>

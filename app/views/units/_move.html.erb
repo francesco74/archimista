@@ -64,12 +64,9 @@
         <% if object.is_movable_up? %>
           <p>Trasforma l'elemento in <%= up_level %></p>
           <p class="muted">L'elemento sarà inserito in ultima posizione dopo
-<%# Upgrade 2.0.0 inizio %>
           <%#= @unit.parent.siblings.all(:conditions => "fond_id = #{@unit.fond_id}", :order => "position").last.display_sequence_number_from_hash(@display_sequence_numbers) %>.
-          <%#= @unit.parent.siblings.all(:conditions => "fond_id = #{@unit.fond_id}", :order => "position").last.title %>
           <%= @unit.parent.siblings.where("fond_id = #{@unit.fond_id}").order("position").last.display_sequence_number_from_hash(@display_sequence_numbers) %>.
           <%= @unit.parent.siblings.where("fond_id = #{@unit.fond_id}").order("position").last.title %>
-<%# Upgrade 2.0.0 fine %>
           </p>
 <%# TAI aggiunto = prima di form_tag %>
           <%= form_tag({:controller => 'units', :action => 'move_up', :id => object.id}, {:id => "move-up-form", :class => "skip-prompt"}) do %>

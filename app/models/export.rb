@@ -1,12 +1,10 @@
 class Export
   # Rails 5: modello senza tabella (prima simulato con ActiveRecord e colonne finte)
   include ActiveModel::Model
-# Upgrade 2.0.0 inizio
 #  require 'zip/zip'
 # nella versione rubyzip-1.1.6 zip.rb non è nella sottocartella zip dove invece era nella rubyzip-0.9.9 usata prima
   require 'zip'
   require 'builder'
-# Upgrade 2.0.0 fine
 
   TMP_EXPORTS = "#{Rails.root}/tmp/exports"
   PUBLIC_DOWNLOADS = "#{Rails.root}/public/downloads"
@@ -17,24 +15,15 @@ class Export
   end
 
 
-# Upgrade 2.0.0 inizio
-#  attr_accessor :fond_ids, :unit_ids, :creator_ids, :custodian_ids, :document_form_ids, :project_ids, :institution_ids, :source_ids, :group_id
   attr_accessor :fond_ids, :unit_ids, :creator_ids, :custodian_ids, :document_form_ids, :project_ids, :institution_ids, :source_ids, :group_id, :metadata_file, :data_file, :dest_file, :target_id, :target_class, :mode, :inc_digit
-# Upgrade 2.0.0 fine
 
   def tables
     {
       :fonds => ["fond_events", "fond_identifiers", "fond_langs", "fond_names", "fond_owners", "fond_urls", "fond_editors"],
-# Upgrade 2.2.0 inizio
-#      :units => ["unit_events", "unit_identifiers", "unit_damages", "unit_langs", "unit_other_reference_numbers", "unit_urls", "unit_editors", "iccd_authors", "iccd_descriptions", "iccd_tech_specs", "iccd_damages", "iccd_subjects"],
       :units => ["unit_events", "unit_identifiers", "unit_damages", "unit_langs", "unit_other_reference_numbers", "unit_urls", "unit_editors", "iccd_authors", "iccd_descriptions", "iccd_tech_specs", "iccd_damages", "iccd_subjects", "sc2s", "sc2_textual_elements", "sc2_visual_elements", "sc2_authors", "sc2_commissions", "sc2_techniques", "sc2_scales", "fsc_organizations", "fsc_nationalities", "fsc_codes", "fsc_opens", "fsc_closes",  "fe_identifications", "fe_contexts", "fe_operas", "fe_designers", "fe_cadastrals", "fe_land_parcels", "fe_fract_land_parcels", "fe_fract_edil_parcels"],
-# Upgrade 2.2.0 fine
       :creators => ["creator_events", "creator_identifiers","creator_legal_statuses", "creator_names", "creator_urls", "creator_activities", "creator_editors"],
       :custodians => ["custodian_buildings", "custodian_contacts","custodian_identifiers", "custodian_names", "custodian_owners", "custodian_urls", "custodian_editors"],
-# Upgrade 2.0.0 inizio
-#      :projects => ["project_credits", "project_urls"],
       :projects => ["project_managers", "project_stakeholders", "project_urls"],
-# Upgrade 2.0.0 fine
       :sources => ["source_urls"],
       :institutions => ["institution_editors"],
       :headings => [],
@@ -47,10 +36,7 @@ class Export
   def fonds_and_units
     self.unit_ids = Array.new
     self.fond_ids = @fond_ids.map(&:id).join(',')
-# Upgrade 2.0.0 inizio
-#    fonds = Fond.all(:conditions => "id IN (#{self.fond_ids})", :include => [:units], :order => "sequence_number")
     fonds = Fond.where("id IN (#{self.fond_ids})").includes([:units]).order("sequence_number")
-# Upgrade 2.0.0 fine
 
     File.open(self.data_file, "a") do |file|
       fonds.each do |fond|
@@ -77,10 +63,7 @@ class Export
       unless self.fond_ids.empty?
         self.tables[:fonds].each do |table|
           model = table.singularize.camelize.constantize
-# Upgrade 2.0.0 inizio
-#          set = model.all(:conditions => "fond_id IN (#{self.fond_ids})")
           set = model.where("fond_id IN (#{self.fond_ids})")
-# Upgrade 2.0.0 fine
           set.each do |e|
             e.legacy_id = e.fond_id
             file.write(e.to_json(:except => [:id, :db_source, :created_at, :updated_at]))
@@ -89,26 +72,7 @@ class Export
         end
       end
 
-# Upgrade 2.2.0 inizio
-=begin
-      #TODO considerare each_slice su unit_ids per grandi quantitativi di unità (+query ma meno memoria).
-      unless self.unit_ids.empty?
-        self.tables[:units].each do |table|
-          model = table.singularize.camelize.constantize
-# Upgrade 2.0.0 inizio
-#          set = model.all(:conditions => "unit_id IN (#{self.unit_ids.join(',')})")
-          set = model.where("unit_id IN (#{self.unit_ids.join(',')})")
-# Upgrade 2.0.0 fine
-          set.each do |e|
-            e.legacy_id = e.unit_id
-            file.write(e.to_json(:except => [:id, :db_source, :created_at, :updated_at]))
-            file.write("\r\n")
-          end
-        end
-      end
-=end
       export_units_related_entities(file, self.unit_ids, self.tables[:units])
-# Upgrade 2.2.0 fine
     end
   end
 
@@ -121,10 +85,7 @@ class Export
         model = entity.camelize.constantize
         index = entity.pluralize.to_sym
 
-# Upgrade 2.0.0 inizio
-#        set = relation.all(:conditions => "fond_id IN (#{self.fond_ids})")
         set = relation.where("fond_id IN (#{self.fond_ids})")
-# Upgrade 2.0.0 fine
         set.each do |rel|
           container.push rel.send("#{entity}_id")
           rel.legacy_fond_id = rel.fond_id
@@ -136,10 +97,7 @@ class Export
         if entity == 'creator'
           direct_creators = container.join(',')
           unless direct_creators.blank?
-# Upgrade 2.0.0 inizio
-#            set = RelCreatorCreator.all(:conditions => "creator_id IN (#{direct_creators}) OR related_creator_id IN (#{direct_creators})")
             set = RelCreatorCreator.where("creator_id IN (#{direct_creators}) OR related_creator_id IN (#{direct_creators})")
-# Upgrade 2.0.0 fine
             set.each do |rel|
               rel.legacy_creator_id = rel.creator_id
               rel.legacy_related_creator_id = rel.related_creator_id
@@ -153,10 +111,7 @@ class Export
 
         ids = container.uniq.join(',')
         unless ids.blank?
-# Upgrade 2.0.0 inizio
-#          set = model.all(:conditions => "id IN (#{ids})")
           set = model.where("id IN (#{ids})")
-# Upgrade 2.0.0 fine
           set.each do |ent|
             ent.legacy_id = ent.id
             file.write(ent.to_json(:except => [:id, :group_id, :db_source, :created_by, :updated_by, :created_at, :updated_at]))
@@ -165,10 +120,7 @@ class Export
 
           self.tables[index].each do |table|
             attached_model = table.singularize.camelize.constantize
-# Upgrade 2.0.0 inizio
-#            set = attached_model.all(:conditions => "#{entity}_id IN (#{ids})")
             set = attached_model.where("#{entity}_id IN (#{ids})")
-# Upgrade 2.0.0 fine
             set.each do |e|
               e.legacy_id = e.send("#{entity}_id")
               file.write(e.to_json(:except => [:id, :db_source, :created_at, :updated_at]))
@@ -185,10 +137,7 @@ class Export
     i = Array.new
     unless self.creator_ids.blank?
       File.open(self.data_file, "a") do |file|
-# Upgrade 2.0.0 inizio
-#        set = RelCreatorInstitution.all(:conditions => "creator_id IN (#{self.creator_ids.join(',')})")
         set = RelCreatorInstitution.where("creator_id IN (#{self.creator_ids.join(',')})")
-# Upgrade 2.0.0 fine
         set.each do |rel|
           rel.legacy_creator_id = rel.creator_id
           rel.legacy_institution_id = rel.institution_id
@@ -199,10 +148,7 @@ class Export
 
         self.institution_ids = i.uniq
         unless self.institution_ids.blank?
-# Upgrade 2.0.0 inizio
-#          set = Institution.all(:conditions => "id IN (#{self.institution_ids.join(',')})")
           set = Institution.where("id IN (#{self.institution_ids.join(',')})")
-# Upgrade 2.0.0 fine
           set.each do |institution|
             institution.legacy_id = institution.id
             file.write(institution.to_json(:except => [:id, :db_source, :group_id, :created_by, :updated_by, :created_at, :updated_at]))
@@ -211,10 +157,7 @@ class Export
 
           self.tables[:institutions].each do |table|
             model = table.singularize.camelize.constantize
-# Upgrade 2.0.0 inizio
-#            set = model.all(:conditions => "institution_id IN (#{self.institution_ids.join(',')})")
             set = model.where("institution_id IN (#{self.institution_ids.join(',')})")
-# Upgrade 2.0.0 fine
             set.each do |e|
               e.legacy_id = e.institution_id
               file.write(e.to_json(:except => [:id, :db_source, :created_at, :updated_at]))
@@ -237,10 +180,7 @@ class Export
         ids = self.send("#{entity}_ids")
         ids = ids.join(',') unless entity == 'fond'
         unless ids.blank?
-# Upgrade 2.0.0 inizio
-#          set = relation.all(:conditions => "#{entity}_id IN (#{ids})")
           set = relation.where("#{entity}_id IN (#{ids})")
-# Upgrade 2.0.0 fine
           set.each do |rel|
             rel.send("legacy_#{entity}_id=", rel.send("#{entity}_id"))
             rel.legacy_heading_id = rel.heading_id
@@ -253,10 +193,7 @@ class Export
 
       headings = container.uniq.compact
       unless headings.blank?
-# Upgrade 2.0.0 inizio
-#        set = Heading.all(:conditions => "id IN (#{headings.join(',')})")
         set = Heading.where("id IN (#{headings.join(',')})")
-# Upgrade 2.0.0 fine
         set.each do |heading|
           heading.legacy_id = heading.id
           file.write(heading.to_json(:except => [:id, :db_source, :group_id, :created_at, :updated_at]))
@@ -269,10 +206,7 @@ class Export
   def document_forms
     df = Array.new
     File.open(self.data_file, "a") do |file|
-# Upgrade 2.0.0 inizio
-#      set = RelFondDocumentForm.all(:conditions => "fond_id IN (#{self.fond_ids})")
       set = RelFondDocumentForm.where("fond_id IN (#{self.fond_ids})")
-# Upgrade 2.0.0 fine
       set.each do |rel|
         rel.legacy_fond_id = rel.fond_id
         rel.legacy_document_form_id = rel.document_form_id
@@ -283,10 +217,7 @@ class Export
 
       self.document_form_ids = df.uniq
       unless self.document_form_ids.blank?
-# Upgrade 2.0.0 inizio
-#        set = DocumentForm.all(:conditions => "id IN (#{self.document_form_ids.join(',')})")
         set = DocumentForm.where("id IN (#{self.document_form_ids.join(',')})")
-# Upgrade 2.0.0 fine
         set.each do |document_form|
           document_form.legacy_id = document_form.id
           file.write(document_form.to_json(:except => [:id, :db_source, :created_by, :updated_by, :group_id, :created_at, :updated_at]))
@@ -295,10 +226,7 @@ class Export
 
         self.tables[:document_forms].each do |table|
           model = table.singularize.camelize.constantize
-# Upgrade 2.0.0 inizio
-#          set = model.all(:conditions => "document_form_id IN (#{self.document_form_ids.join(',')})")
           set = model.where("document_form_id IN (#{self.document_form_ids.join(',')})")
-# Upgrade 2.0.0 fine
           set.each do |e|
             e.legacy_id = e.document_form_id
             file.write(e.to_json(:except => [:id, :db_source, :created_at, :updated_at]))
@@ -319,10 +247,7 @@ class Export
         ids = self.send("#{entity}_ids")
         ids = ids.join(',') unless entity == 'fond'
         unless ids.blank?
-# Upgrade 2.0.0 inizio
-#          set = relation.all(:conditions => "#{entity}_id IN (#{ids})")
           set = relation.where("#{entity}_id IN (#{ids})")
-# Upgrade 2.0.0 fine
           set.each do |rel|
             rel.send("legacy_#{entity}_id=", rel.send("#{entity}_id"))
             rel.legacy_source_id = rel.source_id
@@ -335,10 +260,7 @@ class Export
 
       self.source_ids = container.uniq
       unless self.source_ids.blank?
-# Upgrade 2.0.0 inizio
-#        set = Source.all(:conditions => "id IN (#{self.source_ids.join(',')})")
         set = Source.where("id IN (#{self.source_ids.join(',')})")
-# Upgrade 2.0.0 fine
         set.each do |source|
           source.legacy_id = source.id
           file.write(source.to_json(:except => [:id, :db_source, :created_by, :updated_by, :group_id, :created_at, :updated_at]))
@@ -347,10 +269,7 @@ class Export
 
         self.tables[:sources].each do |table|
           model = table.singularize.camelize.constantize
-# Upgrade 2.0.0 inizio
-#          set = model.all(:conditions => "source_id IN (#{self.source_ids.join(',')})")
           set = model.where("source_id IN (#{self.source_ids.join(',')})")
-# Upgrade 2.0.0 fine
           set.each do |e|
             e.legacy_id = e.source_id
             file.write(e.to_json(:except => [:id, :db_source, :created_at, :updated_at]))
@@ -363,10 +282,7 @@ class Export
 
   def editors
     File.open(self.data_file, "a") do |file|
-# Upgrade 2.0.0 inizio
-#      set = Editor.all(:conditions => "group_id = #{self.group_id}")
       set = Editor.where("group_id = #{self.group_id}")
-# Upgrade 2.0.0 fine
       set.each do |editor|
         editor.legacy_id = editor.id
         file.write(editor.to_json(:except => [:id, :db_source, :group_id, :created_at, :updated_at]))
@@ -385,23 +301,7 @@ class Export
     }
     File.open(self.data_file, "a") do |file|
       entities.each do |type, ids|
-# Upgrade 2.2.0 inizio
-=begin
-        unless ids.blank?
-          ids = ids.join(',') unless type == 'Fond'
-# Upgrade 2.0.0 inizio
-#          set = DigitalObject.all(:conditions => "attachable_id IN (#{ids}) AND attachable_type = '#{type}'")
-          set = DigitalObject.where("attachable_id IN (#{ids}) AND attachable_type = '#{type}'")
-# Upgrade 2.0.0 fine
-          set.each do |digital_object|
-            digital_object.legacy_id = digital_object.attachable_id
-            file.write(digital_object.to_json(:except => [:id, :group_id, :db_source, :created_by, :updated_by, :created_at, :updated_at]))
-            file.write("\r\n")
-          end
-        end
-=end
         export_entity_related_digital_objects(file, type, ids)
-# Upgrade 2.2.0 fine
       end
     end
   end
@@ -910,20 +810,7 @@ class Export
   def create_export_file
     create_data_file
     create_metadata_file
-# Upgrade 2.2.0 inizio
-=begin
-    files = {"metadata.json" => self.metadata_file, "data.json" => self.data_file}
-# Upgrade 2.0.0 inizio
-#    Zip::ZipFile.open(self.dest_file, Zip::ZipFile::CREATE) do |zipfile|
-    Zip::File.open(self.dest_file, create: true) do |zipfile|
-# Upgrade 2.0.0 fine
-      files.each do |dst, src|
-        zipfile.add(dst, src)
-      end
-    end
-=end
     create_aef_file
-# Upgrade 2.2.0 fine
   end
 
   def create_xml_export_file
@@ -936,28 +823,22 @@ class Export
     create_aef_for_xml_ead_file
   end
 
-# Upgrade 2.2.0 inizio
   def create_units_export_file(unit_ids)
     create_units_data_file(unit_ids)
     create_metadata_file
     create_aef_file
   end
-# Upgrade 2.2.0 fine
 
-# Upgrade 2.2.0 inizio
   def create_units_export_file_csv(unit_ids, fond_id, dest_folder)
     create_units_data_file_csv(unit_ids, fond_id)
     create_csv_file(dest_folder)
   end
-# Upgrade 2.2.0 fine
 
   private
 
-# Upgrade 3.0.0 inizio
   def create_csv_file(dest_folder)
     FileUtils.cp(self.data_file, dest_folder)
   end
-# Upgrade 3.0.0 fine
 
   def create_aef_for_xml_ead_file
     files = {}
@@ -986,21 +867,16 @@ class Export
       end
     end
     
-# Upgrade 3.0.0 inizio
 # definizione directory oggetti digitali
     @dir = "#{Rails.root}/public/digital_objects"
     @dir.sub!(%r[/$],'')
     include_digital_objects = self.inc_digit
-# Upgrade 3.0.0 fine
 
-# Upgrade 2.0.0 inizio
 #    Zip::ZipFile.open(self.dest_file, Zip::ZipFile::CREATE) do |zipfile|
     Zip::File.open(self.dest_file, create: true) do |zipfile|
-# Upgrade 2.0.0 fine
       files.each do |dst, src|
         zipfile.add(dst, src)
       end
-# Upgrade 3.0.0 inizio
 # recupero degli access tokens corrispondenti alle cartelle degli oggetti digitali da importare se selezionato checkbox
     if include_digital_objects == 'true'
       fond_access_tokens = DigitalObject.select("access_token").where(:attachable_id => self.fond_ids, :attachable_type => "Fond").map(&:access_token)
@@ -1008,7 +884,6 @@ class Export
       entries = fond_access_tokens + unit_access_tokens
       writeEntries(entries, "", zipfile )
     end
-# Upgrade 3.0.0 fine
     end
   end
 
@@ -1029,21 +904,16 @@ class Export
       end
     end
     
-# Upgrade 3.0.0 inizio
 # definizione directory oggetti digitali
     @dir = "#{Rails.root}/public/digital_objects"
     @dir.sub!(%r[/$],'')
     include_digital_objects = self.inc_digit
-# Upgrade 3.0.0 fine
 
-# Upgrade 2.0.0 inizio
 #    Zip::ZipFile.open(self.dest_file, Zip::ZipFile::CREATE) do |zipfile|
     Zip::File.open(self.dest_file, create: true) do |zipfile|
-# Upgrade 2.0.0 fine
       files.each do |dst, src|
         zipfile.add(dst, src)
       end
-# Upgrade 3.0.0 inizio
 # recupero degli access tokens corrispondenti alle cartelle degli oggetti digitali da importare se selezionato checkbox
     if include_digital_objects == 'true'
       fond_access_tokens = DigitalObject.select("access_token").where(:attachable_id => self.fond_ids, :attachable_type => "Fond").map(&:access_token)
@@ -1051,28 +921,21 @@ class Export
       entries = fond_access_tokens + unit_access_tokens
       writeEntries(entries, "", zipfile )
     end
-# Upgrade 3.0.0 fine
     end
   end
 
-# Upgrade 2.2.0 inizio
   def create_aef_file
     files = {"metadata.json" => self.metadata_file, "data.json" => self.data_file}
-# Upgrade 3.0.0 inizio
 # definizione directory oggetti digitali
     @dir = "#{Rails.root}/public/digital_objects"
     @dir.sub!(%r[/$],'')
     include_digital_objects = self.inc_digit
-# Upgrade 3.0.0 fine
 
-# Upgrade 2.0.0 inizio
 #    Zip::ZipFile.open(self.dest_file, Zip::ZipFile::CREATE) do |zipfile|
     Zip::File.open(self.dest_file, create: true) do |zipfile|
-# Upgrade 2.0.0 fine
       files.each do |dst, src|
         zipfile.add(dst, src)
       end
-# Upgrade 3.0.0 inizio
 # recupero degli access tokens corrispondenti alle cartelle degli oggetti digitali da importare se selezionato checkbox
     if include_digital_objects == 'true'
       fond_access_tokens = DigitalObject.select("access_token").where(:attachable_id => self.fond_ids, :attachable_type => "Fond").map(&:access_token)
@@ -1080,11 +943,9 @@ class Export
       entries = fond_access_tokens + unit_access_tokens
       writeEntries(entries, "", zipfile )
     end
-# Upgrade 3.0.0 fine
     end
   end
 
-# Upgrade 3.0.0 inizio
 # metodo di import delle cartelle digital object
   def writeEntries(entries, path, io)
     entries.each { |e|
@@ -1106,7 +967,6 @@ class Export
       end
     }
   end
-# Upgrade 3.0.0 fine
 
   def create_units_data_file(unit_ids)
     ActiveRecord::Base.include_root_in_json = true
@@ -1284,10 +1144,7 @@ class Export
   def export_entity_related_digital_objects(file, type, entity_ids)
     unless entity_ids.blank?
       entity_ids = entity_ids.join(',') unless type == 'Fond'
-# Upgrade 2.0.0 inizio
-#          set = DigitalObject.all(:conditions => "attachable_id IN (#{entity_ids}) AND attachable_type = '#{type}'")
       set = DigitalObject.where("attachable_id IN (#{entity_ids}) AND attachable_type = '#{type}'")
-# Upgrade 2.0.0 fine
       set.each do |digital_object|
         digital_object.legacy_id = digital_object.attachable_id
         file.write(digital_object.to_json(:except => [:id, :group_id, :db_source, :created_by, :updated_by, :created_at, :updated_at]))
@@ -1316,40 +1173,19 @@ class Export
     if self.mode == 'full'
       case self.target_class
       when 'fond'
-# Upgrade 2.0.0 inizio
-#        self.fond_ids = Fond.subtree_of(self.target_id).all(:select => :id, :order => "sequence_number")
         self.fond_ids = Fond.subtree_of(self.target_id).select(:id).order("sequence_number")
-# Upgrade 2.0.0 fine
       when 'custodian'
-# Upgrade 2.0.0 inizio
-#        custodian = Custodian.find(self.target_id, :select => :id)
         custodian = Custodian.select(:id).find(self.target_id)
-# Upgrade 2.0.0 fine
-# Upgrade 2.0.0 inizio
-#        fonds = custodian.fonds.all(:select => :fond_id)
         fonds = custodian.fonds.select(:fond_id)
-# Upgrade 2.0.0 fine
         fonds.each do |f|
-# Upgrade 2.0.0 inizio
-#          tmp = Fond.subtree_of(f.fond_id).all(:select => :id, :order => "sequence_number")
           tmp = Fond.subtree_of(f.fond_id).select(:id).order("sequence_number")
-# Upgrade 2.0.0 fine
           self.fond_ids += tmp
         end
       when 'project'
-# Upgrade 2.0.0 inizio
-#        project = Project.find(self.target_id, :select => :id)
         project = Project.select(:id).find(self.target_id)
-# Upgrade 2.0.0 fine
-# Upgrade 2.0.0 inizio
-#        fonds = project.fonds.all(:select => :fond_id)
         fonds = project.fonds.select(:fond_id)
-# Upgrade 2.0.0 fine
         fonds.each do |f|
-# Upgrade 2.0.0 inizio
-#          tmp = Fond.subtree_of(f.fond_id).all(:select => :id, :order => "sequence_number")
           tmp = Fond.subtree_of(f.fond_id).select(:id).order("sequence_number")
-# Upgrade 2.0.0 fine
           self.fond_ids += tmp
         end
       end
@@ -1362,10 +1198,7 @@ class Export
       digital_objects
     else
       if self.target_class == 'fond'
-# Upgrade 2.0.0 inizio
-#        self.fond_ids = Fond.subtree_of(self.target_id).all(:select => :id, :order => "sequence_number")
         self.fond_ids = Fond.subtree_of(self.target_id).select(:id).order("sequence_number")
-# Upgrade 2.0.0 fine
         fonds_and_units
       else
         File.open(self.data_file, "a") do |file|
@@ -1376,10 +1209,7 @@ class Export
           file.write("\r\n")
           self.tables[self.target_class.pluralize.to_sym].each do |table|
             model = table.singularize.camelize.constantize
-# Upgrade 2.0.0 inizio
-#            set = model.all(:conditions => "#{target_class}_id = #{self.target_id}")
             set = model.where("#{target_class}_id" => self.target_id)
-# Upgrade 2.0.0 fine
             set.each do |e|
               e.send("legacy_id=", e.send("#{target_class}_id"))
               file.write(e.to_json(:except => [:id, :db_source, :created_at, :updated_at]))

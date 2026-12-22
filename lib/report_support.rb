@@ -13,10 +13,8 @@ module ReportSupport
       { :name => "other_names.group", :name_tag => "other_names", :callback => proc { |report_settings, entity_sym, entity_obj, ai| if entity_obj.other_names.present? then prv_html_rtf_other_names_callback(report_settings, entity_sym, ai.name_caption, entity_obj.other_names) else "" end } },
       { :name => "events.group", :name_tag => "date_event", :callback => proc { |report_settings, entity_sym, entity_obj, ai| prv_html_rtf_events_callback(report_settings, entity_sym, entity_obj, ai) }, :is_default => true },
       { :name => "length", :is_default => true },
-# Upgrade 2.2.0 inizio
 # aggiunto name_tag
       { :name => "extent", :name_tag => "fond_extent", :is_default => true },
-# Upgrade 2.2.0 fine
       { :name => "abstract", :is_default => true },
       { :name => "description", :is_default => true, :name_tag => "fond_description" },
       { :name => "history", :is_default => true },
@@ -129,15 +127,11 @@ module ReportSupport
     attributes_template = [
       # descrizione
       { :name => "unit_type" },
-# Upgrade 2.2.0 inizio
 #      { :name => "title.group", :name_tag => "title", :callback => proc { |report_settings, entity_sym, entity_obj, ai| prv_html_rtf_unit_title_callback(report_settings, entity_sym, entity_obj, ai) }	, :is_default => true },
       { :name => "title.group", :name_tag => "title", :name_caption_list_note => " (N.B.: viene inserito sempre come identificativo dell'unità)", :callback => proc { |report_settings, entity_sym, entity_obj, ai| prv_html_rtf_unit_title_callback(report_settings, entity_sym, entity_obj, ai) } },
-# Upgrade 2.2.0 fine
       { :name => "events.group", :name_tag => "date_event", :callback => proc { |report_settings, entity_sym, entity_obj, ai| prv_html_rtf_events_callback(report_settings, entity_sym, entity_obj, ai) }, :is_default => true },
       { :name => "content", :is_default => true },
-# Upgrade 2.2.0 inizio
       { :name => "extent", :name_tag => "unit_extent" },
-# Upgrade 2.2.0 fine
       { :name => "tmp_reference_number", :is_default => true },
       { :name => "tmp_reference_string", :is_default => true },
       { :name => "folder_number" },
@@ -169,36 +163,6 @@ module ReportSupport
       # compilatori
       { :name => "unit_editors.group", :name_tag => "unit_editors", :callback => proc { |report_settings, entity_sym, entity_obj, ai| if entity_obj.unit_editors.present? then prv_html_rtf_editors_callback(report_settings, entity_sym, ai.name_caption, entity_obj.unit_editors) else "" end } },
 
-# Upgrade 2.1.0 inizio
-=begin
-      # schede speciali - identificazione
-      { :name => "tsk", :name_caption => "TSK (tipologia scheda)" },
-      { :name => "iccd_description.ogtd", :name_caption => "OGTD/OGTT (definizione dell'oggetto)" },
-      { :name => "iccd_description.ogts", :name_caption => "OGTS (forma specifica dell'oggetto)" },
-      { :name => "iccd_description.esc", :name_caption => "ESC (ente schedatore)" },
-      { :name => "iccd_subjects.group", :name_caption => "SGTI (identificazione)", :callback => proc { |report_settings, entity_sym, entity_obj, ai| prv_html_rtf_unit_iccd_subjects_callback(report_settings, entity_sym, entity_obj, ai) } },
-      { :name => "iccd_authors.group", :name_caption => "AU (autori)", :callback => proc { |report_settings, entity_sym, entity_obj, ai| prv_html_rtf_unit_iccd_authors_callback(report_settings, entity_sym, entity_obj, ai) } },
-      # schede speciali - descrizione - manca BDM.DESO
-      { :name => "iccd_description.sgtd", :name_caption => "SGTD/DESS (indicazioni sul soggetto/descrizione del soggetto)" },
-      # schede speciali - localizzazione
-      { :name => "iccd_description.pvc", :name_caption => "PVCC / PVCP (Comune Provincia)" },
-      { :name => "iccd_description.ldcn", :name_caption => "LDCN (Denominazione collocazione)" },
-      { :name => "iccd_description.ldcu", :name_caption => "LDCU (Denominazione spazio viabilistico)" },
-      { :name => "iccd_description.ldcm", :name_caption => "LDCM (Denominazione raccolta)" },
-      # schede speciali - dati tecnici
-      { :name => "iccd_tech_spec.misu", :name_caption => "MISU (unita' di misura)" },
-      { :name => "iccd_tech_spec.misa", :name_caption => "MISA (altezza)" },
-      { :name => "iccd_tech_spec.misl", :name_caption => "MISL (larghezza)" },
-      { :name => "iccd_tech_spec.miss", :name_caption => "MISS (spessore)" },
-      { :name => "iccd_tech_spec.mtx", :name_caption => "MTX (indicazione colore)" },
-      { :name => "iccd_tech_spec.mtc", :name_caption => "MTC (materia e tecnica)" },
-      { :name => "iccd_tech_spec.mtcm", :name_caption => "MTCM (materia)" },
-      { :name => "iccd_tech_spec.mtct", :name_caption => "MTCT (tecnica)" },
-      { :name => "iccd_damages.group", :name_caption => "STCS (stato di conservazione specifico)", :callback => proc { |report_settings, entity_sym, entity_obj, ai| prv_html_rtf_unit_iccd_damages_callback(report_settings, entity_sym, entity_obj, ai) } },
-      { :name => "iccd_description.utf", :name_caption => "UTF (funzione)" },
-      { :name => "iccd_description.uto", :name_caption => "UTO (occasione)" }
-=end
-
       # schede speciali - identificazione
       { :name => "sc2_tsk", :name_caption => "Scheda speciale" },
       { :name => "sc2_textual_elements.group", :name_tag => "sc2_textual_elements", :callback => proc { |report_settings, entity_sym, entity_obj, ai| prv_html_rtf_sc2_textual_elements_callback(report_settings, entity_sym, entity_obj, ai) } },
@@ -218,7 +182,6 @@ module ReportSupport
       { :name => "sc2.misa", :name_caption => "Altezza" },
       { :name => "sc2.misl", :name_caption => "Larghezza" },
       { :name => "sc2.ort", :name_caption => "Orientamento" }
-# Upgrade 2.1.0 fine
     ]
     return prv_make_available_attributes_info(attributes_template)
   end
@@ -448,9 +411,7 @@ private
     attributes_template.each do |attr_info|
       name = attr_info[:name]
       name_caption = attr_info[:name_caption]
-# Upgrade 2.2.0 inizio
       name_caption_list_note = attr_info[:name_caption_list_note]
-# Upgrade 2.2.0 fine
       group_tag = attr_info[:group_tag]
       group_caption = attr_info[:group_caption]
       name_tag = attr_info[:name_tag]
@@ -475,10 +436,8 @@ private
       if is_default.nil? then is_default = false end
       if is_multi_instance.nil? then is_multi_instance = false end
 
-# Upgrade 2.2.0 inizio
 #      ai = AttributeInfo.new(name, group_tag, name_caption, group_caption, is_value_translation, is_default, is_multi_instance, callback)
       ai = AttributeInfo.new(name, group_tag, name_caption, group_caption, name_caption_list_note, is_value_translation, is_default, is_multi_instance, callback)
-# Upgrade 2.2.0 fine
       available_attributes_info[name] = ai
     end
     return available_attributes_info
@@ -652,83 +611,6 @@ private
   end
 
 # -------------------------------
-# Upgrade 2.2.0 inizio
-=begin
-  def prv_html_rtf_items_concat(report_settings, ers, caption, rtf_stylesheet_key, items, fld_names, separator, fld_prefixes, fld_postfixes, fld_value_transformations)
-    op_html = ""
-    if !items.nil?
-      is_html = report_settings.rtf_rw.nil?
-
-      if !ers.dont_use_fld_captions
-        if !caption.nil?
-          if is_html
-            op_html = op_html + "<p class=\"fldcaption\">"
-            op_html = op_html + "<strong class=\"field-header\">" + caption + "</strong>"
-            op_html = op_html + "</p>"
-          else
-            rtf_print_field_caption(report_settings.rtf_rw, report_settings.rtf_stylesheet_code_archimista_label, caption)
-          end
-        end
-      end
-
-      if is_html
-        op_html = op_html + prv_html_get_list_open_tag
-      end
-
-      items.each do |item_info|
-        if !item_info.send(fld_names[0].to_sym).nil?
-          wrk_value = ""
-          for i in 0 .. fld_names.length - 1
-            if item_info.respond_to?(fld_names[i].to_sym)
-              value = item_info.send(fld_names[i].to_sym)
-              if !value.nil? && value != ""
-                if !separator.nil? && wrk_value != "" then wrk_value = wrk_value + separator end             
-                if fld_value_transformations[i] != ""
-                  transform_info = fld_value_transformations[i].split("/")
-                  case transform_info[0]
-                    when "translate"
-                      value = prv_translate(value)
-                    when "dateLongFormat"
-                      value = prv_localize(value, :format => :long)
-                    when "vocRemap"
-                      value = prv_vocabulary_remap(is_html, transform_info[1], value, false)
-                    when "vocRemapAndTranslate"
-                      value = prv_vocabulary_remap(is_html, transform_info[1], value, true)
-                    when "langRemap"
-                      value = prv_lang_remap(is_html, value, "#{I18n.locale}_name".to_sym, false)
-                    when "langRemapAndTranslate"
-                      value = prv_lang_remap(is_html, value, "#{I18n.locale}_name".to_sym, true)
-                  end
-                end
-                wrk_value = wrk_value + fld_prefixes[i] + value.to_s + fld_postfixes[i]
-              end
-            end
-          end
-
-          if is_html
-            op_html = op_html + prv_html_get_list_item_open_tag + wrk_value + prv_html_get_list_item_close_tag
-          else
-            rtf_stylesheet_index = report_settings.get_attribute_rtf_stylesheet_code(rtf_stylesheet_key)
-            rtf_print_field_value(report_settings.rtf_rw, rtf_stylesheet_index, RTFListItemTag + wrk_value)
-          end
-        end
-      end
-      if is_html
-        op_html = op_html + prv_html_get_list_close_tag        
-      else
-        report_settings.rtf_rw.writeNewLine(nil, nil, 8)
-      end
-
-      if is_html
-        return op_html
-      else
-        return ""
-      end
-    else
-      return ""
-    end
-  end
-=end
   def prv_html_rtf_items_concat(report_settings, ers, caption, rtf_stylesheet_key, items, fld_names, separator, fld_prefixes, fld_postfixes, fld_value_transformations)
     settings =
     {
@@ -884,7 +766,6 @@ private
     end
     return item_value
   end
-# Upgrade 2.2.0 fine
 
 # -------------------------------
   def prv_html_rtf_other_names_callback(report_settings, entity_sym, caption, other_names)
@@ -1512,7 +1393,6 @@ private
     return op_html
   end
 
-# Upgrade 2.1.0 inizio
 # -------------------------------
   def prv_html_rtf_sc2_textual_elements_callback(report_settings, entity_sym, entity_obj, ai)
     if entity_obj.sc2_textual_elements.present?
@@ -1542,8 +1422,6 @@ private
       ers = report_settings.entity_search_by_name(entity_sym)
       rtf_stylesheet_key = report_settings.make_attribute_rtf_stylesheet_codes_key(entity_sym.to_s, "sc2_authors")
       
-# Upgrade 2.2.0 inizio
-#      op_html = prv_html_rtf_items_concat(report_settings, ers, ai.name_caption, rtf_stylesheet_key, entity_obj.sc2_authors, ["autn", "auta", "autr"], " ", ["", "", " ("], ["", "", ")"], ["", "", ""])
       settings =
       {
         :l1_fld_names => ["autn", "auta", "autr"],
@@ -1566,7 +1444,6 @@ private
         :l2_position => "after"
       }     
       op_html = prv_html_rtf_items_concat_with_subtable(report_settings, ers, ai.name_caption, rtf_stylesheet_key, entity_obj.sc2_authors, entity_obj.sc2_attribution_reasons, settings)
-# Upgrade 2.2.0 fine
     else
       op_html = ""
     end
@@ -1577,8 +1454,6 @@ private
     if entity_obj.sc2_commissions.present?
       ers = report_settings.entity_search_by_name(entity_sym)
       rtf_stylesheet_key = report_settings.make_attribute_rtf_stylesheet_codes_key(entity_sym.to_s, "sc2_commissions")
-# Upgrade 2.2.0 inizio
-#      op_html = prv_html_rtf_items_concat(report_settings, ers, ai.name_caption, rtf_stylesheet_key, entity_obj.sc2_commissions, ["cmmc"], " ", [""], [""], [""])
       settings =
       {
         :l1_fld_names => ["cmmc"],
@@ -1601,7 +1476,6 @@ private
         :l2_position => "before"
       }     
       op_html = prv_html_rtf_items_concat_with_subtable(report_settings, ers, ai.name_caption, rtf_stylesheet_key, entity_obj.sc2_commissions, entity_obj.sc2_commission_names, settings)
-# Upgrade 2.2.0 fine
     else
       op_html = ""
     end
@@ -1629,17 +1503,13 @@ private
     end
     return op_html
   end
-# Upgrade 2.1.0 fine
 
 # -------------------------------
   def prv_html_rtf_project_managers_callback(report_settings, entity_sym, entity_obj, ai)
     if entity_obj.project_managers.present? then
       ers = report_settings.entity_search_by_name(entity_sym)
       rtf_stylesheet_key = report_settings.make_attribute_rtf_stylesheet_codes_key(entity_sym.to_s, "project_managers")
-# Upgrade 2.1.0 inizio
-#      op_html = prv_html_rtf_items_concat(report_settings, ers, ai.name_caption, rtf_stylesheet_key, entity_obj.project_managers, ["credit_name", "qualifier"], " ", ["", " ["], ["", "]"], ["", ""])
       op_html = prv_html_rtf_items_concat(report_settings, ers, ai.name_caption, rtf_stylesheet_key, entity_obj.project_managers, ["name", "qualifier"], " ", ["", " ["], ["", "]"], ["", ""])
-# Upgrade 2.1.0 fine
     else
       op_html = ""
     end
@@ -1651,10 +1521,7 @@ private
     if entity_obj.project_stakeholders.present? then
       ers = report_settings.entity_search_by_name(entity_sym)
       rtf_stylesheet_key = report_settings.make_attribute_rtf_stylesheet_codes_key(entity_sym.to_s, "project_stakeholders")
-# Upgrade 2.1.0 inizio
-#      op_html = prv_html_rtf_items_concat(report_settings, ers, ai.name_caption, rtf_stylesheet_key, entity_obj.project_stakeholders, ["credit_name", "qualifier"], " ", ["", " ["], ["", "]"], ["", ""])
       op_html = prv_html_rtf_items_concat(report_settings, ers, ai.name_caption, rtf_stylesheet_key, entity_obj.project_stakeholders, ["name", "qualifier"], " ", ["", " ["], ["", "]"], ["", ""])
-# Upgrade 2.1.0 fine
     else
       op_html = ""
     end

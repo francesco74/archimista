@@ -1,7 +1,5 @@
-# Upgrade 2.0.0 inizio
 #require 'faster_csv'
 require 'csv'
-# Upgrade 2.0.0 fine
 
 module TreeExt
   module Debug
@@ -17,10 +15,8 @@ module TreeExt
       filename << "_" << title if title
       filename << ".csv"
 
-# Upgrade 2.0.0 inizio
 #      FasterCSV.open(filename, "w") do |csv|
       CSV.open(filename, "w") do |csv|
-# Upgrade 2.0.0 fine
         csv << ['fond_id', 'fond_sequence_number', 'unit_id', 'unit_title', 'unit_ancestry',  'unit_position',
                 'memoized_global_position', 'unit_sequence_number', 'check', 'error']
         flat_ordered_external_nodes.each do |unit|
@@ -40,10 +36,8 @@ module TreeExt
       filename << "_" << title if title
       filename << ".csv"
 
-# Upgrade 2.0.0 inizio
 #      FasterCSV.open(filename, "w") do |csv|
       CSV.open(filename, "w") do |csv|
-# Upgrade 2.0.0 fine
         csv << ['id', 'name', 'ancestry', 'ancestry_depth', 'position', 'memoized_global_position',
                 'sequence_number','trashed', 'check', 'error']
         flat_ordered_subtree.each do |node|
@@ -70,22 +64,6 @@ module TreeExt
     end
 
     def map_units_original_params
-# Upgrade 2.0.0 inizio
-=begin
-      Unit.all(:conditions => {:fond_id => subtree_ids}).map do |unit|
-        {
-          :id               => unit.id,
-          :fond_id          => unit.fond_id,
-          :root_fond_id     => unit.root_fond_id,
-          :title            => unit.title,
-          :ancestry         => unit.ancestry,
-          :ancestry_depth   => unit.ancestry_depth,
-          :position         => unit.position,
-          :sequence_number  => unit.sequence_number,
-          :trashed          => unit.trashed
-        }
-      end
-=end
       Unit.where({:fond_id => subtree_ids}).map do |unit|
         {
           :id               => unit.id,
@@ -99,24 +77,15 @@ module TreeExt
           :trashed          => unit.trashed
         }
       end
-# Upgrade 2.0.0 fine
     end
 
     module ClassMethods
 
       def count_all_units
-# Upgrade 2.0.0 inizio
-=begin
-        Fond.
-          roots.
-          map{|root| [root.id, Unit.count('id', :conditions => {:fond_id => root.subtree_ids})]}.
-          sort_by{|root_id, count| count}
-=end
         Fond.
           roots.
           map{|root| [root.id, Unit.where({:fond_id => root.subtree_ids}).count('id')]}.
           sort_by{|root_id, count| count}
-# Upgrade 2.0.0 fine
       end
 
       def restore_original_params

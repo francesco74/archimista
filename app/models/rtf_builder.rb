@@ -1,4 +1,3 @@
-# Upgrade 2.0.0 inizio
 
 
 class RtfBuilder
@@ -446,4 +445,3 @@ class RtfBuilder
   end
 end
 
-# Upgrade 2.0.0 fine

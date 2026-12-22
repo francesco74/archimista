@@ -1,4 +1,3 @@
-# Upgrade 2.1.0 inizio
 class GroupImage < ActiveRecord::Base
   include Rails.application.routes.url_helpers 
 
@@ -101,4 +100,3 @@ class GroupImage < ActiveRecord::Base
     attachment.instance.access_token
   end
 end
-# Upgrade 2.1.0 fine

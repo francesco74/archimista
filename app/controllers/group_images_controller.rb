@@ -1,10 +1,8 @@
-# Upgrade 2.1.0 inizio
 class GroupImagesController < ApplicationController
   helper_method :sort_column
   helper_method :group_image_type_is_carousel?
   before_action :prv_require_image_magick, :except => [:disabled]
 
-# Upgrade 2.2.0 inizio
   load_and_authorize_resource
   skip_load_and_authorize_resource :only => [ :create ]
 
@@ -29,7 +27,6 @@ class GroupImagesController < ApplicationController
     end
     return @current_ability
   end
-# Upgrade 2.2.0 fine
 
   def all
     @group_images = GroupImage.accessible_by(current_ability, :read).includes(:group).order(sort_column + ' ' + prv_sort_direction).page(params[:page])
@@ -61,14 +58,11 @@ class GroupImagesController < ApplicationController
       group_image.related_group_id = params[:group_id]
       group_image.created_by = current_user.id
       group_image.updated_by = current_user.id
-# Upgrade 2.2.0 inizio
-#      group_image.group_id = current_user.group_id
         if current_user.is_multi_group_user?()
           group_image.group_id = current_ability.target_group_id
         else
           group_image.group_id = current_user.rel_user_groups[0].group_id
         end
-# Upgrade 2.2.0 fine
     end
 
     respond_to do |format|
@@ -166,4 +160,3 @@ private
 		without_server_managed(params.require(:group_image).permit!)
 	end
 end
-# Upgrade 2.0.0 fine

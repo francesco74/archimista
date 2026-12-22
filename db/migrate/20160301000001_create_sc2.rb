@@ -1,4 +1,3 @@
-# Upgrade 2.1.0 inizio
 class CreateSc2 < ActiveRecord::Migration[4.2]
   def self.up
     add_column :units, :sc2_tsk, :string, :limit => 10
@@ -127,4 +126,3 @@ class CreateSc2 < ActiveRecord::Migration[4.2]
     #irreversible migration
 	end
 end
-# Upgrade 2.1.0 fine

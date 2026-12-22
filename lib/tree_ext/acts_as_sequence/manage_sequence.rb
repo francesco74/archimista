@@ -23,16 +23,9 @@ module TreeExt
 
       # OPTIMIZE: [Luca] vedere se possibile memorizzare una query sul subtree_ids
       def rebuild_external_sequence
-# Upgrade 2.0.0 inizio
-=begin
-        initialize_sequence_ids(
-          :all => external_nodes_class.find(:all, :select => "id", :conditions => {:fond_id => subtree_ids}).map{|i|i.id},
-          :active => flat_ordered_external_nodes(:active_only => true, :ids_only => true) )
-=end
         initialize_sequence_ids(
           :all => external_nodes_class.select("id").where(fond_id: subtree_ids).map{|i|i.id},
           :active => flat_ordered_external_nodes(:active_only => true, :ids_only => true) )
-# Upgrade 2.0.0 fine
         self.values_for_rearrangement = values_for_sequence
         perform_rearrangement(external_nodes_table, 'sequence_number')
         valid?
@@ -129,24 +122,9 @@ module TreeExt
       private
 
       def initialize_root_sequence
-# Upgrade 2.0.0 inizio
-#        self.class.update_all("sequence_number = 1", {:id => id}) if id.present? && is_root?
         self.class.where({:id => id}).update_all("sequence_number = 1") if id.present? && is_root?
-# Upgrade 2.0.0 fine
       end
 
-# Upgrade 2.0.0 inizio
-=begin
-      def update_sequence_in_new_node
-        if id.present? && !is_root? && root_id.present?
-          self.class.update_all(
-            "sequence_number = sequence_number+1",
-            "sequence_number >= #{new_position_in_sequence} AND ancestry LIKE '#{root_id}%'"
-          )
-          self.class.update_all("sequence_number = #{new_position_in_sequence}", {:id => id})
-        end
-      end
-=end
       def update_sequence_in_new_node
         if id.present? && !is_root? && root_id.present?
           self.class.
@@ -156,7 +134,6 @@ module TreeExt
           self.class.where({:id => id}).update_all("sequence_number = #{new_position_in_sequence}")
         end
       end
-# Upgrade 2.0.0 fine
 
       def initialize_sequence_ids(opts={})
         self.all_sequence_ids       = opts[:all]    || []
@@ -185,10 +162,8 @@ module TreeExt
       end
 
       def tmp_table_bulk_inserts
-# Upgrade 2.0.0 inizio
 #        case connection.adapter_name.downcase
         case self.class.connection.adapter_name.downcase
-# Upgrade 2.0.0 fine
           when 'mysql', 'mysql2'
             # "rank" è una parola riservata da MySQL 8: tra apici inversi
             bulk_sql_values_sets.map do |sql_values_set|
@@ -212,10 +187,8 @@ module TreeExt
         filter_condition = String.new
         filter_condition = "AND #{given_table_name}.id IN (#{self.filter_ids})" unless self.filter_ids.blank?
 
-# Upgrade 2.0.0 inizio
 #        case connection.adapter_name.downcase
         case self.class.connection.adapter_name.downcase
-# Upgrade 2.0.0 fine
           when 'mysql', 'mysql2'
             "UPDATE #{given_table_name}, tmp_ordered_nodes
             SET #{given_table_name}.#{rank_column} = tmp_ordered_nodes.rank
@@ -243,18 +216,10 @@ module TreeExt
       def perform_rearrangement(given_table_name, rank_column)
         TmpOrderedNode.transaction do
           TmpOrderedNode.delete_all
-# Upgrade 2.0.0 inizio
-=begin
-          tmp_table_bulk_inserts.each { |bulk_insert| connection.execute(bulk_insert) }
-          transaction do
-            connection.execute(nodes_rearrangement_sql(given_table_name, rank_column))
-          end
-=end
           tmp_table_bulk_inserts.each { |bulk_insert| self.class.connection.execute(bulk_insert) }
           transaction do
             self.class.connection.execute(nodes_rearrangement_sql(given_table_name, rank_column))
           end
-# Upgrade 2.0.0 fine
         end
       end
 

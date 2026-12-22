@@ -1,7 +1,5 @@
-<%# Upgrade 2.0.0 inizio %>
 <%#= javascript_include_tag "application" %>
 <%= javascript_include_tag "global" %>
-<%# Upgrade 2.0.0 fine %>
 <%= javascript_include_tag "relations" %>
 <%= javascript_include_tag "live_search" %>
 <%= javascript_include_tag "sources" %>
@@ -42,10 +40,7 @@
 
     <div class="tab-content">
     <%# FIXME: posizione errors e/o notice %>
-<%# Upgrade 2.0.0 inizio %>
-<%# f.error_messages deprecato %>
 <%# Per visualizzare correttamente i nomi dei campi con errori nelle date è stata aggiunta una nuova sezione "events" in archidate.it.yml perché i nomi dei campi in @fond.errors.full_messages sono del tipo events.NomeCampo %>
-      <%#= f.error_messages %>
       <% if @fond.errors.any? %>
         <div id="errorExplanation">
           <%
@@ -65,7 +60,6 @@
           </ul>
         </div>
       <% end %>
-<%# Upgrade 2.0.0 fine %>
       <% if notice %>
         <div class="alert alert-success">
           <a class="close" data-dismiss="alert">×</a>
@@ -74,7 +68,6 @@
       <% end %>
 
       <div class="tab-pane active" id="tab-description">
-        <%# Upgrade 3.0.0 inizio %>
         <%# Inserita checkbox stato pubblicazione nell'interfaccia, racchiusa in un div con la select di tipologia complesso archivistico %>
         <div class="row">
           <div class="span3">
@@ -86,7 +79,6 @@
             <%= check_box("fond", "published")%>
           </div>
         </div>
-        <%# Upgrade 3.0.0 fine %>
         <%= f.label :name, t('name') %>
         <%= f.text_field :name %>
 
@@ -111,10 +103,7 @@
         <%= f.label :length, t('length') %>
         <%= f.text_field :length, :id => 'fond_length', :class => "input-mini" %>
 
-<%# Upgrade 2.2.0 inizio %>
-        <%#= f.label :extent, t('archival_extent') %>
         <%= f.label :extent, t('fond_extent') %>
-<%# Upgrade 2.2.0 fine %>
         <%= f.text_area :extent, :class=> "x-short-content" %>
 
         <% if @fond.is_root? %>

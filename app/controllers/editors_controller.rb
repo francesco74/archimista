@@ -1,7 +1,6 @@
 class EditorsController < ApplicationController
   load_and_authorize_resource
 
-# Upgrade 2.2.0 inizio
   def current_ability
     if @current_ability.nil?
       if (current_user.is_multi_group_user?())
@@ -29,15 +28,9 @@ class EditorsController < ApplicationController
     end
     return @current_ability
   end
-# Upgrade 2.2.0 fine
 
   def index
-# Upgrade 2.0.0 inizio
-=begin
-    @editors = Editor.accessible_by(current_ability, :read).paginate :page => params[:page], :order => 'last_name, first_name'
-=end
     @editors = Editor.accessible_by(current_ability, :read).order('last_name, first_name').page(params[:page])
-# Upgrade 2.0.0 fine
   end
 
   def show
@@ -53,20 +46,15 @@ class EditorsController < ApplicationController
   end
 
   def create
-# Upgrade 2.0.0 inizio Strong parameters
 #    @editor = Editor.new(params[:editor]).tap do |editor|
     @editor = Editor.new(editor_params).tap do |editor|
-# Upgrade 2.0.0 fine
       editor.created_by = current_user.id
       editor.updated_by = current_user.id
-# Upgrade 2.2.0 inizio
-#      editor.group_id = current_user.group_id
         if current_user.is_multi_group_user?()
           editor.group_id = current_ability.target_group_id
         else
           editor.group_id = current_user.rel_user_groups[0].group_id
         end
-# Upgrade 2.2.0 fine
     end
 
     if @editor.save
@@ -78,20 +66,11 @@ class EditorsController < ApplicationController
 
   def update
     @editor = Editor.find(params[:id])
-# Upgrade 2.0.0 inizio Strong parameters
-=begin
-    if @editor.update(params[:editor])
-      redirect_to(editors_url, :notice => 'Scheda aggiornata')
-    else
-      render :action => "edit"
-    end
-=end
     if @editor.update(editor_params)
       redirect_to(editors_url, :notice => 'Scheda aggiornata')
     else
       render :action => "edit"
     end
-# Upgrade 2.0.0 fine
   end
 
   def destroy
@@ -106,20 +85,15 @@ class EditorsController < ApplicationController
   end
 
   def modal_create
-# Upgrade 2.0.0 inizio Strong parameters
 #    @editor = Editor.new(params[:editor]).tap do |editor|
     @editor = Editor.new(editor_params).tap do |editor|
-# Upgrade 2.0.0 fine
       editor.created_by = current_user.id
       editor.updated_by = current_user.id
-# Upgrade 2.2.0 inizio
-#      editor.group_id = current_user.group_id
         if current_user.is_multi_group_user?()
           editor.group_id = current_ability.target_group_id
         else
           editor.group_id = current_user.rel_user_groups[0].group_id
         end
-# Upgrade 2.2.0 fine
 
     end
     respond_to do |format|
@@ -135,18 +109,10 @@ class EditorsController < ApplicationController
     term = params[:term] || ""
     term = term.downcase
 
-# Upgrade 2.0.0 inizio
-=begin
-    @fonds = Editor.accessible_by(current_ability, :read).
-      find(:all, :select => "id, first_name, last_name",
-      :conditions => "LOWER(first_name) LIKE '%#{term}%' OR LOWER(last_name) LIKE '%#{term}%'",
-      :order => "first_name, last_name", :limit => 10)
-=end
     @fonds = Editor.accessible_by(current_ability, :read).
       select("id, first_name, last_name").
       where(["LOWER(first_name) LIKE :term OR LOWER(last_name) LIKE :term", {:term => "%#{term}%"}]).
       order("first_name, last_name").limit(10)
-# Upgrade 2.0.0 fine
 
     ActiveRecord::Base.include_root_in_json = false
     response = @fonds.to_json(:methods => [:id, :value], :only => :methods)
@@ -156,10 +122,8 @@ class EditorsController < ApplicationController
     end
   end
 
-# Upgrade 2.0.0 inizio Strong parameters
   def editor_params
     without_server_managed(params.require(:editor).permit!)
   end
-# Upgrade 2.0.0 fine
 
 end

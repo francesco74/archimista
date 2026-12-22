@@ -3,13 +3,9 @@ class FondsController < ApplicationController
   helper_method :sort_column
 
   load_and_authorize_resource
-# Upgrade 2.2.0 inizio
-#  skip_load_resource :only => [ :save_a_tree, :saving_the_tree ]
   skip_load_and_authorize_resource :only => [ :save_a_tree, :list ]
   skip_load_resource :only => [ :saving_the_tree ]
-# Upgrade 2.2.0 fine
 
-# Upgrade 2.2.0 inizio
   def current_ability
     if @current_ability.nil?
       if (current_user.is_multi_group_user?())
@@ -45,15 +41,11 @@ class FondsController < ApplicationController
     end
     return @current_ability
   end
-# Upgrade 2.2.0 fine
 
   # Alberi
 
   def treeview
-# Upgrade 2.0.0 inizio
-#    @fond = Fond.find(params[:id], :select => "id, name, ancestry")
     @fond = Fond.select("id, name, ancestry").find(params[:id])
-# Upgrade 2.0.0 fine
     @root_fond = @fond.is_root? ? @fond : @fond.root
     @trash = @root_fond.descendants.trashed.exists?
   end
@@ -74,26 +66,6 @@ class FondsController < ApplicationController
     set_template_paths
   end
 
-# Upgrade 2.2.0 inizio
-=begin
-  def saving_the_tree
-    @fond_types = Term.fond_types
-    set_template_paths
-		
-    if params[:tree_template].present?
-      @root = Fond.save_a_tree_with_sequence(params[:tree_template], :created_by => current_user.id, :updated_by => current_user.id, :group_id => current_user.group_id)
-      if @root && @root.valid?
-        flash[:notice] = "Struttura importata."
-        redirect_to treeview_fond_url(@root)
-      else
-        flash.now[:alert] = "Struttura non valida. Controlla i livelli e le tipologie indicate."
-        render :action => "save_a_tree"
-      end
-    else
-      render :action => "save_a_tree"
-    end
-  end
-=end
   def saving_the_tree
     @fond_types = Term.fond_types
     set_template_paths
@@ -120,15 +92,11 @@ class FondsController < ApplicationController
       render :action => "save_a_tree"
     end
   end
-# Upgrade 2.2.0 fine
 
   def trash
     @fond = Fond.find(params[:id])
     if @fond.is_root?
-# Upgrade 2.0.0 inizio
-#      @trashed_roots = @fond.descendants.trashed_roots.all(:select => "id, name, updated_at", :order => "updated_at DESC")
       @trashed_roots = @fond.descendants.trashed_roots.select("id, name, updated_at").order("updated_at DESC")
-# Upgrade 2.0.0 fine
     else
       redirect_to trash_fond_url(@fond.root.id)
     end
@@ -174,16 +142,9 @@ class FondsController < ApplicationController
       exclude_condition = exclude_ids_condition(params[:exclude])
     end
 
-# Upgrade 2.0.0 inizio
-=begin
-    @fonds = Fond.accessible_by(current_ability, :read).roots.
-      find(:all, :select => "id, name", :include => :preferred_event,
-      :conditions => "name LIKE '%#{term}%' #{exclude_condition}", :order => "name", :limit => 10)
-=end
     @fonds = Fond.accessible_by(current_ability, :read).roots.
       select("id, name").includes(:preferred_event).
       where(["name LIKE :term #{exclude_condition}", {:term => "%#{term}%"}]).order("name").limit(10)
-# Upgrade 2.0.0 fine
 
     ActiveRecord::Base.include_root_in_json = false
     response = @fonds.to_json(:methods => [:id, :value], :only => :methods)
@@ -196,52 +157,24 @@ class FondsController < ApplicationController
   # CRUD
 
   def index
-# Upgrade 2.0.0 inizio
-=begin
-    @fonds = Fond.list.
-      roots.
-      active.
-      search(params[:q]).
-      accessible_by(current_ability, :read).
-      paginate(:page => params[:page], :order => sort_column + ' ' + sort_direction, :include => :preferred_event)
-    if @fonds.size > 0
-      @units_counts = Unit.count("id", :joins => :fond,
-        :conditions => {:root_fond_id => @fonds.map(&:id), :fonds => {:trashed => false}},
-        :group => :root_fond_id)
-    end
-=end
-# Upgrade 2.2.0 inizio
-=begin
-    @fonds = Fond.list.
-      roots.
-      active.
-      search(params[:q]).
-      accessible_by(current_ability, :read).
-      order(sort_column + ' ' + sort_direction).includes(:preferred_event).page(params[:page])
-=end
     @fonds = Fond.list.
       roots.
       active.
       search(params[:q]).
       accessible_by(current_ability, :read).
       order(sort_column + ' ' + sort_direction).includes(:preferred_event, :projects).page(params[:page])
-# Upgrade 2.2.0 fine
     if @fonds.size > 0
       @units_counts = Unit.joins(:fond).
         where({:root_fond_id => @fonds.map(&:id), :fonds => {:trashed => false}, :ancestry => nil}).
         group(:root_fond_id).count("id")
     end
-# Upgrade 2.0.0 fine
   end
 
   def show
     langs
     @fond = Fond.find(params[:id])
     # FIXME: bisognerebbe testare se il fond ha una qualsiasi unità discendente, anche trashed
-# Upgrade 2.0.0 inizio
-#    @descendant_units_count = Unit.count("id", :joins => :fond, :conditions => {:fond_id => @fond.subtree_ids, :fonds => {:trashed => false}})
     @descendant_units_count = Unit.joins(:fond).where({:fond_id => @fond.subtree_ids, :fonds => {:trashed => false}}).count("id")
-# Upgrade 2.0.0 fine
 
     respond_to do |format|
       format.html
@@ -266,38 +199,8 @@ class FondsController < ApplicationController
   def create
     terms
     langs
-# Upgrade 2.0.0 inizio Strong parameters
-=begin
-    @fond = if request.xhr? && params[:fond][:parent_id].present?
-      Fond.find(params[:fond][:parent_id]).
-        children.
-        build(params[:fond].reject{|k,v| [:parent_id, 'parent_id'].include?(k)}).
-        tap do |fond|
-          fond.created_by = current_user.id
-          fond.updated_by = current_user.id
-          fond.group_id = current_user.group_id
-        end
-    else
-      Fond.new(params[:fond]).tap do |fond|
-        fond.created_by = current_user.id
-        fond.updated_by = current_user.id
-        fond.group_id = current_user.group_id
-      end
-    end
-=end
     fp = fond_params
     @fond = if request.xhr? && fp[:parent_id].present?
-# Upgrade 2.2.0 inizio
-=begin
-      Fond.find(fp[:parent_id]).
-      children.
-        build(fp.reject{|k,v| [:parent_id, 'parent_id'].include?(k)}).
-        tap do |fond|
-          fond.created_by = current_user.id
-          fond.updated_by = current_user.id
-          fond.group_id = current_user.group_id
-        end
-=end
       parent = Fond.find(fp[:parent_id])
       parent.children.
         build(fp.reject{|k,v| [:parent_id, 'parent_id'].include?(k)}).
@@ -305,23 +208,18 @@ class FondsController < ApplicationController
           fond.created_by = current_user.id
           fond.updated_by = current_user.id
           fond.group_id = parent.group_id
-# Upgrade 2.2.0 fine
         end
     else
       Fond.new(fp).tap do |fond|
         fond.created_by = current_user.id
         fond.updated_by = current_user.id
-# Upgrade 2.2.0 inizio
-#        fond.group_id = current_user.group_id
         if current_user.is_multi_group_user?()
           fond.group_id = current_ability.target_group_id
         else
           fond.group_id = current_user.rel_user_groups[0].group_id
         end
-# Upgrade 2.2.0 fine
       end
     end
-# Upgrade 2.0.0 fine
 
     @events = @fond.events.sort_by(&:order_date)
     @fond.save_new_in_sequence
@@ -347,10 +245,7 @@ class FondsController < ApplicationController
   end
 
   def ajax_create
-# Upgrade 2.0.0 inizio Strong parameters
-#    @fond = Fond.new(params[:fond])
     @fond = Fond.new(fond_params)
-# Upgrade 2.0.0 fine
 
     respond_to do |format|
       if @fond.save
@@ -368,10 +263,7 @@ class FondsController < ApplicationController
     langs
     @fond = Fond.find(params[:id]).tap {|fond| fond.updated_by = current_user.id }
     @events = @fond.events.sort_by(&:order_date)
-# Upgrade 2.0.0 inizio Strong parameters
-#    @fond.update(params[:fond])
     @fond.update(fond_params)
-# Upgrade 2.0.0 fine
 
     if @fond.valid?
       flash.now[:notice] = 'Scheda aggiornata'
@@ -385,7 +277,6 @@ class FondsController < ApplicationController
     render :partial => 'fonds/form', :layout => false
   end
 
-# Upgrade 3.0.0 inizio
   def split_fond
     @fond = Fond.find(params[:id])
     render :partial => 'fonds/fond_split', :object => @fond, :layout => false, :as => "object"
@@ -421,23 +312,14 @@ class FondsController < ApplicationController
       redirect_to fonds_url
     end
   end
-# Upgrade 3.0.0 fine
 
   def merge_with
     
     @fond = Fond.find(params[:id])
-# Upgrade 2.0.0 inizio
-=begin
-    @available_fonds = Fond.accessible_by(current_ability, :read).roots.
-      find(:all, :select => "id, name", :conditions => "id != #{@fond.id}", :include => :preferred_event,
-      :order => "name")
-    render :partial => 'fonds/merge_with', :locals => {:fonds => @available_fonds}, :object => @fond, :layout => false
-=end
     @available_fonds = Fond.accessible_by(current_ability, :read).roots.
       select("id, name").where("id != #{@fond.id}").includes(:preferred_event).
       order("name")
     render :partial => 'fonds/merge_with', :locals => {:fonds => @available_fonds}, :object => @fond, :layout => false, :as => "object"
-# Upgrade 2.0.0 fine
   end
 
   def merge
@@ -453,12 +335,8 @@ class FondsController < ApplicationController
       @choosen_root = Fond.find(params[:choosen_root_id])
       new_root_id = params[:choosen_root_id].to_i
       if @fond.move_with_external_sequence(:new_parent_id => @choosen_root.id, :new_position => 1)
-# Upgrade 3.0.0 inizio
-#        Unit.update_all("root_fond_id = #{@new_root.id}", ["root_fond_id = ?", @fond.id])
-#        Unit.where(["root_fond_id = ?", @fond.id]).update_all("root_fond_id = #{@new_root.id}")
         real_root_id = Fond.find(new_root_id).root_id
         Unit.where(["root_fond_id = ?", @fond.id]).update_all("root_fond_id = #{new_root_id}")
-# Upgrade 3.0.0 fine
         @choosen_root.update_deletable_status
         @fond.update_deletable_status
 
@@ -482,10 +360,7 @@ class FondsController < ApplicationController
     terms
     langs
     @fond = Fond.find(params[:id]).tap {|fond| fond.updated_by = current_user.id }
-# Upgrade 2.0.0 inizio Strong parameters
-#    @fond.update(params[:fond])
     @fond.update(fond_params)
-# Upgrade 2.0.0 fine
     @events = @fond.events.sort_by(&:order_date)
     setup_relation_collections
     @sources = @fond.sources.autocomplete_list
@@ -500,10 +375,7 @@ class FondsController < ApplicationController
 
   def rename
     @fond = Fond.find(params[:id])
-# Upgrade 2.0.0 inizio Strong parameters
-#    @fond.attributes = params[:fond]
     @fond.attributes = fond_params
-# Upgrade 2.0.0 fine
 
     respond_to do |format|
       @hash_for_json_response = if @fond.save
@@ -519,23 +391,6 @@ class FondsController < ApplicationController
   def move
     @fond = Fond.find(params[:id])
 
-# Upgrade 2.0.0 inizio Strong parameters
-=begin
-    respond_to do |format|
-      if @fond.move_with_external_sequence( :new_parent_id => params[:fond][:new_parent_id],
-          :new_position => params[:fond][:new_position],
-          :jstree => true )
-        @hash_for_json_response = {
-          :status => "success",
-          :node => @fond.attributes.delete_if{|k,v| ['position', :position].include?(k)}
-        }
-        format.json { render :json => @hash_for_json_response }
-      else
-        @hash_for_json_response = {:status => nil}
-        format.json { render :json => @hash_for_json_response }
-      end
-    end
-=end
     respond_to do |format|
       fp = fond_params
       if @fond.move_with_external_sequence( :new_parent_id => fp[:new_parent_id],
@@ -551,7 +406,6 @@ class FondsController < ApplicationController
         format.json { render :json => @hash_for_json_response }
       end
     end
-# Upgrade 2.0.0 fine
   end
 
   def destroy
@@ -566,10 +420,7 @@ class FondsController < ApplicationController
     @fond = Fond.find(params[:id])
 
     if @fond.is_root? # Empty trash
-# Upgrade 2.0.0 inizio
-#      trashed_roots = @fond.descendants.trashed_roots.all(:select => :id)
       trashed_roots = @fond.descendants.trashed_roots.select(:id)
-# Upgrade 2.0.0 fine
       Fond.where(:id => trashed_roots.map(&:id)).destroy_all
     else # Destroy single subtree
       @fond.destroy
@@ -578,7 +429,6 @@ class FondsController < ApplicationController
     redirect_to(trash_fond_url(@fond.root.id))
   end
 
-  # Upgrade 3.0.0 inizio
   # Aggiunte azioni di pubblicazione e rimozione pubblicazione a cascata fondi/unità/oggetti
   def publish
     publish_fond(params[:id])
@@ -589,7 +439,6 @@ class FondsController < ApplicationController
     unpublish_fond(params[:id])
     redirect_to(fonds_url, :notice => 'Scheda aggiornata')
   end
-# Upgrade 3.0.0 fine
 
   private
 
@@ -603,25 +452,12 @@ class FondsController < ApplicationController
       :suggested => Proc.new{ Custodian.accessible_by(current_ability, :read).sorted_suggested },
       :if => @fond.is_root?
 
-# Upgrade 2.0.0 inizio
-=begin
-    relation_collections  :related => "projects", :through => "rel_project_fonds",
-      :suggested => Proc.new{ Project.accessible_by(current_ability, :read).all(:select => 'id, name', :order => 'name') },
-      :if => @fond.is_root?
-=end
     relation_collections  :related => "projects", :through => "rel_project_fonds",
       :suggested => Proc.new{ Project.accessible_by(current_ability, :read).select('id, name').order('name') },
       :if => @fond.is_root?
-# Upgrade 2.0.0 fine
 
-# Upgrade 2.0.0 inizio
-=begin
-    relation_collections  :related => "document_forms", :through => "rel_fond_document_forms",
-      :suggested => Proc.new{ DocumentForm.accessible_by(current_ability, :read).all(:select => 'id, name', :order => 'name') }
-=end
     relation_collections  :related => "document_forms", :through => "rel_fond_document_forms",
       :suggested => Proc.new{ DocumentForm.accessible_by(current_ability, :read).select('id, name').order('name') }
-# Upgrade 2.0.0 fine
 
     relation_collections  :related => "sources", :through => "rel_fond_sources"
 
@@ -642,17 +478,12 @@ class FondsController < ApplicationController
   end
 
   def sort_column
-# Upgrade 2.2.0 inizio
-#    safe_sort_column(params[:sort], "name")
     safe_sort_column(params[:sort], "fonds.name")
-# Upgrade 2.2.0 fine
   end
 
-# Upgrade 2.0.0 inizio Strong parameters
     def fond_params
       without_server_managed(params.require(:fond).permit!)
     end
-# Upgrade 2.0.0 fine
 
 end
 

@@ -37,12 +37,10 @@ it:
         <<: *generic_event
       event:
         <<: *generic_event
-# Upgrade 2.0.0 inizio
 # aggiunto per consentire la traduzione in italiano corretta dei nomi dei campi quando si visualizzano gli errori nel form di gestione dei fondi
 # in quel contesto i campi su cui sono stati rilevati errori sulle date sono individuati con codici del tipo attribute=events.end_date_from
       events:
         <<: *generic_event
-# Upgrade 2.0.0 fine
     generic_error: "Scheda non valida. Correggi i campi evidenziati"
     errors:
       # activerecord.errors.models.[model_name].attributes.[attribute_name]
@@ -116,9 +114,6 @@ it:
       ym:   "%Y %B"
       y:    "%Y"
     # Used in date_select and datime_select.
-    # Upgrade 2.0.0 inizio
-    # order: [ :year, :month, :day ]
-    # Upgrade 2.0.0 fine
     prompts:
       year:   "anno..."
 

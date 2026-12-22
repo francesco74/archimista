@@ -263,7 +263,6 @@ namespace :aef do
         ids = ids.join(',') unless entity == 'fond'
         unless ids.blank?
           set = relation.where("#{entity}_id IN (#{ids})")
-# Upgrade 2.0.0 fine
           set.each do |rel|
             rel.send("legacy_#{entity}_id=", rel.send("#{entity}_id"))
             rel.legacy_heading_id = rel.heading_id

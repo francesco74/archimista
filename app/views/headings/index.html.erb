@@ -11,25 +11,18 @@
     <%# end %>
   <%# end %>
     <div id="buttons">
-<%# Upgrade 2.2.0 inizio %>
       <% if current_user.is_multi_group_user?() %>
         <%= link_to raw(t('new') + '&nbsp;&nbsp;&nbsp;'), "#select_heading_group_modal", { :"data-toggle" => "modal", :class => "btn btn-small new" } %>
       <% else %>
         <%= link_to t('new_heading'), new_heading_path, { :class => "btn btn-small new" } %>
       <% end %>
-<%# Upgrade 2.2.0 fine %>
 
-<%# Upgrade 2.0.0 inizio %>
-      <%#= link_to '<i class="icon-share"></i> ' + t('import_heading'), import_csv_headings_path, { :class => "btn btn-small" } %>
       <%= link_to raw('<i class="icon-share"></i> ' + t('import_heading')), import_csv_headings_path, { :class => "btn btn-small" } %>
-<%# Upgrade 2.0.0 fine %>
     </div>
   </div>
 
 <% if @counts_by_type.present? %>
 <p>
-<%# Upgrade 2.0.0 inizio %>
-  <%#= link_to_unless(params[:view].nil?, "Tutti", headings_path) %>
   <%#= @terms.select {|l| l.vocabulary_name == "headings.heading_type"}.map {|a|
     " | " +
     link_to_unless(params[:view] == "#{[a.term_value]}", "#{[a.term_value]} ", headings_path(:view => "#{[a.term_value]}")) +
@@ -44,7 +37,6 @@
   %>
   <%= raw(s1) + " | " + raw(s2.join(" | ")) if !s2.nil? && s2.length > 0 %>
   <%= raw(s1) if s2.nil? || s2.length == 0 %>
-<%# Upgrade 2.0.0 fine %>
 </p>
 <% end %>
 
@@ -62,11 +54,9 @@
     <th><%= sortable("headings.dates", t('heading_dates')) %></th>
     <th><%= sortable("headings.qualifier", t('heading_qualifier')) %></th>
     <th>Occorrenze</th>
-<%# Upgrade 2.2.0 inizio %>
     <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
       <th class="span2"><%= sortable("groups.short_name", t('list_group_short_name')) %></th>
     <% end %>
-<%# Upgrade 2.2.0 fine %>
     <th>&nbsp;</th>
   </tr>
   </thead>
@@ -78,36 +68,26 @@
       <td><%= heading.dates %></td>
       <td><%= heading.qualifier %></td>
       <td><%= link_to "#{number_with_delimiter(@units_counts[heading.id] || "0")} unità", heading_path(heading) %></td>
-<%# Upgrade 2.2.0 inizio %>
         <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
           <td style="font-size: 11px;"><%= heading.group.short_name %></td>
         <% end %>
-<%# Upgrade 2.2.0 fine %>
-<%# Upgrade 2.0.0 inizio %>
       <td>
-        <%#= link_to t('destroy'), heading, :confirm => t('are_you_sure'), :method => :delete %>
         <%= link_to t('destroy'), heading, data: {:confirm => t('are_you_sure')}, :method => :delete %>
       </td>
-<%# Upgrade 2.0.0 fine %>
     </tr>
   <% end %>
   </tbody>
 </table>
 
-<%# Upgrade 2.0.0 inizio %>
-  <%#= will_paginate @headings %>
   <div class="digg_pagination">
     <%= will_paginate @headings, :container => false %>
   </div>
-<%# Upgrade 2.0.0 fine %>
 
 <% else %>
   <p>Non sono presenti lemmi.</p>
 <% end %>
 </div>
 
-<%# Upgrade 2.2.0 inizio %>
 <% if current_user.is_multi_group_user?() %>
 <%= render :partial => "headings/heading_group" %>
 <% end %>
-<%# Upgrade 2.2.0 fine %>

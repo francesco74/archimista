@@ -180,17 +180,10 @@
     </tr>
   </table>
 
-<%# Upgrade 2.0.0 inizio %>
-  <%#= render :partial => "shared/show_sources", :object => @custodian.sources %>
-  <%#= render :partial => "shared/show_editors", :object => @custodian.custodian_editors %>
   <%= render :partial => "shared/show_sources", :object => @custodian.sources, as: "object" %>
   <%= render :partial => "shared/show_editors", :object => @custodian.custodian_editors, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
 
 </div>
 
-<%# Upgrade 2.0.0 inizio %>
-<%#= render :partial => "shared/side", :object => @custodian %>
 <%= render :partial => "shared/side", :object => @custodian, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
 

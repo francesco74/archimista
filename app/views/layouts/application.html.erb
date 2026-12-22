@@ -8,16 +8,11 @@
   <%= stylesheet_link_tag "treeview" %>
   <% if controller_name == "reports" %>
     <%= stylesheet_link_tag "reports-screen", :media => "screen" %>
-<%# Upgrade 2.0.0 inizio %>
     <%= stylesheet_link_tag "report_settings" %>
-<%# Upgrade 2.0.0 fine %>
   <% end %>
   <% if controller_name == "quality_checks" %>
     <%= stylesheet_link_tag "quality_checks" %>
   <% end %>
-<%# Upgrade 2.1.0 inizio %>
-<%# aggiunto controller_name == "group_images" %>
-<%# Upgrade 2.1.0 fine %>
   <% if controller_name == "digital_objects" || controller_name == "group_images" %>
     <%= stylesheet_link_tag "jquery.fileupload-ui" %>
   <% end %>
@@ -29,10 +24,8 @@
   <%= stylesheet_link_tag "provincia" %>  <%# personalizzazioni Provincia: spazio e leggibilità %>
   <%= yield :stylesheets %>
   <%# JAVASCRIPTS -%>
-<%# Upgrade 2.0.0 inizio %>
   <!-- aggiunto nuovo application.js e spostati i .js seguenti nella cartella vendor\assets\javascripts -->
   <%= javascript_include_tag 'application' %>
-<%# Upgrade 2.0.0 fine %>
 
   <%= javascript_include_tag "global",
                              "archimate_autocomplete",
@@ -48,16 +41,12 @@
     <%= javascript_include_tag "fonds-merge" %>
     <%= javascript_include_tag "fonds-split" %>
   <% end %>
-<%# Upgrade 2.2.0 inizio %>
   <% if controller_name == "units" %>
     <%= javascript_include_tag "create_unit_reference_number_options" %>
   <% end %>
-<%# Upgrade 2.2.0 fine %>
   <% if controller_name == "reports" %>
     <%= javascript_include_tag "reports" %>
-<%# Upgrade 2.0.0 inizio %>
     <%= javascript_include_tag "report_settings" %>
-<%# Upgrade 2.0.0 fine %>
   <% end %>
   <% if controller_name == "quality_checks" %>
     <%= javascript_include_tag "quality_checks" %>
@@ -73,15 +62,9 @@
   <% if ["imports", "exports"].include?(controller_name) %>
     <%= javascript_include_tag "imports-exports" %>
   <% end %>
-<%# Upgrade 2.1.0 inizio %>
-<%# aggiunto controller_name == "group_images" %>
-<%# Upgrade 2.1.0 fine %>
   <% if (controller_name == "digital_objects" || controller_name == "group_images") && action_name == "index" %>
     <%= javascript_include_tag "digital-objects-index" %>
   <% end %>
-<%# Upgrade 2.1.0 inizio %>
-<%# aggiunto controller_name == "group_images" %>
-<%# Upgrade 2.1.0 fine %>
   <% if (controller_name == "digital_objects" || controller_name == "group_images") && action_name == "new" %>
     <%# il widget factory è quello di jQuery UI (application.js): la vecchia copia 1.9.1 lo sostituiva %>
     <%= javascript_include_tag "jqFileUpload/tmpl.min",
@@ -112,7 +95,6 @@
   </div>
 
   <div id="content">
-<%# Upgrade 2.0.0 inizio %>
   <%# container_class = yield(:container_class) || "container" %>
   <%
     # per dashboard con ruby 1.8.7 yield(:container_class) ritornava nil? mentre adesso torna empty? Di conseguenza container_class non viene settato a "container"
@@ -121,15 +103,12 @@
       container_class = "container"
     end
   %>
-<%# Upgrade 2.0.0 fine %>
 
   <div<%= container_id %> class="<%= container_class %>">
 
     <% flash.each do |key, message| %><%# OPTIMIZE: da rivedere, c'è anche in login e valutare se prendere lo shared %>
-<%# Upgrade 2.0.0 inizio %>
       <%# if [:notice, :alert].include?(key) && message.present? %>
       <% if [:notice, :alert].include?(key.to_sym) && message.present? %>
-<%# Upgrade 2.0.0 fine %>
         <% status = key.to_s == "alert" ? "error" : "success" %>
         <div class="row">
           <div class="span9">

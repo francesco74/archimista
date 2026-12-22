@@ -13,19 +13,13 @@
 
       <% unless %w[new create].include?(action_name) %>
         <% if controller_name == "fonds" %>
-<%# Upgrade 2.0.0 inizio %>
-          <%#= link_to_unless(@descendant_units_count > 0, t('destroy'), object, :confirm => t('are_you_sure'), :method => :delete, :class => "destroy-link pull-right") do |name| raw("<span class='muted destroy-link pull-right' title='Per poter eliminare il complesso devi prima eliminare le unità collegate al complesso o ai complessi discendenti.'>#{name}</span>") end %>
           <%= link_to_unless(@descendant_units_count > 0, t('destroy'), object, data: {:confirm => t('are_you_sure')}, :method => :delete, :class => "destroy-link pull-right") do |name| raw("<span class='muted destroy-link pull-right' title='Per poter eliminare il complesso devi prima eliminare le unità collegate al complesso o ai complessi discendenti.'>#{name}</span>") end %>
-<%# Upgrade 2.0.0 fine %>
         <% else %>
-<%# Upgrade 2.1.0 inizio %>
-          <%#= link_to t('destroy'), object, :confirm => t('are_you_sure'), :method => :delete, :class => "destroy-link pull-right" %>
           <% if controller_name == "group_images" %>
             <%= link_to t('destroy'), group_image_path(object), data: { :confirm => t('are_you_sure')}, :method => :delete, :class => "destroy-link pull-right" %>
           <% else %>
             <%= link_to t('destroy'), object, data: { :confirm => t('are_you_sure')}, :method => :delete, :class => "destroy-link pull-right" %>
           <% end %>
-<%# Upgrade 2.1.0 fine %>
         <% end %>
       <% end %>
     </div>
@@ -57,9 +51,7 @@
       <hr />
     <% end %>
 
-<%# Upgrade 2.1.0 inizio %>
 <%# aggiunto group_images %>
-<%# Upgrade 2.1.0 fine %>
     <% if (controller_name != "digital_objects") && (controller_name != "group_images") && (action_name != "show") && (action_name != "show_iccd") %>
       <div id="side-secondary-actions" class="clearfix">
         <% if %w[new_iccd edit_iccd show_iccd].include?(action_name) %>
@@ -115,7 +107,6 @@
       <hr />
     <% end %>
 
-<%# Upgrade 2.1.0 inizio %>
 <% if false %>
     <% if controller_name == "units" && %w[new edit].include?(action_name) %>
       <% if @unit.new_record? %>
@@ -127,7 +118,6 @@
       <hr />
     <% end %>
 <% end %>
-<%# Upgrade 2.1.0 fine %>
 
     <div id="side-meta">
       <% if object.new_record? %>

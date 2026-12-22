@@ -15,16 +15,13 @@
   <%= f.label "login", t('devise.attributes.login') %>
   <%= f.text_field :login, :class => "span4" %>
 
-<%# Upgrade 2.0.0 inizio %>
 <%# TAI aggiunto parametro per specificare nome e caption %>
   <%= f.label :password, t(:password) %>
   <%= f.password_field :password, :class => "span4" %>
 
   <% if devise_mapping.rememberable? %>
-<%# TAI aggiunto raw() %>
     <%= f.label :remember_me, raw(t('devise.attributes.remember_me') + f.check_box(:remember_me)), :class => "checkbox" %>
   <% end %>
-<%# Upgrade 2.0.0 fine %>
 
   <p><%= f.submit t('devise.sessions.link'), :class => "btn span2" %></p>
 

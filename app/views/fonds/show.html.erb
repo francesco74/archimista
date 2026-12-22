@@ -46,10 +46,8 @@
       <td><%= show_value(@fond.length) %></td>
     </tr>
     <tr>
-<%# Upgrade 2.2.0 inizio %>
 <%# cambiato da extent a fond.extent %>
       <th><%= t('fond_extent') %></th>
-<%# Upgrade 2.2.0 fine %>
       <td><%= show_value(@fond.extent) %></td>
     </tr>
     <% if @fond.is_root? %>
@@ -231,18 +229,11 @@
     </tr>
   </table>
 
-<%# Upgrade 2.0.0 inizio %>
-  <%#= render :partial => "shared/show_sources", :object => @fond.sources %>
-  <%#= render :partial => "shared/show_editors", :object => @fond.fond_editors %>
   <%= render :partial => "shared/show_sources", :object => @fond.sources, as: "object" %>
   <%= render :partial => "shared/show_editors", :object => @fond.fond_editors, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
 
   <div id="add-heading-container"></div>
   <div id="link-heading-container"></div>
 </div>
 
-<%# Upgrade 2.0.0 inizio %>
-<%#= render :partial => "shared/side", :object => @fond %>
 <%= render :partial => "shared/side", :object => @fond, as: "object" %>
-<%# Upgrade 2.0.0 fine %>

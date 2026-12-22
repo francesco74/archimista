@@ -72,9 +72,6 @@ jQuery.fn.liveUpdateFondMerge = function (list, options) {
       return;
     }
 
-// Upgrade 2.2.0 inizio
-//    $.getJSON(settings.url + '?' + $.param(settings.exclude), {
-// Upgrade 2.2.0 fine
     $.getJSON(settings.url + '?' + $.param(settings.exclude) + '&' + $.param(settings.group_id), {
       term: q
     }, function (data) {

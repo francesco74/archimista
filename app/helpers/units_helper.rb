@@ -1,17 +1,6 @@
 module UnitsHelper
 
   def prev_or_next_link(direction, object, action_name)
-# Upgrade 2.0.0 inizio
-=begin
-    icon = "<i class=\"icon-chevron-#{direction}\"></i>"
-    classes = "btn pull-#{direction}"
-    path = action_name == "show" ? unit_path(object) : edit_unit_path(object)
-    if object
-      link_to icon, path, :class => classes
-    else
-      link_to icon, "#", :class => classes + " disabled"
-    end
-=end
     icon = raw("<i class=\"icon-chevron-#{direction}\"></i>")
     classes = "btn pull-#{direction}"
     if object
@@ -20,7 +9,6 @@ module UnitsHelper
     else
       link_to icon, "#", :class => classes + " disabled"
     end
-# Upgrade 2.0.0 fine
   end
 
   def reorder_tag(tag, opts={})

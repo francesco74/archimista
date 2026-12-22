@@ -1,12 +1,9 @@
 class ImportsController < ApplicationController
   load_and_authorize_resource
-  # Upgrade 2.2.0 inizio
   skip_load_and_authorize_resource :only => [ :new ]
-  # Upgrade 2.2.0 fine
 
   attr_accessor :is_batch_import, :batch_import_user, :batch_import_filename
   
-  # Upgrade 2.2.0 inizio
   def current_ability
     current_user_tmp = nil
     if !@is_batch_import
@@ -36,13 +33,10 @@ class ImportsController < ApplicationController
     end
     return @current_ability
   end
-  # Upgrade 2.2.0 fine
 
   def index
-    # Upgrade 2.0.0 inizio
     #@imports = Import.accessible_by(current_ability, :read).all(:include => [:importable], :conditions => {:deletable => true}, :order => "created_at DESC")
     @imports = Import.accessible_by(current_ability, :read).includes([:importable]).where({:deletable => true}).order("created_at DESC")
-    # Upgrade 2.0.0 fine
   end
 
   def new
@@ -98,7 +92,6 @@ class ImportsController < ApplicationController
       if @import.save
         begin
           @import.is_valid_file?
-          # Upgrade 2.2.0 inizio
           if is_units_import
             if !@import.is_unit_aef_file?
               raise "Il file <code>aef</code> selezionato non è stato creato esportando unità e non può quindi essere utilizzato con questa funzionalità dell'applicazione.<br>Per importarlo è necessario utilizzare le funzioni di importazione di file <code>aef</code> disponibili all'interno della relativa sezione dell'applicazione."
@@ -108,7 +101,6 @@ class ImportsController < ApplicationController
               raise "Il file <code>aef</code> selezionato è stato creato esportando unità e non può quindi essere utilizzato con questa funzionalità dell'applicazione.<br>Per importarlo è necessario utilizzare la funzionità di importazione di file <code>aef</code> contenenti unità disponibile nella pagina di visualizzazione delle unità di un complesso."
             end
           end
-          # Upgrade 2.2.0 fine
         rescue Exception => e
           Rails.logger.info("eccezione: #{e.message}")
           @import.delete_tmp_files
@@ -121,12 +113,10 @@ class ImportsController < ApplicationController
           end
           return
         end
-        # Upgrade 2.2.0 inizio
         #if @import.import_aef_file(current_user)
         extens = File.extname(@import.data_file_name).downcase.gsub('.', '')
         if ['aef'].include? extens
           if @import.import_aef_file(current_user, current_ability)
-        # Upgrade 2.2.0 fine
             @import.delete_tmp_files
             @import.update :importable_id => @import.importable_id, :importable_type => @import.importable_type
             msg = "File importato correttamente."

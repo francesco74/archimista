@@ -47,18 +47,6 @@ module TreeExt
       # If is root and has position == 1, its parent is a fond, and the preceding unit
       # is the last unit or subunit descending from the preceding fonds.
       def preceding_of_a_root_in_first_position
-# Upgrade 2.0.0 inizio
-=begin
-        return unless is_root? && position == 1
-        self.class.
-          find(
-            :last,
-            :select => "units.id, units.ancestry, units.sequence_number",
-            :joins => [:fond],
-            :order => "fonds.sequence_number, units.sequence_number",
-            :conditions => "units.fond_id IN (#{structural_root.subtree_ids.join(', ')})
-                            AND fonds.sequence_number < #{structural_parent.sequence_number}")
-=end
         return unless is_root? && position == 1
         self.class.
           select("units.id, units.ancestry, units.sequence_number").
@@ -67,24 +55,12 @@ module TreeExt
           where("units.fond_id IN (#{structural_root.subtree_ids.join(', ')})
                             AND fonds.sequence_number < #{structural_parent.sequence_number}").
           last
-# Upgrade 2.0.0 fine
       end
 
       # Example: structural ancestors be fonds, and this node be a unit.
       # If is root and has position > 1, its parent is a fond, and the preceding unit
       # is the preceding unit belonging to the same fond, or its last subunit.
       def preceding_of_a_root_in_non_first_position
-# Upgrade 2.0.0 inizio
-=begin
-        return unless is_root? && position > 1
-        self.class.
-          find(:last,
-            :select => "id, ancestry, sequence_number",
-            :conditions => "fond_id = #{fond_id} AND ancestry_depth = #{ancestry_depth} AND position < #{position}",
-            :order => "position").
-          subtree.
-          find(:last, :select => "id, ancestry, sequence_number", :order => "sequence_number")
-=end
         return unless is_root? && position > 1
         self.class.
           select("id, ancestry, sequence_number").
@@ -95,7 +71,6 @@ module TreeExt
           select("id, ancestry, sequence_number").
           order("sequence_number").
           last
-# Upgrade 2.0.0 fine
       end
 
       # Example: structural ancestors be fonds, and this node be a unit.
@@ -110,23 +85,12 @@ module TreeExt
       # If is not a root and has position > 1, its parent is another unit,
       # and its preceding is the preceding subunit.
       def preceding_of_a_node_in_non_first_position
-# Upgrade 2.0.0 inizio
-=begin
-        return unless !is_root? && position > 1
-        siblings.
-          find(:first,
-            :select => "id, ancestry, sequence_number",
-            :conditions => {:position => (position-1)}).
-          subtree.
-          find(:last, :select => "id, ancestry, sequence_number", :order => "sequence_number")
-=end
         return unless !is_root? && position > 1
         siblings.
           select("id, ancestry, sequence_number").
           find_by("position = ?", (position-1)).
           subtree.
           select("id, ancestry, sequence_number").order("sequence_number").last
-# Upgrade 2.0.0 fine
       end
 
       # See single methods.

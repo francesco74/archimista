@@ -16,9 +16,7 @@ class Source < ActiveRecord::Base
   has_many :source_urls, :dependent => :destroy
   has_many :digital_objects, :as => :attachable, :dependent => :destroy
   
-# Upgrade 2.2.0 inizio
   has_one :first_digital_object, -> { where({:position => 1}) }, :as => :attachable, :class_name => "DigitalObject"
-# Upgrade 2.2.0 fine
 
   has_one :import, :as => :importable, :dependent => :destroy
     
@@ -29,15 +27,11 @@ class Source < ActiveRecord::Base
   has_many :rel_fond_sources, :dependent => :destroy, :autosave => true
   has_many :rel_unit_sources, :dependent => :destroy
 
-# Upgrade 2.0.0 inizio
   has_many :creators, :through => :rel_creator_sources
   has_many :custodians, :through => :rel_custodian_sources
   has_many :fonds, -> {order("fonds.name").includes(:preferred_event)}, :through => :rel_fond_sources
-# Upgrade 2.0.0 fine
 
-# Upgrade 2.2.0 inizio
   belongs_to :group
-# Upgrade 2.2.0 fine
 
   # Nested attributes
 
@@ -77,9 +71,7 @@ class Source < ActiveRecord::Base
 
   trimmed_fields :abstract
 
-  # Upgrade 3.0.1 ICAR inizio
   scope :export_list, -> { select("sources.id, sources.title, sources.short_title, sources.db_source, sources.updated_at, count(sources.id) AS num").joins([:fonds]).group("sources.id").order("sources.short_title")}
-  # Upgrade 3.0.1 fine
 
   def set_year
     if date_string.present?
@@ -88,31 +80,6 @@ class Source < ActiveRecord::Base
   end
 
   # Named scopes
-# Upgrade 2.0.0 inizio
-=begin
-  named_scope :autocomplete_list, lambda{|*term|
-    term = term.shift
-    if term.present?
-      conditions = ["LOWER(title) LIKE :term OR LOWER(short_title) LIKE :term", {:term => "%#{term}%"}]
-      limit = 10
-    else
-      conditions = nil
-      limit = nil
-    end
-
-    {
-      :select => "id, author, title, short_title, place, publisher, year, date_string",
-      :conditions => conditions,
-      :order => "short_title",
-      :limit => limit
-    }
-  }
-
-  named_scope :search, lambda{|q|
-    conditions = ["LOWER(sources.short_title) LIKE :q OR LOWER(sources.title) LIKE :q", {:q => "%#{q.downcase.squish}%"}] if q.present?
-    { :conditions => conditions }
-  }
-=end
   scope :autocomplete_list, ->(*term) {
     term = term.shift
     if term.present?
@@ -133,7 +100,6 @@ class Source < ActiveRecord::Base
     conditions = ["LOWER(sources.short_title) LIKE :q OR LOWER(sources.title) LIKE :q", {:q => "%#{q.downcase.squish}%"}] if q.present?
     where(conditions)
   }
-# Upgrade 3.0.1 ICAR inizio
   scope :autocomplete_export_list, ->(*term){
     term = term.shift.to_s
     conditions = ["LOWER(title) LIKE :term OR LOWER(short_title) LIKE :term", {:term => "%#{term}%"}]
@@ -142,8 +108,6 @@ class Source < ActiveRecord::Base
     order("short_title").
     limit(10)
   }
-  # Upgrade 3.0.1 ICAR fine
-# Upgrade 2.0.0 fine
 
 
 # TAI fonti

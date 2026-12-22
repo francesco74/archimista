@@ -4,9 +4,7 @@
   <%= javascript_include_tag "live_search" %>
   <%= javascript_include_tag "sources" %>
 
-<%# Upgrade 2.1.0 inizio %>
   <%= javascript_include_tag "units-sc" %>
-<%# Upgrade 2.1.0 fine %>
 <% end %>
 
 <script>
@@ -21,14 +19,9 @@ function isNumberKey(evt)
        }
 </script>
 
-<%# Upgrade 2.0.0 inizio %>
-<%#= render :partial => "shared/generic_error_message", :object => @unit %>
 <%= render :partial => "shared/generic_error_message", object: @unit, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
 
-<%# Upgrade 2.1.0 inizio %>
   <% @sc2 = @unit.sc2 || @unit.build_sc2 %>
-<%# Upgrade 2.1.0 fine %>
 
 <%# TAI aggiunto = prima di form_for %>
 <%= form_for @unit do |f| %>
@@ -69,8 +62,6 @@ function isNumberKey(evt)
             </div>
           </div>
 
-<%# Upgrade 2.1.0 inizio %>
-<%# Upgrade 3.0.0 inizio %>
 <%# Inserito label per flag published %>
           <div class="row">
             <div class="span4"><%= f.label :unit_type, t('unit_type') %></div>
@@ -83,16 +74,11 @@ function isNumberKey(evt)
             <div class="span4 fsc_container">
               <%= terms_select(f, "units.file_type", {:include_blank => true}, :class => "span4 fsc_field" )%></div>
             <div class="span4 sc2_container">
-<%# Upgrade 2.2.0 inizio %>
-              <%#= sc2_terms_select(f, "units.sc2_tsk", nil, {:include_blank => true, :id => "sc2_tsk", :selected => @unit.sc2_tsk}, :class => "span4 sc2_field") %>
               <%= sc2_terms_select(f, "units.sc2_tsk", nil, "units_sc2_tsk", {:include_blank => true, :id => "sc2_tsk", :selected => @unit.sc2_tsk}, :class => "span4 sc2_field") %>
-<%# Upgrade 2.2.0 fine %>
             </div>
 <%# Inserito checkbox published %>
             <div class="span1"><%= check_box("unit", "published")%></div>
-<%# Upgrade 3.0.0 fine %>            
           </div>
-<%# Upgrade 2.1.0 fine %>
 
           <div class="row">
             <div class="span8"><%= f.label :title, t('title') %></div>
@@ -139,12 +125,9 @@ function isNumberKey(evt)
           <%= f.label :content, t('content') %>
           <%= f.text_area :content, :class => "textile long-content span9" %>
 
-<%# Upgrade 2.2.0 inizio %>
           <%= f.label :extent, t('unit_extent') %>
           <%= f.text_area :extent, :class=> "x-short-content span9" %>
-<%# Upgrade 2.2.0 fine %>
 
-<%# Upgrade 2.1.0 inizio %>
           <div id="unit_sc2_textual_elements" class="row sc2_container sc2_multi_instance sc2_all">
             <% @sc2_textual_elements = build_or_retrieve(f.object.sc2_textual_elements) %>
             <div class="span9">
@@ -216,7 +199,6 @@ function isNumberKey(evt)
               <%= id_form.text_field :lrd, :class => "span4 sc2_field" %>
             </div>
           <% end %>
-<%# Upgrade 2.1.0 fine %>
 
 
           
@@ -303,32 +285,24 @@ function isNumberKey(evt)
           </div>
           <div class="row">
             <div class="span3"><%= f.label :folder_number, t('folder_number') %></div>
-<%# Upgrade 2.2.0 inizio %>
 <%# da span3 a span2 %>
             <div class="span2"><%= f.label :file_number, t('file_number') %></div>
 <%# da span1 a span2; + style %>
             <div class="span2" style="width: 100px; margin-left: 5px;">&nbsp;</div>
 <%# da span2 a span3; + style %>
             <div class="span3" style="width: 200px; margin-left: 5px;"><%= f.label :reference_number, t('reference_number') %></div>
-<%# Upgrade 2.2.0 fine %>
           </div>
           <div class="row">
             <div class="span3"><%= f.text_field :folder_number, :class => "span3" %></div>
-<%# Upgrade 2.2.0 inizio %>
 <%# da span3 a span2 %>
             <div class="span2"><%= f.text_field :file_number, :class => "span2" %></div>
 <%# da span1 a span2 %>
             <div class="span2" style="width: 100px; margin-left: 5px;">
-<%# Upgrade 2.2.0 fine %>
               <%= link_to t('create_reference_number'), '#', :id => 'create_reference_number', :class => 'btn btn-small' %>
-<%# Upgrade 2.2.0 inizio %>
               <%= link_to raw("<i class=\"icon-cog\"></i>"), "#create-unit-reference-number-options-dialog", { :"data-toggle" => "modal", :class => "btn btn-small" } %>
-<%# Upgrade 2.2.0 fine %>
             </div>
-<%# Upgrade 2.2.0 inizio %>
 <%# da span2 a span3; + style %>
             <div class="span3" style="width: 200px; margin-left: 5px;"><%= f.text_field :reference_number, :class => "span3", :style => "width: 200px;"  %></div>
-<%# Upgrade 2.2.0 fine %>
           </div>
 
           <%= f.label :arrangement_note, t('arrangement_note') %>
@@ -336,7 +310,6 @@ function isNumberKey(evt)
         </div> <%# /tab-description %>
 
         <div class="tab-pane" id="tab-physical_description">
-<%# Upgrade 2.1.0 inizio %>
           <div id="div_physical_type_wrapper">
 
             <div id="unit_fe_operas" class="row fe_container">
@@ -503,7 +476,6 @@ function isNumberKey(evt)
               <%= id_form.text_field :ort, :class => "span7 sc2_field" %>
             </div>
           <% end %>
-<%# Upgrade 2.1.0 fine %>
 
           <%= f.label :related_materials, t('related_materials') %>
           <%= f.text_area :related_materials, :class => "textile medium-content span9" %>
@@ -664,10 +636,7 @@ function isNumberKey(evt)
     </div> <!-- /tab-tabbbable -->
   </div>  <!-- /record-main -->
 
-<%# Upgrade 2.0.0 inizio %>
-  <%#= render :partial => "shared/side", :object => @unit %>
   <%= render :partial => "shared/side", :object => @unit, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
 
 <% end %>
 
@@ -678,11 +647,7 @@ function isNumberKey(evt)
 <div id="link-heading-container"></div>
 <div id="link-anagraphic-container"></div>
 
-<%# Upgrade 2.1.0 inizio %>
     <%= render :partial => 'sc2_openedvoc' %>
-<%# Upgrade 2.1.0 fine %>
 
-<%# Upgrade 2.2.0 inizio %>
     <%= render :partial => 'create_unit_reference_number_options' %>
-<%# Upgrade 2.2.0 fine %>
 

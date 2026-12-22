@@ -4,13 +4,9 @@ class GroupsController < ApplicationController
   load_and_authorize_resource
 
   def index
-# Upgrade 2.0.0 inizio
-#    @groups = Group.accessible_by(current_ability, :manage).all(:order => lower_sort_column + ' ' + sort_direction)
-#    @assets = DigitalObject.sum(:asset_file_size, :group => "group_id")
 
     @groups = Group.accessible_by(current_ability, :manage).order(Arel.sql(lower_sort_column + ' ' + sort_direction))
     @assets = DigitalObject.group("group_id").sum(:asset_file_size)
-# Upgrade 2.0.0 fine
   end
 
   def show
@@ -22,10 +18,7 @@ class GroupsController < ApplicationController
   end
 
   def create
-# Upgrade 2.0.0 inizio Strong parameters
-#    @group = Group.new(params[:group])
     @group = Group.new(group_params)
-# Upgrade 2.0.0 fine
 
     if @group.save
       redirect_to(groups_url, :notice => "Creato il gruppo: #{@group.name}")
@@ -41,20 +34,11 @@ class GroupsController < ApplicationController
   def update
     @group = Group.find(params[:id])
 
-# Upgrade 2.0.0 inizio Strong parameters
-=begin
-    if @group.update(params[:group])
-      redirect_to(groups_url, :notice => "Gruppo aggiornato.")
-    else
-      render :action => "edit"
-    end
-=end
     if @group.update(group_params)
       redirect_to(groups_url, :notice => "Gruppo aggiornato.")
     else
       render :action => "edit"
     end
-# Upgrade 2.0.0 fine
   end
 
   def destroy
@@ -72,10 +56,8 @@ class GroupsController < ApplicationController
     safe_sort_column(params[:sort], "created_at")
   end
 
-# Upgrade 2.0.0 inizio Strong parameters
   def group_params
     without_server_managed(params.require(:group).permit!)
   end
-# Upgrade 2.0.0 fine
 
 end

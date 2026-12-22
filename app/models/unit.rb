@@ -1,6 +1,4 @@
-# Upgrade 2.0.0 inizio
 require 'csv'
-# Upgrade 2.0.0 fine
 
 class Unit < ActiveRecord::Base
 
@@ -24,10 +22,8 @@ class Unit < ActiveRecord::Base
 
   include TreeExt::Debug
 
-# Upgrade 2.0.0 inizio
   belongs_to :fond, :counter_cache => true
 #  belongs_to :fond, -> { where.not db_source: nil }, :counter_cache => true
-# Upgrade 2.0.0 fine
 
   has_ancestry :cache_depth => true
 
@@ -53,10 +49,7 @@ class Unit < ActiveRecord::Base
   has_many :unit_langs, :dependent => :destroy
   has_many :unit_damages, :dependent => :destroy
   has_many :unit_urls, :dependent => :destroy
-# Upgrade 2.0.0 inizio
-#  has_many :unit_editors, :dependent => :destroy, :order => :edited_at
   has_many :unit_editors, -> { order(:edited_at) }, :dependent => :destroy
-# Upgrade 2.0.0 fine
 
   #has_many :personal_fscs, :dependent => :destroy
   has_many :fsc_organizations, :dependent => :destroy
@@ -156,7 +149,6 @@ class Unit < ActiveRecord::Base
   has_many :iccd_subjects, :dependent => :destroy
   has_many :iccd_damages, :dependent => :destroy
 
-# Upgrade 2.1.0 inizio
   has_one :sc2
   has_many :sc2_textual_elements, :dependent => :destroy
   has_many :sc2_visual_elements, :dependent => :destroy
@@ -226,7 +218,6 @@ class Unit < ActiveRecord::Base
     attributes.merge!({_destroy: 1}) if (exists and sc2_commissions_empty and sc2_commission_names_empty)
     return (!exists and (sc2_commissions_empty and sc2_commission_names_empty))
   end
-# Upgrade 2.1.0 fine
 
   # Nested attributes
   accepts_nested_attributes_for :iccd_damages,
@@ -374,18 +365,6 @@ class Unit < ActiveRecord::Base
   end
 
   # Scopes  
-# Upgrade 2.0.0 inizio
-=begin
-  named_scope :list, :select => "units.id, units.sequence_number, units.reference_number,
-                                units.tmp_reference_number, units.title, units.ancestry".squish
-
-  named_scope :search, lambda{|q|
-    conditions = ["LOWER(units.title) LIKE :q", {:q => "%#{q.downcase.squish}%"}] if q.present?
-    { :conditions => conditions }
-  }
-
-  named_scope :default_order, {:order => "units.title"}
-=end
   scope :list, -> { select("units.id, units.sequence_number, units.reference_number, units.tmp_reference_number, units.title, units.ancestry").squish() }
 
   scope :search, ->(q) {
@@ -394,7 +373,6 @@ class Unit < ActiveRecord::Base
   }
 
   scope :default_order, -> {order("units.title")}
-# Upgrade 2.0.0 fine
 
   # Virtual attributes
 
@@ -425,10 +403,7 @@ class Unit < ActiveRecord::Base
   end
 
   def has_local_siblings?
-# Upgrade 2.0.0 inizio
-#    siblings.all(:conditions => "fond_id = #{self.fond_id}").count > 1
     siblings.where("fond_id = #{self.fond_id}").count > 1
-# Upgrade 2.0.0 fine
   end
 
   def is_movable_up?
@@ -450,11 +425,8 @@ class Unit < ActiveRecord::Base
   end
 
   def formatted_title
-# Upgrade 2.0.0 inizio
 # non si capisce perche' su given_title? si verifica ActionView::Template::Error (missing attribute: given_title)
-#   given_title? ? "[#{title}]" : title
     title
-# Upgrade 2.0.0 fine
   end
 
   # Methods related to sequence_number
@@ -466,24 +438,14 @@ class Unit < ActiveRecord::Base
   def self.display_sequence_numbers_of(root_fond, index = 0)
     display_sequence_numbers = {}
     if root_fond.has_subunits?
-# Upgrade 2.0.0 inizio
-=begin
-      units = self.all(:select => "id, position, ancestry, ancestry_depth",
-        :conditions => "root_fond_id = #{root_fond.id} AND sequence_number IS NOT NULL",
-        :order => "sequence_number")
-=end
       units = self.select("id, position, ancestry, ancestry_depth").
         where("root_fond_id = #{root_fond.id} AND sequence_number IS NOT NULL").
         order("sequence_number")
-# Upgrade 2.0.0 fine
       units.map do |u|
         value = case u.ancestry_depth
                 when 0
-# Upgrade 2.0.0 inizio
-#                  [index += 1].to_s
                   index += 1
                   index.to_s
-# Upgrade 2.0.0 fine
                 when 1
                   [index, u.position].join(".")
                 when 2
@@ -506,33 +468,21 @@ class Unit < ActiveRecord::Base
   end
 
   def prev_in_sequence
-# Upgrade 2.0.0 inizio
-#    self.class.find(:first, :select => "id", :conditions => "root_fond_id = #{root_fond_id} AND sequence_number = #{sequence_number-1}")
     self.class.select("id").find_by("root_fond_id = #{root_fond_id} AND sequence_number = #{sequence_number-1}")
-# Upgrade 2.0.0 fine
   end
 
   def next_in_sequence
-# Upgrade 2.0.0 inizio
-#    self.class.find(:first, :select => "id", :conditions => "root_fond_id = #{root_fond_id} AND sequence_number = #{sequence_number+1}")
     self.class.select("id").find_by("root_fond_id = #{root_fond_id} AND sequence_number = #{sequence_number+1}")
-# Upgrade 2.0.0 fine
   end
 
   # Other methods
 
   def sorted_rel_unit_sources
-# Upgrade 2.0.0 inizio
-#    rel_unit_sources.all(:include => :source).sort_by{|rel| rel.source.try(:short_title) || 'zz'}
     rel_unit_sources.includes(:source).sort_by{|rel| rel.source.try(:short_title) || 'zz'}
-# Upgrade 2.0.0 fine
   end
 
   def sorted_rel_unit_headings
-# Upgrade 2.0.0 inizio
-#    rel_unit_headings.all(:include => :heading).sort_by{|rel| rel.heading.try(:name) || 'zz'}
     rel_unit_headings.includes(:heading).sort_by{|rel| rel.heading.try(:name) || 'zz'}
-# Upgrade 2.0.0 fine
   end
 
   def sorted_rel_unit_anagraphics
@@ -581,10 +531,8 @@ class Unit < ActiveRecord::Base
       end
     end
 
-# Upgrade 2.0.0 inizio
 #    FasterCSV.generate(options) do |csv|
     CSV.generate(options) do |csv|
-# Upgrade 2.0.0 fine
       csv << headers
       units.each_with_index do |unit, index|
         data = []

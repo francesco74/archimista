@@ -151,15 +151,11 @@ en:
   unit_editor: "Editor"
   numbered_from: "Numbered from"
   alt_title: "Alternative title"
-# Upgrade 2.1.0 inizio
-# Upgrade 2.2.0 inizio
   unit_export: "Export"
   unit_import: "Import"
-# Upgrade 3.0.0 inizio  
   confirm_export: "Are you sure to export the selected units? If you are, please select export format."
   aef_export: "Export in aef format"
   csv_export: "Export in csv format"
-# Upgrade 3.0.0 fine  
   unit_extent: "Extent"
   units_sc2_tsk:
     CARS: "CARS - Cartografia storica"
@@ -167,7 +163,6 @@ en:
     DT: "DT - Disegno Tecnico"
     F: "F - Fotografia"
     S: "S - Stampa"
-# Upgrade 2.2.0 fine
   sc2_openedvoc: "[Lista >>]"
   sc2_tsk: "Scheda speciale"
   sc2_textual_elements: "Elementi testuali"
@@ -235,7 +230,6 @@ en:
     c_code: "Code"
     d_opened_at: "Opened at"
     e_closed_at: "Closed at"
-# Upgrade 2.1.0 fine
 it:
   units: "Unità archivistiche"
   # TODO: semplificare !
@@ -398,16 +392,12 @@ it:
   numbered_from: "Numerate da"
   formatted_title: "Titolo"
   root_fond_id: "Complesso"
-# Upgrade 2.1.0 inizio
-# Upgrade 2.2.0 inizio
   unit_export: "Esporta"
   unit_import: "Importa"
-# Upgrade 3.0.0 inizio  
   confirm_export: "Sei sicuro di voler esportare le unità selezionate? Se si, seleziona il formato di esportazione."
   aef_export: "Esporta in formato aef"
   csv_export: "Esporta in formato csv"
   file_type: "Tipologia fascicolo"
-# Upgrade 3.0.0 fine  
   unit_extent: "Consistenza"
   units_sc2_tsk:
     CARS: "CARS - Cartografia storica"
@@ -415,7 +405,6 @@ it:
     DT: "DT - Disegno Tecnico"
     F: "F - Fotografia"
     S: "S - Stampa"
-# Upgrade 2.2.0 fine
   sc2_openedvoc: "[Lista >>]"
   sc2_tsk: "Scheda speciale"
   sc2_textual_elements: "Elementi testuali"
@@ -526,5 +515,4 @@ it:
     c_code: "Codice"
     d_opened_at: "Data apertura fascicolo"
     e_closed_at: "Data chiusura fascicolo"
-# Upgrade 2.1.0 fine
 

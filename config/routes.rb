@@ -1,4 +1,3 @@
-# Upgrade 2.0.0 inizio
 Rails.application.routes.draw do
 
   devise_for :users, :path_names => { :sign_in => 'login', :sign_out => 'logout' }
@@ -70,9 +69,6 @@ Rails.application.routes.draw do
         post :add_rows
         put  :remove_rows
         put  :reorder_rows
-# Upgrade 2.1.0 inizio
-#        get  :new_iccd
-# Upgrade 2.1.0 fine
       end
     end
     resources :digital_objects, :except => [:show, :destroy]
@@ -86,10 +82,6 @@ Rails.application.routes.draw do
       get   :preferred_event
       get   :textfield_form
       put   :update_event
-# Upgrade 2.1.0 inizio
-#      get   :edit_iccd
-#      get   :show_iccd
-# Upgrade 2.1.0 fine
       get   :move
       post  :move_down
       post  :move_up
@@ -100,18 +92,13 @@ Rails.application.routes.draw do
       get :list_bdm_ogtd
       get :list_bdm_mtcm
       get :list_bdm_mtct
-# Upgrade 2.1.0 inizio
       get :sc2_voc_list
-# Upgrade 2.1.0 fine
       put :classify
     end
 
     # OPTIMIZE: rinominare in subunits ?
     resources :children, :controller => 'units', :only => 'new' do
       collection do
-# Upgrade 2.1.0 inizio
-#        get :new_iccd
-# Upgrade 2.1.0 fine
       end
     end
     resources :digital_objects, :except => [:show, :destroy]
@@ -225,13 +212,11 @@ Rails.application.routes.draw do
     end
   end
 
-# Upgrade 3.0.0 inizio
 resources :multiple_occours, :only => [:index] do
     member do
       post :merge
     end
   end
-# Upgrade 3.0.0 fine
 
   resources :imports, :only => [:index, :new, :create, :destroy]
   resources :exports, :only => [:index] do
@@ -240,9 +225,7 @@ resources :multiple_occours, :only => [:index] do
       get :xml
       get :fonds_aef
       get :units_ead
-      # Upgrade 2.2.0 inizio
       post :units
-      # Upgrade 2.2.0 fine
     end
   end
   resources :exports_batch, :only => [:index] do
@@ -292,4 +275,3 @@ resources :multiple_occours, :only => [:index] do
 
 end
 
-# Upgrade 2.0.0 fine

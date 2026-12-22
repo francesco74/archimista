@@ -85,18 +85,6 @@ module TreeExt
       end
 
       # Named scopes
-# Upgrade 2.0.0 inizio
-=begin
-      named_scope :order_for_tree, :order => order_for_tree_options
-      named_scope :select_for_tree, :select => select_for_tree_options
-      named_scope :prepare_ordered_subtree, {
-        :order => order_for_tree_options,
-        :select => select_for_tree_options
-      }
-      named_scope :active, :conditions => {:trashed => false}
-      named_scope :trashed, :conditions => {:trashed => true}
-      named_scope :trashed_roots, :conditions => {:trashed => true, :trashed_ancestor_id => nil}
-=end
       scope :order_for_tree, -> {order(order_for_tree_options)}
       scope :select_for_tree, -> {select(select_for_tree_options)}
       scope :prepare_ordered_subtree, -> {
@@ -105,7 +93,6 @@ module TreeExt
       scope :active, -> {where({:trashed => false})}
       scope :trashed, -> {where({:trashed => true})}
       scope :trashed_roots, -> {where({:trashed => true, :trashed_ancestor_id => nil})}
-# Upgrade 2.0.0 fine
     end # acts_as_sequence
 
     def external_nodes_class

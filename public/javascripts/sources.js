@@ -1,4 +1,3 @@
-/* Upgrade 2.2.0 inizio */
 /* $(document).ready(function(){ $("#sources_live_search").live_search({url : "/sources/list", animate_results : true});});*/
 $(document).ready(function(){
   var jqCtl;
@@ -19,4 +18,3 @@ $(document).ready(function(){
      });  
   }
 });
-/* Upgrade 2.2.0 fine */

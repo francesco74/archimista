@@ -1,4 +1,3 @@
-# Upgrade 2.1.0 inizio
 class ProjectManager < ActiveRecord::Base
 
   extend Cleaner
@@ -8,5 +7,4 @@ class ProjectManager < ActiveRecord::Base
   squished_fields :name
 
 end
-# Upgrade 2.1.0 fine
 

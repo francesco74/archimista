@@ -58,10 +58,7 @@
       <ul>
       <% @project.project_managers.each do |project_manager| %>
         <li>
-<%# Upgrade 2.1.0 inizio %>
-          <%#= show_item(project_manager.credit_name) %> 
           <%= show_item(project_manager.name) %> 
-<%# Upgrade 2.1.0 fine %>
           <%= show_item(project_manager.qualifier, ["[", "]"]) %>
         </li>
       <% end %>
@@ -78,10 +75,7 @@
       <ul>
       <% @project.project_stakeholders.each do |project_stakeholder| %>
         <li>
-<%# Upgrade 2.1.0 inizio %>
-          <%#= show_item(project_stakeholder.credit_name) %> 
           <%= show_item(project_stakeholder.name) %> 
-<%# Upgrade 2.1.0 fine %>
           <%= show_item(project_stakeholder.qualifier, ["[", "]"]) %>
         </li>
       <% end %>
@@ -113,8 +107,5 @@
 </table>
 
 </div>
-<%# Upgrade 2.0.0 inizio %>
-<%#= render :partial => "shared/side", :object => @project %>
 <%= render :partial => "shared/side", :object => @project, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
 

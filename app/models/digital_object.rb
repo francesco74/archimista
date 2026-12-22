@@ -10,9 +10,7 @@ class DigitalObject < ActiveRecord::Base
   belongs_to :attachable, :polymorphic => true
   belongs_to :updater,  :class_name => "User", :foreign_key => "updated_by"
 
-# Upgrade 2.2.0 inizio
   belongs_to :group
-# Upgrade 2.2.0 fine
 
   acts_as_list
 
@@ -43,16 +41,9 @@ class DigitalObject < ActiveRecord::Base
   end
 
   # Scopes
-# Upgrade 2.0.0 inizio
-=begin
-  named_scope :by_entity, lambda { |entity|
-    { :conditions => { :attachable_type => entity } } if entity.present?
-  }
-=end
   scope :by_entity, lambda { |entity|
     { :conditions => { :attachable_type => entity } } if entity.present?
   }
-# Upgrade 2.0.0 fine
 
   # Methods
   def self.is_enabled?

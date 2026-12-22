@@ -17,18 +17,12 @@ module ApplicationHelper
   # LayoutHelper
   def body_id
     actions = %w[treeview gridview]
-# Upgrade 2.0.0 inizio
-#    body_id = actions.include?(action_name) ? ' id="' + action_name + '"' : nil
     body_id = actions.include?(action_name) ? raw(' id="' + action_name + '"') : nil
-# Upgrade 2.0.0 fine
   end
 
   def container_id
     actions = %w[new create show edit update new_iccd edit_iccd show_iccd]
-# Upgrade 2.0.0 inizio
-#    container_id = actions.include?(action_name) ? ' id="record-container"' : nil
     container_id = actions.include?(action_name) ? raw(' id="record-container"') : nil
-# Upgrade 2.0.0 fine
   end
 
   def container_class(value)
@@ -41,10 +35,7 @@ module ApplicationHelper
 
   # StatusBarContext
   def path_separator
-# Upgrade 2.0.0 inizio
-#    '<span class="divider">/</span>'
     raw('<span class="divider">/</span>')
-# Upgrade 2.0.0 fine
   end
 
   # Percorso "a / b / c": ogni elemento passa da sanitize (niente script, entità e formattazione
@@ -76,10 +67,7 @@ module ApplicationHelper
 
     context = ["#{t(controller_name)}"]
     context << "#{t(label)}" unless label.nil?
-# Upgrade 2.0.0 inizio
-#    context.join(path_separator)
     raw(context.join(path_separator))
-# Upgrade 2.0.0 fine
   end
 
   # UrlHelper
@@ -96,10 +84,6 @@ module ApplicationHelper
     send("#{edit_or_treeview}_#{object.class.name.underscore.downcase}_path", object)
   end
 
-# Upgrade 2.0.0 inizio
-#  def add_child_link(name, association)
-#    link_to(name, "javascript:void(0)", :class => "add_child", :"data-association" => association)
-#  end
   def add_child_link(name, association, replace_reference_string=nil)
     link_to(name, "javascript:void(0)", :class => "add_child", :"data-association" => association, :replace_reference => replace_reference_string)
   end
@@ -107,7 +91,6 @@ module ApplicationHelper
   def add_child_link_anag(name, association, replace_reference_string=nil)
     link_to(name, "javascript:void(0)", :class => "add_child anag_child", :"data-association" => association, :replace_reference => replace_reference_string)
   end
-# Upgrade 2.0.0 fine
 
   def link_to_digital_objects_by_count(digital_objects_count, name, object, html_options = {})
     target_link = if digital_objects_count > 0
@@ -118,7 +101,6 @@ module ApplicationHelper
     link_to(name, target_link, html_options)
   end
 
-# Upgrade 2.0.0 inizio
   def link_to_carousel_images_by_count(carousel_images_count, name, object, html_options = {})
     target_link = if carousel_images_count > 0
       group_group_carousel_images_path(object)
@@ -135,7 +117,6 @@ module ApplicationHelper
     end
     link_to(name, target_link, html_options)
   end
-# Upgrade 2.0.0 fine
 
   # Sortable Columns
   def sortable(column, title = nil)
@@ -174,7 +155,6 @@ module ApplicationHelper
     f.select(attribute, @iccd_terms.select {|l| l.vocabulary_name == "#{list_name}" && l.term_scope == term_scope}.map {|a| [ a.term_key, a.term_value ]}, options, html_options)
   end
 
-# Upgrade 2.2.0 inizio
   def rel_user_groups_select(rel_user_groups)
     rel_user_groups.includes(:group).map {|p| [p.group.name, p.group_id] }
   end
@@ -197,22 +177,11 @@ module ApplicationHelper
     end
     return op_value
   end
-# Upgrade 2.2.0 fine
 
-# Upgrade 2.1.0 inizio
-# Upgrade 2.2.0 inizio
-=begin
-  def sc2_terms_select(f, list_name, term_scope = nil, options={}, html_options={})
-    attribute = list_name.split('.')[1]
-    f.select(attribute, @sc2_terms.select {|l| l.vocabulary_name == "#{list_name}" && l.term_scope == term_scope}.map {|a| [ a.term_key, a.term_value ]}, options, html_options.merge({:data_voc_name => list_name}))
-  end
-=end
   def sc2_terms_select(f, list_name, term_scope = nil, translation_key_prefix = nil, options={}, html_options={})
     attribute = list_name.split('.')[1]
     f.select(attribute, @sc2_terms.select {|l| l.vocabulary_name == "#{list_name}" && l.term_scope == term_scope}.map {|a| [ t(!translation_key_prefix.nil? ? translation_key_prefix + "." + a.term_key : a.term_key, default: a.term_key), a.term_value ]}, options, html_options.merge({:data_voc_name => list_name}))
   end
-# Upgrade 2.2.0 fine
-# Upgrade 2.1.0 inizio
 
   # Options for select heading_types
   def heading_types
@@ -231,18 +200,12 @@ module ApplicationHelper
 
   # BlankField
   def blank_field
-# Upgrade 2.0.0 inizio
-#    '<span class="blank">' + t('blank_field') + '</span>'
     raw('<span class="blank">' + t('blank_field') + '</span>')
-# Upgrade 2.0.0 fine
   end
 
   # WarningField
   def warning_field
-# Upgrade 2.0.0 inizio
-#    '<span class="warning">' + t('warning_field') + '</span>'
     raw('<span class="warning">' + t('warning_field') + '</span>')
-# Upgrade 2.0.0 fine
   end
 
   # Show actions
@@ -257,29 +220,15 @@ module ApplicationHelper
   # ShowValue
   def show_value(value, options={})
     if value.present?
-# Upgrade 2.0.0 inizio
-#      options == "t" ? t(value) : value
       # Le traduzioni sono testo dell'applicazione; i valori inseriti dagli utenti passano da
       # sanitize (resta la formattazione semplice, spariscono script e attributi on*)
       options == "t" ? raw(t(value)) : (value.html_safe? ? value : sanitize(value.to_s))
-# Upgrade 2.0.0 fine
     else
       blank_field
     end
   end
 
   # ShowItem
-# Upgrade 2.0.0 inizio
-=begin
-  def show_item(item, options=['', ''], translate=nil)
-    if item.present?
-      string = translate.present? ? t(item) : item
-      options[0] + string + options[1]
-    else
-      ""
-    end
-  end
-=end
   def show_item(item, options=['', ''], translate=nil, is_apply_raw = true)
     if item.present?
       string = translate.present? ? t(item) : item
@@ -293,7 +242,6 @@ module ApplicationHelper
     end
     return string
   end
-# Upgrade 2.0.0 fine
 
   # ShowEditor
   def show_editor(object)
@@ -329,8 +277,6 @@ module ApplicationHelper
   # For example: fond.description of "Archivio storico Arnoldo Mondadori Editore - AME"
   # OPTIMIZE: dubbio che sia ancora utile. Verificare !
   def textilize_with_entities(text, is_apply_raw = true)
-# Upgrade 2.0.0 inizio
-#    textilize(text).gsub("&amp;#", "&#")
     if !text.nil?
       if is_apply_raw
         s = raw(textilize(text).gsub("&amp;#", "&#"))
@@ -341,45 +287,8 @@ module ApplicationHelper
       s = ""
     end
     return s
-# Upgrade 2.0.0 fine
   end
 
-# Upgrade 2.0.0 inizio
-=begin
-  def formatted_source(source, is_apply_raw = true)
-# inizio versione pre 2.0.0
-    if source.use_legacy?
-      h source.legacy_description.gsub(/<C>|<N>|<T>|<CR>/i, '')
-    else
-      [
-        h(source.author),
-        (source.title.present? ? content_tag(:em, h(source.title)) : nil),
-        h(source.place),
-        h(source.publisher),
-        h(source.date_string)
-      ].
-        delete_if{|fragment| fragment.blank?}.
-        join(", ")
-    end
-# fine versione pre 2.0.0
-    if source.use_legacy?
-      ft = h source.legacy_description.gsub(/<C>|<N>|<T>|<CR>/i, '')
-    else
-      ft = [
-        h(source.author),
-        (source.title.present? ? "<em>" + h(source.title) + "</em>" : nil),
-        h(source.place),
-        h(source.publisher),
-        h(source.date_string)
-      ].
-        delete_if{|fragment| fragment.blank?}.
-        join(", ")
-    end
-  end
-=end
-# Upgrade 2.0.0 fine
-
-# Upgrade 2.1.0 inizio
   def formatted_source(source, is_apply_raw = true, is_rtf = false)
     if is_rtf
       if source.use_legacy?
@@ -413,7 +322,6 @@ module ApplicationHelper
     if is_apply_raw then ft = raw(ft) end
     return ft
   end
-# Upgrade 2.1.0 fine
 
   def formatted_custodian_building(building)
     [
@@ -437,7 +345,6 @@ module ApplicationHelper
   # TODO: [1.x] rifare relations Required options:
   # - <tt>:f</tt> => main entity form builder
   # - <tt>:related_to</tt> => a symbol of the name of the target association,
-  #   example :creators if Fond has many creators through :rel_creator_fonds
   # - <tt>:related_through</tt> => a collection of the current association
   #   records, example @rel_creator_fonds (array of active record objects), if
   #   Fond has many creators through :rel_creator_fonds; if this local is not
@@ -454,7 +361,6 @@ module ApplicationHelper
   # Other requirements:
   # - the target model (Creator, for example), must have a method (or,
   #   preferably, a scope) that accepts a search string, which is given in
-  #   params[:term]
   #
   # Other options with defaults:
   # - <tt>:foreign_key</tt>, if provided, it will override the default (that is
@@ -518,9 +424,7 @@ module ApplicationHelper
 
   def default_relation_options_for( f, related_to, related_through )
     {
-# Upgrade 2.2.0 inizio
       :autocompletion_action => if current_user.is_multi_group_user?() then "list?group_id=" + current_ability.target_group_id.to_s else nil end,
-# Upgrade 2.2.0 fine
       :related_to => related_to.to_sym,
       :related_through => related_through,
       :suggested_list => instance_variable_get("@suggested_#{related_to}".to_sym),

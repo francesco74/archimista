@@ -19,7 +19,6 @@
       <td><%= link_to t('creators'), creators_path%>&nbsp;(<%= number_with_delimiter(@creators_count) %>)</td>
       <td>
         <div class="btn-group">
-<%# Upgrade 2.2.0 inizio %>
           <% if current_user.is_multi_group_user?() %>
             <%= link_to raw(t('new') + '&nbsp;&nbsp;&nbsp;'), "#add_creator_modal", { :"data-toggle" => "modal", :class => "btn btn-mini new" } %>
           <% else %>
@@ -30,22 +29,18 @@
               <li><%= link_to t('F'), new_creator_path(:type => "F") %></li>
             </ul>
           <% end %>
-<%# Upgrade 2.2.0 fine %>
         </div>
       </td>
     </tr>
     <tr>
       <td><%= link_to t('custodians'), custodians_path %>&nbsp;(<%= number_with_delimiter(@custodians_count) %>)</td>
-<%# Upgrade 2.2.0 inizio %>
       <td>
-        <%#= link_to raw(t('new')+ '&nbsp;&nbsp;&nbsp;'), new_custodian_path, :class => "btn btn-mini new" %>
         <% if current_user.is_multi_group_user?() %>
           <%= link_to raw(t('new') + '&nbsp;&nbsp;&nbsp;'), "#select_custodian_group_modal", { :"data-toggle" => "modal", :class => "btn btn-mini new" } %>
         <% else %>
           <%= link_to raw(t('new')+ '&nbsp;&nbsp;&nbsp;'), new_custodian_path, :class => "btn btn-mini new" %>
         <% end %>
       </td>
-<%# Upgrade 2.2.0 fine %>
     </tr>
   </table>
 </div>
@@ -99,10 +94,8 @@
 <%# hidden dialog %>
 <%= render :partial => "fonds/new_fond" %>
 
-<%# Upgrade 2.2.0 inizio %>
 <% if current_user.is_multi_group_user?() %>
 <%= render :partial => "creators/new_creator" %>
 <%= render :partial => "custodians/custodian_group" %>
 <% end %>
-<%# Upgrade 2.2.0 fine %>
 

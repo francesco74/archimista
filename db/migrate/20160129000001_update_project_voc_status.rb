@@ -1,4 +1,3 @@
-# Upgrade 2.1.0 inizio
 class UpdateProjectVocStatus < ActiveRecord::Migration[4.2]
   def self.up
     vocId = prv_get_target_vocabulary_id
@@ -58,4 +57,3 @@ class UpdateProjectVocStatus < ActiveRecord::Migration[4.2]
     return Vocabulary.select(:id).where(:name => "projects.status").first.id
 	end
 end
-# Upgrade 2.1.0 fine

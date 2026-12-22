@@ -1,4 +1,3 @@
-# Upgrade 2.2.0 inizio
 class CreateMultigroupUsers < ActiveRecord::Migration[4.2]
   def self.up
     #
@@ -24,4 +23,3 @@ class CreateMultigroupUsers < ActiveRecord::Migration[4.2]
     #irreversible migration
 	end
 end
-# Upgrade 2.2.0 fine

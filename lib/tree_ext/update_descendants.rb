@@ -47,10 +47,7 @@ module TreeExt
       define_method "propagate_#{attribute}_in_descendants".to_sym do
         if send("#{attribute}_changed_before_save?".to_sym)
           self.class.transaction do
-# Upgrade 2.0.0 inizio
-#            self.class.update_all(["#{attribute} = ?", send(attribute)], {:id => descendant_ids})
             self.class.where({:id => descendant_ids}).update_all(["#{attribute} = ?", send(attribute)])
-# Upgrade 2.0.0 fine
           end
         end
       end

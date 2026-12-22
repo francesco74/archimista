@@ -78,7 +78,6 @@ $(document).ready(function() {
     return test;
   }
 
-/* Upgrade 2.1.0 inizio */
   function getEntityIds(context) {
     return context + "_ids_";
   }
@@ -90,6 +89,5 @@ $(document).ready(function() {
   function getEntityBulkDestroyAction(context) {
     return "/" + context + "s/bulk_destroy";
   }
-/* Upgrade 2.1.0 fine */
 });
 

@@ -1,4 +1,3 @@
-<%# Upgrade 2.1.0 inizio %>
 
 <%
   context_caption = t("edit_record")
@@ -12,7 +11,6 @@
 %>
 
 <% content_for :status_bar do %>
-<%# TAI aggiunto raw() %>
     <h2><%= safe_path([t(@group.class.name.underscore.pluralize), @group.name, context_caption, t("edit_record")]) %></h2>
   <div id="links">
     <%= link_to_index goto_list_caption, @group_image.group_group_images_path(@group) %>
@@ -21,4 +19,3 @@
 
 <%= render :partial => "form_single" %>
 
-<%# Upgrade 2.1.0 fine %>

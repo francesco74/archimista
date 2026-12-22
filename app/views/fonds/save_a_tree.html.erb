@@ -11,7 +11,6 @@
 <%# TAI aggiunto = prima di form_tag %>
   <%= form_tag({:action => 'saving_the_tree'}, {:method => 'post', :class => "skip-prompt"}) do %>
   
-<%# Upgrade 2.2.0 inizio %>
 	<% if current_user.is_multi_group_user?() %>
 		<div style="margin-bottom: 10px;">
 			<div style="text-align: justify;">
@@ -25,7 +24,6 @@
 	<% else %>
 		<%= hidden_field_tag 'tree[group_id]', current_ability.target_group_id %>
 	<% end %>
-<%# Upgrade 2.2.0 fine %>
 	
   <p style="margin-bottom: 2em;">Scrivi la struttura del complesso archivistico nel campo di testo, un livello per riga, oppure scegli un modello predefinito liberamente modificabile.</p>
 

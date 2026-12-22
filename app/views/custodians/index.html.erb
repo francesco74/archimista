@@ -4,32 +4,25 @@
 
 <div class="span12">
   <div id="index-controls">
-<%# Upgrade 2.2.0 inizio %>
     <%# if @custodians.total_entries > Custodian.per_page || params[:q].present? %>
     <% if true %>
-<%# Upgrade 2.2.0 fine %>
 <%# TAI aggiunto = prima di form_tag %>
       <%= form_tag('/custodians', :method => :get, :class => "skip-prompt form-search pull-right") do %>
         <%= text_field_tag :q, params[:q], :class => "search-query", :placeholder => "Denominazione" %>
         <%= submit_tag "Cerca", :name => "", :class => "btn btn-small" %>
       <% end %>
     <% end %>
-<%# Upgrade 2.2.0 inizio %>
-    <%#= link_to t('new'), new_custodian_path, { :class => "btn btn-small new" } %>
     <% if current_user.is_multi_group_user?() %>
       <%= link_to raw(t('new') + '&nbsp;&nbsp;&nbsp;'), "#select_custodian_group_modal", { :"data-toggle" => "modal", :class => "btn btn-mini new" } %>
     <% else %>
       <%= link_to t('new'), new_custodian_path, { :class => "btn btn-small new" } %>
     <% end %>
-<%# Upgrade 2.2.0 fine %>
   </div>
 
   <% if @custodians.size > 0 %>
   <%= display_page_entries_info @custodians %>
 
-<%# Upgrade 2.2.0 inizio %>
     <% class_name = if current_user.is_multi_group_user?() || current_user.is_superadmin?() then "span6" else "span7" end %>
-<%# Upgrade 2.2.0 fine %>
 
   <table class="table table-sortable">
     <thead>
@@ -38,12 +31,9 @@
       <th class="<%= class_name %>"><%= sortable("custodian_names.name", t('custodian_name')) %></th>
 <%# aggiunta colonna per stato pubblicazione %>
       <th>&nbsp;</th>
-<%# Upgrade 3.0.0 fine %>
-<%# Upgrade 2.2.0 inizio %>
         <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
           <th class="span2"><%= sortable("groups.short_name", t('list_group_short_name')) %></th>
         <% end %>
-<%# Upgrade 2.2.0 fine %>
       <th><%= sortable("custodians.updated_at", t('updated_at')) %></th>
       <th>&nbsp;</th>
       <th>&nbsp;</th>
@@ -55,40 +45,29 @@
         <td><%= link_to custodian.name, edit_custodian_path(custodian) %></td>
 <%# aggiunta visualizzazione stato pubblicazione %>
         <td><%= if custodian.published == true then t('published') else  t('unpublished') end %></td>
-<%# Upgrade 3.0.0 fine %>   
-<%# Upgrade 2.2.0 inizio %>
         <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
           <td style="font-size: 11px;"><%= custodian.group.short_name %></td>
         <% end %>
-<%# Upgrade 2.2.0 fine %>
 
         <td><%= l custodian.updated_at, :format => :long %></td>
         <td><%= link_to t('show'), custodian %></td>
         <td>
-<%# Upgrade 2.0.0 inizio %>
-          <%#= link_to t('destroy'), custodian, :confirm => t('are_you_sure'), :method => :delete %>
           <%= link_to t('destroy'), custodian, data: {:confirm => t('are_you_sure')}, :method => :delete %>
-<%# Upgrade 2.0.0 fine %>
         </td>
       </tr>
     <% end %>
     </tbody>
   </table>
 
-<%# Upgrade 2.0.0 inizio %>
-  <%#= will_paginate @custodians %>
   <div class="digg_pagination">
     <%= will_paginate @custodians, :container => false %>
   </div>
-<%# Upgrade 2.0.0 fine %>
 
 <% else %>
   <p>Non sono presenti schede soggetto conservatore.</p>
 <% end %>
 </div>
 
-<%# Upgrade 2.2.0 inizio %>
 <% if current_user.is_multi_group_user?() %>
 <%= render :partial => "custodians/custodian_group" %>
 <% end %>
-<%# Upgrade 2.2.0 fine %>

@@ -1,4 +1,3 @@
-# Upgrade 2.1.0 inizio
 class UpdateProjectCredits < ActiveRecord::Migration[4.2]
   def self.up
     #
@@ -140,4 +139,3 @@ class UpdateProjectCredits < ActiveRecord::Migration[4.2]
 		add_index "project_credits", ["db_source", "legacy_id"], name: "index_project_credits_on_source_and_legacy_id", using: :btree
 	end
 end
-# Upgrade 2.1.0 fine

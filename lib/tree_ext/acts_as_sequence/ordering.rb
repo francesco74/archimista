@@ -98,24 +98,12 @@ module TreeExt
       # Applicable only to collection of external nodes where all of them already
       # have a significant sequence_number, relatively to their structural parent
       def rearranged_external_node_ids
-# Upgrade 2.0.0 inizio
-=begin
-        external_nodes =  external_nodes_class.
-                          find(:all,
-                            :joins => self.class.name.underscore.to_sym,
-                            :select => "#{external_nodes_table}.id, #{external_nodes_table}.sequence_number",
-                            :conditions => {:fond_id => active_tree_ids},
-                            :order => "#{table_name}.sequence_number, #{external_nodes_table}.sequence_number"
-                          ).
-                          map{|node| node.id}
-=end
         external_nodes =  external_nodes_class.
                           select("#{external_nodes_table}.id, #{external_nodes_table}.sequence_number").
                           joins(self.class.name.underscore.to_sym).
                           where(fond_id: active_tree_ids).
                           order("#{table_name}.sequence_number, #{external_nodes_table}.sequence_number").
                           map{|node| node.id}
-# Upgrade 2.0.0 fine
       end
 
       protected
@@ -133,10 +121,7 @@ module TreeExt
         if @ordered_active_subtree_ids
           @ordered_active_subtree_ids
         else
-# Upgrade 2.0.0 inizio
-#          nodes = subtree.active.find(:all, :select => "id, sequence_number", :order => "sequence_number")
           nodes = subtree.active.select("id, sequence_number").order("sequence_number")
-# Upgrade 2.0.0 fine
 
           @ordered_active_subtree_ids = if nodes.all?{|node| node.sequence_number.present?}
                                           nodes.map{|node| node.id}
@@ -147,77 +132,43 @@ module TreeExt
       end
 
       def other_ordered_active_node_ids
-# Upgrade 2.0.0 inizio
-=begin
-        @other_ordered_active_node_ids ||=
-          root.subtree.active.
-          find(
-            :all, :select => 'id',
-            :conditions => ["id NOT IN (?)", ordered_active_subtree_ids],
-            :order => "sequence_number"
-          ).
-          map{|node| node.id}
-=end
         @other_ordered_active_node_ids ||=
           root.subtree.active.
           select('id').
           where(["id NOT IN (?)", ordered_active_subtree_ids]).
           order("sequence_number").
           map{|node| node.id}
-# Upgrade 2.0.0 fine
       end
 
       def preceding_active
         if position > 1 && preceding_active_sibling
           preceding_active_sibling.subtree.active.
-# Upgrade 2.0.0 inizio
-#          find(:last, :select => "id, ancestry, sequence_number", :order => "sequence_number")
           select("id, ancestry, sequence_number").order("sequence_number").last
-# Upgrade 2.0.0 fine
         else
           parent
         end
       end
 
       def preceding_active_sibling
-# Upgrade 2.0.0 inizio
-=begin
-        @preceding_active_sibling ||=
-          siblings.active.
-          find(:first, :select => "id, ancestry, sequence_number", :conditions => {:position => (position-1)})
-=end
         @preceding_active_sibling ||=
           siblings.active.
           select("id, ancestry, sequence_number").find_by("position = ?", (position-1))
-# Upgrade 2.0.0 fine
       end
 
       def active_tree_ids
-# Upgrade 2.0.0 inizio
-#        @active_tree_ids ||= root.subtree.active.find(:all, :select => "id").map{|node| node.id}
         @active_tree_ids ||= root.subtree.active.select("id").map{|node| node.id}
-# Upgrade 2.0.0 fine
       end
 
       def active_subtree_ids
-# Upgrade 2.0.0 inizio
-#        @active_subtree_ids ||= subtree.active.find(:all, :select => "id").map{|node| node.id}
         @active_subtree_ids ||= subtree.active.select("id").map{|node| node.id}
-# Upgrade 2.0.0 fine
       end
 
       def ordered_active_tree_ids
-# Upgrade 2.0.0 inizio
-#        root.subtree.active.find(:all, :select => 'id', :order => "sequence_number").map{|node| node.id}
         root.subtree.active.select('id').order("sequence_number").map{|node| node.id}
-# Upgrade 2.0.0 fine
       end
 
       def all_external_node_ids
-# Upgrade 2.0.0 inizio
-#        external_nodes_class.find(:all, :select => "id", :conditions => {:fond_id => root.subtree_ids}).map{|i|i.id}
         external_nodes_class.select("id").where(fond_id: root.subtree_ids).map{|i|i.id}
-# Upgrade 2.0.0 fine
       end
 
       def has_external_nodes?

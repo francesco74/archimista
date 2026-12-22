@@ -17,14 +17,9 @@ it:
       link: 'Accedi'
       signed_in: '' # 'Ora sei collegato.'
       signed_out: 'Ti sei scollegato.'
-# Upgrade 2.0.0 inizio
 # spostati in failure
-#      unauthenticated: '' # 'Inserisci email e password per continuare.'
-#      invalid: 'Email o password non validi.'
-# Upgrade 2.0.0 fine
       # added by Codex
       sign_out: "Esci"
-# Upgrade 2.0.0 inizio
 # aggiunto per compatibilità con gemma devise-3.5.1
     failure:
       unauthenticated: '' # 'Inserisci email e password per continuare.'
@@ -35,7 +30,6 @@ it:
       locked: "Account bloccato temporaneamente per troppi tentativi falliti: riprova tra qualche minuto."
       last_attempt: "Ultimo tentativo prima del blocco temporaneo dell'account."
       timeout: "Sessione scaduta per inattività: accedi di nuovo."
-# Upgrade 2.0.0 fine
     registrations:
       link: 'Crea account'
       updated: 'Il tuo account &egrave; stato aggiornato.'

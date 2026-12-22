@@ -165,7 +165,5 @@ $(document).ready(function () {
     }
   });
 
-  /* Upgrade 2.0.0 inizio */
   report_settings_init("report-settings-dialog", "hdfReportSettingsCfg");
-  /* Upgrade 2.0.0 fine */
 });

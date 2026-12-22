@@ -41,17 +41,11 @@ class ReportsController < ApplicationController
   end
 
   def dashboard
-# Upgrade 2.0.0 inizio
-#    @fond = Fond.find(params[:id], :include => [:preferred_event, :creators, :custodians])
     @fond = Fond.includes([:preferred_event, :creators, :custodians]).find(params[:id])
-# Upgrade 2.0.0 fine
     @units_count = @fond.active_descendant_units_count
   end
 
   def summary
-# Upgrade 2.0.0 inizio
-#    @fonds = Fond.subtree_of(params[:id]).active.all(:include => [:preferred_event], :order => "sequence_number")
-#    @root_fond_name = @fonds.first.name
 # @fond risulta non assegnato, da cui il fatto che è stata aggiunta l'istruzione che lo inizializza. Non è chiaro come poteva funzionare nella precedente versione
     #@fonds = Fond.subtree_of(params[:id]).active.includes([:preferred_event]).order("sequence_number")
     base_ids = [params[:id].to_i]
@@ -62,7 +56,6 @@ class ReportsController < ApplicationController
     @fond = Fond.find(params[:id])
     @root_fond_name = @fond.name
     
-# Upgrade 2.0.0 fine
     respond_to do |format|
       format.html
       format.pdf do
@@ -149,29 +142,17 @@ class ReportsController < ApplicationController
   end
 
   def creators
-# Upgrade 2.0.0 inizio
-#    fonds =  Fond.subtree_of(params[:id]).active.all(:include => [:creators => [:preferred_name, :preferred_event]], :order => "sequence_number")
-#    @root_fond_name = fonds.first.name
 # @fond risulta non assegnato, da cui il fatto che è stata aggiunta l'istruzione che lo inizializza. Non è chiaro come poteva funzionare nella precedente versione
     fonds =  Fond.subtree_of(params[:id]).active.includes([:creators => [:preferred_name, :preferred_event]]).order("sequence_number")
     @fond = fonds.find(params[:id])
     @root_fond_name = @fond.name
-# Upgrade 2.0.0 fine
 
     ids = fonds.map(&:id).join(',')
 
-# Upgrade 2.0.0 inizio
-=begin
-    @creators  =  Creator.all(
-      :joins => :rel_creator_fonds,
-      :conditions => "rel_creator_fonds.fond_id IN (#{ids})",
-      :include => [:preferred_name, :preferred_event]).uniq
-=end
     @creators  =  Creator.
       joins(:rel_creator_fonds).
       where("rel_creator_fonds.fond_id IN (#{ids})").
       includes([:preferred_name, :preferred_event]).uniq
-# Upgrade 2.0.0 fine
     respond_to do |format|
       format.html
       format.pdf do
@@ -213,46 +194,6 @@ class ReportsController < ApplicationController
     # ----------------
     @report_settings.initialize_entities_selected_attribute_names(params, cookies)
 
-=begin
-    @project_fields = [
-      "project_type",
-      "display_date",
-      "description"
-    ]
-
-    @fond_fields = [
-      "preferred_event.full_display_date",
-      "extent",
-      "description",
-      "abstract",
-      "access_condition",
-      "access_condition_note",
-    ]
-
-    @creator_fields = [
-      "preferred_event.full_display_date",
-      "history",
-      "abstract"
-    ]
-
-    @custodian_fields = [
-      "history",
-      "holdings",
-      "collecting_policies",
-      "accessibility",
-      "services",
-      "headquarter_address"
-    ]
-=end
-# Upgrade 2.0.0 inizio
-=begin
-    @project = Project.find(params[:id], :include => [:project_managers, :project_stakeholders])
-    fonds = @project.fonds.roots.active.all(:include =>
-        [:preferred_event, :other_names,
-        [:custodians => [:preferred_name, :custodian_headquarter, :custodian_other_buildings, :sources]],
-        [:creators => [:preferred_event, :preferred_name, :other_names, :sources]], :sources]
-    )
-=end
     @project = Project.includes([:project_managers, :project_stakeholders, :project_urls]).find(params[:id])
     fonds = @project.fonds.roots.active.includes(
         [:other_names, :fond_langs, :fond_owners, :fond_urls, :fond_identifiers, :fond_editors, :preferred_event, :sources,
@@ -261,39 +202,6 @@ class ReportsController < ApplicationController
           [:units => [:preferred_event, :unit_damages, :unit_other_reference_numbers, :unit_langs, :unit_urls, :unit_identifiers, :sources, :unit_editors, :iccd_description, :iccd_tech_spec, :iccd_authors, :iccd_subjects, :iccd_damages]]
         ]
     )
-# Upgrade 2.0.0 fine
-=begin
-    @custodians = []
-    @fonds = Hash.new {|h,k| h[k] = []}
-    @creators = Hash.new {|h,k| h[k] = []}
-    @sources = []
-    fonds.each do |fond|
-      fond.sources.each do |source|
-        @sources.push(source)
-      end
-      fond.custodians.each do |custodian|
-        custodian.sources.each do |source|
-          @sources.push(source)
-        end
-        @custodians.push(custodian)
-        @fonds[custodian.id].push(fond)
-        fond.creators.each do |creator|
-          @creators[fond.id].push(creator)
-          creator.sources.each do |source|
-            @sources.push(source)
-          end
-        end
-      end
-    end
-    @custodians = @custodians.uniq.sort{|a,b| a.display_name <=> b.display_name}
-    @sources = @sources.uniq.sort{|a,b| a.short_title <=> b.short_title}
-    @fonds.each do |key, value|
-      @fonds[key] = value.uniq
-    end
-    @creators.each do |key, value|
-      @creators[key] = value.uniq
-    end
-=end
     @custodians = []
     fonds.each do |fond|
       fond.custodians.each do |custodian|
@@ -385,36 +293,12 @@ class ReportsController < ApplicationController
   private
 
   def units_list(action)
-# Upgrade 2.0.0 inizio
-#    @fond = Fond.find(params[:id], :select => "id, ancestry, name")
     @fond = Fond.select("id, ancestry, name").find(params[:id])
-# Upgrade 2.0.0 fine
     @display_sequence_numbers = Unit.display_sequence_numbers_of(@fond.root)
     params[:order] ||= "sequence_number"
     params[:mode] ||= "full"
     params[:subtree] ||= "1"
 
-# Upgrade 2.0.0 inizio
-=begin
-    options = {
-      :conditions => "sequence_number IS NOT NULL",
-      :include => [:preferred_event],
-      :order => "units.#{params[:order]}"
-    }
-
-    if params[:subtree] == "1"
-      @subtree_ids = @fond.subtree.active.all(:select => "id").map(&:id)
-      options.merge!({:conditions => {:fond_id => @subtree_ids}})
-    else
-      options.merge!({:conditions => {:fond_id => @fond.id}})
-    end
-
-    @units_count = Unit.count(options)
-
-    options.merge!({:limit => LIMIT_FOR_PREVIEW}) if params[:mode] == "preview"
-
-    @units = Unit.all(options)
-=end
     conditionParam = "sequence_number IS NOT NULL"  # è inutile, viene poi riassegnato sempre
     includeParam = [:preferred_event]
     # params[:order] finisce nell'ORDER BY e la vista lo usa con unit.send: solo valori ammessi
@@ -435,7 +319,6 @@ class ReportsController < ApplicationController
     else
       @units = Unit.where(conditionParam).includes(includeParam).order(orderParam)
     end
-# Upgrade 2.0.0 fine
 
     filename = "#{File.basename(action,'.*')}-#{download_suffix}"
     respond_to do |format|

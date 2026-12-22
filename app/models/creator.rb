@@ -28,23 +28,14 @@ class Creator < ActiveRecord::Base
   belongs_to :updater,  :class_name => "User", :foreign_key => "updated_by"
 
   has_many :creator_names, :dependent => :destroy
-# Upgrade 2.0.0 inizio
-=begin
-  has_one  :preferred_name, :class_name => 'CreatorName', :conditions => {:qualifier => 'A', :preferred => true}
-  has_many :other_names, :class_name => 'CreatorName', :conditions => {:preferred => false}
-=end
   has_one  :preferred_name, -> { where({:qualifier => 'A', :preferred => true})}, :class_name => 'CreatorName'
   has_many :other_names, -> { where({:preferred => false}) }, :class_name => 'CreatorName'
-# Upgrade 2.0.0 fine
 
   has_many :creator_legal_statuses, :dependent => :destroy
   has_many :creator_urls, :dependent => :destroy
   has_many :creator_identifiers, :dependent => :destroy
   has_many :creator_activities, :dependent => :destroy
-# Upgrade 2.0.0 inizio
-#  has_many :creator_editors, :dependent => :destroy, :order => :edited_at
   has_many :creator_editors, -> {order(:edited_at)}, :dependent => :destroy
-# Upgrade 2.0.0 fine
 
   has_many :digital_objects, :as => :attachable, :dependent => :destroy
 
@@ -59,13 +50,8 @@ class Creator < ActiveRecord::Base
   has_many :inverse_related_creators, :through => :inverse_rel_creator_creators, :source => :creator
 
   has_many :rel_creator_fonds, :dependent => :destroy, :autosave => true
-# Upgrade 2.0.0 inizio
-#  has_many :fonds, :through => :rel_creator_fonds, :include => :preferred_event, :order => "fonds.name"
   has_many :fonds, -> {order("fonds.name").includes(:preferred_event)}, :through => :rel_creator_fonds
-# Upgrade 2.0.0 fine
-# Upgrade 2.2.0 inizio
   has_many :projects, -> { distinct }, :through => :fonds
-# Upgrade 2.2.0 fine
 
   has_many :rel_creator_institutions, :dependent => :destroy, :autosave => true
   has_many :institutions, :through => :rel_creator_institutions
@@ -73,9 +59,7 @@ class Creator < ActiveRecord::Base
   has_many :rel_creator_sources, :dependent => :destroy, :autosave => true
   has_many :sources, :through => :rel_creator_sources
 
-# Upgrade 2.2.0 inizio
   belongs_to :group
-# Upgrade 2.2.0 fine
 
   # Nested attributes
 
@@ -139,40 +123,9 @@ class Creator < ActiveRecord::Base
 
   # Scopes
 
-# Upgrade 2.0.0 inizio
-=begin
-  named_scope :list, :select => "creators.id, creators.creator_type, creator_names.name, creators.residence, creators.updated_at",
-                     :joins => :preferred_name
-
-  named_scope :search, lambda{|q|
-    conditions = ["creator_names.qualifier = 'A' AND LOWER(creator_names.name) LIKE :q", {:q => "%#{q.downcase.squish}%"}] if q.present?
-    { :conditions => conditions }
-  }
-
-  named_scope :autocomplete_list, lambda{|*term|
-    term = term.shift.to_s
-    conditions    = ["creator_names.preferred = ?
-                      AND creator_names.qualifier = ?
-                      AND LOWER(creator_names.name) LIKE ?".squish,
-                      true, 'A', "%#{term.downcase.squish}%"]
-    {
-      :select => "creators.id, creator_names.name",
-      :joins => :creator_names,
-      :include => :preferred_event,
-      :conditions => conditions,
-      :order => "creator_names.name ASC",
-      :limit => 10
-    }
-  }
-=end
-# Upgrade 2.2.0 inizio
-#  scope :list, -> { select("creators.id, creators.creator_type, creator_names.name, creators.residence, creators.updated_at").joins(:preferred_name) }
   scope :list, -> { select("creators.id, creators.creator_type, creator_names.name, creators.residence, creators.updated_at, creators.published, group_id, groups.short_name").joins(:preferred_name, :group) }
-# Upgrade 2.2.0 fine
 
-  # Upgrade 3.0.1 ICAR inizio
   scope :export_list, -> { select("creators.id, creator_names.name, creators.updated_at, creators.db_source, count(creators.id) AS num").joins([:fonds, :preferred_name]).group("creators.id, creator_names.name").order("creator_names.name") }
-  # Upgrade 3.0.1 fine
 
 
   scope :search, ->(q) {
@@ -193,7 +146,6 @@ class Creator < ActiveRecord::Base
       .order("creator_names.name ASC")
       .limit(10)
   }
-# Upgrade 2.0.0 fine
 
 
   # Virtual attributes
@@ -244,38 +196,23 @@ class Creator < ActiveRecord::Base
   public
 
   def self.sorted_suggested
-# Upgrade 2.0.0 inizio
-#     all(:select => 'creators.id', :include => [:preferred_name, :preferred_event]).sort_by{|creator| creator.try(:preferred_name).try(:name)}
     select('creators.id').includes([:preferred_name, :preferred_event]).sort_by{|creator| creator.try(:preferred_name).try(:name)}
-# Upgrade 2.0.0 fine
   end
 
   def sorted_rel_creator_fonds
-# Upgrade 2.0.0 inizio
-#    rel_creator_fonds.all(:include => :fond).sort_by{|rel| rel.fond.try(:name) || 'zz'}
     rel_creator_fonds.includes(:fond).sort_by{|rel| rel.fond.try(:name) || 'zz'}
-# Upgrade 2.0.0 fine
   end
 
   def sorted_rel_creator_institutions
-# Upgrade 2.0.0 inizio
-#    rel_creator_institutions.all(:include => :institution).sort_by{|rel| rel.institution.try(:name) || 'zz'}
     rel_creator_institutions.includes(:institution).sort_by{|rel| rel.institution.try(:name) || 'zz'}
-# Upgrade 2.0.0 fine
   end
 
   def sorted_rel_creator_creators
-# Upgrade 2.0.0 inizio
-#    rel_creator_creators.all(:include => :creator).sort_by{|rel| rel.creator.preferred_name.try(:name) || 'zz'}
     rel_creator_creators.includes(:creator).sort_by{|rel| rel.creator.preferred_name.try(:name) || 'zz'}
-# Upgrade 2.0.0 fine
   end
 
   def sorted_rel_creator_sources
-# Upgrade 2.0.0 inizio
-#    rel_creator_sources.all(:include => :source).sort_by{|rel| rel.source.try(:short_title) || 'zz'}
     rel_creator_sources.includes(:source).sort_by{|rel| rel.source.try(:short_title) || 'zz'}
-# Upgrade 2.0.0 fine
   end
 
 end

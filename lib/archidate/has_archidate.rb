@@ -51,16 +51,6 @@ module HasArchidate
       before_validation :set_proper_preferred_event
 
       # Associations
-# Upgrade 2.0.0 inizio
-=begin
-      has_many events,
-        :class_name => archidate_class_name,
-        :autosave => true,
-        :validate => true,
-        :order => 'preferred DESC',
-        :dependent => :destroy,
-        :inverse_of => :entity
-=end
       has_many events,
         -> { order 'preferred desc' },
         :class_name => archidate_class_name,
@@ -68,23 +58,10 @@ module HasArchidate
         :validate => true,
         :dependent => :destroy,
         :inverse_of => :entity
-# Upgrade 2.0.0 fine
 
       validates_associated events
 
       # no validates_associated because the creation and update are always done on the has_many :events association
-# Upgrade 2.0.0 inizio
-=begin
-      has_one :preferred_event,
-        :class_name => archidate_class_name,
-        :foreign_key => archidate_class_name.to_s.constantize.entity_foreign_key,
-        :conditions => {:preferred => true},
-        :readonly => true
-        # TODO: [Luca] non dovrebbero più servire essendo readonly, verificare ed eliminare
-        #:autosave => true,
-        #:validate => true,
-        #:dependent => :destroy
-=end
       has_one :preferred_event,
         # Prima "where :preferred == true": Ruby lo valutava come where(false), cioè nessun
         # filtro (veniva preso un evento qualsiasi); Rails 6.1 rifiuta where(false).
@@ -95,24 +72,12 @@ module HasArchidate
         #:autosave => true,
         #:validate => true,
         #:dependent => :destroy
-# Upgrade 2.0.0 fine
 
 
       validate :at_most_one_preferred_event
       validate :presence_of_preferred_event_if_events_present
 
       if cardinality == 'n'
-# Upgrade 2.0.0 inizio
-=begin
-        has_many :other_events,
-          :class_name => archidate_class_name,
-          :foreign_key => archidate_class_name.to_s.constantize.entity_foreign_key,
-          :conditions => {:preferred => false},
-          :readonly => true
-          #:autosave => true,
-          #:validate => true,
-          #:dependent => :destroy
-=end
         has_many :other_events,
         -> { where(:preferred => false).readonly },
           :class_name => archidate_class_name,
@@ -120,7 +85,6 @@ module HasArchidate
           #:autosave => true,
           #:validate => true,
           #:dependent => :destroy
-# Upgrade 2.0.0 fine
       end
 
       # Nested attributes
@@ -139,22 +103,12 @@ module HasArchidate
       #  :joins => "LEFT OUTER JOIN #{archidate_table} ON #{table_name}.id = #{archidate_table}.#{self.name.foreign_key}",
       #  :conditions => ["#{archidate_table}.preferred = ? OR #{archidate_table}.preferred IS NULL", true]
       #}
-# Upgrade 2.0.0 inizio
-=begin
-      named_scope :with_preferred_event, {
-        :select => "#{archidate_table}.start_date_display, #{archidate_table}.end_date_display",
-        :joins => sanitize_sql_array([ "LEFT OUTER JOIN #{archidate_table}
-                                        ON #{table_name}.id = #{archidate_table}.#{self.name.foreign_key}
-                                        AND #{archidate_table}.preferred = ?",  true ])
-      }
-=end
       scope :with_preferred_event, -> { {
         :select => "#{archidate_table}.start_date_display, #{archidate_table}.end_date_display",
         :joins => sanitize_sql_array([ "LEFT OUTER JOIN #{archidate_table}
                                         ON #{table_name}.id = #{archidate_table}.#{self.name.foreign_key}
                                         AND #{archidate_table}.preferred = ?",  true ])
       } }
-# Upgrade 2.0.0 fine
     end # has_archidate
 
     def archidate_class

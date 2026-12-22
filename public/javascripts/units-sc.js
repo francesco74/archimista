@@ -1,4 +1,3 @@
-/* Upgrade 2.1.0 inizio */
 var mcUnitTypeControlId = "unit_unit_type";
 var mcSc2TypeControlId = "unit_sc2_tsk";
 var mcUnitFileTypeControlId = "unit_file_type";
@@ -716,7 +715,6 @@ function prv_openedvoc_fill(jqCtlVocValue, jqCtlTblValues, vocData)
           }
           
         }
-        // html_stmt = "<tr><td><a href=\"#\" >" + voc_value + "</a></td></tr>";
         html_stmt = "<tr><td><a href=\"javascript:void(0)\" >" + voc_value + "</a></td></tr>";
         jqCtlTblValues.append(html_stmt);
       }
@@ -818,4 +816,3 @@ function prv_error(msg_context, e)
   alert(msg_context + " - Errore: " + e.message);
 }
 
-/* Upgrade 2.1.0 fine */

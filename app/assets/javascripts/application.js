@@ -1,4 +1,3 @@
-/* Upgrade 2.0.0 inizio */
 // This is a manifest file that'll be compiled into application.js, which will include all the files
 // listed below.
 //
@@ -30,4 +29,3 @@
 //= require jquery.magnific-popup-1.2.0.min
 //= require provincia
 //= require csrf
-/* Upgrade 2.0.0 fine */

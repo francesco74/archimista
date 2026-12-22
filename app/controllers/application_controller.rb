@@ -30,7 +30,6 @@ class ApplicationController < ActionController::Base
     end
   end
 
-# Upgrade 2.2.0 inizio
   def current_ability
     if (current_user.is_multi_group_user?())
       @current_ability ||= Ability.new(current_user, -1)
@@ -48,7 +47,6 @@ class ApplicationController < ActionController::Base
     end
     return ivalue
   end
-# Upgrade 2.2.0 fine
 
   protected
 
@@ -161,31 +159,19 @@ class ApplicationController < ActionController::Base
   end
 
   def iccd_terms
-# Upgrade 2.0.0 inizio
-=begin
-    @iccd_terms = IccdTerm.all(:joins => :iccd_vocabulary,
-      :select => "iccd_terms.*, iccd_vocabularies.name AS vocabulary_name",
-      :order => "iccd_vocabularies.name, iccd_terms.position")
-=end
     @iccd_terms = IccdTerm.joins(:iccd_vocabulary).
       select("iccd_terms.*, iccd_vocabularies.name AS vocabulary_name").
       order("iccd_vocabularies.name, iccd_terms.position")
-# Upgrade 2.0.0 fine
   end
 
-# Upgrade 2.1.0 inizio
   def sc2_terms
     @sc2_terms = Sc2Term.joins(:sc2_vocabulary).
       select("sc2_terms.*, sc2_vocabularies.name AS vocabulary_name").
       order("sc2_vocabularies.name, sc2_terms.position")
   end
-# Upgrade 2.1.0 fine
 
   def langs
-# Upgrade 2.0.0 inizio
-#    @langs = Lang.find(:all, :conditions => {:active => true})
     @langs = Lang.where(active: true).order("active DESC, it_name ASC")
-# Upgrade 2.0.0 fine
   end
 
   private
@@ -255,12 +241,10 @@ class ApplicationController < ActionController::Base
     end
   end
 
-# Upgrade 2.0.0 inizio
 # Overwriting the sign_out redirect path method
   def after_sign_out_path_for(resource_or_scope)
     new_user_session_path
   end
-# Upgrade 2.0.0 fine
 
 end
 

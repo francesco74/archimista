@@ -6,6 +6,3 @@
 
 Mime::Type.register "text/richtext", :rtf
 Mime::Type.register "application/xls", :xls
-# Upgrade 2.0.0 inizio
-# Mime::Type.register 'application/pdf', :pdf
-# Upgrade 2.0.0 fine

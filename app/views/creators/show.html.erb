@@ -215,16 +215,9 @@
     </tr>
   </table>
 
-<%# Upgrade 2.0.0 inizio %>
-  <%#= render :partial => "shared/show_sources", :object => @creator.sources %>
-  <%#= render :partial => "shared/show_editors", :object => @creator.creator_editors %>
   <%= render :partial => "shared/show_sources", :object => @creator.sources, as: "object" %>
   <%= render :partial => "shared/show_editors", :object => @creator.creator_editors, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
 
 </div>
 
-<%# Upgrade 2.0.0 inizio %>
-<%#= render :partial => "shared/side", :object => @creator %>
 <%= render :partial => "shared/side", :object => @creator, as: "object" %>
-<%# Upgrade 2.0.0 fine %>

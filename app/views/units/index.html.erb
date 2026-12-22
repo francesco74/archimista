@@ -6,7 +6,6 @@
 
 <% content_for :javascripts do %>
   <%= javascript_include_tag "jsTree/jquery.jstree.min" %>
-<%# Upgrade 2.2.0 inizio %>
 <%# Aggiunto units-exports %>
   <%= javascript_include_tag "units",
     "units-add_rows",
@@ -17,7 +16,6 @@
     "units-remove_rows",
     "units-exports",
     :cache => "/assets/units" %>
-<%# Upgrade 2.2.0 fine %>
 <% end %>
 
 <%# Status bar %>
@@ -47,14 +45,12 @@
       <i class="icon-resize-vertical"></i>&nbsp;<%= t('reorder') %>
     </button>
     |
-<%# Upgrade 2.2.0 inizio %>
     <button id="mass-export" data-target="#mass-export-modal" data-toggle="modal" class="btn btn-small disabled" ref_fond_id="<%=@fond.id %>">
       <%= t('unit_export') %>
     </button>
     <button id="mass-import" data-target="#mass-import-modal" data-toggle="modal" class="btn btn-small">
       <%= t('unit_import') %>
     </button>
-<%# Upgrade 2.2.0 fine %>
   </div>
 </div>
 
@@ -62,23 +58,18 @@
 <%= render :partial => 'units/add_rows', :locals => {:fond => @fond, :vocabularies => @vocabularies } %>
 <%= render :partial => 'units/classify', :locals => {:fond => @fond, :root_fond => @root_fond} %>
 <%= render :partial => 'units/remove_rows' %>
-<%# Upgrade 2.2.0 inizio %>
 <%= render :partial => 'units/export_units' %>
 <%= render :partial => 'units/import_units' %>
-<%# Upgrade 2.2.0 fine %>
 <%= render :partial => 'units/reorder' %>
 
 <div id="more-units-controls" class="clearfix">
 <%= display_page_entries_info @units %>
 
-<%# Upgrade 2.2.0 inizio %>
   <%# if @units.total_entries > 20 || params[:q].present? %>
   <% if true %>
-<%# Upgrade 2.2.0 fine %>
 <%# TAI aggiunto = prima di form_tag %>
     <%= form_tag("/fonds/#{@fond.id}/units", :method => :get, :class => "skip-prompt form-search pull-right", :id => "form-units-filter") do %>
 
-<%# Upgrade 2.2.0 inizio %>
       <div id="div-do-not-paginate-units">
         <%= check_box_tag :do_not_paginate, "1", params[:do_not_paginate], :id => "chk-do-not-paginate-units" %>
         <%= label_tag "", "Non suddividere in pagine", :id => "lbl_top_level_only" %>
@@ -89,7 +80,6 @@
           <%= label_tag "", "Mostra solo le unità del complesso di primo livello", :id => "lbl_top_level_only" %>
         </div>
       <% end %>
-<%# Upgrade 2.2.0 fine %>
       <%= text_field_tag :q, params[:q], :size => "60", :class => "search-query", :placeholder => "Titolo" %>
       <%= submit_tag "cerca", :name => "", :class => "btn btn-small" %>
       <%= link_to "ricerca avanzata", search_path(:fond_id => @fond.id), :class => "btn btn-small", :title => "Cerca in tutti i campi delle schede di questo complesso" %>
@@ -101,10 +91,8 @@
   <table id="units-index" class="table table-sortable table-bordered">
     <col style="width: 30px" />
     <col style="width: 80px" />
-<%# Upgrade 3.0.0 inizio %>  
 <%# Colonna stato pubblicazione unità %>    
     <col style="width: 80px" />
-<%# Upgrade 3.0.0 fine %>    
     <col style="width: auto" />
     <col style="width: 260px" />
     <col style="width: 150px" />
@@ -122,26 +110,19 @@
     <% @units.each do |unit| %>
       <tr class="<%= cycle("odd", "even") %>">
         <td>
-<%# Upgrade 2.2.0 inizio %>
-          <%#= check_box_tag 'record_ids[]', unit.id, false, :class => 'selected-record-id' %>
           <%= check_box_tag 'record_ids[]', unit.id, false, :class => 'selected-record-id', :pid => unit.is_root? ? '' : unit.parent_id.to_s, :fid => unit.fond_id.to_s %>
-<%# Upgrade 2.2.0 fine %>
         </td>
         <%# OPTIMIZE: togliere stile in linea e fare classe %>
         <td class="muted" style="text-align: right; padding-right: 20px;">
           <%= unit.display_sequence_number_from_hash(@display_sequence_numbers) %>
         </td>
-<%# Upgrade 3.0.0 inizio %>
 <%# aggiunta visualizzazione stato pubblicazione %>
         <td><%= if unit.published == true then t('published') else  t('unpublished') end %></td>
-<%# Upgrade 3.0.0 fine %>       
         <td>
 <%# TAI aggiunto raw() %>
           <%= raw("&mdash;" * unit.ancestry_depth) %>
-<%# Upgrade 2.1.0 inizio %>
           <%# if unit.is_iccd? %>
           <% if false %>
-<%# Upgrade 2.1.0 fine %>
             <%= link_to unit.title, edit_iccd_unit_path(unit, :t => unit.tsk) %>
             <span class="light">[<%= unit.tsk %>]</span>
           <% else %>
@@ -159,10 +140,7 @@
           <% end %>
           <div class="unit-actions">
             <%= link_to t('show'), unit %> |
-<%# Upgrade 2.0.0 inizio %>
-            <%#= link_to t('destroy'), unit, :confirm => t('are_you_sure'), :method => :delete %>
             <%= link_to t('destroy'), unit, data: {:confirm => t('are_you_sure')}, :method => :delete %> |
-<%# Upgrade 2.0.0 fine %>
             <%= link_to "Modifica livello", "#", {:class => "move", :"data-id" => unit.id } %>
 <%# TAI aggiunto raw() %>
             <%= raw( "| " + (link_to "Aggiungi sottounità", new_unit_child_path(unit))) unless unit.is_leaf? %>
@@ -177,17 +155,11 @@
     </tbody>
   </table>
 
-<%# Upgrade 2.0.0 inizio %>
-  <%#= will_paginate @units, :previous_label => t("previous"), :next_label => t("next") %>
   <div class="digg_pagination">
-<%# Upgrade 2.2.0 inizio %>
-    <%#= will_paginate @units, :previous_label => t("previous"), :next_label => t("next"), :container => false %>
     <% if !params[:do_not_paginate].present? %>
       <%= will_paginate @units, :previous_label => t("previous"), :next_label => t("next"), :container => false %>
     <% end %>
-<%# Upgrade 2.2.0 fine %>
   </div>
-<%# Upgrade 2.0.0 fine %>
 
 <% else %>
   <% item = @fond.is_root? ? "complesso" : "livello" %>

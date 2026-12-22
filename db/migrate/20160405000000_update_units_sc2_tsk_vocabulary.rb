@@ -1,4 +1,3 @@
-# Upgrade 2.2.0 inizio
 class UpdateUnitsSc2TskVocabulary < ActiveRecord::Migration[4.2]
   def self.up
     vocId = prv_get_target_sc2_vocabulary_id
@@ -40,4 +39,3 @@ class UpdateUnitsSc2TskVocabulary < ActiveRecord::Migration[4.2]
     return Sc2Vocabulary.select(:id).where(:name => "units.sc2_tsk").first.id
 	end
 end
-# Upgrade 2.2.0 fine

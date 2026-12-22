@@ -2,7 +2,6 @@ class DocumentFormsController < ApplicationController
   helper_method :sort_column
   load_and_authorize_resource
 
-# Upgrade 2.2.0 inizio
   def current_ability
     if @current_ability.nil?
       if (current_user.is_multi_group_user?())
@@ -27,19 +26,9 @@ class DocumentFormsController < ApplicationController
     end
     return @current_ability
   end
-# Upgrade 2.2.0 fine
 
   def index
-# Upgrade 2.0.0 inizio
-=begin
-    @document_forms = DocumentForm.accessible_by(current_ability, :read).
-                      paginate(:page => params[:page], :order => sort_column + ' ' + sort_direction)
-=end
-# Upgrade 2.2.0 inizio
-#    @document_forms = DocumentForm.accessible_by(current_ability, :read).order(sort_column + ' ' + sort_direction).page(params[:page])
     @document_forms = DocumentForm.list.accessible_by(current_ability, :read).order(sort_column + ' ' + sort_direction).page(params[:page])
-# Upgrade 2.2.0 fine
-# Upgrade 2.0.0 fine
   end
 
   def list
@@ -69,30 +58,22 @@ class DocumentFormsController < ApplicationController
 
   def create
     terms
-# Upgrade 2.0.0 inizio Strong parameters
 #    @document_form = DocumentForm.new(params[:document_form]).tap do |document_form|
     @document_form = DocumentForm.new(document_form_params).tap do |document_form|
-# Upgrade 2.0.0 fine
       document_form.created_by = current_user.id
       document_form.updated_by = current_user.id
-# Upgrade 2.2.0 inizio
-#      document_form.group_id = current_user.group_id
       if current_user.is_multi_group_user?()
         document_form.group_id = current_ability.target_group_id
       else
         document_form.group_id = current_user.rel_user_groups[0].group_id
       end
-# Upgrade 2.2.0 fine
     end
     if @document_form.save
-# Upgrade 2.2.0 inizio
-#      redirect_to(edit_document_form_url(@document_form), :notice => 'Scheda creata')
       if params[:save_and_continue]
         redirect_to(edit_document_form_url(@document_form), :notice => 'Scheda creata')
       else
         redirect_to(@document_form, :notice => 'Scheda creata')
       end
-# Upgrade 2.2.0 fine
     else
       render :action => "new"
     end
@@ -101,27 +82,15 @@ class DocumentFormsController < ApplicationController
   def update
     @document_form = DocumentForm.find(params[:id])
 
-# Upgrade 2.0.0 inizio Strong parameters
-=begin
-    if @document_form.update(params[:document_form])
-      redirect_to(edit_document_form_url(@document_form), :notice => 'Scheda aggiornata')
-    else
-      render :action => "edit"
-    end
-=end
     if @document_form.update(document_form_params)
-# Upgrade 2.2.0 inizio
-#      redirect_to(edit_document_form_url(@document_form), :notice => 'Scheda aggiornata')
       if params[:save_and_continue]
         redirect_to(edit_document_form_url(@document_form), :notice => 'Scheda aggiornata')
       else
         redirect_to(@document_form, :notice => 'Scheda aggiornata')
       end
-# Upgrade 2.2.0 fine
     else
       render :action => "edit"
     end
-# Upgrade 2.0.0 fine
   end
 
   def destroy
@@ -134,17 +103,12 @@ class DocumentFormsController < ApplicationController
   private
 
   def sort_column
-# Upgrade 2.2.0 inizio
-#    safe_sort_column(params[:sort], "name")
     safe_sort_column(params[:sort], "document_forms.name")
-# Upgrade 2.2.0 fine
   end
 
-# Upgrade 2.0.0 inizio Strong parameters
   def document_form_params
     without_server_managed(params.require(:document_form).permit!)
   end
-# Upgrade 2.0.0 fine
 
 end
 

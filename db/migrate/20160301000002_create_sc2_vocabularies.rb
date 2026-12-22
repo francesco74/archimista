@@ -1,4 +1,3 @@
-# Upgrade 2.1.0 inizio
 require 'date'
 
 class CreateSc2Vocabularies < ActiveRecord::Migration[4.2]
@@ -60,4 +59,3 @@ private
 		end
   end
 end
-# Upgrade 2.1.0 fine

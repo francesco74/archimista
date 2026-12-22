@@ -35,10 +35,8 @@ class Import < ActiveRecord::Base
   end
   
   def ar_connection
-    # Upgrade 2.0.0 inizio
     #ActiveRecord::Base.connection
     self.class.connection
-    # Upgrade 2.0.0 fine
   end
 
   def adapter
@@ -49,11 +47,9 @@ class Import < ActiveRecord::Base
     PUBLIC_IMPORTS + "/#{self.id}/#{self.data_file_name}"
   end
 
-  # Upgrade 3.0.0 inizio  
   def csv_data_file
     PUBLIC_IMPORTS + "/#{self.id}/#{self.data_file_name}"
   end
-  # Upgrade 3.0.0 fine
 
   def data_file
     TMP_IMPORTS + "/#{self.id}_data.json"
@@ -133,7 +129,6 @@ class Import < ActiveRecord::Base
     return (importable_type == "Source")
   end
 
-  # Upgrade 2.2.0 inizio
   def is_unit_importable_type?
     return (importable_type == "Unit")
   end
@@ -142,7 +137,6 @@ class Import < ActiveRecord::Base
     return is_unit_importable_type?
   end
 
-  # Upgrade 3.0.0 inizio
   # modificata nella 3.1.1 con l'utilizzo della gemma csv
   def import_csv_file(user, ability)
     begin
@@ -244,7 +238,6 @@ class Import < ActiveRecord::Base
     ensure
     end
   end
-  # Upgrade 3.0.0 fine
 
   def import_unit_from_path document, user_id, group_id
     Rails.logger.info "Import unita' INIZIATO da import.rb"
@@ -262,7 +255,6 @@ class Import < ActiveRecord::Base
 
     case document.xpath("@level").text
     #fpu when "list"
-    #  unit.unit_type = "registro o altra unità rilegata"
     when "file"
       case document.xpath("@otherlevel").text
       when "registro"
@@ -464,9 +456,6 @@ class Import < ActiveRecord::Base
     end
 
     #if unit_component.xpath("../../controlaccess/name[@localtype='Committente']").present?
-    #  sc2_commission = Sc2Commission.new
-    #  sc2_commission.unit_id = unit.id
-    #  sc2_commission.cmmc
     #end
     if unit_component.xpath("../../processinfo[@localtype='compilatori']/processinfo").present?
       unit_component.xpath("../../processinfo[@localtype='compilatori']/processinfo").each do |pi|
@@ -586,7 +575,6 @@ class Import < ActiveRecord::Base
         href = digital_obj.xpath('@href').text.split('/')
         
         #if href.last == ""
-        #  href.pop
         #end
         #digital_object.asset_file_name = href.pop #esclude il nome del file .jpg dopo aver eliminato la stringa vuota dovuta all'eventuale fine dell'url con uno slash
         #digital_object.access_token = href.last
@@ -956,18 +944,6 @@ class Import < ActiveRecord::Base
 
     # Salvataggio delle informazioni riguardanti le relazioni in campi "di fortuna".
     #if path.xpath("relations/relation").present? && !@is_icar_import
-    #  if !fond.related_materials.present?
-    #    fond.related_materials = ""
-    #  end
-    #  path.xpath("relations/relation").each do |relation|
-    #    fond.related_materials +=
-    #        "relation: {\n
-    #         @relationtype: #{relation.xpath("@relationtype").text};\n
-    #         @href: #{relation.xpath("@href").text};\n
-    #         relationentry: #{relation.xpath("relationentry").text};\n
-    #         relationentry/@localtype: #{relation.xpath("relationentry/@localtype").text};
-    #          \n}\n"
-    #  end
     #end
 
     # Import per il campo Archimista: Fondo > Altre informazioni > Documentazione collegata
@@ -991,37 +967,10 @@ class Import < ActiveRecord::Base
 
     # Produttori:
     #if path.xpath("did/origination/corpname").present?
-    #  path.xpath("did/origination/corpname").each do |source|
-    #    fond_identifier = FondIdentifier.new
-    #    fond_identifier.fond_id = fond.id
-    #    fond_identifier.identifier = source.xpath("@identifier").text
-    #    fond_identifier.identifier_source = ""
-    #    fond_identifier.db_source = self.identifier
-    #    fond_identifier.note = source.xpath("part").text
-    #    fond_identifier.save
-    #  end
     #end
     #if path.xpath("did/origination/persname").present?
-    #  path.xpath("did/origination/persname").each do |source|
-    #    fond_identifier = FondIdentifier.new
-    #    fond_identifier.fond_id = fond.id
-    #    fond_identifier.identifier = source.xpath("@identifier").text
-    #    fond_identifier.identifier_source = ""
-    #    fond_identifier.db_source = self.identifier
-    #    fond_identifier.note = source.xpath("part").text
-    #    fond_identifier.save
-    #  end
     #end
     #if path.xpath("did/origination/famname").present?
-    #  path.xpath("did/origination/famname").each do |source|
-    #    fond_identifier = FondIdentifier.new
-    #    fond_identifier.fond_id = fond.id
-    #    fond_identifier.identifier = source.xpath("@identifier").text
-    #    fond_identifier.identifier_source = ""
-    #    fond_identifier.db_source = self.identifier
-    #    fond_identifier.note = source.xpath("part").text
-    #    fond_identifier.save
-    #  end
     #end
 
     def create_rel_creator_fond_from_origination(path, fond_id, fond_legacy_id, datetime)
@@ -1225,17 +1174,6 @@ class Import < ActiveRecord::Base
         returned_bundle = import_source document_source_root.xpath(".."), user_id, group_id
 
         #returned_bundle[:legacy_fond_ids].each do |legacy_fond_id|
-        #  rel_fond_source = RelFondSource.new
-        #  fond = Fond.where(db_source: self.identifier, legacy_id: legacy_fond_id)
-        #  if fond.present?
-        #    rel_fond_source.fond_id = fond.first.id
-        #    rel_fond_source.source_id = returned_bundle[:source_id]
-        #    rel_fond_source.db_source = self.identifier
-        #    rel_fond_source.legacy_source_id = Source.find(rel_fond_source.source_id).legacy_id
-        #    rel_fond_source.legacy_fond_id = legacy_fond_id
-        #    rel_fond_source.save
-        #    Rails.logger.info "Relazione (legacy) Fonte #{rel_fond_source.legacy_source_id} ->  Complesso #{rel_fond_source.legacy_fond_id} ricostruita."
-        #  end
         #end
 
       end
@@ -1788,15 +1726,6 @@ class Import < ActiveRecord::Base
 
         # altre denominazioni
         #document.xpath("eac-cpf/cpfDescription/identity/nameEntry/part").each do |nameEntry|
-        #  creator_name = CreatorName.new
-        #  creator_name.creator_id = creator.id
-        #  creator_name.name = nameEntry.text
-        #  creator_name.preferred = false
-        #  creator_name.qualifier = import_qualifer_type(nameEntry.xpath("@localType").text)
-        #  creator_name.note = ""
-        #  creator_name.created_at = datetime
-        #  creator_name.updated_at = datetime
-        #  creator_name.save!
         #end
 
       else
@@ -2455,9 +2384,7 @@ class Import < ActiveRecord::Base
       custodian_identifier.note = "Identificativo di sistema"
 
       #if document.xpath("scons/identificativi/identificativo/@href").present?
-      #  custodian_identifier.note = document.xpath("scons/identificativi/identificativo/@href").text
       #else
-      #  custodian_identifier.note = "Identificativo di sistema"
       #end
 
       custodian_identifier.created_at = datetime
@@ -2473,9 +2400,7 @@ class Import < ActiveRecord::Base
       custodian_identifier.note = "Altro identificativo"
 
       #if altroidentificativo.xpath("@href").present?
-      #  custodian_identifier.note = altroidentificativo.xpath("@href").text
       #else
-      #  custodian_identifier.note = "Altro identificativo"
       #end
 
       custodian_identifier.created_at = datetime
@@ -2817,11 +2742,6 @@ class Import < ActiveRecord::Base
     return_bundle = {source_id: source.id, legacy_fond_ids: Array.new}
 
     #if document.xpath("ead/control/localcontrol/term").present?
-    #  document.xpath("ead/control/localcontrol/term/@identifier").each do |related_fond|
-    #    Rails.logger.info "Associazione fonti a complessi"
-    #    return_bundle[:legacy_fond_ids].push related_fond.text
-    #    Rails.logger.info "Associazione complesso con legacy_id #{related_fond.text}"
-    #  end
     #end
 
     return return_bundle
@@ -2981,16 +2901,7 @@ class Import < ActiveRecord::Base
     #fond_id = document.xpath("ead/control/recordid").text.to_i
     #Rails.logger.info "Le unita' del file verranno importate nel complesso #{fond_id} del database, se presente"
     #if Fond.exists?(fond_id)
-    #  Rails.logger.info "complesso archivistico con id: #{fond_id} presente"
-    #  fond = Fond.find(fond_id)
-    #  if fond.ancestry == nil
-    #    root_fond_id = fond_id
-    #  else
-    #    root_fond_id = fond.ancestry.root.id
-    #  end
-    #  import_unit_hierarchy root_unit_path, root_fond_id, fond_id, user_id, group_id, nil
     #else
-    #  Rails.logger.info "Complesso con id #{fond_id} non presente nel database, ne verra' creato uno nuovo per contenere le unita'"
 
     Rails.logger.info "Verra` importata la gerarchia dei complessi con le loro unita`"
     self.importable_id = import_fond_hierarchy document.xpath("ead/archdesc"), user_id, group_id, ''
@@ -3511,30 +3422,6 @@ class Import < ActiveRecord::Base
   def import_aef_file(user, ability)
     
     #File.open(data_file) do |file|
-    #  begin
-    #    ActiveRecord::Base.transaction do
-    #      lines = file.enum_for(:each_line)
-    #      lines.each do |line|
-    #        next if line.blank?
-    #        data = ActiveSupport::JSON.decode(line.strip)
-    #        key = data.keys.first
-    #        model = key.camelize.constantize
-    #        data[key].delete_if{|k, v| not model.column_names.include? k}
-    #        object = model.new(data[key])
-    #        object.db_source = self.identifier
-    #        object.group_id = user.group_id if object.has_attribute? 'group_id'
-    #        object.created_by = user.id if object.has_attribute? 'created_by'
-    #        object.updated_by = user.id if object.has_attribute? 'updated_by'
-    #        object.send(:create_without_callbacks)
-    #      end
-    #    end
-    #    update_statements
-    #    return true
-    #  rescue
-    #    return false
-    #  ensure
-    #    file.close
-    #  end
     #end
 
     begin
@@ -3605,13 +3492,10 @@ class Import < ActiveRecord::Base
     end
   end
 
-  # Upgrade 2.2.0 inizio
   #def update_statements
   def update_statements(unit_aef_import_units_count)
-    # Upgrade 2.2.0 fine
     begin
       ActiveRecord::Base.transaction do
-        # Upgrade 2.2.0 inizio
         #update_fonds_ancestry
         #update_units_fond_id
         #update_subunits_ancestry if db_has_subunits?
@@ -3630,16 +3514,11 @@ class Import < ActiveRecord::Base
           update_digital_objects if db_has_digital_objects?
         end
         update_sc2_second_level_relations
-        # Upgrade 2.2.0 fine
-        # Upgrade 2.1.0 inizio
         #if imported_file_version < "2.1.0"
-        # Upgrade 3.0.0 inizio 
         if !imported_file_version.nil? && imported_file_version < "2.1.0"
-        # Upgrade 3.0.0 fine      
           Import.restore_d_f_s(self.identifier)
           Import.restore_bdm_oa(self.identifier)
         end
-        # Upgrade 2.1.0 fine
 
         if self.importable_type == 'Fond'
           self.importable_id = Fond.find_by_db_source_and_ancestry("#{self.identifier}", nil).id
@@ -3650,7 +3529,6 @@ class Import < ActiveRecord::Base
     end
   end
 
-  # Upgrade 2.0.0 inizio
   # assegna created_at, updated_at con la data corrente sul modello object
   def set_lacking_field_values(object)
     current_datetime = Time.now.utc.strftime("%Y-%m-%d %H:%M:%S") # nel db le date sono in utc
@@ -3675,13 +3553,10 @@ class Import < ActiveRecord::Base
       ar_connection.execute(sqlStmt)
     end
   end
-  # Upgrade 2.0.0 fine
 
   def update_fonds_ancestry(parent_id = nil, ancestry = nil)
-    # Upgrade 2.0.0 inizio
     #Fond.find_each(:conditions => {:legacy_parent_id => parent_id, :db_source => self.identifier}) do |node|
     Fond.where({:legacy_parent_id => parent_id, :db_source => self.identifier}).find_each do |node|
-    # Upgrade 2.0.0 fine
       node.without_ancestry_callbacks do
         node.update_attribute :ancestry, ancestry
       end
@@ -3693,7 +3568,6 @@ class Import < ActiveRecord::Base
     end
   end
 
-  # Upgrade 2.2.0 inizio
   def units_aef_file_update_tables(unit_aef_import_units_count)
     # maxsn = max sequence_number di tutte le unità del fondo considerato per l'importazione
     sqlWhereClause = "(fond_id=#{self.ref_fond_id}) AND (root_fond_id=#{prv_get_ref_root_fond_id}) AND (db_source IS NULL OR db_source <> '#{self.identifier}')"
@@ -3751,7 +3625,6 @@ class Import < ActiveRecord::Base
     sqlStmt = "UPDATE fonds SET units_count=units_count+#{unit_aef_import_units_count} WHERE id=#{self.ref_fond_id}"
     ar_connection.execute(sqlStmt)
   end
-  # Upgrade 2.2.0 fine
 
   def update_units_fond_id
     case adapter
@@ -3849,16 +3722,10 @@ class Import < ActiveRecord::Base
   def update_one_to_many_relations
     entities = {
         :fonds => ["fond_events", "fond_identifiers", "fond_langs", "fond_names", "fond_owners", "fond_urls", "fond_editors"],
-        # Upgrade 2.2.0 inizio
-        #      :units => ["unit_events", "unit_identifiers", "unit_damages", "unit_langs", "unit_other_reference_numbers", "unit_urls", "unit_editors", "iccd_authors", "iccd_descriptions", "iccd_tech_specs", "iccd_damages", "iccd_subjects"],
         :units => ["unit_events", "unit_identifiers", "unit_damages", "unit_langs", "unit_other_reference_numbers", "unit_urls", "unit_editors", "iccd_authors", "iccd_descriptions", "iccd_tech_specs", "iccd_damages", "iccd_subjects", "sc2s", "sc2_textual_elements", "sc2_visual_elements", "sc2_authors", "sc2_commissions", "sc2_techniques", "sc2_scales", "fsc_organizations", "fsc_nationalities", "fsc_codes", "fsc_opens", "fsc_closes", "fe_identifications", "fe_contexts", "fe_operas", "fe_designers", "fe_cadastrals", "fe_land_parcels", "fe_fract_land_parcels", "fe_fract_edil_parcels"],
-        # Upgrade 2.2.0 fine
         :creators => ["creator_events", "creator_identifiers", "creator_legal_statuses", "creator_names", "creator_urls", "creator_activities", "creator_editors"],
         :custodians => ["custodian_buildings", "custodian_contacts", "custodian_identifiers", "custodian_names", "custodian_owners", "custodian_urls", "custodian_editors"],
-        # Upgrade 2.0.0 inizio
-        #      :projects => ["project_credits", "project_urls"],
         :projects => ["project_managers", "project_stakeholders", "project_urls"],
-        # Upgrade 2.0.0 fine
         :sources => ["source_urls"],
         :institutions => ["institution_editors"],
         :document_forms => ["document_form_editors"]
@@ -3997,10 +3864,8 @@ class Import < ActiveRecord::Base
     }
 
     attachable_entities.each do |value, table|
-      # Upgrade 2.0.0 inizio
       #set = DigitalObject.all(:conditions => {:attachable_type => value, :db_source => self.identifier})
       set = DigitalObject.where({:attachable_type => value, :db_source => self.identifier})
-      # Upgrade 2.0.0 fine
       unless set.blank?
         ids = set.map(&:id).join(',')
         case adapter
@@ -4037,7 +3902,6 @@ class Import < ActiveRecord::Base
       end
     end
 
-    # Upgrade 3.0.0 inizio
     # Copia degli oggetti digitali dall'aef alla destinazione fisica
     # Si estraggono solo file con percorso public/digital_objects/<token>/<stile>.<estensione>:
     # qualunque altro nome (es. con "..") potrebbe scrivere fuori dalla cartella (zip slip).
@@ -4055,11 +3919,9 @@ class Import < ActiveRecord::Base
         end
       }
     }
-    # Upgrade 3.0.0 fine
 
   end
 
-  # Upgrade 2.2.0 inizio
   def update_sc2_second_level_relations
     tables =
         [
@@ -4106,7 +3968,6 @@ class Import < ActiveRecord::Base
       end
     end
   end
-  # Upgrade 2.2.0 fine
 
   def is_valid_file?
     if @is_batch_import == true
@@ -4130,18 +3991,13 @@ class Import < ActiveRecord::Base
 
     begin
       extension = File.extname(data_file_name).downcase.gsub('.', '')
-      # Upgrade 3.0.0 inizio     
       raise 'Formato file non supportato.' unless ['aef', 'csv', 'xml'].include? extension
     end
-      # Upgrade 3.0.0 fine  
     if ['aef'].include? extension
       files = ["metadata.json", "data.json"]
       begin
-        # Upgrade 2.0.0 inizio
         #      Zip::ZipFile.open("#{Rails.root}/public/imports/#{self.id}/#{self.data_file_name}") do |zipfile|
         Zip::File.open("#{Rails.root}/public/imports/#{self.id}/#{self.data_file_name}") do |zipfile|
-          # Upgrade 2.0.0 fine
-          # Upgrade 3.0.0 inizio
           # esclusi dal controllo di validità i file degli oggetti digitali
           zipfile.each do |entry|
             if (entry.directory?) && (entry.to_s.include? "public")
@@ -4155,7 +4011,6 @@ class Import < ActiveRecord::Base
               end
             end
           end
-          # Upgrade 3.0.0 fine
         end
       # rubyzip 3: classi di errore senza il prefisso Zip (alias rimossi); Zip::Error, la classe
       # base, copre gli altri errori dello zip (es. file che non è uno zip) e va per ultima
@@ -4203,7 +4058,6 @@ class Import < ActiveRecord::Base
     tables = ar_connection.tables - ["schema_migrations"]
     begin
       ActiveRecord::Base.transaction do
-        # Upgrade 2.2.0 inizio
         importable_type = Import.where("identifier = '#{self.identifier}'").first.importable_type
         if (importable_type == "Unit")
           # l'idea è decrementare il campo units_count dei fondi che contengono le unità importate che si stanno cancellando.
@@ -4217,12 +4071,10 @@ class Import < ActiveRecord::Base
             ar_connection.execute(sql_stmt)
           end
         end
-        # Upgrade 2.2.0 fine
         tables.each do |table|
           model = table.classify.constantize
           object = model.new
           if object.has_attribute? 'db_source'
-            # Upgrade 3.0.0 inizio
             # Vengono eliminati fisicamente gli oggetti digitali precedentemente importati   
             # insieme alle cartelle corrispondenti e prima dell'eliminazione dei record corrispondenti su db
             if table.include? "digital_objects"
@@ -4231,7 +4083,6 @@ class Import < ActiveRecord::Base
                 delete_digital_folder(doi)
               end
             end
-            # Upgrade 3.0.0 fine
             model.where(:db_source => self.identifier).delete_all
           end
         end
@@ -4245,7 +4096,6 @@ class Import < ActiveRecord::Base
 
   private
 
-  # Upgrade 2.2.0 inizio
   def prv_get_ref_root_fond_id
     if self.ref_root_fond_id.nil?
       ref_root_fond_id = self.ref_fond_id
@@ -4254,7 +4104,6 @@ class Import < ActiveRecord::Base
     end
     return ref_root_fond_id
   end
-  # Upgrade 2.2.0 fine
 
   def sanitize_file_name
     if !@is_batch_import
@@ -4306,10 +4155,8 @@ class Import < ActiveRecord::Base
                 key = "project_manager"
               when "responsabile scientifico"
                 key = "project_manager"
-              # Upgrade 2.1.0 inizio
               else
                 key = "project_stakeholder"
-              # Upgrade 2.1.0 fine
               end
             end
           else
@@ -4331,10 +4178,8 @@ class Import < ActiveRecord::Base
                 key = "project_manager"
               when "responsabile scientifico"
                 key = "project_manager"
-              # Upgrade 2.1.0 inizio
               else
                 key = "project_manager"
-              # Upgrade 2.1.0 fine
               end
             end
           end

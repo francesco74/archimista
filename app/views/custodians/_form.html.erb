@@ -4,17 +4,12 @@
   <%= javascript_include_tag "sources" %>
 <% end %>
 
-<%# Upgrade 2.0.0 inizio %>
-<%#= render :partial => "shared/generic_error_message", :object => @custodian %>
 <%= render :partial => "shared/generic_error_message", object: @custodian, as: "object"  %>
-<%# Upgrade 2.0.0 fine %>
 
 <%# TAI aggiunto = prima di form_for %>
 <%= form_for @custodian do |f| %>
 
-<%# Upgrade 2.2.0 inizio %>
   <%= hidden_field_tag 'group_id', current_ability.target_group_id %>
-<%# Upgrade 2.2.0 fine %>
 
   <div id="record-main" class="span9">
     <div class="tabbable">
@@ -42,14 +37,12 @@
                 CustodianType.all.collect {|p| [ p.custodian_type.capitalize, p.id ] },
                 {:include_blank => true, :selected => @custodian.custodian_type_id }, :class => "span5" ) %>
             </div>
-<%# Upgrade 3.0.0 inizio %>
 <%# Inserito label per flag published %>
             <div class="span1">
               <%= f.label :published, t('published') %>
 <%# Inserito checkbox published %>
               <%= check_box("custodian", "published")%>
             </div>
-<%# Upgrade 3.0.0 fine %>   
           </div>
 
           <div id="preferred_name" class="row">
@@ -221,10 +214,7 @@
     </div> <!-- /tab-tabbbable -->
   </div>
 
-<%# Upgrade 2.0.0 inizio %>
-  <%#= render :partial => "shared/side", :object => @custodian %>
   <%= render :partial => "shared/side", :object => @custodian, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
 
 <% end %>
 

@@ -5,10 +5,7 @@
   <%= javascript_include_tag "sources" %>
 <% end %>
 
-<%# Upgrade 2.0.0 inizio %>
-<%#= render :partial => "shared/generic_error_message", :object => @unit %>
 <%= render :partial => "shared/generic_error_message", object: @unit, as: "object"%>
-<%# Upgrade 2.0.0 fine %>
 
 <%# TAI aggiunto = prima di form_for %>
 <%= form_for @unit do |f| %>
@@ -22,10 +19,7 @@
   <% @iccd_damages = build_or_retrieve(f.object.iccd_damages) %>
 
   <%# FIXME: c'è 2 volte. Vedi sopra line 11. È giusto? %>
-<%# Upgrade 2.0.0 inizio %>
-  <%#= render :partial => "shared/generic_error_message", :object => @unit %>
   <%= render :partial => "shared/generic_error_message", :object => @unit, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
 
   <div id="record-main" class="span9">
     <div class="row">
@@ -52,10 +46,7 @@
       </div> <!-- /tab-content -->
     </div> <!-- /tab-tabbbable -->
   </div><!-- /record-main -->
-<%# Upgrade 2.0.0 inizio %>
-  <%#= render :partial => "shared/side", :object => @unit %>
   <%= render :partial => "shared/side", :object => @unit, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
 
 <% end %>
 

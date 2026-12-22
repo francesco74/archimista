@@ -117,14 +117,12 @@ it:
           not_allowed_ancestry_depth: "Non è possibile creare sottounità a questo livello"
         fond:
           at_most_one_custodian: "Un complesso può avere un solo soggetto conservatore"
-# Upgrade 2.1.0 inizio
         group:
           attributes:
             short_name:
               illegal_format: "Valore non valido. I caratteri validi sono: lettere (maiuscole o minuscole), numeri, \"-\", \"_\". Non è possibile inserire spazi e lettere accentate. Il primo carattere deve essere una lettera."
               not_unique_value: "Il valore impostato non è univoco."
               too_long_value: "Il numero di caratteri inserito supera il massimo consentito (30)."
-# Upgrade 2.0.0 fine
     models:
       fond:
         one: "Complesso archivistico"
@@ -180,11 +178,7 @@ it:
         position: "Posizione"
         fond_type: "Tipologia del livello di descrizione"
         name: "Denominazione"
-        # Upgrade 2.2.0 inizio
-        # extent: "Consistenza"
-        # archival_extent: "Consistenza archivistica"
         extent: "Consistenza archivistica"
-        # Upgrade 2.2.0 fine
         length: "Metri lineari"
         units_count: "Unità archivistiche"
         arrangement_note: "Nota dell'archivista"
@@ -254,10 +248,7 @@ it:
         fond_name: "Classificazione"
         fond: "Classificazione"
         preferred_event: "Estremi cronologici"
-        # Upgrade 2.2.0 inizio
         extent: "Consistenza"
-        # Upgrade 2.2.0 fine
-        # Upgrade 2.1.0 inizio
         sc2_tsk: "Scheda speciale"
         sc2_sgti: "Soggetto"
         sc2_author_autr: "Ruolo"
@@ -274,7 +265,6 @@ it:
         sc2_misa: "Altezza"
         sc2_misl: "Larghezza"
         sc2_ort: "Orientamento"
-        # Upgrade 2.1.0 dine
       project:
         description: "Descrizione"
         project_type: "Tipologia d'intervento"
@@ -307,9 +297,7 @@ it:
         legal_status: "Condizione giuridica"
         contact_person: "Referente"
         administrative_structure: "Struttura amministrativa"
-# Upgrade 2.0.0 inizio
   will_paginate:
     page_gap: "&hellip;"
     previous_label: "&#8592;"
     next_label: "&#8594;"
-# Upgrade 2.0.0 fine

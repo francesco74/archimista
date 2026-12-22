@@ -26,31 +26,13 @@ module TreeExt
       private
 
       def total_external_nodes
-# Upgrade 2.0.0 inizio
-#        self.class.count("id", :conditions => {self.class.external_parent_foreign_key.to_sym => structural_root.subtree_ids})
         self.class.where({self.class.external_parent_foreign_key.to_sym => structural_root.subtree_ids}).count("id")
-# Upgrade 2.0.0 fine
       end
 
       def initialize_root_external_sequence
-# Upgrade 2.0.0 inizio
-#        self.class.update_all("sequence_number = 1", {:id => id}) if id.present?
         self.class.where({:id => id}).update_all("sequence_number = 1") if id.present?
-# Upgrade 2.0.0 fine
       end
 
-# Upgrade 2.0.0 inizio
-=begin
-      def update_sequence_in_new_external_node
-        if id.present?
-          self.class.update_all(
-            "sequence_number = sequence_number+1",
-            "sequence_number > #{last_sequence_number} AND fond_id IN (#{structural_root.subtree_ids.join(', ')})"
-          )
-          self.class.update_all("sequence_number = #{last_sequence_number + 1}", {:id => id})
-        end
-      end
-=end
       def update_sequence_in_new_external_node
         if id.present?
           self.class.
@@ -60,7 +42,6 @@ module TreeExt
           self.class.where({:id => id}).update_all("sequence_number = #{last_sequence_number + 1}")
         end
       end
-# Upgrade 2.0.0 fine
 
     end
   end

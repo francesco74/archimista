@@ -2,7 +2,6 @@ class UnitsController < ApplicationController
   helper_method :sort_column
   # FIXME: [1.x] iccd_unit subclass
 
-# Upgrade 2.2.0 inizio
   def current_ability
     if @current_ability.nil?
       if (current_user.is_multi_group_user?())
@@ -21,13 +20,9 @@ class UnitsController < ApplicationController
     end
     return @current_ability
   end
-# Upgrade 2.2.0 fine
 
   def gridview
-# Upgrade 2.0.0 inizio
-#    @fond                   = Fond.find(params[:fond_id], :select => "id, name, ancestry")
     @fond                   = Fond.select("id, name, ancestry").find(params[:fond_id])
-# Upgrade 2.0.0 fine
     @fond.go_to_unit        = Unit.find(flash[:go_to_unit_id]) if flash[:go_to_unit_id].present?
     @units_count            = @fond.active_descendant_units_count
     @vocabularies           = Unit.vocabularies_with_terms
@@ -38,10 +33,7 @@ class UnitsController < ApplicationController
   end
 
   def grid
-# Upgrade 2.0.0 inizio
-#    @fond                 = Fond.find(params[:fond_id], :select => "id, name, ancestry")
     @fond                 = Fond.select("id, name, ancestry").find(params[:fond_id])
-# Upgrade 2.0.0 fine
     @root_fond            = @fond.root
     @units                = Unit.units_for_grid(fond, params, selected_attributes)
     @display_sequence_numbers = Unit.display_sequence_numbers_of(@root_fond)
@@ -60,14 +52,11 @@ class UnitsController < ApplicationController
   end
 
   def add_rows
-# Upgrade 2.0.0 inizio Strong parameters
-#    first_created = Unit.bulk_create( params[:number_of_rows], params[:unit], :position_scope => [:fond_id, :ancestry], :sequence_number_scope => :fond_id )
     # autore e date dal server (prima arrivavano da campi nascosti del form)
     now = Time.current
     rows_params = unit_params.merge(:created_by => current_user.id, :updated_by => current_user.id,
                                     :created_at => now, :updated_at => now)
     first_created = Unit.bulk_create( params[:number_of_rows], rows_params, :position_scope => [:fond_id, :ancestry], :sequence_number_scope => :fond_id )
-# Upgrade 2.0.0 fine
 
     if first_created
       flash[:go_to_unit_id] = first_created.id
@@ -101,30 +90,6 @@ class UnitsController < ApplicationController
     redirect_back(fallback_location: root_path)
   end
 
-# Upgrade 2.1.0 inizio
-=begin
-  def reorder_rows
-    @root_fond = Fond.find(params[:fond_id]).root
-    options = Unit.build_order_options(params['reorder_attributes'])
-    filter = safe_id_list(params['filter_ids']).join(',') # finisce in "id IN (...)": solo interi
-
-    valid_and_saved = false
-    if options
-      valid_and_saved = @root_fond.rebuild_external_sequence_by( options[:order],
-        { :joins => options[:joins],
-          :conditions => options[:conditions] },
-        filter )
-    end
-
-    if valid_and_saved
-      flash[:notice] = "Ordine delle unità aggiornato"
-    else
-      flash[:alert] = "Errore durante l'aggiornamento dell'ordine delle unità"
-    end
-
-    redirect_back(fallback_location: root_path)
-  end
-=end
   def reorder_rows
     @root_fond = Fond.find(params[:fond_id]).root
     options = Unit.build_order_options(params['reorder_attributes'])
@@ -166,14 +131,10 @@ class UnitsController < ApplicationController
     end
     return valid_and_saved
   end
-# Upgrade 2.1.0 fine
 
   def classify
     if Unit.classify(params[:record_ids], params[:new_fond_id])
-# Upgrade 2.0.0 inizio
-#      new_fond_name = Fond.find(params[:new_fond_id], :select => "name").name
       new_fond_name = Fond.select("name").find(params[:new_fond_id]).name
-# Upgrade 2.0.0 fine
 
       count = 0
       root_unit_ids = Unit.find(params[:record_ids]).select {|r| r.ancestry_depth == 0}
@@ -193,20 +154,11 @@ class UnitsController < ApplicationController
   end
 
   def move
-# Upgrade 2.0.0 inizio
-=begin
-    @unit = Unit.find(params[:id])
-    @siblings = @unit.siblings.all(:conditions => "fond_id = #{@unit.fond_id}", :order => :position).delete_if{|e| e.id == @unit.id}
-
-    @display_sequence_numbers = Unit.display_sequence_numbers_of(@unit.fond.root)
-    render :partial => 'units/move', :locals => {:units => @siblings}, :object => @unit, :layout => false
-=end
     @unit = Unit.find(params[:id])
     @siblings = @unit.siblings.where("fond_id = #{@unit.fond_id}").order(:position).to_a.delete_if{|e| e.id == @unit.id}
 
     @display_sequence_numbers = Unit.display_sequence_numbers_of(@unit.fond.root)
     render :partial => 'units/move', :locals => {:units => @siblings}, :object => @unit, :layout => false, :as => "object"
-# Upgrade 2.0.0 fine
   end
 
   def move_up
@@ -216,10 +168,7 @@ class UnitsController < ApplicationController
     Unit.transaction do
       @unit.ancestry = @parent.ancestry
       @unit.ancestry_depth = @parent.ancestry_depth
-# Upgrade 2.0.0 inizio
-#      @unit.position = Unit.prepare_position_by('position DESC').first(:conditions => {:ancestry => @parent.ancestry, :root_fond_id => @unit.fond.root.id}).position + 1
       @unit.position = Unit.prepare_position_by('position DESC').where({:ancestry => @parent.ancestry, :root_fond_id => @unit.fond.root.id}).first.position + 1
-# Upgrade 2.0.0 fine
       @unit.save!
 
       Fond.find(@unit.root_fond_id).rebuild_external_sequence_by('position')
@@ -237,10 +186,7 @@ class UnitsController < ApplicationController
     Unit.transaction do
       @unit.ancestry = @new_parent.ancestry.blank? ? @new_parent.id.to_s : @new_parent.ancestry + '/' + @new_parent.id.to_s
       @unit.ancestry_depth = @unit.ancestry_depth + 1
-# Upgrade 2.0.0 inizio
-#      @unit.position = Unit.prepare_position_by('position DESC').first(:conditions => {:ancestry => @new_parent.ancestry, :root_fond_id => @unit.fond.root.id}).position + 1
       @unit.position = Unit.prepare_position_by('position DESC').where({:ancestry => @new_parent.ancestry, :root_fond_id => @unit.fond.root.id}).first.position + 1
-# Upgrade 2.0.0 fine
       @unit.save!
 
       Fond.find(@unit.root_fond_id).rebuild_external_sequence_by('position')
@@ -258,14 +204,8 @@ class UnitsController < ApplicationController
   end
 
   def update_event
-# Upgrade 2.0.0 inizio
-#    @unit = Unit.find(params[:id], :include => :events)
     @unit = Unit.includes(:events).find(params[:id])
-# Upgrade 2.0.0 fine
-# Upgrade 2.0.0 inizio Strong parameters
-#    @unit.attributes = params[:unit]
     @unit.attributes = unit_params
-# Upgrade 2.0.0 fine
 
     respond_to do |format|
       if @unit.save
@@ -299,45 +239,6 @@ class UnitsController < ApplicationController
       @root_fond = @fond.root
       @display_sequence_numbers = Unit.display_sequence_numbers_of(@root_fond)
 
-# Upgrade 2.0.0 inizio
-=begin
-      @units =  if @fond.is_root?
-        @fond.descendant_units
-      else
-        @fond.units
-      end.
-        search(params[:q]).
-        paginate( :page => params[:page],
-        :select => "units.id, units.fond_id, units.position, units.sequence_number,
-                    units.ancestry, units.ancestry_depth, units.tsk,
-                    units.reference_number, units.tmp_reference_number, units.title,
-                    unit_events.start_date_display AS preferred_start_date_display,
-                    unit_events.end_date_display AS preferred_end_date_display,
-                    unit_events.order_date AS preferred_order_date".squish,
-        :joins => "LEFT OUTER JOIN unit_events ON units.id = unit_events.unit_id",
-        # :include => [:fond], # OPTIMIZE: esaminare attentamente. Forse migliora performance.
-        :conditions => ["units.sequence_number IS NOT NULL AND (unit_events.preferred = ? OR unit_events.preferred IS NULL)", true],
-        :order => sort_column + ' ' + sort_direction )
-=end
-# Upgrade 2.2.0 inizio
-=begin
-      @units =  if @fond.is_root?
-        @fond.descendant_units
-      else
-        @fond.units
-      end.
-        search(params[:q]).
-        select("units.id, units.fond_id, units.position, units.sequence_number,
-                    units.ancestry, units.ancestry_depth, units.tsk,
-                    units.reference_number, units.tmp_reference_number, units.title,
-                    unit_events.start_date_display AS preferred_start_date_display,
-                    unit_events.end_date_display AS preferred_end_date_display,
-                    unit_events.order_date AS preferred_order_date".squish).
-        joins("LEFT OUTER JOIN unit_events ON units.id = unit_events.unit_id").
-        # :include => [:fond], # OPTIMIZE: esaminare attentamente. Forse migliora performance.
-        where(["units.sequence_number IS NOT NULL AND (unit_events.preferred = ? OR unit_events.preferred IS NULL)", true]).
-        order(sort_column + ' ' + sort_direction).page(params[:page])
-=end
       if @fond.is_root?
         if params[:top_level_only].present?
           @units = @fond.units
@@ -374,8 +275,6 @@ class UnitsController < ApplicationController
           order(order_clause).
           page(params[:page])
       end
-# Upgrade 2.2.0 fine
-# Upgrade 2.0.0 fine
     else
       redirect_to fonds_url
     end
@@ -418,19 +317,10 @@ class UnitsController < ApplicationController
 
   def list_oa_mtc
     term = params[:term] || ""
-# Upgrade 2.0.0 inizio
-=begin
-    @iccd_terms_oa_mtc = IccdTermsOaMtc.all(:select => "distinct mtc as value",
-      :conditions => ["LOWER(mtc) LIKE ?", "#{term}%"],
-      :order => 'value',
-      :limit => 10
-    )
-=end
     @iccd_terms_oa_mtc = IccdTermsOaMtc.select("distinct mtc as value").
       where(["LOWER(mtc) LIKE ?", "#{term}%"]).
       order('value').
       limit(10)
-# Upgrade 2.0.0 fine
     respond_to do |format|
       format.json { render :json => @iccd_terms_oa_mtc.map(&:attributes) }
     end
@@ -438,19 +328,10 @@ class UnitsController < ApplicationController
 
   def list_oa_ogtd
     term = params[:term] || ""
-# Upgrade 2.0.0 inizio
-=begin
-    @iccd_terms_oa_ogtd = IccdTermsOaOgtd.all(:select => "ogtd, ogtt",
-      :conditions => ["LOWER(ogtd) LIKE ?", "#{term}%"],
-      :order => 'ogtd, ogtt',
-      :limit => 10
-    )
-=end
     @iccd_terms_oa_ogtd = IccdTermsOaOgtd.select("ogtd, ogtt").
       where(["LOWER(ogtd) LIKE ?", "#{term}%"]).
       order('ogtd, ogtt').
       limit(10)
-# Upgrade 2.0.0 fine
 
     ActiveRecord::Base.include_root_in_json = false
     response = @iccd_terms_oa_ogtd.to_json(:methods => [:value], :only => :methods)
@@ -462,19 +343,10 @@ class UnitsController < ApplicationController
 
   def list_bdm_ogtd
     term = params[:term] || ""
-# Upgrade 2.0.0 inizio
-=begin
-    @iccd_terms_bdm_ogtd = IccdTermsBdmOgtd.all(:select => "ogtd as value",
-      :conditions => ["LOWER(ogtd) LIKE ?", "#{term}%"],
-      :order => 'ogtd',
-      :limit => 10
-    )
-=end
     @iccd_terms_bdm_ogtd = IccdTermsBdmOgtd.select("ogtd as value").
       where(["LOWER(ogtd) LIKE ?", "#{term}%"]).
       order('ogtd').
       limit(10)
-# Upgrade 2.0.0 fine
     ActiveRecord::Base.include_root_in_json = false
     response = @iccd_terms_bdm_ogtd.to_json(:methods => [:value], :only => :methods)
 
@@ -485,19 +357,10 @@ class UnitsController < ApplicationController
 
   def list_bdm_mtct
     term = params[:term] || ""
-# Upgrade 2.0.0 inizio
-=begin
-    @iccd_terms_bdm_mtct = IccdTermsBdmMtct.all(:select => "mtct as value",
-      :conditions => ["LOWER(mtct) LIKE ?", "#{term}%"],
-      :order => 'mtct',
-      :limit => 10
-    )
-=end
     @iccd_terms_bdm_mtct = IccdTermsBdmMtct.select("mtct as value").
       where(["LOWER(mtct) LIKE ?", "#{term}%"]).
       order('mtct').
       limit(10)
-# Upgrade 2.0.0 fine
     ActiveRecord::Base.include_root_in_json = false
     response = @iccd_terms_bdm_mtct.to_json(:methods => [:value], :only => :methods)
 
@@ -508,19 +371,10 @@ class UnitsController < ApplicationController
 
   def list_bdm_mtcm
     term = params[:term] || ""
-# Upgrade 2.0.0 inizio
-=begin
-    @iccd_terms_bdm_mtcm = IccdTermsBdmMtcm.all(:select => "mtcm as value",
-      :conditions => ["LOWER(mtcm) LIKE ?", "#{term}%"],
-      :order => 'mtcm',
-      :limit => 10
-    )
-=end
     @iccd_terms_bdm_mtcm = IccdTermsBdmMtcm.select("mtcm as value").
       where(["LOWER(mtcm) LIKE ?", "#{term}%"]).
       order('mtcm').
       limit(10)
-# Upgrade 2.0.0 fine
     ActiveRecord::Base.include_root_in_json = false
     response = @iccd_terms_bdm_mtcm.to_json(:methods => [:value], :only => :methods)
 
@@ -534,9 +388,7 @@ class UnitsController < ApplicationController
   def new
     terms
     iccd_terms
-# Upgrade 2.1.0 inizio
     sc2_terms
-# Upgrade 2.1.0 fine
     langs
     fond
     parent
@@ -612,9 +464,7 @@ class UnitsController < ApplicationController
   def edit
     terms
     iccd_terms
-# Upgrade 2.1.0 inizio
     sc2_terms
-# Upgrade 2.1.0 fine
     langs
     @unit = Unit.find(params[:id])
 
@@ -627,18 +477,10 @@ class UnitsController < ApplicationController
   end
 
   def create
-# Upgrade 2.0.0 inizio Strong parameters
-=begin
-    @unit = Unit.new(params[:unit]).tap do |unit|
-      unit.created_by = current_user.id
-      unit.updated_by = current_user.id
-    end
-=end
     @unit = Unit.new(unit_params).tap do |unit|
       unit.created_by = current_user.id
       unit.updated_by = current_user.id
     end
-# Upgrade 2.0.0 fine
     @full_path  = @unit.full_path
     @events     = @unit.events.sort_by(&:order_date)
 
@@ -665,9 +507,7 @@ class UnitsController < ApplicationController
     else
       terms
       iccd_terms
-# Upgrade 2.1.0 inizio
       sc2_terms
-# Upgrade 2.1.0 fine
       langs
       @events = @unit.events_for_view if @events.empty?
       render :action => "new"
@@ -684,10 +524,7 @@ class UnitsController < ApplicationController
 
     valid_and_saved = false
     Unit.transaction do
-# Upgrade 2.0.0 inizio Strong parameters
-#      @unit.update(params[:unit])
       @unit.update(unit_params)
-# Upgrade 2.0.0 fine
       valid_and_saved = @unit.update_sequence_for_structural_root if @unit.valid?
     end
 
@@ -725,9 +562,7 @@ class UnitsController < ApplicationController
       else
         terms
         iccd_terms
-# Upgrade 2.1.0 inizio
         sc2_terms
-# Upgrade 2.1.0 fine
         langs
         # OPTIMIZE: dry!!!
         @full_path = @unit.full_path
@@ -739,8 +574,6 @@ class UnitsController < ApplicationController
   end
 
   def ajax_update
-# Upgrade 2.0.0 inizio Strong parameters
-#    attribute, value = *params[:unit].to_a.flatten[0..1]
     attribute, value = unit_params.to_h.first
     # Il nome della colonna arriva dalla richiesta e finiva nel testo SQL: solo colonne
     # descrittive dell'unità (niente struttura dell'albero, gruppo, date, autori).
@@ -749,9 +582,7 @@ class UnitsController < ApplicationController
       return head(:unprocessable_entity)
     end
 
-#    Unit.update_all(["#{attribute} = ?", value], {:id => params[:id]})
     Unit.where({:id => params[:id]}).update_all(attribute => value)
-# Upgrade 2.0.0 fine
 
     respond_to do |format|
       format.json { render :json => {:status => 'success'} }
@@ -766,7 +597,6 @@ class UnitsController < ApplicationController
     redirect_to fond_units_url(@unit.root_fond_id), :notice => "Scheda eliminata"
   end
 
-# Upgrade 2.1.0 inizio
 	def sc2_voc_list
 		voc_name = params["voc"]
 		voc_scope = params["scope"]
@@ -800,7 +630,6 @@ class UnitsController < ApplicationController
 			end
 		end
 	end
-# Upgrade 2.1.0 fine
 
   private
 
@@ -862,11 +691,9 @@ class UnitsController < ApplicationController
     @selected_attributes
   end
 
-# Upgrade 2.0.0 inizio Strong parameters
     def unit_params
       without_server_managed(params.require(:unit).permit!)
     end
-# Upgrade 2.0.0 fine
 
 end
 

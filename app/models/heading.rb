@@ -15,9 +15,7 @@ class Heading < ActiveRecord::Base
   has_many :rel_fond_headings, :autosave => true, :dependent => :destroy
   has_many :fonds, :through => :rel_fond_headings
 
-# Upgrade 2.2.0 inizio
   belongs_to :group
-# Upgrade 2.2.0 fine
 
   # Validations
   validates_presence_of :name
@@ -41,30 +39,6 @@ class Heading < ActiveRecord::Base
   # Named scopes
   # OPTIMIZE: il metodo sembra inutilizzato.
   # Modificarlo in modo che venga usato da azione list o eliminarlo
-# Upgrade 2.0.0 inizio
-=begin
-  named_scope :autocomplete_list, lambda{|*term|
-    term = term.shift
-    if term.present?
-      conditions = ["LOWER(heading_type) LIKE :term
-                      OR LOWER(name) LIKE :term
-                      OR LOWER(dates) LIKE :term
-                      OR LOWER(qualifier) LIKE :term",
-        {:term => "%#{term}%"}]
-      limit = 20
-    else
-      conditions = nil
-      limit = nil
-    end
-
-    {
-      :select => "id, heading_type, name, dates, qualifier",
-      :conditions => conditions,
-      :order => "heading_type, name, dates, qualifier",
-      :limit => limit
-    }
-  }
-=end
   scope :autocomplete_list, -> (*term) {
     term = term.shift
     if term.present?
@@ -84,17 +58,11 @@ class Heading < ActiveRecord::Base
     order("heading_type, name, dates, qualifier").
     limit(limit)
   }
-# Upgrade 2.0.0 fine
 
-# Upgrade 2.2.0 inizio
   scope :list, -> { select("headings.id, headings.heading_type, headings.name, headings.dates, headings.qualifier, group_id, groups.short_name").joins(:group) }
-# Upgrade 2.2.0 fine
 
   def self.find_or_initialize(params)
-# Upgrade 2.0.0 inizio
-#    self.find_or_initialize_by_name_and_dates_and_qualifier_and_heading_type_and_group_id(params)
     self.find_or_initialize_by(params)
-# Upgrade 2.0.0 fine
   end
 end
 

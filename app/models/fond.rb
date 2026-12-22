@@ -33,48 +33,28 @@ class Fond < ActiveRecord::Base
   has_one :import, :as => :importable, :dependent => :destroy
 
   has_many :fond_names, :dependent => :destroy
-# Upgrade 2.0.0 inizio
-#  has_many :other_names, :class_name => 'FondName', :conditions => {:qualifier => 'O'}
   has_many :other_names, -> {where({:qualifier => 'O'})}, :class_name => 'FondName'
-# Upgrade 2.0.0 fine
 
-# Upgrade 2.0.0 inizio
-#  has_many :fond_editors, :dependent => :destroy, :order => :edited_at
   has_many :fond_editors, -> {order(:edited_at)}, :dependent => :destroy
-# Upgrade 2.0.0 fine
   has_many :fond_identifiers, :dependent => :destroy
   has_many :fond_langs, :dependent => :destroy
   has_many :fond_owners, :dependent => :destroy
   has_many :fond_urls, :dependent => :destroy
 
-# Upgrade 2.0.0 inizio
-#  has_many :units, :dependent => :destroy, :order => "units.sequence_number"
   has_many :units, -> {order("units.sequence_number")}, :dependent => :destroy
 
-# Upgrade 2.0.0 fine
   # OPTIMIZE: disambiguare nome dell'associazione => descendant_units_of_root ???
-# Upgrade 2.0.0 inizio
-#  has_many :descendant_units, :class_name => "Unit", :foreign_key => :root_fond_id, :readonly => true
   has_many :descendant_units, -> {readonly}, :class_name => "Unit", :foreign_key => :root_fond_id
-# Upgrade 2.0.0 fine
 
-# Upgrade 2.2.0 inizio
   belongs_to :group
-# Upgrade 2.2.0 fine
 
   def active_descendant_units_count
-# Upgrade 2.0.0 inizio
-#    Unit.count("id", :joins => :fond, :conditions => {:fond_id => subtree_ids, :fonds => {:trashed => false}})
     Unit.joins(:fond).where({:fond_id => subtree_ids, :fonds => {:trashed => false}, :ancestry => nil}).count("id")
-# Upgrade 2.0.0 fine
   end
 
   def active_descendant_units_count_children
-# Upgrade 2.0.0 inizio
-#    Unit.count("id", :joins => :fond, :conditions => {:fond_id => subtree_ids, :fonds => {:trashed => false}})
 #    Unit.joins(:fond).where({:fond_id => id, :fonds => {:trashed => false}, :ancestry => #nil}).count("id")
    Unit.joins(:fond).where({:fond_id => subtree_ids, :ancestry_depth =>0, :fonds => {:trashed => false}, :ancestry => nil}).count("id")
-# Upgrade 2.0.0 fine
   end
 
   has_many :digital_objects, :as => :attachable, :dependent => :destroy
@@ -91,10 +71,7 @@ class Fond < ActiveRecord::Base
   has_many :projects, :through => :rel_project_fonds
 
   has_many :rel_fond_document_forms, :autosave => true, :dependent => :destroy
-# Upgrade 2.0.0 inizio
-#  has_many :document_forms, :through => :rel_fond_document_forms, :order => "document_forms.name"
   has_many :document_forms, -> {order("document_forms.name")}, :through => :rel_fond_document_forms
-# Upgrade 2.0.0 fine
 
   has_many :rel_fond_sources, :autosave => true, :dependent => :destroy
   has_many :sources, :through => :rel_fond_sources
@@ -181,37 +158,7 @@ class Fond < ActiveRecord::Base
     :note
 
   # Scopes
-# Upgrade 2.0.0 inizio
-=begin
-  named_scope :list, {:select => "id, name, units_count, fond_type, updated_at, db_source", :include => :preferred_event}
-
-  named_scope :default_order, {:order => "fonds.name"}
-
-  named_scope :search, lambda{|q|
-    conditions = ["LOWER(fonds.name) LIKE :q", {:q => "%#{q.downcase.squish}%"}] if q.present?
-    { :conditions => conditions }
-  }
-
-  named_scope :unassigned_to_custodian, lambda { |*args|
-    opts      = args.shift
-    custodian = opts.respond_to?(:'[]') && opts[:unless]
-
-    conditions = if custodian && custodian.id
-      ["rel_custodian_fonds.fond_id IS NULL OR rel_custodian_fonds.custodian_id = ?", custodian.id]
-    else
-      "rel_custodian_fonds.fond_id IS NULL"
-    end
-    { :joins => "LEFT OUTER JOIN rel_custodian_fonds ON fonds.id = rel_custodian_fonds.fond_id",
-      :conditions => conditions }
-  }
-=end
-# Upgrade 2.2.0 inizio
-#  scope :list, -> {select("id, name, units_count, fond_type, updated_at, db_source").includes(:preferred_event)}
-#  scope :list, -> {select("fonds.id, fonds.name, units_count, fond_type, fonds.updated_at, db_source, group_id, groups.short_name").joins(:group).includes(:preferred_event)}
-# Upgrade 2.2.0 fine
-# Upgrade 3.0.0 inizio
    scope :list, -> {select("fonds.id, fonds.name, units_count, fond_type, fonds.updated_at, fonds.published, db_source, group_id, groups.short_name").joins(:group).includes(:preferred_event)}
-# Upgrade 3.0.0 fine
 
   scope :default_order, -> {order("fonds.name")}
 
@@ -231,7 +178,6 @@ class Fond < ActiveRecord::Base
     end
     joins("LEFT OUTER JOIN rel_custodian_fonds ON fonds.id = rel_custodian_fonds.fond_id").where(conditions)
   }
-# Upgrade 2.0.0 fine
 
   # Virtual attributes
 
@@ -256,45 +202,27 @@ class Fond < ActiveRecord::Base
   end
 
   def sorted_rel_creator_fonds
-# Upgrade 2.0.0 inizio
-#    rel_creator_fonds.all(:include => {:creator => [:preferred_name, :preferred_event]}).sort_by{|rel| rel.creator.try(:preferred_name).try(:name) || 'zz'}
     rel_creator_fonds.includes({:creator => [:preferred_name, :preferred_event]}).sort_by{|rel| rel.creator.try(:preferred_name).try(:name) || 'zz'}
-# Upgrade 2.0.0 fine
   end
 
   def sorted_rel_custodian_fonds
-# Upgrade 2.0.0 inizio
-#    rel_custodian_fonds.all(:include => {:custodian => :preferred_name}).sort_by{|rel| rel.custodian.try(:preferred_name).try(:name) || 'zz'}
     rel_custodian_fonds.includes({:custodian => :preferred_name}).sort_by{|rel| rel.custodian.try(:preferred_name).try(:name) || 'zz'}
-# Upgrade 2.0.0 fine
   end
 
   def sorted_rel_project_fonds
-# Upgrade 2.0.0 inizio
-#    rel_project_fonds.all(:include => :project).sort_by{|rel| rel.project.try(:name) || 'zz'}
     rel_project_fonds.includes(:project).sort_by{|rel| rel.project.try(:name) || 'zz'}
-# Upgrade 2.0.0 fine
   end
 
   def sorted_rel_fond_document_forms
-# Upgrade 2.0.0 inizio
-#    rel_fond_document_forms.all(:include => :document_form).sort_by{|rel| rel.document_form.try(:name) || 'zz'}
     rel_fond_document_forms.includes(:document_form).sort_by{|rel| rel.document_form.try(:name) || 'zz'}
-# Upgrade 2.0.0 fine
   end
 
   def sorted_rel_fond_sources
-# Upgrade 2.0.0 inizio
-#    rel_fond_sources.all(:include => :source).sort_by{|rel| rel.source.try(:short_title) || 'zz'}
     rel_fond_sources.includes(:source).sort_by{|rel| rel.source.try(:short_title) || 'zz'}
-# Upgrade 2.0.0 fine
   end
 
   def sorted_rel_fond_headings
-# Upgrade 2.0.0 inizio
-#    rel_fond_headings.all(:include => :heading).sort_by{|rel| rel.heading.try(:name) || 'zz'}
     rel_fond_headings.includes(:heading).sort_by{|rel| rel.heading.try(:name) || 'zz'}
-# Upgrade 2.0.0 fine
   end
 
   # Grid support: bulk creation of units
@@ -308,10 +236,7 @@ class Fond < ActiveRecord::Base
   end
 
   def path_items(depth=0)
-# Upgrade 2.0.0 inizio
-#    path.from_depth(depth).all(:select => "id, name, ancestry")
     path.from_depth(depth).select("id, name, ancestry")
-# Upgrade 2.0.0 fine
   end
 
   def update_deletable_status
@@ -324,16 +249,9 @@ class Fond < ActiveRecord::Base
   private
 
   def compact_langs
-# Upgrade 2.0.0 inizio
-=begin
-    fond_langs.delete_if do |i|
-      fond_langs.take(fond_langs.index(i)).any?{|e| e.code == i.code}
-    end
-=end
     fond_langs.to_a.delete_if do |i|
       fond_langs.take(fond_langs.index(i)).any?{|e| e.code == i.code}
     end
-# Upgrade 2.0.0 fine
   end
 
   def at_most_one_custodian

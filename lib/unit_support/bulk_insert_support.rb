@@ -109,10 +109,7 @@ module BulkInsertSupport
     def quoted_values_sets
       values_sets.map do |values_set|
         values_set.map do |value|
-# Upgrade 2.0.0 inizio
-#          ActiveRecord::Base.instance_eval { quote_value(value) }
           ActiveRecord::Base.connection.quote(value)
-# Upgrade 2.0.0 fine
         end
       end
     end

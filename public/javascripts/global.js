@@ -115,7 +115,6 @@ $(document).ready(function() {
   });
 
 
-/* Upgrade 2.2.0 inizio */
   $("#user-form").submit(function (e) { return user_form_submit(); } );
   function user_form_submit()
   {
@@ -270,19 +269,16 @@ $(document).ready(function() {
       $('#select_anagraphic_group_modal').modal('hide');
     }
   );
-/* Upgrade 2.2.0 fine */
 
   // EDITORS
 
   $("#add-editor-modal").click(function(){
-/* Upgrade 2.2.0 inizio */
     var group_id = $("#group_id").val();
     var url;
     if (group_id != null)
       url = "/editors/modal_new?group_id=" + group_id;
     else
       url = "/editors/modal_new";
-/* Upgrade 2.2.0 fine */
     $.get(url).done(function(data){
       $('#add-editor-container').html(data);
       $('#add-editor-container #add-editor-dialog').modal("show");
@@ -322,14 +318,11 @@ $(document).ready(function() {
       alert("I campi Busta e Fascicolo non devono essere vuoti");
       return false;
     }
-/* Upgrade 2.2.0 inizio */
-    //$("#unit_reference_number").attr("value","b. " + $('#unit_folder_number').val() + ", fasc. " +$('#unit_file_number').val());
     var folder_number_prefix;
     var file_number_prefix;
     folder_number_prefix = gvCreateUnitReferenceNumberSettings.folder_number_prefix_get();
     file_number_prefix = gvCreateUnitReferenceNumberSettings.file_number_prefix_get();
     $("#unit_reference_number").attr("value",folder_number_prefix + $('#unit_folder_number').val() + ", " + file_number_prefix +$('#unit_file_number').val());
-/* Upgrade 2.2.0 fine */
     return false;
   });
 
@@ -488,7 +481,6 @@ $(document).ready(function() {
 
   // CLONE NESTED ATTRIBUTES
   // OPTIMIZE: la funzione clone può essere estratta e condivisa come quella di autocomplete
-/* Upgrade 2.1.0 inizio */
   $('form a.add_child').click( function() { add_child_click($(this)); } );
 
   $(document).delegate('#new_anagraphic a.anag_child', 'click', function () {
@@ -596,7 +588,6 @@ $(document).ready(function() {
 		}
 		return op_value;
 	}
-/* Upgrade 2.1.0 fine */
 	
   // i campi Textile usano l'editor visuale (textile-editor.js); markItUp solo se manca
   if (typeof Quill === 'undefined') { $('.textile').markItUp(mySettings,{}); }

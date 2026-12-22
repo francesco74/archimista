@@ -21,14 +21,8 @@
     </tr>
   </table>
 
-<%# Upgrade 2.0.0 inizio %>
-  <%#= render :partial => "shared/show_editors", :object => @document_form.document_form_editors %>
   <%= render :partial => "shared/show_editors", :object => @document_form.document_form_editors, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
 
 </div>
 
-<%# Upgrade 2.0.0 inizio %>
-<%#= render :partial => "shared/side", :object => @document_form %>
 <%= render :partial => "shared/side", :object => @document_form, as: "object" %>
-<%# Upgrade 2.0.0 fine %>

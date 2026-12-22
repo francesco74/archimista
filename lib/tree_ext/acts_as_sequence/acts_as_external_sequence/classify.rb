@@ -43,19 +43,6 @@ module TreeExt
       end
 
       def records
-# Upgrade 2.0.0 inizio
-=begin
-        @records ||= model_class.find :all,
-                      :order => 'sequence_number',
-                      :conditions => [
-                        "id IN (:record_ids) AND #{model_class.connection.quote_column_name(foreign_key.to_s)} NOT IN (:new_parent_id)",
-                        {
-                          :record_ids => record_ids,
-                          :external_foreign_key => foreign_key.to_s,
-                          :new_parent_id => new_external_parent_id
-                        }
-                      ]
-=end
         @records ||= model_class.
                       where(
                         [
@@ -68,7 +55,6 @@ module TreeExt
                         ]
                       ).
                       order('sequence_number')
-# Upgrade 2.0.0 fine
       end
 
       def old_external_parent_ids
@@ -85,10 +71,7 @@ module TreeExt
 
       def starting_position
         return @starting_position if @starting_position
-# Upgrade 2.0.0 inizio
-#        previous_record     = model_class.prepare_position_by('position DESC').first(:conditions => {foreign_key => new_external_parent_id})
         previous_record     = model_class.prepare_position_by('position DESC').where({foreign_key => new_external_parent_id}).first
-# Upgrade 2.0.0 fine
         @starting_position  = previous_record ? (previous_record.position.to_i + 1) : 1
       end
 

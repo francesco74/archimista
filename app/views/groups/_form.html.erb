@@ -1,7 +1,4 @@
-<%# Upgrade 2.0.0 inizio %>
-<%#= render :partial => "shared/generic_error_message", :object => @group %>
 <%= render :partial => "shared/generic_error_message", object: @group, as: "object"%>
-<%# Upgrade 2.0.0 fine %>
 
 <div class="span9">
 <%# TAI aggiunto = prima di form_for %>
@@ -9,15 +6,12 @@
 <%# TAI aggiunto raw() %>
 <%# TAI aggiunto parametro per specificare nome e caption, cambiato t('name') in t('group_name') %>
   <%= f.label :name, raw(t('group_name') + required_marker) %>
-<%# Upgrade 2.1.0 inizio %>
   <% if @group.name == "default" %>
     <%= f.text_field :name, :class => "span6", :readonly => true %>
   <% else %>
     <%= f.text_field :name, :class => "span6" %>
   <% end %>
-<%# Upgrade 2.1.0 fine %>
 
-<%# Upgrade 2.1.0 inizio %>
   <%= f.label :short_name, raw(t('group_short_name') + required_marker) %>
   <%= f.text_field :short_name, :class => "span6" %>
 
@@ -62,8 +56,6 @@
       <span class="muted"><%= t('group_logo_images') %></span>
     </div>
   <% end %>
-
-<%# Upgrade 2.1.0 fine %>
 
   <p><%= f.submit @group.new_record? ? t('create_group') : t('save'), :class => "btn btn-primary" %></p>
 <% end %>

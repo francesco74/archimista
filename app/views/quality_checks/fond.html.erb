@@ -30,10 +30,7 @@
         :field => t('name'))) %>
     </p>
     <div id="fonds-no-name" class="collapse">
-<%# Upgrade 2.0.0 inizio %>
-      <%#= render :partial => "fond", :object => @fonds_with_no_name %>
       <%= render :partial => "fond", :object => @fonds_with_no_name, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
     </div>
   <% end %>
 
@@ -50,10 +47,7 @@
         :field => t('date_event'))) %>
     </p>
     <div id="fonds-no-event" class="collapse">
-<%# Upgrade 2.0.0 inizio %>
-      <%#= render :partial => "fond", :object => @fonds_with_no_event %>
       <%= render :partial => "fond", :object => @fonds_with_no_event, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
     </div>
   <% end %>
 
@@ -70,14 +64,10 @@
         :field => t('short_fond_type'))) %>
     </p>
     <div id="fonds-no-type"  class="collapse">
-<%# Upgrade 2.0.0 inizio %>
-      <%#= render :partial => "fond", :object => @fonds_with_no_fond_type %>
       <%= render :partial => "fond", :object => @fonds_with_no_fond_type, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
     </div>
   <% end %>
 
-<%# Upgrade 3.0.0 inizio %>
 <%# Requisito minimo unità correlate %>
 <h4>4. <%= t('short_units_count') %></h4>
   <% if @fonds_with_no_units.count.zero? %>
@@ -93,7 +83,6 @@
       <%= render :partial => "fond", :object => @fonds_with_no_units, as: "object" %>
     </div>
   <% end %>
-<%# Upgrade 3.0.0 fine %>
 
   <h3 class="section">Requisiti medi</h3>
   <h4>1. <%= t('description') %> </h4>
@@ -109,10 +98,7 @@
           :precision => 2),
         :field => t('description'))) %>
     <div id="fonds-no-description" class="collapse">
-<%# Upgrade 2.0.0 inizio %>
-      <%#= render :partial => "fond", :object => @fonds_with_no_description %>
       <%= render :partial => "fond", :object => @fonds_with_no_description, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
     </div>
   <% end %>
 
@@ -129,10 +115,7 @@
         :field =>  t('history'))) %>
     </p>
     <div id="fonds-no-history" class="collapse">
-<%# Upgrade 2.0.0 inizio %>
-      <%#= render :partial => "fond", :object => @fonds_with_no_history %>
       <%= render :partial => "fond", :object => @fonds_with_no_history, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
     </div>
   <% end %>
 
@@ -149,14 +132,10 @@
         :field =>  t('length'))) %>
     </p>
     <div id="fonds-no-length" class="collapse">
-<%# Upgrade 2.0.0 inizio %>
-      <%#= render :partial => "fond", :object => @fonds_with_no_length %>
       <%= render :partial => "fond", :object => @fonds_with_no_length, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
     </div>
   <% end %>
 
-<%# Upgrade 3.0.0 inizio %>
 <%# Aggiunta requisiti medi progetti e fonti %>
 <h4>4. <%= t('projects') %></h4>
   <% if @projects.present? %>
@@ -180,7 +159,6 @@
       <%= render :partial => "fond", :object => @fonds_with_sources, as: "object" %>
     </div>
   <% end %>
-<%# Upgrade 3.0.0 fine %>
 
   <h2>Soggetti produttori</h2>
 

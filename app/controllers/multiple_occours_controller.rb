@@ -1,6 +1,5 @@
 class MultipleOccoursController < ApplicationController
   
-  # Upgrade 3.0.0 inizio
   def current_ability
     if @current_ability.nil?
       if (current_user.is_multi_group_user?())
@@ -15,7 +14,6 @@ class MultipleOccoursController < ApplicationController
     end
     return @current_ability
   end
-# Upgrade 3.0.0 fine
 
   def index
  # FIXME: capire se accessible_by funziona con altri tipi di utenza

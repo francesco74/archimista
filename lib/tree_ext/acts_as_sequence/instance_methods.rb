@@ -22,17 +22,11 @@ module TreeExt
       end
 
       def active_subtree_ids
-# Upgrade 2.0.0 inizio
-#        subtree.all(:select => 'id', :conditions => {:trashed => [false,nil]}).map{|rec| rec.id}
         subtree.select('id').where({:trashed => [false,nil]}).map{|rec| rec.id}
-# Upgrade 2.0.0 fine
       end
 
       def trashed_subtree_ids
-# Upgrade 2.0.0 inizio
-#        subtree.all(:select => 'id', :conditions => {:trashed => true}).map{|rec| rec.id}
         subtree.select('id').where({:trashed => true}).map{|rec| rec.id}
-# Upgrade 2.0.0 fine
       end
 
     end

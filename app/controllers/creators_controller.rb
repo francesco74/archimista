@@ -1,11 +1,8 @@
 class CreatorsController < ApplicationController
   helper_method :sort_column
   load_and_authorize_resource
-# Upgrade 2.2.0 inizio
   skip_load_and_authorize_resource :only => [ :list ]
-# Upgrade 2.2.0 fine
 
-# Upgrade 2.2.0 inizio
   def current_ability
     if @current_ability.nil?
       if (current_user.is_multi_group_user?())
@@ -30,26 +27,11 @@ class CreatorsController < ApplicationController
     end
     return @current_ability
   end
-# Upgrade 2.2.0 fine
 
   def index
-# Upgrade 2.0.0 inizio
-=begin
-    @creators = Creator.list.search(params[:q]).accessible_by(current_ability, :read).paginate(:page => params[:page],
-      :order => sort_column + ' ' + sort_direction,
-      :include => :preferred_event)
-=end
-# Upgrade 2.2.0 inizio
-=begin
-    @creators = Creator.list.search(params[:q]).accessible_by(current_ability, :read).
-      order(sort_column + ' ' + sort_direction).
-      includes(:preferred_event).page(params[:page])
-=end
     @creators = Creator.list.search(params[:q]).accessible_by(current_ability, :read).
       order(sort_column + ' ' + sort_direction).
       includes(:preferred_event,:projects).page(params[:page])
-# Upgrade 2.2.0 fine
-# Upgrade 2.0.0 fine
   end
 
   def list
@@ -84,20 +66,15 @@ class CreatorsController < ApplicationController
   end
 
   def create
-# Upgrade 2.0.0 inizio Strong parameters
 #    @creator = Creator.new(params[:creator]).tap do |creator|
     @creator = Creator.new(creator_params).tap do |creator|
-# Upgrade 2.0.0 fine
       creator.created_by = current_user.id
       creator.updated_by = current_user.id
-# Upgrade 2.2.0 inizio
-#      creator.group_id = current_user.group_id
         if current_user.is_multi_group_user?()
           creator.group_id = current_ability.target_group_id
         else
           creator.group_id = current_user.rel_user_groups[0].group_id
         end
-# Upgrade 2.2.0 fine
     end
     @events = @creator.events.sort_by(&:order_date)
     @creator.save
@@ -120,10 +97,7 @@ class CreatorsController < ApplicationController
   def update
     @creator = Creator.find(params[:id]).tap {|creator| creator.updated_by = current_user.id }
     @events = @creator.events.sort_by(&:order_date)
-# Upgrade 2.0.0 inizio Strong parameters
-#    @creator.update(params[:creator])
     @creator.update(creator_params)
-# Upgrade 2.0.0 fine
     setup_relation_collections  # must be called after validation, otherwise records
     # marked for destruction won't be processed
 
@@ -152,27 +126,13 @@ class CreatorsController < ApplicationController
   def setup_relation_collections
     return unless @creator
 
-# Upgrade 2.0.0 inizio
-=begin
-    relation_collections  :related => "fonds", :through => "rel_creator_fonds",
-      :available => Fond.accessible_by(current_ability, :read).roots.active.count('id'),
-      :suggested => Proc.new{ Fond.roots.active.all( :select => 'id, name', :order => "name" ) }
-=end
     relation_collections  :related => "fonds", :through => "rel_creator_fonds",
       :available => Fond.accessible_by(current_ability, :read).roots.active.count('id'),
       :suggested => Proc.new{ Fond.roots.active.select('id, name').order("name" ) }
-# Upgrade 2.0.0 fine
 
-# Upgrade 2.0.0 inizio
-=begin
-    relation_collections  :related => "institutions", :through => "rel_creator_institutions",
-      :available => Institution.accessible_by(current_ability, :read).count('id'),
-      :suggested => Proc.new{ Institution.accessible_by(current_ability, :read).all(:select => 'id, name', :order => 'name') }
-=end
     relation_collections  :related => "institutions", :through => "rel_creator_institutions",
       :available => Institution.accessible_by(current_ability, :read).count('id'),
       :suggested => Proc.new{ Institution.accessible_by(current_ability, :read).select('id, name').order('name') }
-# Upgrade 2.0.0 fine
 
     relation_collections  :related => "related_creators", :through => "rel_creator_creators",
       :available => Creator.accessible_by(current_ability, :read).count('id'),
@@ -180,25 +140,17 @@ class CreatorsController < ApplicationController
 
     relation_collections  :related => "sources", :through => "rel_creator_sources"
 
-# Upgrade 2.0.0 inizio
-#    @association_types = CreatorAssociationType.all(:select => 'id, association_type', :order => 'id')
     @association_types = CreatorAssociationType.select('id, association_type').order('id')
-# Upgrade 2.0.0 fine
   end
 
   def sort_column
-# Upgrade 2.2.0 inizio
-#    safe_sort_column(params[:sort], "name")
     safe_sort_column(params[:sort], "creator_names.name")
-# Upgrade 2.2.0 fine
   end
 
-# Upgrade 2.0.0 inizio Strong parameters
   private
     def creator_params
       without_server_managed(params.require(:creator).permit!)
     end
-# Upgrade 2.0.0 fine
 
 end
 

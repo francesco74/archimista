@@ -101,19 +101,6 @@ module Archidate
     #    record.end_date_format == 'O' # || record.end_date_format.not_in?(end_date_spec_values)
     #  }
 
-# Upgrade 2.0.0 inizio
-=begin
-    validates_presence_of :start_date_from,
-      :if => lambda{|record|
-        !record.invalid_start_date?                               &&
-        record.start_date_spec?                                   &&
-        record.start_date_spec.is_in?(start_date_spec_values)     &&
-        record.start_date_valid?                                  &&
-        record.start_date_valid.is_in?(start_date_valid_values)   &&
-        record.start_date_format?                                 &&
-        record.start_date_format.is_in?(start_date_format_values)
-      }
-=end
 # non è chiaro perché si è resa necessaria questa correzione. E' giusta?
 # non capisco come self.class.start_date_spec_values possa essere la stessa self.start_date_spec_values inizializzata in initialize_defaults
 # credo che l'idea era che in initialize_defaults si dovevano impostare dei valori nelle singole istanze e non nella classe
@@ -127,24 +114,13 @@ module Archidate
         record.start_date_format?                                 &&
         record.start_date_format.is_in?(self.class.start_date_format_values)
       }
-# Upgrade 2.0.0 fine
 
-# Upgrade 2.0.0 inizio
-=begin
-    validates_presence_of :end_date_from,
-      :if => lambda{|record|
-        record.start_date_from?                                       &&
-        record.end_date_format?                                       &&
-        record.end_date_format.is_in?(end_date_format_values - ['U'])
-      }
-=end
     validates_presence_of :end_date_from,
       :if => lambda{|record|
         record.start_date_from?                                       &&
         record.end_date_format?                                       &&
         record.end_date_format.is_in?(self.class.end_date_format_values - ['U'])
       }
-# Upgrade 2.0.0 fine
 
     # should never occur because automatically generated
     validates_presence_of :start_date_to, :if => :start_date_from?
@@ -218,18 +194,10 @@ module Archidate
     belongs_to :entity, :class_name => @entity_class_name, :foreign_key => @entity_foreign_key
 
     # Named scopes
-# Upgrade 2.0.0 inizio
-=begin
-    named_scope :ordered, {:order => "#{self.table_name}.order_date ASC"}
-    named_scope :for_entity, lambda{|entity|
-      {:conditions => ["#{self.table_name}.#{entity_foreign_key} = ?", entity.id]}
-    }
-=end
     scope :ordered, -> { {:order => "#{self.table_name}.order_date ASC"} }
     scope :for_entity, ->(entity) {
       where(["#{self.table_name}.#{entity_foreign_key} = ?", entity.id])
     }
-# Upgrade 2.0.0 fine
   end # acts_as_archidate
 
   # TODO: improve readability

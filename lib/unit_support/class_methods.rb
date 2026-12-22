@@ -9,10 +9,8 @@ module UnitSupport
     include BulkInsertSupport
 
   def ar_connection
-# Upgrade 2.0.0 inizio
 #    connection
     retrieve_connection
-# Upgrade 2.0.0 fine
   end
 
     # Arrange given terms in a hash of ordered hashes, ready to be converted to json,
@@ -45,22 +43,12 @@ module UnitSupport
       else
         fond.units
       end.
-# Upgrade 2.0.0 inizio
-=begin
-        paginate( :page => params[:page],
-                  :per_page => (params[:rows] || Unit.per_page),
-                  :select => select_for_grid(selected_attributes),
-                  :joins => joins_for_grid,
-                  :conditions => conditions_for_grid(params),
-                  :order => order_sql_for_grid(params) )
-=end
         select(select_for_grid(selected_attributes)).
         joins(joins_for_grid).
         where(conditions_for_grid(params)).
         order(order_sql_for_grid(params)).
         limit((params[:rows] || Unit.per_page)).
         page(params[:page])
-# Upgrade 2.0.0 fine
     end
 
     def jqgrid_rows(units, selected_attributes, display_sequence_numbers)
@@ -86,32 +74,6 @@ module UnitSupport
     end
 
     # TODO: [Luca] questo e metodi seguenti => rendere dignitosi
-# Upgrade 2.0.0 inizio
-=begin
-    def bulk_create(number_of_records, params, opts={})
-      return if number_of_records.to_i < 1 || self.new(params).invalid?
-
-      first_inserted  = nil
-
-      transaction do
-        bulk_insert_builder(number_of_records, params, opts).statements.each do |statement|
-          connection.execute(statement)
-        end
-        # NOTE: NON THREAD-SAFE, per renderlo thread-safe, gestire il last come variabile di istanza dell'oggetto BulkInsertBuilder
-        result              = connection.execute(last_insert_id_sql)
-        first_inserted      = find(first_inserted_id(result, number_of_records))
-        result.free if connection.adapter_name.downcase.match(/mysql/)
-        new_units_count     = Unit.count('id', :conditions => {:fond_id => params[:fond_id]})
-
-        # TODO: [Luca] spostare in un metodo
-        Fond.update_all({:units_count => new_units_count}, {:id => params[:fond_id]})
-        first_inserted.update_sequence if first_inserted.respond_to? :update_sequence
-        first_inserted.update_sequence_for_structural_root if first_inserted.respond_to? :update_sequence_for_structural_root
-      end
-
-      first_inserted
-    end
-=end
     def bulk_create(number_of_records, params, opts={})
       return if number_of_records.to_i < 1 || self.new(params).invalid?
 
@@ -125,10 +87,7 @@ module UnitSupport
         # NOTE: NON THREAD-SAFE, per renderlo thread-safe, gestire il last come variabile di istanza dell'oggetto BulkInsertBuilder
         result              = ar_connection.execute(last_insert_id_sql)
         first_inserted      = find(first_inserted_id(result, number_of_records))
-# Upgrade 2.0.0 inizio
-#        result.free if ar_connection.adapter_name.downcase.match(/mysql/)
         if ar_connection.adapter_name.downcase == "mysql" then result.free end
-# Upgrade 2.0.0 fine
         new_units_count     = Unit.where({:fond_id => params[:fond_id]}).count('id')
 
         # TODO: [Luca] spostare in un metodo
@@ -139,21 +98,14 @@ module UnitSupport
 
       first_inserted
     end
-# Upgrade 2.0.0 fine
 
     def bulk_delete(ids)
       return false if ids.blank?
 
       transaction do
         unit_ids = ids.map{|id| find(id).subtree_ids}.flatten.uniq
-# Upgrade 2.0.0 inizio
-=begin
-        fond_ids =  find(:all, :select => "DISTINCT fond_id", :conditions => {:id => unit_ids}).
-                    map{|u|u.fond_id} # warning: must be found *before* deletion
-=end
         fond_ids =  select("DISTINCT fond_id").where(id: unit_ids).
                     map{|u|u.fond_id} # warning: must be found *before* deletion
-# Upgrade 2.0.0 fine
         UnitEvent.where(:unit_id => unit_ids).delete_all
         DigitalObject.where(:attachable_type => 'Unit', :attachable_id => unit_ids).delete_all
         where(:id => unit_ids).delete_all
@@ -222,19 +174,16 @@ module UnitSupport
     end
 
     def last_insert_id_sql
-# Upgrade 2.0.0 inizio
 #      case connection.adapter_name.downcase
 #      when 'mysql', 'mysql2' then %Q{SELECT LAST_INSERT_ID() AS `id`}
       case ar_connection.adapter_name.downcase
       when 'mysql', 'mysql2' then %Q{SELECT LAST_INSERT_ID() AS id}
-# Upgrade 2.0.0 fine
       when 'sqlite' then %Q{SELECT LAST_INSERT_ROWID() AS "id"}
       when 'postgresql' then %Q{SELECT currval('units_id_seq') AS "id"}
       end
     end
 
     def first_inserted_id(result, number_of_records)
-# Upgrade 2.0.0 inizio
 #      case connection.adapter_name.downcase
 #        when 'mysql', 'mysql2' then result.fetch_hash['id']
 #        when 'sqlite', 'postgresql' then result.first['id'].to_i - number_of_records.to_i + 1
@@ -244,31 +193,26 @@ module UnitSupport
         when 'mysql2' then result.first[0].to_i
         when 'sqlite', 'postgresql' then result.first['id'].to_i - number_of_records.to_i + 1
       end
-# Upgrade 2.0.0 fine
     end
 
     # Grid search support
 
     def columns_of_type(*types)
       columns.select do |column|
-# Upgrade 2.0.0 inizio
 #        types.map(&:to_s).include?(column.instance_variable_get(:'@type').to_s) && columns_to_search.include?(column.name)
         types.map(&:to_s).include?(column.type.to_s) && columns_to_search.include?(column.name)
-# Upgrade 2.0.0 fine
       end
     end
 
     def conditions_for_strings(params)
       columns_of_type(:string).map do |column|
         if params[column.name.to_s].present?
-# Upgrade 3.0.0 inizio
 # Corretto il like su codici schede speciali 
           if column.name.to_s.eql?("sc2_tsk")
             ["LOWER(#{quoted_table_name}.#{column.name}) LIKE ?", "#{params[column.name.to_s].squish.downcase}"]
           else
             ["LOWER(#{quoted_table_name}.#{column.name}) LIKE ?", "%#{params[column.name.to_s].squish.downcase}%"]  
           end
-# Upgrade 3.0.0 fine          
         end
       end.compact
     end
@@ -307,7 +251,6 @@ module UnitSupport
     end
 
     def conditions_for_grid(params)
-# Upgrade 2.0.0 inizio
 # merge_conditions is a deprecated ActiveRecord::Base method from rails 2.3.8
 #      merge_conditions(
        misc_merge_conditions(
@@ -322,7 +265,6 @@ module UnitSupport
         ].flatten(1).compact
       )
     end
-# Upgrade 2.0.0 fine
 
   end
 end

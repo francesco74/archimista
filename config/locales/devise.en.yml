@@ -17,14 +17,9 @@ en:
       link: 'Sign in'
       signed_in: '' # 'Signed in successfully.'
       signed_out: 'Signed out successfully.'
-# Upgrade 2.0.0 inizio
 # spostati in failure
-#      unauthenticated: '' # 'You need to sign in or sign up before continuing.'
-#      invalid: 'Invalid email or password.'
-# Upgrade 2.0.0 fine
       # added by Codex
       sign_out: "Signout"
-# Upgrade 2.0.0 inizio
 # aggiunto per compatibilità con gemma devise-3.5.1
     failure:
       unauthenticated: '' # 'You need to sign in or sign up before continuing.'
@@ -35,7 +30,6 @@ en:
       locked: "Your account is temporarily locked after too many failed attempts: try again in a few minutes."
       last_attempt: "You have one more attempt before your account is temporarily locked."
       timeout: "Your session expired after a period of inactivity: please sign in again."
-# Upgrade 2.0.0 fine
     registrations:
       link: 'Sign up'
       updated: 'You updated your account successfully.'

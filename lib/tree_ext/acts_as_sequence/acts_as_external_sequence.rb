@@ -24,38 +24,6 @@ module TreeExt
       # overwrite instance variables with options given in the model
       override_defaults(options)
 
-# Upgrade 2.0.0 inizio
-=begin
-      named_scope :prepare_external_ordered_nodes, lambda{|structural_parent_ids|
-        {
-          :select => select_for_tree_options,
-          :joins => [external_parent_association_name.to_sym],
-          :order => order_for_tree_options,
-          :conditions => {external_parent_foreign_key.to_sym => structural_parent_ids}
-        }
-      }
-
-      # the position is scoped on the acts_as_list scope
-      named_scope :prepare_position_by, lambda{|additional_sql_order|
-        list_scope_fields_sql = list_scope_fields.map{|field| "#{table_name}.#{field}"}.join(', ')
-        order                 = [list_scope_fields_sql, additional_sql_order].join(', ')
-        select                = ["DISTINCT #{table_name}.id, #{table_name}.position", list_scope_fields_sql].join(', ')
-        {:select => select, :order => order}
-      }
-
-      named_scope :external_descendant_nodes_for, lambda{|external_node, options|
-        options               = options.blank? ? {} : options
-        options[:conditions] ||= {}
-        conditions            = merge_conditions(
-                                  {external_parent_foreign_key => external_node.subtree_ids},
-                                  options.delete(:conditions)
-                                )
-
-        { :conditions => conditions }.merge( options )
-      }
-
-      #named_scope :additional_conditions, lambda{|conditions| {:conditions => (conditions || {}) } }
-=end
       scope :prepare_external_ordered_nodes, ->(structural_parent_ids) {
         select(select_for_tree_options).
         joins([external_parent_association_name.to_sym]).
@@ -81,7 +49,6 @@ module TreeExt
 
         where(conditions).joins(options[:joins] || '')
       }
-# Upgrade 2.0.0 fine
 
       #after_save :update_sequence_for_structural_root
       after_create :insert_in_external_sequence

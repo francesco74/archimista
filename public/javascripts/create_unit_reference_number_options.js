@@ -1,4 +1,3 @@
-/* Upgrade 2.2.0 inizio */
 var gvCreateUnitReferenceNumberSettings;
 
 $(document).ready(
@@ -75,7 +74,6 @@ function CreateUnitReferenceNumberSettingsInit()
         $("#txt_file_number_prefix").val(settings.file_number_prefix_get());
       }
     );
-    //settings.dialog.on('hidden', function() { } );
     
     $("#default-create-unit-reference-number-options").click(
       function()
@@ -110,4 +108,3 @@ function CreateUnitReferenceNumberSettingsInit()
   }
   return settings;
 }
-/* Upgrade 2.2.0 fine */

@@ -1,4 +1,3 @@
-# Upgrade 2.1.0 inizio
 class CreateGroupImages < ActiveRecord::Migration[4.2]
   def self.up
     #
@@ -30,4 +29,3 @@ class CreateGroupImages < ActiveRecord::Migration[4.2]
     execute("DROP TABLE group_images")
 	end
 end
-# Upgrade 2.1.0 fine

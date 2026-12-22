@@ -1,16 +1,10 @@
-# Upgrade 2.0.0 inizio
 require 'csv'
-# Upgrade 2.0.0 fine
 
 class HeadingsController < ApplicationController
   helper_method :sort_column
 
-# Upgrade 2.2.0 inizio
-#  load_and_authorize_resource :except => [:ajax_list, :modal_new, :modal_link]
   load_and_authorize_resource :except => [:ajax_list, :modal_new, :modal_link, :import_csv]
-# Upgrade 2.2.0 fine
 
-# Upgrade 2.2.0 inizio
   def current_ability
     if @current_ability.nil?
       if (current_user.is_multi_group_user?())
@@ -61,32 +55,16 @@ class HeadingsController < ApplicationController
     end
     return @current_ability
   end
-# Upgrade 2.2.0 fine
 
   def index
     terms
     conditions = params[:view] ? {:heading_type => params[:view].to_s} : ""
 
-# Upgrade 2.0.0 inizio
-=begin
-    @headings = Heading.accessible_by(current_ability, :read).
-                paginate(:page => params[:page],
-                         :conditions => conditions,
-                         :order => sort_column + ' ' + sort_direction)
-
-    @counts_by_type = Heading.accessible_by(current_ability, :read).count("id", :group => :heading_type)
-
-    @units_counts = RelUnitHeading.count("id", :conditions => {:heading_id => @headings.map(&:id)}, :group => :heading_id)
-=end
-# Upgrade 2.2.0 inizio
-#    @headings = Heading.accessible_by(current_ability, :read).where(conditions).order(sort_column + ' ' + sort_direction).page(params[:page])
     @headings = Heading.list.accessible_by(current_ability, :read).where(conditions).order(sort_column + ' ' + sort_direction).page(params[:page])
-# Upgrade 2.2.0 fine
 
     @counts_by_type = Heading.accessible_by(current_ability, :read).group(:heading_type).count("id")
 
     @units_counts = RelUnitHeading.where({:heading_id => @headings.map(&:id)}).group(:heading_id).count("id")
-# Upgrade 2.0.0 fine
   end
 
   def list
@@ -97,23 +75,12 @@ class HeadingsController < ApplicationController
       exclude_condition = exclude_ids_condition(params[:exclude])
     end
 
-# Upgrade 2.0.0 inizio
-=begin
-    @headings = Heading.accessible_by(current_ability, :read).
-      find(:all, :conditions => "(LOWER(heading_type) LIKE '%#{term}%'
-                                  OR LOWER(name) LIKE '%#{term}%'
-                                  OR LOWER(dates) LIKE '%#{term}%'
-                                  OR LOWER(qualifier) LIKE '%#{term}%')
-                                  #{exclude_condition}",
-           :order => "name", :limit => 20)
-=end
     @headings = Heading.accessible_by(current_ability, :read).
       where(["(LOWER(heading_type) LIKE :term
                                   OR LOWER(name) LIKE :term
                                   OR LOWER(dates) LIKE :term
                                   OR LOWER(qualifier) LIKE :term)
                                   #{exclude_condition}", {:term => "%#{term}%"}]).order("name")
-# Upgrade 2.0.0 fine
 
     ActiveRecord::Base.include_root_in_json = false
     response = @headings.to_json(:methods => [:id, :value], :only => :methods)
@@ -126,15 +93,7 @@ class HeadingsController < ApplicationController
   def show
     terms
     @heading = Heading.find(params[:id])
-# Upgrade 2.0.0 inizio
-=begin
-    @units = Unit.all(
-     :include => :rel_unit_headings,
-     :conditions => "rel_unit_headings.heading_id = #{@heading.id}"
-    ).paginate(:page => params[:page])
-=end
     @units = Unit.includes(:rel_unit_headings).where("rel_unit_headings.heading_id = #{@heading.id}").references(:rel_unit_headings).page(params[:page])
-# Upgrade 2.0.0 fine
   end
 
   def new
@@ -149,23 +108,13 @@ class HeadingsController < ApplicationController
 
   def create
     terms
-# Upgrade 2.0.0 inizio Strong parameters
-=begin
-    @heading = Heading.new(params[:heading]).tap do |heading|
-      heading.group_id = current_user.group_id
-    end
-=end
     @heading = Heading.new(heading_params).tap do |heading|
-# Upgrade 2.2.0 inizio
-#      heading.group_id = current_user.group_id
       if current_user.is_multi_group_user?()
         heading.group_id = current_ability.target_group_id
       else
         heading.group_id = current_user.rel_user_groups[0].group_id
       end
-# Upgrade 2.2.0 fine
     end
-# Upgrade 2.0.0 fine
 
     if @heading.save
       redirect_to(headings_url, :notice => 'Lemma creato')
@@ -182,30 +131,18 @@ class HeadingsController < ApplicationController
   def modal_link
     terms
     model = safe_model_from_param(params[:related_entity], %w[Fond Unit])
-# Upgrade 2.0.0 inizio
-=begin
-    @entity = model.find(params[:related_entity_id], :include => :headings)
-    render :partial => 'headings/link_heading', :object => @entity.heading_ids, :layout => false
-=end
     @entity = model.includes(:headings).find(params[:related_entity_id])
     render :partial => 'headings/link_heading', :object => @entity.heading_ids, :layout => false, :as => "object"
-# Upgrade 2.0.0 fine
   end
 
   def modal_create
-# Upgrade 2.0.0 inizio Strong parameters
-#    @heading = Heading.find_or_initialize(params[:heading])
     @heading = Heading.find_or_initialize(heading_params)
-# Upgrade 2.0.0 fine
 
     model = safe_model_from_param(params[:related_entity], %w[Fond Unit])
     @entity = model.find(params[:related_entity_id])
     respond_to do |format|
       if @heading.new_record?
-# Upgrade 2.0.0 inizio Strong parameters
-#        @entity.headings.create(params[:heading])
         @entity.headings.create(heading_params)
-# Upgrade 2.0.0 fine
         format.json { render :json => {:status => "success" }}
       else
         @entity.headings.push(@heading) unless @entity.headings.include? @heading
@@ -216,14 +153,8 @@ class HeadingsController < ApplicationController
 
   def ajax_list
     model = safe_model_from_param(params[:related_entity], %w[Fond Unit])
-# Upgrade 2.0.0 inizio
-=begin
-    @entity = model.find(params[:related_entity_id], :include => :headings)
-    render :partial => 'headings/list_for', :object => @entity.headings, :layout => false
-=end
     @entity = model.includes(:headings).find(params[:related_entity_id])
     render :partial => 'headings/list_for', :object => @entity.headings, :layout => false, :as => "object"
-# Upgrade 2.0.0 fine
   end
 
   def ajax_remove
@@ -255,20 +186,11 @@ class HeadingsController < ApplicationController
     terms
     @heading = Heading.find(params[:id])
 
-# Upgrade 2.0.0 inizio Strong parameters
-=begin
-    if @heading.update(params[:heading])
-      redirect_to(headings_url(:view => @heading.heading_type), :notice => 'Lemma aggiornato')
-    else
-      render :action => "edit"
-    end
-=end
     if @heading.update(heading_params)
       redirect_to(headings_url(:view => @heading.heading_type), :notice => 'Lemma aggiornato')
     else
       render :action => "edit"
     end
-# Upgrade 2.0.0 fine
   end
 
   def destroy
@@ -286,10 +208,7 @@ class HeadingsController < ApplicationController
 
     if params[:upload].present?
       begin
-# Upgrade 2.0.0 inizio
-#        @csv = FasterCSV.parse(params[:upload][:csv], :col_sep => ";", :headers => headers)
         @csv = CSV.read(params[:upload][:csv].path(), :col_sep => ";", :headers => headers)
-# Upgrade 2.0.0 fine
       rescue Exception => e
         flash.now[:alert] = "CSV non valido"
         render :action => "import_csv"
@@ -303,20 +222,15 @@ class HeadingsController < ApplicationController
     terms
     if File.exist?(params[:filename])
       @file = File.new(params[:filename], "r")
-# Upgrade 2.0.0 inizio
-#      @csv = FasterCSV.new(@file, :col_sep => ";", :headers => headers)
       @csv = CSV.new(@file, :col_sep => ";", :headers => headers)
-# Upgrade 2.0.0 fine
       @csv.each do |row|
         @record = Heading.new(
           :heading_type => row[0],
           :name => row[1],
           :dates => row[2],
           :qualifier => row[3],
-# Upgrade 2.2.0 inizio
 #          :group_id => current_user.group_id
           :group_id => if current_user.is_multi_group_user?() then current_ability.target_group_id else current_user.rel_user_groups[0].group_id end
-# Upgrade 2.2.0 fine
         )
         @record.save
       end
@@ -329,16 +243,10 @@ class HeadingsController < ApplicationController
   private
 
   def sort_column
-# Upgrade 2.2.0 inizio
-#    safe_sort_column(params[:sort], "name")
     safe_sort_column(params[:sort], "headings.name")
-# Upgrade 2.2.0 fine
   end
 
-# Upgrade 2.0.0 inizio Strong parameters
   def heading_params
-# Upgrade 2.2.0 inizio
-#    params.require(:heading).permit!
     if !params[:group_id].present?
       if current_user.is_multi_group_user?()
         group_id = current_ability.target_group_id
@@ -349,8 +257,6 @@ class HeadingsController < ApplicationController
     else
       without_server_managed(params.require(:heading).permit!)
     end
-# Upgrade 2.2.0 fine
   end
-# Upgrade 2.0.0 fine
 
 end

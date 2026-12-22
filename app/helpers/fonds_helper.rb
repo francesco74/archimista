@@ -1,6 +1,5 @@
 module FondsHelper
   
-# Upgrade 3.0.0 inizio
 # Aggiunte azioni helper di pubblicazione e rimozione pubblicazione a cascata. Vengono automaticamente aggiornate
 # anche tutte le unità, i soggetti produttori, i soggetti conservatori e gli oggetti digitali ad essi collegati
   def publish_fond(id)
@@ -38,6 +37,5 @@ module FondsHelper
     DigitalObject.where(:attachable_id => id, :attachable_type => "Fond").update_all(:published => false)
     DigitalObject.where(:attachable_id => @related_units_ids, :attachable_type => "Unit").update_all(:published => false)
   end
-# Upgrade 3.0.0 fine
 
 end

@@ -2,8 +2,6 @@ class Ability
 
   include CanCan::Ability
 
-# Upgrade 2.2.0 inizio
-# Upgrade 3.0.0 inizio
   attr_accessor :target_group_id
   @c = -1
 
@@ -91,10 +89,7 @@ class Ability
       end
     end
   end
-# Upgrade 3.0.0 fine
-# Upgrade 2.2.0 fine
 
-# Upgrade 2.1.0 inizio
   def initialize_210(user)
 
     case user.role
@@ -121,7 +116,6 @@ class Ability
       can :update, User, :id => user.id
     end
   end
-# Upgrade 2.1.0 fine
 
 end
 

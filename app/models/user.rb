@@ -2,18 +2,14 @@ class User < ActiveRecord::Base
 
   extend Cleaner
 
-# Upgrade 2.0.0 inizio
-#  devise :database_authenticatable, :rememberable
   # :lockable blocca l'account per un po' dopo troppi tentativi falliti (vedi config/initializers/devise.rb)
   # Le password sono salvate con bcrypt (default di Devise). Le vecchie password SHA1
   # (modulo :encryptable, non più usato) vengono convertite al primo login riuscito.
   devise :database_authenticatable, :rememberable, :lockable, :timeoutable
-# Upgrade 2.0.0 fine
 
   ROLES = ['superadmin', 'admin', 'author', 'supervisor']
   roles = ROLES
 
-# Upgrade 2.2.0 inizio
 #  belongs_to :group
   has_many :rel_user_groups, :class_name => 'RelUserGroup', dependent: :destroy, :autosave => true
   has_many :groups, :through => :rel_user_groups
@@ -76,7 +72,6 @@ class User < ActiveRecord::Base
     end
     return s
   end
-# Upgrade 2.2.0 fine
   has_many :imports
 
 #  validates_presence_of :username, :first_name, :last_name, :role, :group_id
@@ -85,31 +80,25 @@ class User < ActiveRecord::Base
   validates_uniqueness_of :username, :email
   validates_confirmation_of :password
 
-# Upgrade 2.0.0 inizio
 # validates_format_of :email, :with => Devise::EMAIL_REGEX
 # validates_format_of :username, :with => /^([a-zA-Z0-9_]+)$/
   validates_format_of :email, :with => Devise::email_regexp
   validates_format_of :username, :with => /^([a-zA-Z0-9_]+)$/, :multiline => true
-# Upgrade 2.0.0 fine
 
   validates_exclusion_of :username, :in => roles
 
   # Setup accessible (or protected) attributes for your model
   attr_accessor :login
 
-# Upgrade 2.0.0 inizio
 # OCIO Strong type
 # attr_accessible :email, :password, :password_confirmation, :remember_me, :remember_token,
 #  :remember_created_at, :group_id, :role, :active, :username, :login,
 #  :first_name, :last_name, :qualifier
-# Upgrade 2.0.0 fine
 
   squished_fields :username, :first_name, :last_name, :qualifier
 
-# Upgrade 2.2.0 inizio
 #  roles.each do |role|
 #    define_method "is_#{role}?" do
-#      self.role == role
 #    end
 #    define_method "is_at_least_#{role}?" do
 #      roles.index(self.role).to_i <= roles.index(role).to_i
@@ -144,9 +133,7 @@ class User < ActiveRecord::Base
     end
     return false
   end
-# Upgrade 2.2.0 fine
 
-# Upgrade 2.0.0 inizio
 # OCIO vedi devise-3.5.1\lib\devise\models\authenticatable.rb
 #  def valid_for_authentication?(attributes)
 #      super && active?
@@ -177,21 +164,7 @@ class User < ActiveRecord::Base
   def legacy_sha1_password?
     encrypted_password.present? && !encrypted_password.start_with?("$2")
   end
-# Upgrade 2.0.0 fine
 
-# Upgrade 2.2.0 inizio
-=begin
-  def self.filter_roles_for(role)
-    case role
-    when 'superadmin' then
-      ROLES.select {|r| r != 'superadmin'}
-    when 'admin' then
-      ROLES.select {|r| r == 'author' || r == 'admin'}
-    else
-      ROLES.select{|r| r == role}
-    end
-  end
-=end
   def self.filter_roles_for(role, add_empty=false)
     wrk_roles = if (add_empty) then [""] else [] end
     case role
@@ -204,7 +177,6 @@ class User < ActiveRecord::Base
     end
 		return wrk_roles
   end
-# Upgrade 2.2.0 fine
 	
   # Virtual attributes
 
@@ -225,7 +197,6 @@ class User < ActiveRecord::Base
     where("username = :login OR email = :login", :login => login.to_s).first
   end
 
-# Upgrade 2.2.0 inizio
   def self.known_roles(add_empty=false)		
 		if (add_empty)
 			ret_roles = [""]
@@ -237,7 +208,6 @@ class User < ActiveRecord::Base
 		end
 		return ret_roles
   end
-# Upgrade 2.2.0 fine
 
 end
 

@@ -1,4 +1,3 @@
-/* Upgrade 2.2.0 inizio */
 var gvExportUnitsSettings;
 
 $(document).ready(function(){
@@ -32,7 +31,6 @@ $(document).ready(function(){
       }
     }
   );
-/* Upgrade 3.0.0 inizio */ 
   $("#close-mass-export").click(function(event){
     $("input[name=radio_export]").prop('checked', false);
   });
@@ -44,7 +42,6 @@ $(document).ready(function(){
         $("#confirm-mass-export").prop('disabled', true).addClass('disabled');
     }
   });
-/* Upgrade 3.0.0 fine */ 
 
 
 
@@ -63,7 +60,6 @@ $(document).ready(function(){
     }
   );
 });
-/* Upgrade 3.0.0 inizio */
 function ExportUnitsSettingsInit()
 {
   var settings;
@@ -130,7 +126,6 @@ function ExportUnitsSettingsInit()
       {
       }
     };
-/* Upgrade 3.0.0 fine */    
     //verifiche sulla fattibilità dell'export
     settings.check_selected = function()
     {
@@ -249,4 +244,3 @@ function ExportUnitsSettingsInit()
   }
   return settings;
 }
-/* Upgrade 2.2.0 fine */

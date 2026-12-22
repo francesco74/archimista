@@ -8,7 +8,7 @@ $(document).ready(function(){
   $.archigrid.config.vocabularies = $.archigrid.commons.jqgrid_table.data('vocabularies');
 
   // json embedded data, set server-side in the view, already translated in the current session locale
-  // Upgrade 3.0.0 Inserito vocabolario schede speciali
+  // vocabolario delle schede speciali
   $.archigrid.config.vocabularies_sc2 = $.archigrid.commons.jqgrid_table.data('vocabularies_sc2');
 
   // json embedded data, set server-side in the view, already translated in the current session locale
@@ -137,13 +137,11 @@ $(document).ready(function(){
       classes:'standalone-editable standalone-text'
     },
 
-/* Upgrade 2.0.0 inizio */
     'extent' : {
       name:'unit[extent]',
       width:340,
       classes:'standalone-editable standalone-text'
     },
-/* Upgrade 2.0.0 fine */
 
     'preferred_event' : {
       name:'unit[preferred_event]',
@@ -165,7 +163,6 @@ $(document).ready(function(){
       editoptions:{value:$.archigrid.config.vocabularies['units.unit_type']}
     },
 
-/* Upgrade 3.0.0 inizio */
     'sc2_tsk': {
       name:'unit[sc2_tsk]',
       width:220,
@@ -177,7 +174,6 @@ $(document).ready(function(){
       stype:'select',
       editoptions:{value:$.archigrid.config.vocabularies_sc2['units.sc2_tsk']}
     },
-/* Upgrade 3.0.0 fine */
 
     'medium' : {
       name:'unit[medium]',
@@ -344,7 +340,7 @@ $(document).ready(function(){
   };
 
   // For consistency, should follow the same order as in $.archigrid.config.columns
-  // Upgrade 3.0.0 Inserito schede speciali come attributo di default
+  // schede speciali come attributo di default
   $.archigrid.config.default_attribute_names = [
     'id',
     'sequence_number',

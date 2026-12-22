@@ -2,17 +2,12 @@
   <%= javascript_include_tag "relations" %>
 <% end %>
 
-<%# Upgrade 2.0.0 inizio %>
-<%#= render :partial => "shared/generic_error_message", :object => @project %>
 <%= render :partial => "shared/generic_error_message", object: @project, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
 
 <%# TAI aggiunto = prima di form_for %>
 <%= form_for @project do |f| %>
 
-<%# Upgrade 2.2.0 inizio %>
   <%= hidden_field_tag 'group_id', current_ability.target_group_id %>
-<%# Upgrade 2.2.0 fine %>
 
 <div id="record-main" class="span9">
   <div class="tabbable">
@@ -29,7 +24,6 @@
 <%# TAI aggiunto raw() %>
         <%= f.label :name, raw(t('name') + required_marker) %>
         <%= f.text_field :name, :class => "span9" %>
-        <%# Upgrade 3.0.0 inizio %>
         <%# Inserita checkbox stato pubblicazione nell'interfaccia, racchiusa in un div con la select di tipologia progetto %>
         <div class="row">
           <div class="span4">
@@ -41,7 +35,6 @@
             <%= check_box("project", "published")%>
           </div>
         </div>
-        <%# Upgrade 3.0.0 fine %>
         <div class="row">
           <div class="span2">
             <%= f.label :start_year, t('start_year') %>
@@ -96,10 +89,7 @@
             </div>                                              
 <%# TAI aggiunto = prima di fields_for %>
             <%= f.fields_for :project_managers do |pm_form| %>
-<%# Upgrade 2.1.0 inizio %>
-              <%#= render :partial => "project_credit", :locals => { :f => pm_form } %>
               <%= render :partial => "project_manager", :locals => { :f => pm_form } %>
-<%# Upgrade 2.1.0 fine %>
             <% end %>
             <p><%= add_child_link t('add_credit_pm'), "project_managers" %></p>
           </div>
@@ -114,10 +104,7 @@
             </div>                                              
 <%# TAI aggiunto = prima di fields_for %>
             <%= f.fields_for :project_stakeholders do |pm_form| %>
-<%# Upgrade 2.1.0 inizio %>
-              <%#= render :partial => "project_credit", :locals => { :f => pm_form } %>
               <%= render :partial => "project_stakeholder", :locals => { :f => pm_form } %>
-<%# Upgrade 2.1.0 fine %>
             <% end %>
             <p><%= add_child_link t('add_credit_ps'), "project_stakeholders" %></p>
           </div>
@@ -133,10 +120,7 @@
   </div> <!-- /tabbable -->
 </div>
 
-<%# Upgrade 2.0.0 inizio %>
-<%#= render :partial => "shared/side", :object => @project %>
 <%= render :partial => "shared/side", :object => @project, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
 
 <% end %>
   

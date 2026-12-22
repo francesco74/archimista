@@ -1,11 +1,8 @@
 class ProjectsController < ApplicationController
   include FondsHelper
   load_and_authorize_resource
-# Upgrade 2.2.0 inizio
   skip_load_and_authorize_resource :only => [ :list ]
-# Upgrade 2.2.0 fine
 
-# Upgrade 2.2.0 inizio
   def current_ability
     if @current_ability.nil?
       if (current_user.is_multi_group_user?())
@@ -30,16 +27,9 @@ class ProjectsController < ApplicationController
     end
     return @current_ability
   end
-# Upgrade 2.2.0 fine
 
   def index
-# Upgrade 2.0.0 inizio
-#    @projects = Project.accessible_by(current_ability, :read).paginate :page => params[:page], :order => "name"
-# Upgrade 2.2.0 inizio
-#    @projects = Project.accessible_by(current_ability, :read).order("name").page(params[:page])
     @projects = Project.search(params[:q],params[:qpt],params[:qps]).accessible_by(current_ability, :read).order("name").page(params[:page])
-# Upgrade 2.2.0 fine
-# Upgrade 2.0.0 fine
   end
 
   def list
@@ -68,20 +58,15 @@ class ProjectsController < ApplicationController
   end
 
   def create
-# Upgrade 2.0.0 inizio Strong parameters
 #    @project = Project.new(params[:project]).tap do |project|
     @project = Project.new(project_params).tap do |project|
-# Upgrade 2.0.0 fine
       project.created_by = current_user.id
       project.updated_by = current_user.id
-# Upgrade 2.2.0 inizio
-#      project.group_id = current_user.group_id
         if current_user.is_multi_group_user?()
           project.group_id = current_ability.target_group_id
         else
           project.group_id = current_user.rel_user_groups[0].group_id
         end
-# Upgrade 2.2.0 fine
     end
     @project.save
     setup_relation_collections
@@ -100,10 +85,7 @@ class ProjectsController < ApplicationController
 
   def update
     @project = Project.find(params[:id]).tap {|project| project.updated_by = current_user.id}
-# Upgrade 2.0.0 inizio Strong parameters
-#    @project.update(params[:project])
     @project.update(project_params)
-# Upgrade 2.0.0 fine
     setup_relation_collections
 
     if @project.valid?
@@ -125,7 +107,6 @@ class ProjectsController < ApplicationController
     redirect_to(projects_url, :notice => 'Scheda eliminata')
   end
 
-# Upgrade 3.0.0 inizio
 # Aggiunte azioni di pubblicazione e rimozione pubblicazione a cascata progetto/fondi/unità/oggetti
   def publish
     @project = Project.find(params[:id])
@@ -155,7 +136,6 @@ class ProjectsController < ApplicationController
       redirect_to(projects_url, :notice => 'Scheda aggiornata')
     end
   end
-# Upgrade 3.0.0 fine
 
   private
 
@@ -164,18 +144,13 @@ class ProjectsController < ApplicationController
     relation_collections  :related => "fonds", :through => "rel_project_fonds",
       :available => Fond.accessible_by(current_ability, :read).roots.active.count('id'),
       :suggested => Proc.new{
-# Upgrade 2.0.0 inizio
-#      Fond.roots.active.scoped( :select => 'id, name', :order => "name" )
       Fond.roots.active.select('id, name').order("name")
-# Upgrade 2.0.0 fine
     }
   end
 
-# Upgrade 2.0.0 inizio Strong parameters
   def project_params
     without_server_managed(params.require(:project).permit!)
   end
-# Upgrade 2.0.0 fine
 
 end
 

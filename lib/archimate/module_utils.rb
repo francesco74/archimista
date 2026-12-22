@@ -1,7 +1,6 @@
 module Archimate
   module ModuleUtils
 
-# Upgrade 2.0.0 inizio
     # merge_conditions is a deprecated ActiveRecord::Base method from rails 2.3.8
     # questo e' il codice della funzione merge_conditions() di ActiveRecord 2.3.17
     def misc_merge_conditions(*conditions)
@@ -40,7 +39,6 @@ module Archimate
       end
       puts message
     end
-# Upgrade 2.0.0 fine
 
     private
 

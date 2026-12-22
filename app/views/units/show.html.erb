@@ -24,27 +24,19 @@
       <th><%= t('unit_type') %></th>
       <td><%= show_value(@unit.unit_type) %></td>
     </tr>
-<%# Upgrade 2.1.0 inizio %>
     <% if @unit.file_type.present? %>
       <tr>
         <th class="sc2_show_field_caption"><%= t('file_type') %></th>
         <td class="sc2_show_field_value">
-<%# Upgrade 2.2.0 inizio %>
-          <%#= show_value(@unit.sc2_tsk, "t") %>
           <%= show_value(@unit.file_type, "t") %>
-<%# Upgrade 2.2.0 fine %>
         </td>
       </tr>
     <% end %>
-<%# Upgrade 2.1.0 fine %>
     <% if @unit.sc2_tsk.present? %>
       <tr>
         <th class="sc2_show_field_caption"><%= t('sc2_tsk') %></th>
         <td class="sc2_show_field_value">
-<%# Upgrade 2.2.0 inizio %>
-          <%#= show_value(@unit.sc2_tsk, "t") %>
           <%= show_value("units_sc2_tsk." + @unit.sc2_tsk, "t") %>
-<%# Upgrade 2.2.0 fine %>
         </td>
       </tr>
     <% end %>
@@ -81,13 +73,10 @@
       <th><%= t('content') %></th>
       <td id="unit_content"><%= show_value(textilize(@unit.content)) %></td>
     </tr>
-<%# Upgrade 2.2.0 inizio %>
     <tr>
       <th><%= t('unit_extent') %></th>
       <td id="extent"><%= show_value(textilize(@unit.extent)) %></td>
     </tr>
-<%# Upgrade 2.2.0 fine %>
-<%# Upgrade 2.1.0 inizio %>
     <% if @unit.sc2_textual_elements.present? %>
       <tr>
         <th class="sc2_show_field_caption"><%= t('sc2_textual_elements') %></th>
@@ -203,7 +192,6 @@
         <td class="sc2_show_field_value"><%= show_value(@unit.sc2.lrd) %></td>
       </tr>
     <% end %>
-<%# Upgrade 2.1.0 fine %>
     <tr>
       <th><%= t('arrangement_note') %></th>
       <td><%= show_value(textilize(@unit.arrangement_note)) %></td>
@@ -220,7 +208,6 @@
       <th><%= t('medium') %></th>
       <td><%= show_value(@unit.medium) %></td>
     </tr>
-<%# Upgrade 2.1.0 inizio %>
     <% if @unit.sc2_techniques.present? %>
       <tr>
         <th class="sc2_show_field_caption"><%= t('sc2_techniques') %></th>
@@ -292,7 +279,6 @@
       </tr>
     <% end %>
 
-<%# Upgrade 2.1.0 fine %>
     <tr>
       <th><%= t('related_materials') %></th>
       <td><%= show_value(textilize(@unit.related_materials)) %></td>
@@ -343,11 +329,9 @@
         <% if @unit.unit_damages.present? %>
           <ul>
             <% @unit.unit_damages.each do |damage| %>
-<%# Upgrade 2.1.0 inizio %>
               <% if damage.code.present? %>
               <li><%= show_item(damage.code) %></li>
               <% end %>
-<%# Upgrade 2.1.0 fine %>
             <% end %>
           </ul>
         <% else %>
@@ -436,12 +420,8 @@
     </tr>
   </table>
 
-<%# Upgrade 2.0.0 inizio %>
-  <%#= render :partial => "shared/show_sources", :object => @unit.sources %>
-  <%#= render :partial => "shared/show_editors", :object => @unit.unit_editors %>
   <%= render :partial => "shared/show_sources", :object => @unit.sources, as: "object" %>
   <%= render :partial => "shared/show_editors", :object => @unit.unit_editors, as: "object" %>
-<%# Upgrade 2.0.0 fine %>
 
   <div id="add-heading-container"></div>
   <div id="add-anagraphic-container"></div>
@@ -450,7 +430,4 @@
 
 </div>
 
-<%# Upgrade 2.0.0 inizio %>
-<%#= render :partial => "shared/side", :object => @unit %>
 <%= render :partial => "shared/side", :object => @unit, as: "object" %>
-<%# Upgrade 2.0.0 fine %>

@@ -110,9 +110,7 @@ $(document).ready(function() {
                     target_id: $("#exports-fond-id-autocomplete").val(),
                     target_class: 'fond',
                     mode: 'full',
-                    /* Upgrade 3.0.0 inizio */
                     inc_digit: $("#inc_digit").is(":checked")
-                    /* Upgrade 3.0.0 inizio */
 
                 },
                 dataType: 'json',
@@ -120,7 +118,6 @@ $(document).ready(function() {
                     var tokens, file, data_file, metadata_file;
                     $.unblockUI();
                     /*codice senza file digitali da esportare
-                      //        tokens = data["export"]["dest_file"].split('/');
                       tokens = data["dest_file"].split('/');
                       
                     file = tokens[tokens.length - 1];*/
@@ -134,9 +131,7 @@ $(document).ready(function() {
                     tokens = data["metadata_file"].split('/');
                     metadata_file = tokens[tokens.length - 1];
 
-                    /* Upgrade 3.0.0 inizio */
                     $("#inc_digit").prop('checked', false);
-                    /* Upgrade 3.0.0 inizio */
                     $(window.location).attr('href', "/exports/download?file=" + file);
                 }
             });
@@ -171,9 +166,7 @@ $(document).ready(function() {
                     target_id: $("#exports-custodian-id-autocomplete").val(),
                     target_class: 'custodian',
                     mode: 'full',
-                    /* Upgrade 3.0.0 inizio */
                     inc_digit: $("#inc_digit").is(":checked")
-                    /* Upgrade 3.0.0 inizio */
 
                 },
                 dataType: 'json',
@@ -181,7 +174,6 @@ $(document).ready(function() {
                     var tokens, file, data_file, metadata_file;
                     $.unblockUI();
                     /* Codice senza file digitali da esportare
-                      //        tokens = data["export"]["dest_file"].split('/');
                       tokens = data["dest_file"].split('/');
                     file = tokens[tokens.length - 1];*/
 
@@ -194,9 +186,7 @@ $(document).ready(function() {
                     tokens = data["metadata_file"].split('/');
                     metadata_file = tokens[tokens.length - 1];
 
-                    /* Upgrade 3.0.0 inizio */
                     $("#inc_digit").prop('checked', false);
-                    /* Upgrade 3.0.0 inizio */
 
                     $(window.location).attr('href', "/exports/download?file=" + file);
                 }
@@ -219,9 +209,7 @@ $(document).ready(function() {
                 target_id: $("#exports-project-id-autocomplete").val(),
                 target_class: 'project',
                 mode: 'full',
-                /* Upgrade 3.0.0 inizio */
                 inc_digit: $("#inc_digit").is(":checked")
-                /* Upgrade 3.0.0 inizio */
 
             },
             dataType: 'json',
@@ -229,7 +217,6 @@ $(document).ready(function() {
                 var tokens, file, data_file, metadata_file;
                 $.unblockUI();
                 /* codice senza file digitali da esportare
-                  //        tokens = data["export"]["dest_file"].split('/');
                   tokens = data["dest_file"].split('/');
                 file = tokens[tokens.length - 1];*/
 
@@ -242,9 +229,7 @@ $(document).ready(function() {
                 tokens = data["metadata_file"].split('/');
                 metadata_file = tokens[tokens.length - 1];
 
-                /* Upgrade 3.0.0 inizio */
                 $("#inc_digit").prop('checked', false);
-                /* Upgrade 3.0.0 inizio */
 
                 $(window.location).attr('href', "/exports/download?file=" + file);
             }
@@ -417,15 +402,12 @@ $(document).ready(function() {
                 target_id: $(this).attr('target-id'),
                 target_class: $(this).attr('target-class'),
                 mode: $(this).attr('target-mode'),
-                /* Upgrade 3.0.0 inizio */
                 inc_digit: $("#inc_digit").is(":checked")
-                /* Upgrade 3.0.0 inizio */
             },
             dataType: 'json',
             success: function(data) {
                 var tokens, file, data_file, metadata_file;
                 $.unblockUI();
-                /* Upgrade 2.0.0 inizio */
                 /*
                   tokens = data["export"]["dest_file"].split('/');
                   file = tokens[tokens.length - 1];
@@ -444,10 +426,7 @@ $(document).ready(function() {
 
                 tokens = data["metadata_file"].split('/');
                 metadata_file = tokens[tokens.length - 1];
-                /* Upgrade 2.0.0 fine */
-                /* Upgrade 3.0.0 inizio */
                 $("#inc_digit").prop('checked', false);
-                /* Upgrade 3.0.0 inizio */
                 $(window.location).attr('href', "/exports/download?file=" + file + "&data=" + data_file + "&meta=" + metadata_file);
             }
         });

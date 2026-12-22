@@ -1,4 +1,3 @@
-# Upgrade 2.1.0 inizio
 module Sc2Restore
 
   def restore_d_f_s(ref_db_source)
@@ -317,19 +316,13 @@ module Sc2Restore
 
       # iccd_tech_specs.misa accodato in units.physical_description
       if !u.iccd_tech_spec.misa.blank?
-# Upgrade 2.2.0 inizio
-#        u.physical_description = prv_append(u.physical_description, "\n", "MISA=" + u.iccd_tech_spec.misa)
         u.physical_description = prv_append(u.physical_description, "\n", "MISA=" + u.iccd_tech_spec.misa.to_s)
-# Upgrade 2.2.0 fine
         do_save = true
       end
 
       # iccd_tech_specs.misa accodato in units.physical_description
       if !u.iccd_tech_spec.misl.blank?
-# Upgrade 2.2.0 inizio
-#        u.physical_description = prv_append(u.physical_description, "\n", "MISL=" + u.iccd_tech_spec.misl)
         u.physical_description = prv_append(u.physical_description, "\n", "MISL=" + u.iccd_tech_spec.misl.to_s)
-# Upgrade 2.2.0 fine
         do_save = true
       end
 
@@ -411,4 +404,3 @@ private
 
 end
 
-# Upgrade 2.1.0 fine
