@@ -237,6 +237,7 @@ $(document).ready(function () {
     })
   .load(location.pathname.replace('treeview', 'edit'), function(){
     $(this).unblock();
+    initTextileEditors(this);
   });
 
   $(document).on("click", "#tree ul li a", function() {
@@ -253,6 +254,7 @@ $(document).ready(function () {
       });
       $ajax_form_wrapper.load(edit_path, function(){
         $ajax_form_wrapper.unblock();
+        initTextileEditors($ajax_form_wrapper[0]);
       });
     }
   });
@@ -288,6 +290,7 @@ $(document).ready(function () {
       node_description = $form.data("node-description");
       // replace content with html response
       $ajax_form_wrapper.html($html_response);
+      initTextileEditors($ajax_form_wrapper[0]);
       // bring the main div to top
       $("#main").scrollTop(0);
       // update description in tree node
@@ -316,3 +319,7 @@ $(document).ready(function () {
 
 });
 
+// editor visuale dei campi Textile (textile-editor.js) nel form caricato via AJAX
+function initTextileEditors(container) {
+  if (window.ArchimistaTextile) { window.ArchimistaTextile.init(container); }
+}

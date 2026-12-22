@@ -309,12 +309,31 @@ Lombardia della 3.1.1).
 
 ## Editor visuale
 
-Descrizione e crediti del gruppo, mostrati in Archivista come HTML, si scrivono con un editor
-visuale (Quill 2.0.3, licenza BSD, in `public/javascripts/quill` e `public/stylesheets/quill`):
-titoli, grassetto, corsivo, elenchi, collegamenti. Il pulsante "HTML" mostra il codice, che si può
-correggere a mano. Il campo del form resta una textarea con `data-html-editor`
-(`public/javascripts/html-editor.js`): per usare l'editor su un altro campo basta aggiungere
-l'attributo e includere i due file come in `app/views/groups/_form.html.erb`. Senza JavaScript
+Due usi dello stesso editor (Quill 2.0.3, licenza BSD, in `public/javascripts/quill` e
+`public/stylesheets/quill`), caricato dal layout nelle pagine di creazione e modifica e
+nell'albero dei complessi.
+
+**Campi Textile** (`public/javascripts/textile-editor.js`): tutte le `textarea.textile` di unità
+(contenuto, note, storia archivistica, descrizione fisica, condizioni di accesso...), complessi,
+soggetti produttori, conservatori, progetti, istituzioni e tipologie documentarie. Al posto della
+barra markItUp: grassetto, corsivo, elenchi, collegamenti; il pulsante "Textile" mostra il testo con
+i simboli. **Il dato resta Textile**, come nella 3.1.1: è quello che leggono archivista, i report e
+gli export (AEF, EAD, ICAR), e che ICAR usa per la conversione verso il SIA. L'editor converte il
+testo all'apertura e lo riscrive al salvataggio; un campo non modificato si salva identico. Un testo
+che l'editor non riprodurrebbe uguale (formattazioni annidate o non gestite) si apre come testo,
+con un avviso. Verificato su tutti i 71.924 testi del database della Rete: uno solo si apre come
+testo. Nell'albero dei complessi il form arriva via AJAX: `fonds-treeview.js` richiama
+`ArchimistaTextile.init()` dopo ogni caricamento.
+
+Le sigle di blocco Textile a inizio riga ("p. ", "h3. ", "bq. "...) non sono più interpretate
+(`textilize` in `application_helper.rb`, archimista e archivista): nei dati sono abbreviazioni, e
+"p. 1" in una consistenza veniva mostrato come "1".
+
+**Campi HTML**: descrizione e crediti del gruppo, mostrati in Archivista come HTML, con titoli,
+grassetto, corsivo, elenchi, collegamenti. Il pulsante "HTML" mostra il codice, che si può correggere
+a mano. Il campo del form resta una textarea con `data-html-editor`
+(`public/javascripts/html-editor.js`): per usarlo su un altro campo HTML basta aggiungere
+l'attributo e includere `html-editor.js` come in `app/views/groups/_form.html.erb`. Senza JavaScript
 il campo funziona come prima. Archivista filtra l'HTML con `sanitize` (niente script né stili).
 
 ## JavaScript e CSS

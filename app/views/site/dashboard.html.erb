@@ -63,6 +63,8 @@
       ricerca nel backoffice (menu &laquo;Ricerca&raquo;), report PDF con Chromium, editor visuale per i testi dei gruppi e,
       nel menu Strumenti, la pagina &laquo;Sito pubblico&raquo; per logo e testi di ArchiVista.
       <br />
+      Sito ufficiale:&nbsp;<%= link_to_unless(APP_EDITION == "standalone", "urls.provincia.lucca.it/archimista", "https://urls.provincia.lucca.it/archimista", { target: "_blank", rel: "noopener" }) %>
+      <br />
       Sorgenti e documentazione:&nbsp;<%= link_to_unless(APP_EDITION == "standalone", "github.com/francesco74/archimista", "https://github.com/francesco74/archimista", { target: "_blank", rel: "noopener" }) %>
     </p>
   </div>

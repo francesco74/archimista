@@ -54,9 +54,15 @@ module ApplicationHelper
   end
 
   # Testo Textile (RedCloth) -> HTML ripulito con sanitize, marcato come sicuro.
+  # Sigle di blocco Textile a inizio riga ("p. ", "h3. ", "bq. "...): nei dati archivistici sono
+  # abbreviazioni ("p. 1" = pagina 1) e RedCloth le toglieva. Lo spazio diventa un'entità, così
+  # restano testo. Nessuna barra di Archimista inserisce queste sigle.
+  TEXTILE_BLOCK_SIGNATURE = /^(p|h[1-6]|bq|bc|pre|fn\d+|notextile|clear|dl|table)([<>=()\[\]{}\w\-#.]*)\. /
+
   def textilize(text)
     return "" if text.nil?
-    sanitize(RedCloth.new(text.to_s).to_html)
+    text = text.to_s.gsub(TEXTILE_BLOCK_SIGNATURE) { "#{$1}#{$2}.&#32;" }
+    sanitize(RedCloth.new(text).to_html)
   end
 
   def status_bar_context

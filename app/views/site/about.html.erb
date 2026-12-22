@@ -51,10 +51,10 @@
     <strong>Informazioni</strong>
     <ul>
       <li>
-        <%= link_to_unless(APP_EDITION == "standalone", "www.icar.beniculturali.it/attivita-e-progetti/progetti-icar-1/software-open-source-archimista-versione-311", "https://www.icar.beniculturali.it/attivita-e-progetti/progetti-icar-1/software-open-source-archimista-versione-311", { target: "_blank" }) %>
+        Sito ufficiale: <%= link_to_unless(APP_EDITION == "standalone", "urls.provincia.lucca.it/archimista", "https://urls.provincia.lucca.it/archimista", { target: "_blank", rel: "noopener" }) %>
       </li>
       <li>
-        <%= link_to_unless(APP_EDITION == "standalone", "archimista@polimi.it", "mailto:archimista@polimi.it") %>
+        <%= link_to_unless(APP_EDITION == "standalone", "archivi@provincia.lucca.it", "mailto:archivi@provincia.lucca.it") %>
       </li>
     </ul>
   </div>
@@ -62,6 +62,8 @@
   <div style="margin-top: 2em;">
     <strong><%= APP_NAME %></strong>
     <p>
+      Versione 4.0: Rete Documentaria Lucchese (Provincia di Lucca)
+      <br/>
       Sino alla versione 3.1.1: <%= link_to_unless(APP_EDITION == "standalone", "INGLOBA360 s.r.l.", "http://www.ingloba360.it/", { target: "_blank" }) %>, Matera
       <br/>
       Sino alla versione 2.2.0: <%= link_to_unless(APP_EDITION == "standalone", raw("TAI S.a.s."), "http://www.taisas.com/", { target: "_blank" }) %>, Milano

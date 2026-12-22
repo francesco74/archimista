@@ -21,6 +21,11 @@
   <% if controller_name == "digital_objects" || controller_name == "group_images" %>
     <%= stylesheet_link_tag "jquery.fileupload-ui" %>
   <% end %>
+  <% editor_page = %w[new edit create update].include?(action_name) || (controller_name == "fonds" && action_name == "treeview") %>
+  <% if editor_page %>
+    <%# editor visuale dei campi Textile e HTML (textile-editor.js, html-editor.js) %>
+    <%= stylesheet_link_tag "quill/quill.snow" %>
+  <% end %>
   <%= stylesheet_link_tag "provincia" %>  <%# personalizzazioni Provincia: spazio e leggibilità %>
   <%= yield :stylesheets %>
   <%# JAVASCRIPTS -%>
@@ -89,6 +94,9 @@
                                "jqFileUpload/locale",
                                "jqFileUpload/master",
                                :cache => "/assets/file-upload" %>
+  <% end %>
+  <% if editor_page %>
+    <%= javascript_include_tag "quill/quill", "textile-editor" %>
   <% end %>
   <%= yield :javascripts %>
 </head>

@@ -598,7 +598,8 @@ $(document).ready(function() {
 	}
 /* Upgrade 2.1.0 fine */
 	
-  $('.textile').markItUp(mySettings,{});
+  // i campi Textile usano l'editor visuale (textile-editor.js); markItUp solo se manca
+  if (typeof Quill === 'undefined') { $('.textile').markItUp(mySettings,{}); }
 
   // DIGITAL OBJECTS
 

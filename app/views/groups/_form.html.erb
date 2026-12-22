@@ -70,9 +70,7 @@
 </div>
 
 <%# editor visuale per descrizione e crediti (HTML mostrato in ArchiVista) %>
-<% content_for :stylesheets do %>
-  <%= stylesheet_link_tag "quill/quill.snow" %>
-<% end %>
+<%# Quill è incluso dal layout nelle pagine di modifica %>
 <% content_for :javascripts do %>
-  <%= javascript_include_tag "quill/quill", "html-editor" %>
+  <%= javascript_include_tag "html-editor" %>
 <% end %>

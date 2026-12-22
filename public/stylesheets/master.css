@@ -765,3 +765,13 @@ Fine FIXME
 .html-editor .ql-snow .ql-tooltip.ql-editing a.ql-action::after { content: 'Salva'; }
 .html-editor .ql-snow .ql-tooltip a.ql-action::after { content: 'Modifica'; }
 .html-editor .ql-snow .ql-tooltip a.ql-remove::before { content: 'Togli'; }
+/* Campi Textile (textile-editor.js): larghi come gli altri campi; una riga vuota separa i paragrafi */
+.textile-editor-field { width: 100%; }
+.textile-editor-field .ql-editor p,
+.textile-editor-field .ql-editor ol { margin: 0; }
+.textile-editor-field .html-editor.size-x-short .ql-editor { min-height: 50px; }
+.textile-editor-field .html-editor.size-short .ql-editor { min-height: 80px; }
+.textile-editor-field .html-editor.size-medium .ql-editor { min-height: 120px; }
+.textile-editor-field .html-editor.size-long .ql-editor,
+.textile-editor-field .html-editor.size-x-long .ql-editor { min-height: 200px; }
+.textile-editor-notice { display: block; clear: both; margin-bottom: 4px; font-size: 12px; }
