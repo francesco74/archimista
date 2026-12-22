@@ -5,6 +5,15 @@ module ApplicationHelper
     stylesheet_link_tag "bootstrap.min", "jquery-ui-1.13.3", "master", "markitup", "magnific-popup", "pagination", :cache => "/assets/application"
   end
 
+  # Impostazioni di "Sito pubblico" con un logo, o nil (anche se la tabella non c'è ancora:
+  # migrazioni non eseguite)
+  def site_setting_with_logo
+    site = SiteSetting.first
+    site if site && site.logo.present?
+  rescue ActiveRecord::StatementInvalid
+    nil
+  end
+
   # LayoutHelper
   def body_id
     actions = %w[treeview gridview]

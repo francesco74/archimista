@@ -77,4 +77,22 @@ class SiteSettingsTest < ActionDispatch::IntegrationTest
     assert_redirected_to root_url
     assert_nil SiteSetting.first
   end
+
+  test "pagina iniziale: versione 4.0, logo di Sito pubblico al posto di quello della Regione Lombardia" do
+    login @admin
+    get '/'
+    assert_response :success
+    assert_select 'h2 strong', text: /Archimista #{Regexp.escape(APP_VERSION)}/
+    assert_match 'Versione 4.0', response.body
+    assert_select 'img[src*="logo-lombardia"]', count: 0
+    assert_select 'img[src*="/group_images/site/"]', count: 0
+
+    reset!
+    login @super
+    patch '/site_setting', params: { site_setting: { owner_name: 'Ente di prova', owner_url: 'https://ente.example.invalid', logo: @logo } }
+    reset!
+    login @admin
+    get '/'
+    assert_select 'a[href="https://ente.example.invalid"] img[src*="/group_images/site/"][alt="Ente di prova"]'
+  end
 end

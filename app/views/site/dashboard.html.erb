@@ -57,12 +57,13 @@
     </h2>
     <p>
       Applicazione web multipiattaforma gratuita ed open source per la descrizione di archivi storici e la realizzazione di inventari, censimenti e guide.
+    </p>
+    <p>
+      <strong>Versione 4.0</strong>, a cura della Rete Documentaria Lucchese (Provincia di Lucca): piattaforma aggiornata (Ruby 3.4, Rails 8.1, MySQL 8.4), numerose correzioni di sicurezza,
+      ricerca nel backoffice (menu &laquo;Ricerca&raquo;), report PDF con Chromium, editor visuale per i testi dei gruppi e,
+      nel menu Strumenti, la pagina &laquo;Sito pubblico&raquo; per logo e testi di ArchiVista.
       <br />
-      Sito ufficiale:&nbsp;<%= link_to_unless(APP_EDITION == "standalone", "www.icar.beniculturali.it/attivita-e-progetti/progetti-icar-1/software-open-source-archimista-versione-311", "https://www.icar.beniculturali.it/attivita-e-progetti/progetti-icar-1/software-open-source-archimista-versione-311", { target: "_blank" } ) %>
-      <br />
-      Contatti:&nbsp;<%= link_to_unless(APP_EDITION == "standalone", "archimista@polimi.it", "mailto:archimista@polimi.it" ) %>
-      <br />
-      Discussioni e contributi: <%= link_to_unless(APP_EDITION == "standalone", "forum Archimista", "http://www.archiviando.org/forum/viewforum.php?f=64", { target: "_blank" } ) %> in Archiviando di ANAI Lombardia. 
+      Sorgenti e documentazione:&nbsp;<%= link_to_unless(APP_EDITION == "standalone", "github.com/francesco74/archimista", "https://github.com/francesco74/archimista", { target: "_blank", rel: "noopener" }) %>
     </p>
   </div>
 
@@ -71,9 +72,11 @@
       <strong>Il progetto <%= "#{APP_NAME}" %></strong>
     </h2>
     <p>
+      Sito del progetto ICAR (versione 3.1.1):&nbsp;<%= link_to_unless(APP_EDITION == "standalone", "www.icar.beniculturali.it", "https://www.icar.beniculturali.it/attivita-e-progetti/progetti-icar-1/software-open-source-archimista-versione-311", { target: "_blank", rel: "noopener" } ) %>
+      <br />
       Archimista nasce da un accordo tra Regione Lombardia, Regione Piemonte e Direzione Generale per gli Archivi, con il coinvolgimento di CSI Piemonte e Universit&agrave; degli Studi di Pavia. A partire dalla versione 1.1.0 il soggetto coordinatore del progetto &egrave; il Politecnico di Milano.
       <br />
-      A partire dalla versione 3.0.0 Archimista &egrave; sviluppato da INGLOBA360 s.r.l..
+      Dalla versione 3.0.0 alla 3.1.1 Archimista &egrave; stato sviluppato da INGLOBA360 s.r.l.
       <br />
       Archimista &egrave; rilasciato con licenza open source GPL nella prospettiva di incentivarne lo sviluppo e la crescita.
       <br />
@@ -81,16 +84,14 @@
     </p>
   </div>
 
-  <div class="span8" style="margin-top: 3em;">
-    <ul class="thumbnails">
-      <li>
-        <span class="logo">
-          <%= link_to_unless(APP_EDITION == "standalone", image_tag('logo-lombardia.jpg'), 'http://www.cultura.regione.lombardia.it', { target: "_blank" }) %>
-        </span>
-      </li>
-      
-    </ul>
-  </div>
+  <%# logo dell'ente, da Strumenti > "Sito pubblico" (su fondo blu come in ArchiVista) %>
+  <% site = site_setting_with_logo %>
+  <% if site %>
+    <div class="span8" style="margin-top: 3em;">
+      <% logo = image_tag(site.logo.url(:header), :alt => site.owner_name.presence || "Logo dell'ente", :style => "max-height: 64px; background: #06c; padding: 10px; border-radius: 4px;") %>
+      <%= site.owner_url.present? ? link_to(logo, site.owner_url, :target => "_blank", :rel => "noopener") : logo %>
+    </div>
+  <% end %>
 </div>
 
 <%# hidden dialog %>
