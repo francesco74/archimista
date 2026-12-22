@@ -132,10 +132,10 @@ name: archimista
 services:
   db:
     image: mysql:8.4
-    # stessi parametri in produzione: tabelle utf8 (utf8mb3) come nel database esistente,
+    # stessi parametri in produzione: utf8mb4_unicode_ci come le tabelle (migrazione ConvertToUtf8mb4),
     # altrimenti le tabelle nuove avrebbero un'altra collation ("Illegal mix of collations")
     command: ["--sql-mode", "STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
-              "--character-set-server", "utf8mb3", "--collation-server", "utf8mb3_unicode_ci"]
+              "--character-set-server", "utf8mb4", "--collation-server", "utf8mb4_unicode_ci"]
     environment: { MYSQL_DATABASE: archimista, MYSQL_ROOT_PASSWORD: "${DB_PASSWORD}" }
     volumes: [db:/var/lib/mysql]
     healthcheck:
@@ -253,8 +253,13 @@ la 4.0:
   ```
   Fermare le applicazioni durante la copia e confrontare i conteggi delle tabelle principali
   (`units`, `fonds`, `creators`, `custodians`, `digital_objects`, `users`) sui due database.
-- Avviare 8.4 con gli stessi parametri del 5.7 (`--sql-mode` e `--character-set-server utf8mb3
-  --collation-server utf8mb3_unicode_ci`, vedi l'esempio compose).
+- Avviare 8.4 con lo stesso `--sql-mode` del 5.7 e `--character-set-server utf8mb4
+  --collation-server utf8mb4_unicode_ci` (vedi l'esempio compose).
+- **utf8mb4**: al primo avvio la migrazione `ConvertToUtf8mb4` converte le tabelle da utf8 (utf8mb3)
+  a utf8mb4 / `utf8mb4_unicode_ci` (stesse regole di confronto di `utf8_unicode_ci`), riportando i
+  campi TEXT al tipo di prima. In `config/database.yml` (o nella ConfigMap che lo sostituisce):
+  `encoding: utf8mb4` e `collation: utf8mb4_unicode_ci`, anche per archivista. Archimista va
+  avviato prima di archivista, così l'indice di ricerca si costruisce sulle tabelle già convertite.
 - **La 3.1.1 non si collega a MySQL 8.4** (client troppo vecchio per `caching_sha2_password`):
   per questo database e applicazione si aggiornano nella stessa finestra di fermo.
 - Kubernetes: `misc/k8s/archimista-db-8.4.yaml` e la procedura passo passo in `DOCKER.md`.

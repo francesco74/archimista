@@ -29,7 +29,7 @@ docker run -d --name "$RUN-db" --network "$RUN" --network-alias db --tmpfs /var/
   --ulimit nofile=262144:262144 \
   -e MYSQL_ROOT_PASSWORD="$DB_PASSWORD" -e MYSQL_INITDB_SKIP_TZINFO=1 "$DB_IMAGE" \
   --sql-mode STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION \
-  --character-set-server utf8mb3 --collation-server utf8mb3_unicode_ci >/dev/null
+  --character-set-server utf8mb4 --collation-server utf8mb4_unicode_ci >/dev/null
 
 printf 'Attesa del database'
 # il primo avvio inizializza i dati con un server temporaneo e poi riavvia MySQL:

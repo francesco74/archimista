@@ -10,8 +10,8 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
-  create_table "activities", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_110000) do
+  create_table "activities", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "identifier"
     t.string "identifier_source"
     t.string "activity_en"
@@ -26,7 +26,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_activities_on_source_and_legacy_id"
   end
 
-  create_table "anag_identifiers", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "anag_identifiers", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "anagraphic_id"
     t.string "identifier"
     t.string "qualifier"
@@ -38,7 +38,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_anag_identifiers_on_source_and_legacy_id"
   end
 
-  create_table "anagraphics", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "anagraphics", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "anagraphic_type"
     t.string "name"
     t.string "surname"
@@ -54,7 +54,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_anagraphics_on_source_and_legacy_id"
   end
 
-  create_table "creator_activities", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "creator_activities", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "creator_id"
     t.text "activity", size: :medium
     t.text "note", size: :medium
@@ -66,20 +66,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_creator_activities_on_source_and_legacy_id"
   end
 
-  create_table "creator_association_types", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "creator_association_types", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "inverse_type_id"
     t.string "association_type"
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
   end
 
-  create_table "creator_corporate_types", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "creator_corporate_types", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "corporate_type"
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
   end
 
-  create_table "creator_editors", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "creator_editors", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "creator_id"
     t.text "name", size: :medium
     t.text "qualifier", size: :medium
@@ -93,7 +93,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_creator_editors_on_source_and_legacy_id"
   end
 
-  create_table "creator_events", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "creator_events", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "creator_id", null: false
     t.boolean "preferred", default: false
     t.boolean "is_valid", default: true, null: false
@@ -122,7 +122,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_creator_events_on_source_and_legacy_id"
   end
 
-  create_table "creator_identifiers", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "creator_identifiers", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "creator_id"
     t.text "identifier", size: :medium
     t.text "identifier_source", size: :medium
@@ -135,7 +135,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_creator_identifiers_on_source_and_legacy_id"
   end
 
-  create_table "creator_legal_statuses", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "creator_legal_statuses", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "creator_id"
     t.string "legal_status"
     t.text "note", size: :medium
@@ -147,7 +147,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_creator_legal_statuses_on_source_and_legacy_id"
   end
 
-  create_table "creator_names", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "creator_names", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "creator_id"
     t.boolean "preferred", default: false
     t.text "name", size: :medium
@@ -165,7 +165,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_creator_names_on_source_and_legacy_id"
   end
 
-  create_table "creator_urls", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "creator_urls", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "creator_id"
     t.text "url"
     t.text "note", size: :medium
@@ -178,7 +178,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_creator_urls_on_source_and_legacy_id"
   end
 
-  create_table "creators", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "creators", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "creator_type", limit: 1
     t.integer "creator_corporate_type_id"
     t.text "residence", size: :medium
@@ -200,7 +200,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["group_id"], name: "index_creators_on_group_id"
   end
 
-  create_table "custodian_buildings", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "custodian_buildings", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "custodian_id"
     t.string "custodian_building_type"
     t.text "name", size: :medium
@@ -218,7 +218,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_custodian_buildings_on_source_and_legacy_id"
   end
 
-  create_table "custodian_contacts", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "custodian_contacts", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "custodian_id"
     t.string "contact"
     t.string "contact_type"
@@ -231,7 +231,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_custodian_contacts_on_source_and_legacy_id"
   end
 
-  create_table "custodian_editors", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "custodian_editors", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "custodian_id"
     t.string "name"
     t.string "qualifier"
@@ -245,7 +245,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_custodian_editors_on_source_and_legacy_id"
   end
 
-  create_table "custodian_identifiers", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "custodian_identifiers", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "custodian_id"
     t.string "identifier"
     t.string "identifier_source"
@@ -258,7 +258,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_custodian_identifiers_on_source_and_legacy_id"
   end
 
-  create_table "custodian_names", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "custodian_names", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "custodian_id"
     t.boolean "preferred", default: false
     t.text "name", size: :medium
@@ -272,7 +272,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_custodian_names_on_source_and_legacy_id"
   end
 
-  create_table "custodian_owners", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "custodian_owners", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "custodian_id"
     t.string "owner"
     t.string "db_source"
@@ -283,13 +283,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_custodian_owners_on_source_and_legacy_id"
   end
 
-  create_table "custodian_types", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "custodian_types", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "custodian_type"
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
   end
 
-  create_table "custodian_urls", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "custodian_urls", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "custodian_id"
     t.string "url"
     t.text "note", size: :medium
@@ -302,7 +302,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_custodian_urls_on_source_and_legacy_id"
   end
 
-  create_table "custodians", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "custodians", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "custodian_type_id"
     t.string "legal_status", limit: 2
     t.string "owner"
@@ -326,7 +326,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["group_id"], name: "index_custodians_on_group_id"
   end
 
-  create_table "digital_objects", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "digital_objects", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "attachable_type"
     t.integer "attachable_id"
     t.integer "position"
@@ -349,7 +349,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_digital_objects_on_source_and_legacy_id"
   end
 
-  create_table "document_form_editors", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "document_form_editors", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "document_form_id"
     t.string "name"
     t.string "qualifier"
@@ -363,7 +363,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["document_form_id"], name: "index_document_form_editors_on_document_form_id"
   end
 
-  create_table "document_forms", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "document_forms", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "identifier_source"
     t.string "identifier"
     t.text "name", size: :medium
@@ -380,7 +380,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_document_forms_on_source_and_legacy_id"
   end
 
-  create_table "editors", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "editors", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "first_name"
     t.string "last_name"
     t.integer "created_by"
@@ -394,7 +394,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["group_id"], name: "index_editors_on_group_id"
   end
 
-  create_table "fe_cadastrals", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fe_cadastrals", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.integer "way_code"
     t.text "cadastral_municipality", size: :medium
@@ -408,7 +408,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_fe_cadastrals_on_unit_id"
   end
 
-  create_table "fe_contexts", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fe_contexts", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.integer "number"
     t.integer "sub_number"
@@ -430,7 +430,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_fe_contexts_on_unit_id"
   end
 
-  create_table "fe_designers", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fe_designers", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.text "designer_name", size: :medium
     t.text "designer_role", size: :medium
@@ -442,7 +442,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_fe_designers_on_unit_id"
   end
 
-  create_table "fe_fract_edil_parcels", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fe_fract_edil_parcels", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.integer "fract_edil_parcel_number"
     t.integer "material_portion"
@@ -454,7 +454,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_fe_fract_edil_parcels_on_unit_id"
   end
 
-  create_table "fe_fract_land_parcels", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fe_fract_land_parcels", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.integer "fract_land_parcel_number"
     t.integer "edil_parcel_number"
@@ -466,7 +466,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_fe_fract_land_parcels_on_unit_id"
   end
 
-  create_table "fe_identifications", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fe_identifications", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.text "code", size: :medium
     t.integer "file_year"
@@ -480,7 +480,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_fe_identifications_on_unit_id"
   end
 
-  create_table "fe_land_parcels", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fe_land_parcels", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.text "land_parcel_number", size: :medium
     t.string "db_source"
@@ -491,7 +491,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_fe_land_parcels_on_unit_id"
   end
 
-  create_table "fe_operas", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fe_operas", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.boolean "is_present", default: false, null: false
     t.string "status", limit: 10
@@ -509,7 +509,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_fe_operas_on_unit_id"
   end
 
-  create_table "fond_editors", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fond_editors", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "fond_id"
     t.text "name", size: :medium
     t.text "qualifier", size: :medium
@@ -523,7 +523,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["fond_id"], name: "index_fond_editors_on_fond_id"
   end
 
-  create_table "fond_events", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fond_events", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "fond_id", null: false
     t.boolean "preferred", default: false
     t.boolean "is_valid", default: true, null: false
@@ -552,7 +552,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["fond_id"], name: "index_fond_events_on_fond_id"
   end
 
-  create_table "fond_identifiers", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fond_identifiers", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "fond_id"
     t.string "identifier"
     t.string "identifier_source"
@@ -565,7 +565,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["fond_id"], name: "index_fond_identifiers_on_fond_id"
   end
 
-  create_table "fond_langs", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fond_langs", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "fond_id"
     t.string "code", limit: 3
     t.string "db_source"
@@ -576,7 +576,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["fond_id"], name: "index_fond_langs_on_fond_id"
   end
 
-  create_table "fond_names", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fond_names", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "fond_id"
     t.text "name", size: :medium
     t.string "qualifier"
@@ -589,7 +589,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["fond_id"], name: "index_fond_names_on_fond_id"
   end
 
-  create_table "fond_owners", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fond_owners", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "fond_id"
     t.text "owner", size: :medium
     t.string "db_source"
@@ -600,7 +600,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["fond_id"], name: "index_fond_owners_on_fond_id"
   end
 
-  create_table "fond_urls", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fond_urls", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "fond_id"
     t.string "url"
     t.text "note", size: :medium
@@ -613,7 +613,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["fond_id"], name: "index_fond_urls_on_fond_id"
   end
 
-  create_table "fonds", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fonds", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "ancestry"
     t.integer "ancestry_depth"
     t.integer "position", default: 0
@@ -654,7 +654,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["group_id"], name: "index_fonds_on_group_id"
   end
 
-  create_table "fsc_closes", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fsc_closes", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.date "close"
     t.string "db_source"
@@ -665,7 +665,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_fsc_closes_on_unit_id"
   end
 
-  create_table "fsc_codes", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fsc_codes", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.string "code"
     t.string "db_source"
@@ -676,7 +676,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_fsc_codes_on_unit_id"
   end
 
-  create_table "fsc_nationalities", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fsc_nationalities", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.text "nationality", size: :medium
     t.string "db_source"
@@ -687,7 +687,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_fsc_nationalities_on_unit_id"
   end
 
-  create_table "fsc_opens", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fsc_opens", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.date "open"
     t.string "db_source"
@@ -698,7 +698,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_fsc_opens_on_unit_id"
   end
 
-  create_table "fsc_organizations", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "fsc_organizations", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.text "organization", size: :medium
     t.string "db_source"
@@ -709,7 +709,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_fsc_organizations_on_unit_id"
   end
 
-  create_table "group_images", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "group_images", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "related_group_id"
     t.string "type"
     t.integer "position"
@@ -731,7 +731,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["related_group_id"], name: "index_group_images_on_related_group_id_id"
   end
 
-  create_table "groups", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "groups", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
@@ -742,7 +742,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.text "credits"
   end
 
-  create_table "headings", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "headings", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "heading_type"
     t.string "name"
     t.string "dates"
@@ -755,7 +755,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_headings_on_source_and_legacy_id"
   end
 
-  create_table "iccd_authors", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "iccd_authors", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.string "autn"
     t.string "autm"
@@ -767,7 +767,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_iccd_authors_on_unit_id"
   end
 
-  create_table "iccd_damages", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "iccd_damages", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.string "stcs"
     t.string "db_source"
@@ -776,7 +776,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.datetime "updated_at", precision: nil
   end
 
-  create_table "iccd_descriptions", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "iccd_descriptions", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.string "ogtd"
     t.string "ogts"
@@ -796,7 +796,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_iccd_descriptions_on_unit_id"
   end
 
-  create_table "iccd_subjects", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "iccd_subjects", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.string "sgti"
     t.string "db_source"
@@ -807,7 +807,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_iccd_subjects_on_unit_id"
   end
 
-  create_table "iccd_tech_specs", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "iccd_tech_specs", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.string "mtx"
     t.string "mtc"
@@ -825,7 +825,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_iccd_tech_specs_on_unit_id"
   end
 
-  create_table "iccd_terms", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "iccd_terms", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "iccd_vocabulary_id"
     t.integer "position"
     t.string "term_key"
@@ -835,31 +835,31 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.datetime "updated_at", precision: nil
   end
 
-  create_table "iccd_terms_bdm_mtcms", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "iccd_terms_bdm_mtcms", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "mtcm"
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
   end
 
-  create_table "iccd_terms_bdm_mtcts", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "iccd_terms_bdm_mtcts", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "mtct"
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
   end
 
-  create_table "iccd_terms_bdm_ogtds", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "iccd_terms_bdm_ogtds", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "ogtd"
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
   end
 
-  create_table "iccd_terms_oa_mtcs", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "iccd_terms_oa_mtcs", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "mtc"
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
   end
 
-  create_table "iccd_terms_oa_ogtds", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "iccd_terms_oa_ogtds", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "ogtd"
     t.string "ogtt"
     t.string "descr_ogtd"
@@ -868,14 +868,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.datetime "updated_at", precision: nil
   end
 
-  create_table "iccd_vocabularies", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "iccd_vocabularies", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
     t.index ["name"], name: "index_iccd_vocabularies_on_name"
   end
 
-  create_table "imports", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "imports", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "user_id"
     t.string "identifier"
     t.string "data_file_name"
@@ -887,7 +887,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.integer "importable_id"
   end
 
-  create_table "institution_editors", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "institution_editors", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "institution_id"
     t.string "name"
     t.string "qualifier"
@@ -901,7 +901,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["institution_id"], name: "index_institution_editors_on_institution_id"
   end
 
-  create_table "institutions", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "institutions", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "identifier"
     t.string "identifier_source"
     t.text "name", size: :medium
@@ -918,7 +918,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["db_source", "legacy_id"], name: "index_institutions_on_source_and_legacy_id"
   end
 
-  create_table "langs", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "langs", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "code", limit: 3
     t.string "code3t", limit: 3
     t.string "code2", limit: 2
@@ -931,7 +931,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.datetime "updated_at", precision: nil
   end
 
-  create_table "personal_fscs", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "personal_fscs", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.string "code"
     t.date "fsc_opened_at"
@@ -946,7 +946,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_personal_fscs_on_unit_id"
   end
 
-  create_table "places", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "places", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "record_type", limit: 2
     t.string "name", limit: 200
     t.string "qualifier", limit: 100
@@ -956,7 +956,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.string "display_name"
   end
 
-  create_table "project_managers", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "project_managers", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "project_id"
     t.string "qualifier"
     t.string "name"
@@ -968,7 +968,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["project_id"], name: "index_project_managers_on_project_id"
   end
 
-  create_table "project_stakeholders", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "project_stakeholders", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "project_id"
     t.string "qualifier"
     t.string "name"
@@ -980,7 +980,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["project_id"], name: "index_project_stakeholders_on_project_id"
   end
 
-  create_table "project_urls", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "project_urls", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "project_id"
     t.string "url"
     t.text "note", size: :medium
@@ -993,7 +993,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["project_id"], name: "index_project_urls_on_project_id"
   end
 
-  create_table "projects", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "projects", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "project_type"
     t.text "name", size: :medium
     t.integer "start_year"
@@ -1013,7 +1013,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["group_id"], name: "index_projects_on_group_id"
   end
 
-  create_table "rel_creator_creators", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "rel_creator_creators", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "creator_id"
     t.integer "related_creator_id"
     t.integer "creator_association_type_id", default: 1
@@ -1028,7 +1028,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["related_creator_id"], name: "index_rel_creator_creators_on_related_creator_id"
   end
 
-  create_table "rel_creator_fonds", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "rel_creator_fonds", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "creator_id"
     t.integer "fond_id"
     t.string "db_source"
@@ -1042,7 +1042,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["fond_id"], name: "index_rel_creator_fonds_on_fond_id"
   end
 
-  create_table "rel_creator_institutions", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "rel_creator_institutions", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "creator_id"
     t.integer "institution_id"
     t.string "db_source"
@@ -1055,7 +1055,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["institution_id"], name: "index_rel_creator_institutions_on_institution_id"
   end
 
-  create_table "rel_creator_sources", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "rel_creator_sources", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "creator_id"
     t.integer "source_id"
     t.string "pages"
@@ -1070,7 +1070,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["source_id"], name: "index_rel_creator_sources_on_source_id"
   end
 
-  create_table "rel_custodian_fonds", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "rel_custodian_fonds", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "custodian_id"
     t.integer "fond_id"
     t.string "db_source"
@@ -1084,7 +1084,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["fond_id"], name: "index_rel_custodian_fonds_on_fond_id"
   end
 
-  create_table "rel_custodian_sources", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "rel_custodian_sources", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "custodian_id"
     t.integer "source_id"
     t.string "pages"
@@ -1099,7 +1099,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["source_id"], name: "index_rel_custodian_sources_on_source_id"
   end
 
-  create_table "rel_fond_document_forms", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "rel_fond_document_forms", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "fond_id"
     t.integer "document_form_id"
     t.string "db_source"
@@ -1112,7 +1112,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["fond_id"], name: "index_rel_fond_document_forms_on_fond_id"
   end
 
-  create_table "rel_fond_headings", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "rel_fond_headings", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "fond_id"
     t.integer "heading_id"
     t.string "db_source"
@@ -1126,7 +1126,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["heading_id"], name: "index_rel_fond_headings_on_heading_id"
   end
 
-  create_table "rel_fond_sources", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "rel_fond_sources", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "fond_id"
     t.integer "source_id"
     t.string "pages"
@@ -1141,7 +1141,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["source_id"], name: "index_rel_fond_sources_on_source_id"
   end
 
-  create_table "rel_project_fonds", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "rel_project_fonds", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "project_id"
     t.integer "fond_id"
     t.string "db_source"
@@ -1155,7 +1155,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["project_id"], name: "index_rel_project_fonds_on_project_id"
   end
 
-  create_table "rel_unit_anagraphics", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "rel_unit_anagraphics", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.integer "anagraphic_id"
     t.string "db_source"
@@ -1169,7 +1169,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_rel_unit_anagraphics_on_unit_id"
   end
 
-  create_table "rel_unit_headings", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "rel_unit_headings", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.integer "heading_id"
     t.string "db_source"
@@ -1183,7 +1183,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_rel_unit_headings_on_unit_id"
   end
 
-  create_table "rel_unit_sources", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "rel_unit_sources", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.integer "source_id"
     t.string "pages"
@@ -1198,7 +1198,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_rel_unit_sources_on_unit_id"
   end
 
-  create_table "rel_user_groups", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "rel_user_groups", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "user_id"
     t.integer "group_id"
     t.string "role"
@@ -1210,7 +1210,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["user_id"], name: "index_rel_user_groups_on_user_id"
   end
 
-  create_table "sc2_attribution_reasons", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "sc2_attribution_reasons", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "sc2_author_id"
     t.string "autm", limit: 250
     t.string "db_source"
@@ -1221,7 +1221,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["sc2_author_id"], name: "index_sc2_attribution_reasons_on_sc2_author_id"
   end
 
-  create_table "sc2_authors", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "sc2_authors", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.string "autr", limit: 50
     t.text "autn", size: :medium
@@ -1236,7 +1236,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_sc2_authors_on_unit_id"
   end
 
-  create_table "sc2_commission_names", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "sc2_commission_names", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "sc2_commission_id"
     t.text "cmmn", size: :medium
     t.string "db_source"
@@ -1247,7 +1247,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["sc2_commission_id"], name: "index_sc2_commission_names_on_sc2_commission_id"
   end
 
-  create_table "sc2_commissions", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "sc2_commissions", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.text "cmmc", size: :medium
     t.string "db_source"
@@ -1260,7 +1260,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_sc2_commissions_on_unit_id"
   end
 
-  create_table "sc2_scales", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "sc2_scales", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.string "sca", limit: 100
     t.string "db_source"
@@ -1271,7 +1271,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_sc2_scales_on_unit_id"
   end
 
-  create_table "sc2_techniques", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "sc2_techniques", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.string "mtct", limit: 250
     t.string "db_source"
@@ -1282,7 +1282,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_sc2_techniques_on_unit_id"
   end
 
-  create_table "sc2_terms", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "sc2_terms", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "sc2_vocabulary_id"
     t.integer "position"
     t.string "term_key"
@@ -1293,7 +1293,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["sc2_vocabulary_id"], name: "index_sc2_terms_on_sc2_vocabulary_id"
   end
 
-  create_table "sc2_textual_elements", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "sc2_textual_elements", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.text "isri", size: :medium
     t.string "db_source"
@@ -1304,7 +1304,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_sc2_textual_elements_on_unit_id"
   end
 
-  create_table "sc2_visual_elements", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "sc2_visual_elements", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.text "stmd", size: :medium
     t.string "db_source"
@@ -1315,14 +1315,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_sc2_visual_elements_on_unit_id"
   end
 
-  create_table "sc2_vocabularies", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "sc2_vocabularies", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
     t.index ["name"], name: "index_sc2_vocabularies_on_name"
   end
 
-  create_table "sc2s", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "sc2s", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.text "sgti", size: :medium
     t.text "cmmr", size: :medium
@@ -1343,21 +1343,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_sc2s_on_unit_id"
   end
 
-  create_table "site_settings", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
-    t.string "access_token"
-    t.datetime "created_at", precision: nil, null: false
-    t.string "logo_content_type"
-    t.string "logo_file_name"
-    t.integer "logo_file_size"
-    t.datetime "logo_updated_at", precision: nil
+  create_table "site_settings", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "owner_name", limit: 150
     t.string "owner_url"
     t.string "tagline", limit: 150
-    t.datetime "updated_at", precision: nil, null: false
+    t.string "access_token"
+    t.string "logo_file_name"
+    t.string "logo_content_type"
+    t.integer "logo_file_size"
+    t.datetime "logo_updated_at", precision: nil
     t.integer "updated_by"
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
   end
 
-  create_table "source_types", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "source_types", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "code"
     t.string "source_type"
     t.integer "parent_code"
@@ -1366,7 +1366,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.datetime "updated_at", precision: nil
   end
 
-  create_table "source_urls", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "source_urls", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "source_id"
     t.text "url"
     t.text "note", size: :medium
@@ -1379,7 +1379,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["source_id"], name: "index_source_urls_on_source_id"
   end
 
-  create_table "sources", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "sources", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.boolean "use_legacy", default: false
     t.integer "source_type_code"
     t.integer "source_subtype_code"
@@ -1418,7 +1418,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["source_type_code"], name: "index_sources_on_source_type_code"
   end
 
-  create_table "terms", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "terms", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "vocabulary_id"
     t.integer "position"
     t.string "term_key"
@@ -1428,13 +1428,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["vocabulary_id"], name: "index_terms_on_vocabulary_id"
   end
 
-  create_table "tmp_ordered_nodes", id: false, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "tmp_ordered_nodes", id: false, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "node_id"
     t.integer "rank"
     t.index ["node_id"], name: "index_tmp_ordered_nodes_on_node_id"
   end
 
-  create_table "unit_damages", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "unit_damages", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.string "code"
     t.string "note"
@@ -1446,7 +1446,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_unit_damages_on_unit_id"
   end
 
-  create_table "unit_editors", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "unit_editors", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.text "name", size: :medium
     t.text "qualifier", size: :medium
@@ -1460,7 +1460,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_unit_editors_on_unit_id"
   end
 
-  create_table "unit_events", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "unit_events", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id", null: false
     t.boolean "preferred", default: false
     t.boolean "is_valid", default: true, null: false
@@ -1489,7 +1489,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_unit_events_on_unit_id"
   end
 
-  create_table "unit_identifiers", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "unit_identifiers", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.text "identifier", size: :medium
     t.text "identifier_source", size: :medium
@@ -1502,7 +1502,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_unit_identifiers_on_unit_id"
   end
 
-  create_table "unit_langs", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "unit_langs", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.string "code"
     t.string "db_source"
@@ -1513,7 +1513,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_unit_langs_on_unit_id"
   end
 
-  create_table "unit_other_reference_numbers", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "unit_other_reference_numbers", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.text "other_reference_number", size: :medium
     t.text "qualifier", size: :medium
@@ -1526,7 +1526,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_unit_other_reference_numbers_on_unit_id"
   end
 
-  create_table "unit_urls", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "unit_urls", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "unit_id"
     t.text "url"
     t.text "note", size: :medium
@@ -1539,7 +1539,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["unit_id"], name: "index_unit_urls_on_unit_id"
   end
 
-  create_table "units", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "units", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.integer "fond_id"
     t.integer "root_fond_id"
     t.integer "position", default: 0
@@ -1600,7 +1600,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.index ["root_fond_id"], name: "index_units_on_root_fond_id"
   end
 
-  create_table "users", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "users", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.boolean "active", default: true, null: false
     t.string "email", default: "", null: false
     t.string "username"
@@ -1617,7 +1617,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
     t.datetime "locked_at", precision: nil
   end
 
-  create_table "vocabularies", id: :integer, charset: "utf8", collation: "utf8_unicode_ci", force: :cascade do |t|
+  create_table "vocabularies", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
