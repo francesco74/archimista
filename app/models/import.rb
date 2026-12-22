@@ -293,7 +293,7 @@ class Import < ActiveRecord::Base
       if terms.include? condition.downcase
         unit.access_condition = condition.downcase
       else
-        unit.access_condition_note = condition.gsub(/\t/, '')
+        unit.access_condition_note = TextileEad.textile(unit_component.xpath("../../accessrestrict")).gsub(/\t/, '')
       end
     end
     if unit_component.xpath("../../userestrict/p").present?
@@ -302,7 +302,7 @@ class Import < ActiveRecord::Base
       if terms.include? condition.downcase
         unit.use_condition = condition.downcase
       else
-        unit.use_condition_note = condition.gsub(/\t/, '')
+        unit.use_condition_note = TextileEad.textile(unit_component.xpath("../../userestrict")).gsub(/\t/, '')
       end
     end
 
@@ -311,8 +311,11 @@ class Import < ActiveRecord::Base
     if (unit.ancestry.present?)
       unit.ancestry_depth = Unit.find(unit.ancestry).ancestry_depth + 1
     end
-    unit.arrangement_note = unit_component.xpath("../processinfo[@localtype='noteDellArchivista']/p").text
-    unit.content = unit_component.xpath("../../scopecontent/p").text
+    # testi delle schede: paragrafi, elenchi e formattazione EAD3 tornano Textile (TextileEad).
+    # La nota dell'archivista è figlia di <c> e l'export scrive localtype "notaDellArchivista":
+    # prima si cercava "noteDellArchivista" accanto a <did>, e la nota non veniva mai importata.
+    unit.arrangement_note = TextileEad.textile(unit_component.xpath("../../processinfo[@localtype='notaDellArchivista' or @localtype='noteDellArchivista']"))
+    unit.content = TextileEad.textile(unit_component.xpath("../../scopecontent"))
 
     #unit.extent = unit_component.xpath("../physdescstructured/quantity").text
     #unit.physical_type = unit_component.xpath("../physdescstructured/unittype").text
@@ -798,7 +801,8 @@ class Import < ActiveRecord::Base
       if terms.include? condition.downcase
         fond.access_condition = condition.downcase
       else
-        fond.access_condition_note = condition.downcase
+        # prima la nota veniva salvata tutta in minuscolo
+        fond.access_condition_note = TextileEad.textile(path.xpath("accessrestrict"))
       end
     end
 
@@ -807,7 +811,7 @@ class Import < ActiveRecord::Base
       fond.published = true
     end
 
-    fond.history = path.xpath("custodhist/p").text
+    fond.history = TextileEad.textile(path.xpath("custodhist"))
 
     fond.extent = path.xpath("did/physdescstructured/descriptivenote/p").text.squish
 
@@ -849,11 +853,11 @@ class Import < ActiveRecord::Base
       Rails.logger.info "Fondo: #{fond.name.squish} - Trovato ma non importato il tag 'ead/bibliography': #{path.xpath("bibliography").text.squish}"
     end
 
-    fond.description = path.xpath("scopecontent/p").text
+    fond.description = TextileEad.textile(path.xpath("scopecontent"))
 
     fond.arrangement_note = ""
     if path.xpath("arrangement/p").present?
-      fond.arrangement_note += "Criteri di ordinamento: " + path.xpath("arrangement/p").text + "\n"
+      fond.arrangement_note += "Criteri di ordinamento: " + TextileEad.textile(path.xpath("arrangement")) + "\n"
     end
 
     fond.sneaky_save!

@@ -314,6 +314,16 @@ con un avviso. Verificato su tutti i 71.924 testi del database della Rete: uno s
 testo. Nell'albero dei complessi il form arriva via AJAX: `fonds-treeview.js` richiama
 `ArchimistaTextile.init()` dopo ogni caricamento.
 
+**Export EAD3 (EAD e ICAR-Import)**: il Textile diventa marcatura EAD3 (`app/models/textile_ead.rb`),
+con le stesse regole dell'editor: paragrafi `<p>` con `<lb/>` per gli a capo, `<emph render="italic">`
+e `<emph render="bold">`, `<ref href>` per i collegamenti, `<list>`/`<item>` per gli elenchi. Gli
+elementi che ammettono solo testo (`physdesc`, `part`) ricevono il testo senza simboli. Il reimport
+di un file ICAR riporta la marcatura in Textile. L'export AEF resta Textile. Verificato sui testi del
+database della Rete: export validi per lo schema EAD3; all'andata e ritorno 69.624 testi su 69.632
+tornano uguali (a meno di a capo Windows, spazi finali e righe vuote ripetute). Gli altri contengono
+caratteri di controllo non ammessi in XML, o una riga di testo attaccata a un elenco, che torna
+separata da una riga vuota.
+
 Le sigle di blocco Textile a inizio riga ("p. ", "h3. ", "bq. "...) non sono più interpretate
 (`textilize` in `application_helper.rb`, archimista e archivista): nei dati sono abbreviazioni, e
 "p. 1" in una consistenza veniva mostrato come "1".

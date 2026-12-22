@@ -135,7 +135,7 @@ xml.c attributes do
     end
 	  
     if unit.physical_description.present?
-      xml.physdesc unit.physical_description
+      xml.physdesc TextileEad.plain(unit.physical_description)
     end
 
     if unit.sc2_scales.present? || unit.sc2_techniques.present? || (
@@ -201,7 +201,7 @@ xml.c attributes do
   if !(unit.unit_type == "fascicolo o altra unità complessa") || !(unit.file_type == "fascicolo di edilizia")
     if unit.content.present?
       xml.scopecontent do
-        xml.p unit.content
+        TextileEad.write(xml, unit.content)
       end
     end
   end
@@ -213,7 +213,7 @@ xml.c attributes do
   end
   if unit.access_condition_note.present?
     xml.accessrestrict do
-      xml.p unit.access_condition_note
+      TextileEad.write(xml, unit.access_condition_note)
     end
   end
 
@@ -224,13 +224,13 @@ xml.c attributes do
   end
   if unit.use_condition_note.present?
     xml.userestrict do
-      xml.p unit.use_condition_note
+      TextileEad.write(xml, unit.use_condition_note)
     end
   end
 
   if unit.arrangement_note.present?
     xml.processinfo :localtype => "notaDellArchivista" do
-      xml.p unit.arrangement_note
+      TextileEad.write(xml, unit.arrangement_note)
     end
   end
 
@@ -524,7 +524,7 @@ xml.c attributes do
 
             if unit.content.present?
               xml.title do
-                xml.part unit.content, :localtype => "contenuto"
+                xml.part TextileEad.plain(unit.content), :localtype => "contenuto"
               end
             end
 
@@ -680,7 +680,7 @@ xml.c attributes do
 
   if unit.related_materials.present?
     xml.relatedmaterial :localtype => "documentazioneCollegata" do
-      xml.p unit.related_materials
+      TextileEad.write(xml, unit.related_materials)
     end
   end
   

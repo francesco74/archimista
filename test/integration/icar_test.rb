@@ -51,6 +51,29 @@ class IcarTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "export ICAR: la formattazione Textile diventa EAD3 e torna Textile all'import" do
+    content = "Lettera del _Corriere_ e *due allegati*:\n\n* prima carta\n* seconda carta\n\nVedi \"il catalogo\":https://example.org/cat."
+    @unit.update!(content: content, arrangement_note: "Riordino _2024_")
+    @fond.update!(description: "Fondo del _Comune_.\nSeconda riga", history: "# primo versamento\n# secondo versamento")
+    xml = icar_xml(@fond)
+    doc = Nokogiri::XML(xml)
+    doc.remove_namespaces!
+    scope = doc.xpath("//c//scopecontent").find { |n| n.text.include?('Corriere') }
+    assert scope, 'scopecontent dell\'unità'
+    assert_equal 'italic', scope.at_xpath('p/emph')['render']
+    assert_equal %w[prima\ carta seconda\ carta], scope.xpath("list[@listtype='unordered']/item").map(&:text)
+    assert_equal 'https://example.org/cat', scope.at_xpath('p/ref')['href']
+    refute_includes scope.to_s, '_Corriere_'
+
+    @sub_max_fond_id = Fond.maximum(:id)
+    imported = import_xml(xml)
+    unit = units_of(imported).find { |u| u.title == 'Registro delle deliberazioni' }
+    assert_equal content, unit.content
+    assert_equal "Riordino _2024_", unit.arrangement_note
+    assert_equal "Fondo del _Comune_.\nSeconda riga", imported.description
+    assert_equal "# primo versamento\n# secondo versamento", imported.history
+  end
+
   test "import ICAR: blocchi physdescstructured vuoti (SC2) non sporcano consistenza e tipologia" do
     @sub_max_fond_id = Fond.maximum(:id)
     doc = Nokogiri::XML(icar_xml(@fond))

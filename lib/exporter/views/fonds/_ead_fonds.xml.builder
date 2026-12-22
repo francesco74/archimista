@@ -164,12 +164,12 @@ unless fonds.empty?
       end
       if fond.access_condition.present?
         xml.accessrestrict do
-          xml.p fond.access_condition_note
+          TextileEad.write(xml, fond.access_condition_note)
         end
       end
       if fond.history.present?
         xml.custodhist do
-          xml.p fond.history
+          TextileEad.write(xml, fond.history)
         end
       end
 
@@ -221,7 +221,7 @@ unless fonds.empty?
 
       if fond.description.present?
         xml.scopecontent do
-          xml.p fond.description
+          TextileEad.write(xml, fond.description)
         end
       end
       xml << render(:partial => "ead_fonds.xml", :locals => { :fonds => fond.children.where("id != #{fond.id} AND trashed = 0").order(:sequence_number) } )

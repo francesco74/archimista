@@ -113,22 +113,22 @@ end
 
 if fond.history.present?
   xml.custodhist do
-	xml.p fond.history
+	TextileEad.write(xml, fond.history)
   end
 end
 if fond.description.present?
   xml.scopecontent do
-	xml.p fond.description
+	TextileEad.write(xml, fond.description)
   end
 end
 if fond.arrangement_note.present?
     xml.arrangement do
-      xml.p fond.arrangement_note
+      TextileEad.write(xml, fond.arrangement_note)
     end
   end
 if fond.access_condition.present?
   xml.accessrestrict do
-	xml.p fond.access_condition_note
+	TextileEad.write(xml, fond.access_condition_note)
   end
 end
 
