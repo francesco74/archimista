@@ -2,31 +2,32 @@
   <%= am_breadcrumb [t('headings'), headings_path], [t('import_heading'), nil] %>
 <% end %>
 
-<div class="span12">
-  <%# TAI aggiunto = prima di form_for %>
-    <%= form_for :upload, :url => preview_csv_headings_path, :html => {:multipart => true } do |f| %>
+<div class="span12 am-import-csv">
+  <aside class="am-note" aria-labelledby="csv-format-title">
+    <h2 id="csv-format-title">Formato del file</h2>
+    <p>Un file <abbr title="valori separati da virgola">CSV</abbr> con le colonne separate da punto e virgola (<code>;</code>),
+      nell'ordine: <%= t('heading_type') %>, <%= t('heading_name') %>, <%= t('heading_dates') %>, <%= t('heading_qualifier') %>.
+      La prima riga è l'intestazione e viene ignorata.</p>
+    <pre class="am-csv-sample">Tipologia;Lemma;Estremi cronologici;Qualifica
+Persona;Rossi, Mario;1850-1920;notaio
+Toponimo;Lucca;;</pre>
+  </aside>
 
-  <% if current_user.is_multi_group_user?() %>
-    <div style="text-align: justify;">
-      Per eseguire l'operazione è necessario selezionare il gruppo cui associare i lemmi che verranno importati scegliendolo tra i gruppi associati all'utente corrente.
-    </div>
-    <div style="margin-top: 10px;">
-      <%= label_tag :group_id, raw(t('devise.attributes.group_id') + required_marker + '<span class="inline-msg hide">obbligatorio</span>'), :class => "control-label" %>            
-      <%= select :heading, :group_id, rel_user_groups_select(current_user.rel_user_groups), {:prompt => t('devise.attributes.group_id_prompt'), :selected => current_user.rel_user_groups[0].group_id} %>
-    </div>
-  <% else %>
-    <%= hidden_field_tag 'heading[group_id]', current_ability.target_group_id %>
-  <% end %>
-
-  <div style="margin-top: 10px;">
-    <%# FIXME: spiegare come deve essere strutturato il file CSV e magari fornire file di esempio %>
-    <p>Puoi importare i lemmi da un file in formato <code>CSV</code> strutturato.</p>
-
-    <p>Ogni riga del file definisce un lemma mediante indicazione del valore di massimo quattro colonne separate da ";" i cui contenuti sono assegnati nell'ordine ai seguenti campi: <%= t('heading_type') %>, <%= t('heading_name') %>, <%= t('heading_dates') %>, <%= t('heading_qualifier') %>.</p>
-    <p>La prima riga è considerata titolo e il suo contenuto viene quindi ignorato.</p>
-      <p style="margin: 1.5em 0 1em 0;"><%= f.file_field :csv %></p>
-      <p><%= f.submit t('import_file'), :class => "btn btn-primary" %></p>
+  <%= form_for :upload, :url => preview_csv_headings_path, :html => { :multipart => true, :class => "am-form am-form-card" } do |f| %>
+    <% if current_user.is_multi_group_user? %>
+      <%= label_tag "heading_group_id", raw(t('devise.attributes.group_id') + required_marker) %>
+      <%= select :heading, :group_id, rel_user_groups_select(current_user.rel_user_groups), { :prompt => t('devise.attributes.group_id_prompt'), :selected => current_user.rel_user_groups[0].group_id }, :"aria-describedby" => "group-help" %>
+      <p class="help-block" id="group-help">Il gruppo a cui associare i lemmi importati.</p>
+    <% else %>
+      <%= hidden_field_tag 'heading[group_id]', current_ability.target_group_id %>
     <% end %>
-  </div>
-</div>
 
+    <%= f.label :csv, "File CSV" %>
+    <%= f.file_field :csv, :accept => ".csv,text/csv" %>
+
+    <div class="form-actions">
+      <%= f.submit t('import_file'), :class => "btn btn-primary" %>
+      <%= link_to t('cancel'), headings_path, :class => "btn" %>
+    </div>
+  <% end %>
+</div>

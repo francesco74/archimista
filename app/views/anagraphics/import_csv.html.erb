@@ -2,30 +2,32 @@
   <%= am_breadcrumb [t('anagraphics'), anagraphics_path], [t('import_anagraphic'), nil] %>
 <% end %>
 
-<div class="span12">
-    <%= form_for :upload, :url => preview_csv_anagraphics_path, :html => {:multipart => true } do |f| %>
-  <% if current_user.is_multi_group_user?() %>
-    <div style="text-align: justify;">
-      Per eseguire l'operazione è necessario selezionare il gruppo cui associare le schede anagrafiche che verranno importate scegliendolo tra i gruppi associati all'utente corrente.
-    </div>
-    <div style="margin-top: 10px;">
-      <%= label_tag :group_id, raw(t('devise.attributes.group_id') + required_marker + '<span class="inline-msg hide">obbligatorio</span>'), :class => "control-label" %>            
-      <%= select :anagraphic, :group_id, rel_user_groups_select(current_user.rel_user_groups), {:prompt => t('devise.attributes.group_id_prompt'), :selected => current_user.rel_user_groups[0].group_id} %>
-    </div>
-  <% else %>
-    <%= hidden_field_tag 'anagraphic[group_id]', current_ability.target_group_id %>
-  <% end %>
+<div class="span12 am-import-csv">
+  <aside class="am-note" aria-labelledby="csv-format-title">
+    <h2 id="csv-format-title">Formato del file</h2>
+    <p>Un file <abbr title="valori separati da virgola">CSV</abbr> con le colonne separate da punto e virgola (<code>;</code>) e due tabelle divise da una riga vuota.
+      La prima riga di ogni tabella è l'intestazione e viene ignorata.</p>
+    <p><strong>Prima tabella, le anagrafiche:</strong> numero di anagrafica, <%= t('anagraphic_name') %>, <%= t('anagraphic_surname') %>,
+      <%= t('anagraphic_start_date') %>, <%= t('anagraphic_start_date_place') %>, <%= t('anagraphic_end_date') %>, <%= t('anagraphic_end_date_place') %>.</p>
+    <p><strong>Seconda tabella, gli identificativi:</strong> numero dell'anagrafica associata, <%= t('anagraphic_identifier') %>, <%= t('anagraphic_qualifier') %>.
+      Il numero di anagrafica collega gli identificativi alla scheda giusta.</p>
+  </aside>
 
-  <div style="margin-top: 10px;">
-    <p>Puoi importare le anagrafiche da un file in formato <code>CSV</code> strutturato.</p>
-
-    <p>Ogni riga della prima tabella del file definisce una anagrafica mediante indicazione del valore di massimo sette colonne separate da ";" i cui contenuti sono assegnati nell'ordine ai seguenti campi: Numero di anagrafica, <%= t('anagraphic_name') %>, <%= t('anagraphic_surname') %>, <%= t('anagraphic_start_date') %>,  <%= t('anagraphic_start_date_place') %>,  <%= t('anagraphic_end_date') %>, <%= t('anagraphic_end_date_place') %>.</p>
-    <p>La prima riga è considerata titolo e il suo contenuto viene quindi ignorato.</p>
-    <p>Ogni riga della seconda tabella del file definisce gli identificativi mediante indicazione del valore di massimo tre colonne separate da ";" i cui contenuti sono assegnati nell'ordine ai seguenti campi: Numero di anagrafica associata, <%= t('anagraphic_identifier') %>, <%= t('anagraphic_qualifier') %>.</p>
-    <p>La riga vuota tra le due tabelle serve a distinguere i valori per l'import corretto, i numeri identificativi servono a stabilire la corretta associazione in fase di import.</p>
-      <p style="margin: 1.5em 0 1em 0;"><%= f.file_field :csv %></p>
-      <p><%= f.submit t('import_file'), :class => "btn btn-primary" %></p>
+  <%= form_for :upload, :url => preview_csv_anagraphics_path, :html => { :multipart => true, :class => "am-form am-form-card" } do |f| %>
+    <% if current_user.is_multi_group_user? %>
+      <%= label_tag "anagraphic_group_id", raw(t('devise.attributes.group_id') + required_marker) %>
+      <%= select :anagraphic, :group_id, rel_user_groups_select(current_user.rel_user_groups), { :prompt => t('devise.attributes.group_id_prompt'), :selected => current_user.rel_user_groups[0].group_id }, :"aria-describedby" => "group-help" %>
+      <p class="help-block" id="group-help">Il gruppo a cui associare le schede importate.</p>
+    <% else %>
+      <%= hidden_field_tag 'anagraphic[group_id]', current_ability.target_group_id %>
     <% end %>
-  </div>
-</div>
 
+    <%= f.label :csv, "File CSV" %>
+    <%= f.file_field :csv, :accept => ".csv,text/csv" %>
+
+    <div class="form-actions">
+      <%= f.submit t('import_file'), :class => "btn btn-primary" %>
+      <%= link_to t('cancel'), anagraphics_path, :class => "btn" %>
+    </div>
+  <% end %>
+</div>

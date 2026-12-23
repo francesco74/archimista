@@ -1,69 +1,19 @@
 <% content_for :status_bar do %>
-  <%= am_breadcrumb [t('headings'), headings_path], ["Occorrenze lemma", nil] %>
+  <%= am_breadcrumb [t('headings'), headings_path], [@heading.name.presence || "Lemma", nil] %>
 <% end %>
 
 <div class="span12">
-
-<h3>[<%= show_value(@heading.heading_type) %>] <%= show_value(@heading.name) %> <%= show_value(@heading.qualifier) %> <%= show_value(@heading.dates) %></h3>
-
-<% if @units.size > 0 %>
-  <p>Unità collegate</p>
-  <%= display_page_entries_info @units %>
-
-  <%# FIXME: stile tabella occorrenze unità %>
-  <table id="units-index" class="table">
-    <col style="width: 40px" />
-    <col style="width: auto" />
-    <col style="width: 260px" />
-    <col style="width: 150px" />
-    <!--
-    <thead>
-    <tr>
-      <th><%= sortable("sequence_number", t('sequence_number_short')) %></th>
-      <th><%= sortable("title", t('title')) %></th>
-    </tr>
-    </thead>
-    -->
-    <tbody>
-    <% @units.each do |unit| %>
-      <tr class="<%= cycle("odd", "even") %>">
-        <td class="center muted">
-          <%= unit.display_sequence_number_from_hash(@display_sequence_numbers) %>
-        </td>
-        <td>
-          <%= raw("&mdash;" * unit.ancestry_depth) %>
-          <%# if unit.is_iccd? %>
-          <% if false %>
-            <%= link_to unit.title, edit_iccd_unit_path(unit, :t => unit.tsk) %>
-            <span class="light">[<%= unit.tsk %>]</span>
-          <% else %>
-            <%= link_to unit.formatted_title, edit_unit_path(unit) %>
-          <% end %>
-          <%# riga di contesto solo se in ricerca o in fond root %>
-          <% if @fond.blank? || @fond.is_root? %>
-            <div>
-              <% depth = @fond.blank? ? 0 : 1 %>
-              <span class="light">
-<%# TAI aggiunto raw() %>
-                <%= safe_path(unit.fond.path_items(depth).map(&:name)) %>
-              </span>
-            </div>
-          <% end %>
-         </td>
-      </tr>
-    <% end %>
-    </tbody>
-  </table>
-
-  <div class="digg_pagination">
-    <%= will_paginate @units, :container => false %>
+  <div class="am-record-head">
+    <h2 class="am-record-title">
+      <span class="badge am-type-badge"><%= show_value(@heading.heading_type) %></span>
+      <%= show_value(@heading.name) %>
+    </h2>
+    <%= link_to it_icon("pencil", "icon-xs") + " " + t('edit'), edit_heading_path(@heading), :class => "btn btn-primary btn-sm" %>
   </div>
+  <dl class="am-record-facts">
+    <dt><%= t('heading_dates') %></dt><dd><%= show_value(@heading.dates) %></dd>
+    <dt><%= t('heading_qualifier') %></dt><dd><%= show_value(@heading.qualifier) %></dd>
+  </dl>
 
-<% else %>
-    <p>Nessuna unità collegata a questo lemma.</p>
-<% end %>
-
-<%= link_to t('edit'), edit_heading_path(@heading) %> |
-<%= link_to t('back'), headings_path %>
-
+  <%= render "shared/linked_units", units: @units, empty_message: "Nessuna unità collegata a questo lemma." %>
 </div>

@@ -1,0 +1,34 @@
+<%# Unità collegate a un lemma o a un'anagrafica. Locals: units, empty_message %>
+<% if units.size > 0 %>
+  <h3 class="am-report-group">Unità collegate</h3>
+  <%= display_page_entries_info units %>
+  <table id="units-index" class="table am-linked-units">
+    <caption class="visually-hidden">Unità collegate</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="am-col-num"><abbr title="Numero di sequenza">N.</abbr></th>
+        <th scope="col">Unità</th>
+      </tr>
+    </thead>
+    <tbody>
+    <% units.each do |unit| %>
+      <tr>
+        <td class="am-col-num"><%= unit.display_sequence_number_from_hash(@display_sequence_numbers) %></td>
+        <td>
+          <%= raw("&mdash;" * unit.ancestry_depth) %>
+          <%= link_to unit.formatted_title, edit_unit_path(unit) %>
+          <% if @fond.blank? || @fond.is_root? %>
+            <div class="am-unit-path"><%= safe_path(unit.fond.path_items(@fond.blank? ? 0 : 1).map(&:name)) %></div>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+
+  <div class="digg_pagination">
+    <%= will_paginate units, :container => false %>
+  </div>
+<% else %>
+  <p><%= empty_message %></p>
+<% end %>
