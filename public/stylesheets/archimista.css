@@ -214,9 +214,12 @@ svg.icon.icon-sm { width: 1.5rem; height: 1.5rem; }
 #content input[type="checkbox"] + label, #content input[type="radio"] + label { display: inline; font-weight: 400; }
 /* Barra in fondo all'albero: dentro lo schermo */
 #treeview-content #main-form-controls { width: auto; right: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
-#treeview-content #main-form-controls { margin: 0; flex-wrap: nowrap; }
+/* Barra Salva / Anteprima / unità: su schermi stretti va a capo invece di uscire dallo schermo;
+   #main finisce sopra la barra (--am-formbar-h, misurata da archimista-layout.js) */
+#treeview-content #main-form-controls { margin: 0; flex-wrap: wrap; }
+#treeview-content #main { bottom: var(--am-formbar-h, 0px); }
 #treeview-content #main-form-controls > * { width: auto; max-width: none; flex: 0 0 auto; margin: 0 !important; padding: 0; }
-#treeview-content #main-form-controls > .offset4 { margin-left: auto !important; display: flex; align-items: center; gap: .5rem; min-width: 0; }
+#treeview-content #main-form-controls > .offset4 { margin-left: auto !important; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .5rem; min-width: 0; max-width: 100%; }
 #treeview-content #main-form-controls .btn.span2 { width: 9rem; }
 
 /* Bacheca */
@@ -598,6 +601,13 @@ body.am-hide-empty .am-empty-row, body.am-hide-empty .am-empty-section { display
 #content .ql-editor :is(ul, ol, li, p) { font-size: inherit; line-height: inherit; }
 /* Righe ripetibili: «Elimina» allineata ai campi, «Aggiungi» come comando */
 #record-main .fields .destroy, #ajax-form-wrapper .fields .destroy { display: flex; align-items: center; min-height: 2.5rem; }
+/* "Elimina" è più largo della colonna span1: la colonna prende la larghezza del suo contenuto e
+   gli altri campi della riga si stringono, invece di far uscire la casella a destra */
+.row-fluid.fields > .destroy { flex: 0 0 auto; width: auto; white-space: nowrap; }
+.row-fluid.fields:has(> .destroy) { flex-wrap: nowrap; }
+.row-fluid.fields:has(> .destroy) > [class*="span"]:not(.destroy) { flex: 0 1 auto; }
+/* Schede dei moduli: su schermi stretti vanno a capo invece di scorrere di lato */
+.tabbable > .nav-tabs { flex-wrap: wrap; overflow: visible; }
 #record-main a.add_child, #ajax-form-wrapper a.add_child, #record-main a.add-child, #ajax-form-wrapper a.add-child { display: inline-flex; align-items: center; gap: .3rem; font-weight: 600; text-decoration: none; }
 #record-main a.add_child:hover, #ajax-form-wrapper a.add_child:hover, #record-main a.add-child:hover, #ajax-form-wrapper a.add-child:hover { text-decoration: underline; }
 

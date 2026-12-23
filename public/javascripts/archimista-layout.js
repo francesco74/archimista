@@ -156,3 +156,26 @@ if (window.jQuery && window.bootstrap && window.bootstrap.Modal) {
     pending = setTimeout(function () { pending = null; labelRows(); }, 100);
   }).observe(document.body, { childList: true, subtree: true });
 })();
+
+// Albero del complesso: la barra Salva / Anteprima / Nuova unità è fissata in fondo e su schermi
+// stretti va su due righe. Il modulo (#main) deve finire sopra la barra, qualunque sia la sua
+// altezza; il modulo arriva via AJAX, quindi la barra si cerca di nuovo a ogni cambio.
+(function () {
+  var content = document.getElementById("treeview-content");
+  if (!content || !window.ResizeObserver) { return; }
+  var observed = null;
+  var resize = new ResizeObserver(update);
+  function update() {
+    var bar = document.getElementById("main-form-controls");
+    content.style.setProperty("--am-formbar-h", bar ? bar.offsetHeight + "px" : "0px");
+  }
+  new MutationObserver(function () {
+    var bar = document.getElementById("main-form-controls");
+    if (bar !== observed) {
+      if (observed) { resize.unobserve(observed); }
+      if (bar) { resize.observe(bar); }
+      observed = bar;
+      update();
+    }
+  }).observe(content, { childList: true, subtree: true });
+})();
