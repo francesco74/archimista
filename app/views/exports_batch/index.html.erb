@@ -3,231 +3,86 @@
   <%= am_breadcrumb(["Esportazione batch"]) %>
 <% end %>
 
-<div class="span8">
-  <h3>Esportazione in formato icar:import</h3>
-  <p>L'esportazione in formato icar:import consente di esportare - a partire dal complesso archivistico selezionato - tutte le entità ad esso collegate (soggetto conservatore, soggetto produttore, profili istituzionali, fonti, oggetti digitali) raccolte in un unico pacchetto informativo in formato XML conforme ai tracciati di interoperabilità ICAR.</p>
-  <br/>
+<%
+  no_projects = "Non sono presenti schede progetto collegate a complessi archivistici."
+  no_fonds = "Non sono presenti fondi di primo livello."
+%>
 
-  <% if @fonds_select_options.length > 0 %>
-    <%= form_tag('/exports_batch/icarimport') do -%>
-      <%= label_tag("Seleziona il Complesso da esportare:") %>
-      <%= select_tag(:fond_id, options_for_select(@fonds_select_options), :multiple => false, :style => "width:30%") %>
-      <div><%= submit_tag('Esporta') %></div>
-    <% end -%>
+<div class="span8 am-batch">
+  <nav class="am-batch-toc" aria-label="Sezioni della pagina">
+    <a href="#batch-icar">icar:import</a>
+    <a href="#batch-aef-fonds">Fondi (aef)</a>
+    <a href="#batch-aef-projects">Progetti (aef)</a>
+    <a href="#batch-aef-custodians">Conservatori (aef)</a>
+    <a href="#batch-xml-fonds">Fondi (xml)</a>
+    <a href="#batch-xml-sources">Fonti (xml)</a>
+  </nav>
 
-  <% else %>
-    <p>Non sono presenti Fondi di primo livello.<br/>
-       Esportazione batch dei non disponibile.</p><br/>
-  <% end %>
+  <section id="batch-icar" class="am-batch-section">
+    <h2>Esportazione in formato icar:import</h2>
+    <p>Esporta, a partire dal complesso archivistico scelto, tutte le entità collegate (soggetto conservatore, soggetto produttore, profili istituzionali, fonti, oggetti digitali) in un unico pacchetto XML conforme ai tracciati di interoperabilità ICAR.</p>
+    <%= render "operation", :action => "icarimport", :title => "Un complesso archivistico", :label => "Complesso da esportare",
+          :field => :fond_id, :options => @fonds_select_options, :empty => no_fonds %>
+  </section>
 
+  <section id="batch-aef-fonds" class="am-batch-section">
+    <h2>Fondi in formato aef</h2>
+    <%= render "operation", :action => "aefallfonds", :title => "Tutti i fondi di primo livello di un progetto", :label => "Progetto",
+          :field => :project_id, :options => @project_select_options, :empty => no_projects %>
+    <%= render "operation", :action => "aeffondsnoancestry", :title => "Fondi di primo livello a scelta", :label => "Fondi da esportare",
+          :field => :fond_id, :options => @fonds_select_options, :multiple => true, :empty => no_fonds %>
+    <%= render "operation", :action => "aefallfondsnoancestry", :title => "Tutti i fondi di primo livello",
+          :label => "Saranno esportati tutti i fondi di primo livello." %>
+  </section>
 
-  <hr/>
+  <section id="batch-aef-projects" class="am-batch-section">
+    <h2>Progetti in formato aef</h2>
+    <%= render "operation", :action => "aefprojects", :title => "Progetti a scelta", :label => "Progetti da esportare",
+          :field => :project_id, :options => @project_select_options, :multiple => true, :empty => no_projects %>
+    <%= render "operation", :action => "aefallprojects", :title => "Tutti i progetti",
+          :label => "Saranno esportati tutti i progetti." %>
+  </section>
 
-  <h3>Esportazione di Fondi in formato aef</h3>
-  <br/>
- 
-  <p>&mdash; Esportazione di tutti i Fondi di primo livello di un Progetto.</p>
-  
-  <% if @project_select_options.length > 0 %>
-    <%= form_tag('/exports_batch/aefallfonds') do -%>
-      <%= label_tag("Seleziona il Progetto di cui esportare i Fondi:") %>
-      <%= select_tag(:project_id, options_for_select(@project_select_options), :multiple => false, :style => "width:30%") %>
-      <div><%= submit_tag('Esporta') %></div>
-    <% end -%>
+  <section id="batch-aef-custodians" class="am-batch-section">
+    <h2>Soggetti conservatori in formato aef</h2>
+    <%= render "operation", :action => "aefcustodiansproject", :title => "Conservatori dei fondi di primo livello di un progetto", :label => "Progetto",
+          :field => :project_id, :options => @project_select_options, :empty => no_projects %>
+    <%= render "operation", :action => "aefcustodians", :title => "Conservatori a scelta", :label => "Conservatori da esportare",
+          :field => :custodian_id, :options => @custodians_select_options, :multiple => true,
+          :empty => "Non sono presenti conservatori collegati a complessi archivistici." %>
+    <%= render "operation", :action => "aefallcustodians", :title => "Tutti i conservatori",
+          :label => "Saranno esportati tutti i conservatori." %>
+  </section>
 
-  <% else %>
-    <p>Non sono presenti schede Progetto collegate a complessi archivistici.<br/>
-       Esportazione batch per Progetto non disponibile.</p><br/>
-  <% end %>
-  
+  <section id="batch-xml-fonds" class="am-batch-section">
+    <h2>Fondi in formato xml</h2>
+    <%= render "operation", :action => "xmlallfonds", :title => "Tutti i fondi di primo livello di un progetto", :label => "Progetto",
+          :field => :project_id, :options => @project_select_options, :empty => no_projects %>
+    <%= render "operation", :action => "xmlfondsnoancestry", :title => "Fondi di primo livello a scelta", :label => "Fondi da esportare",
+          :field => :fond_id, :options => @fonds_select_options, :multiple => true, :empty => no_fonds %>
+    <%= render "operation", :action => "xmlallfondsnoancestry", :title => "Tutti i fondi di primo livello",
+          :label => "Saranno esportati tutti i fondi di primo livello." %>
+  </section>
 
-  <p>&mdash; Esportazione Fondi di primo livello.</p>
-
-  <% if @fonds_select_options.length > 0 %>
-    <%= form_tag('/exports_batch/aeffondsnoancestry') do -%>
-      <%= label_tag("Seleziona i Fondi da esportare:") %>
-      <%= select_tag(:fond_id, options_for_select(@fonds_select_options), :multiple => true, :style => "width:30%") %>
-      <div><%= submit_tag('Esporta') %></div>
-    <% end -%>
-
-  <% else %>
-    <p>Non sono presenti Fondi di primo livello.<br/>
-       Esportazione batch dei Fondi non disponibile.</p><br/>
-  <% end %>
-
-
-  <p>&mdash; Esportazione di tutti i Fondi di primo livello.</p>
-
-  <%= form_tag('/exports_batch/aefallfondsnoancestry') do -%>
-    <%= label_tag("Verranno esportati tutti i Fondi di primo livello:") %>
-    <div><%= submit_tag('Esporta') %></div>
-  <% end -%>
-
-
-  <hr/>
-
-  <h3>Esportazione di Progetti in formato aef</h3>
-  <br/>
-
-  <p>&mdash; Esportazione di Progetti.</p>
-
-  <% if @project_select_options.length > 0 %>
-    <%= form_tag('/exports_batch/aefprojects') do -%>
-      <%= label_tag("Seleziona i Progetti da esportare:") %>
-      <%= select_tag(:project_id, options_for_select(@project_select_options), :multiple => true, :style => "width:30%") %>
-      <div><%= submit_tag('Esporta') %></div>
-    <% end -%>
-
-  <% else %>
-    <p>Non sono presenti schede Progetto collegate a complessi archivistici.<br/>
-       Esportazione batch dei Progetti non disponibile.</p><br/>
-  <% end %>
-
-
-  <p>&mdash; Esportazione di tutti i Progetti.</p>
-
-  <%= form_tag('/exports_batch/aefallprojects') do -%>
-    <%= label_tag("Verranno esportati tutti i Progetti:") %>
-    <div><%= submit_tag('Esporta') %></div>
-  <% end -%>
-
-
-  <hr/>
-
-  <h3>Esportazione di Soggetti Conservatori in formato aef</h3>
-  <br/>
-
-  <p>&mdash; Esportazione dei Conservatori associati ai Fondi di primo livello di un Progetto.</p>
-
-  <% if @project_select_options.length > 0 %>
-    <%= form_tag('/exports_batch/aefcustodiansproject') do -%>
-      <%= label_tag("Seleziona il Progetto:") %>
-      <%= select_tag(:project_id, options_for_select(@project_select_options), :multiple => false, :style => "width:30%") %>
-      <div><%= submit_tag('Esporta') %></div>
-    <% end -%>
-
-  <% else %>
-    <p>Non sono presenti schede Progetto collegate a complessi archivistici.<br/>
-       Esportazione batch per Progetto non disponibile.</p><br/>
-  <% end %>
-
-
-  <p>&mdash; Esportazione di Conservatori.</p>
-
-  <% if @custodians_select_options.length > 0 %>
-    <%= form_tag('/exports_batch/aefcustodians') do -%>
-      <%= label_tag("Seleziona i Conservatori da esportare:") %>
-      <%= select_tag(:custodian_id, options_for_select(@custodians_select_options), :multiple => true, :style => "width:30%") %>
-      <div><%= submit_tag('Esporta') %></div>
-    <% end -%>
-
-  <% else %>
-    <p>Non sono presenti Conservatori collegati a complessi archivistici.<br/>
-       Esportazione batch dei Conservatori non disponibile.</p><br/>
-  <% end %>
-
-
-  <p>&mdash; Esportazione di tutti i Conservatori.</p>
-
-  <%= form_tag('/exports_batch/aefallcustodians') do -%>
-    <%= label_tag("Verranno esportati tutti i Conservatori:") %>
-    <div><%= submit_tag('Esporta') %></div>
-  <% end -%>
-
-
-  <hr/>
-
-  <h3>Esportazione di Fondi in formato xml</h3>
-  <br/>
-
-  <p>&mdash; Esportazione di tutti i Fondi di primo livello di un Progetto.</p>
-  
-  <% if @project_select_options.length > 0 %>
-    <%= form_tag('/exports_batch/xmlallfonds') do -%>
-      <%= label_tag("Seleziona il Progetto di cui esportare i Fondi:") %>
-      <%= select_tag(:project_id, options_for_select(@project_select_options), :multiple => false, :style => "width:30%") %>
-      <div><%= submit_tag('Esporta') %></div>
-    <% end -%>
-
-  <% else %>
-    <p>Non sono presenti schede Progetto collegate a complessi archivistici.<br/>
-       Esportazione batch per Progetto non disponibile.</p><br/>
-  <% end %>
-
-
-  <p>&mdash; Esportazione Fondi di primo livello.</p>
-
-  <% if @fonds_select_options.length > 0 %>
-    <%= form_tag('/exports_batch/xmlfondsnoancestry') do -%>
-      <%= label_tag("Seleziona i Fondi da esportare:") %>
-      <%= select_tag(:fond_id, options_for_select(@fonds_select_options), :multiple => true, :style => "width:30%") %>
-      <div><%= submit_tag('Esporta') %></div>
-    <% end -%>
-
-  <% else %>
-    <p>Non sono presenti Fondi di primo livello.<br/>
-       Esportazione batch dei Fondi non disponibile.</p><br/>
-  <% end %>
-
-
-  <p>&mdash; Esportazione di tutti i Fondi di primo livello.</p>
-
-  <%= form_tag('/exports_batch/xmlallfondsnoancestry') do -%>
-    <%= label_tag("Verranno esportati tutti i Fondi di primo livello:") %>
-    <div><%= submit_tag('Esporta') %></div>
-  <% end -%>
-
-
-  <hr/>
-
-  <h3>Esportazione di Fonti/Strumenti di ricerca in formato xml</h3>
-  <br/>
-
-  <p>&mdash; Esportazione delle Fonti associate ai Fondi di primo livello di un Progetto.</p>
-
-  <% if @project_select_options.length > 0 %>
-    <%= form_tag('/exports_batch/xmlsourcesproject') do -%>
-      <%= label_tag("Seleziona il Progetto:") %>
-      <%= select_tag(:project_id, options_for_select(@project_select_options), :multiple => false, :style => "width:30%") %>
-      <div><%= submit_tag('Esporta') %></div>
-    <% end -%>
-
-  <% else %>
-    <p>Non sono presenti schede Progetto collegate a Fondi di primo livello.<br/>
-       Esportazione batch per Progetto non disponibile.</p><br/>
-  <% end %>
-
-
-  <p>&mdash; Esportazione Fonti archivistiche e Strumenti di ricerca.</p>
-
-  <% if @sources_select_options.length > 0 %>
-    <%= form_tag('/exports_batch/xmlsources') do -%>
-      <%= label_tag("Seleziona le Fonti archivistiche e gli Strumenti da esportare:") %>
-      <%= select_tag(:source_id, options_for_select(@sources_select_options), :multiple => true, :style => "width:30%") %>
-      <div><%= submit_tag('Esporta') %></div>
-    <% end -%>
-
-  <% else %>
-    <p>Non sono presenti Fonti archivistiche o Strumenti di ricerca.<br/>
-       Esportazione batch delle Fonti non disponibile.</p><br/>
-  <% end %>
-
-
-  <p>&mdash; Esportazione di tutte le Fonti e gli Strumenti di ricerca.</p>
-
-  <%= form_tag('/exports_batch/xmlallsources') do -%>
-    <%= label_tag("Verranno esportate tutte le Fonti e gli Strumenti di ricerca:") %>
-    <div><%= submit_tag('Esporta') %></div>
-  <% end -%>
-
+  <section id="batch-xml-sources" class="am-batch-section">
+    <h2>Fonti e strumenti di ricerca in formato xml</h2>
+    <%= render "operation", :action => "xmlsourcesproject", :title => "Fonti dei fondi di primo livello di un progetto", :label => "Progetto",
+          :field => :project_id, :options => @project_select_options,
+          :empty => "Non sono presenti schede progetto collegate a fondi di primo livello." %>
+    <%= render "operation", :action => "xmlsources", :title => "Fonti e strumenti a scelta", :label => "Fonti e strumenti da esportare",
+          :field => :source_id, :options => @sources_select_options, :multiple => true,
+          :empty => "Non sono presenti fonti archivistiche o strumenti di ricerca." %>
+    <%= render "operation", :action => "xmlallsources", :title => "Tutte le fonti e gli strumenti di ricerca",
+          :label => "Saranno esportate tutte le fonti e gli strumenti di ricerca." %>
+  </section>
 </div>
 
-<div class="span4">
-  <p><strong>Nota bene</strong></p>
-  <p>Da questa sezione è possibile attivare l'esportazione in modalità batch delle diverse entità descritte nella specifica installazione di Archimista.<br/>
+<aside class="span4 am-note" aria-labelledby="am-note-title">
+  <h2 id="am-note-title">Nota bene</h2>
+  <p>Da questa sezione è possibile attivare l'esportazione in modalità batch delle diverse entità descritte nella specifica installazione di Archimista.<br>
   Si consiglia di ricorrere a questa funzionalità di export per eseguire l'esportazione di banche dati di dimensioni notevoli e in presenza di un numero cospicuo di oggetti digitali da gestire.</p>
-  <p>I file esportati verranno posizionati nella cartella:<br/>
-  <code><%= @export_folder %></code><br/>
+  <p>I file esportati verranno posizionati nella cartella:<br>
+  <code><%= @export_folder %></code><br>
   del sistema su cui è installato Archimista.</p>
   <p>Si avvisa che non è prevista una notifica di segnalazione da parte del sistema dell'avvenuto completamento dell'export.</p>
-</div>
+</aside>

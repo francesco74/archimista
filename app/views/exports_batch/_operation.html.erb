@@ -1,0 +1,28 @@
+<%# Una esportazione batch: action = percorso, field/options = scelta (nil = tutto), multiple = più voci %>
+<% field ||= nil; options ||= []; multiple ||= false; empty ||= nil %>
+<div class="am-batch-op">
+  <h3><%= title %></h3>
+  <% if field && options.empty? %>
+    <p class="am-muted-note"><%= empty %></p>
+  <% else %>
+    <%= form_tag("/exports_batch/#{action}", :class => "am-batch-form") do %>
+      <% if field %>
+        <%= label_tag "batch_#{action}", label %>
+        <div class="am-batch-row">
+          <%= select_tag(field, options_for_select(options), :multiple => multiple, :id => "batch_#{action}",
+                         :size => (multiple ? [options.length, 6].min.clamp(3, 6) : nil),
+                         :'aria-describedby' => (multiple ? "batch_#{action}_help" : nil)) %>
+          <%= submit_tag('Esporta', :class => "btn btn-primary") %>
+        </div>
+        <% if multiple %>
+          <p class="help-block" id="batch_<%= action %>_help">Tieni premuto Ctrl (Cmd su Mac) per sceglierne più di uno.</p>
+        <% end %>
+      <% else %>
+        <div class="am-batch-row">
+          <span><%= label %></span>
+          <%= submit_tag('Esporta', :class => "btn btn-primary") %>
+        </div>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

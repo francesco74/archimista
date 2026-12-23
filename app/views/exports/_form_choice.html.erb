@@ -1,0 +1,13 @@
+<%# Scelta per nome quando le schede sono 100 o più: kind = fond, custodian, ... (gli id servono a imports-exports.js) %>
+<%= form_tag("/exports", :method => :get, :id => "exports-#{kind}-choice", :class => "skip-prompt export-wait") do %>
+  <%= label_tag "exports-#{kind}-name-autocomplete", intro, :class => "am-choice-label" %>
+  <div class="am-relation-search">
+    <%= it_icon("search", "icon-sm") %>
+    <%= text_field_tag :q, params[:q], :id => "exports-#{kind}-name-autocomplete",
+          :class => "autocomplete",
+          :'data-autocompletion-controller' => kind.pluralize,
+          :'data-autocompletion-action' => 'list',
+          :autocomplete => "off" %>
+    <%= hidden_field_tag :target_id, "", :id => "exports-#{kind}-id-autocomplete" %>
+  </div>
+<% end %>

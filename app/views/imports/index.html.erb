@@ -5,7 +5,7 @@
 
 <div class="span8">
   <div id="index-controls">
-    <%= link_to t('new_import'), new_import_path, { :class => "btn btn-small new" } %>
+    <%= link_to t('new_import'), new_import_path, { :class => "btn btn-primary btn-small new" } %>
   </div>
 
   <% if @imports.empty? %>
@@ -22,33 +22,29 @@
       </thead>
       <tbody>
         <% @imports.each do |import| %>
-	  <% if (not import.importable.presence) or import.importable.nil? %>
-      <% next %>
-     <% else %>
+          <% next if import.importable.blank? %>
           <tr>
             <td>
-              <%#= t(import.importable_type.downcase) %><!-- : -->
-        <%= importable_type_caption(import) %>:
-        <%= link_to import_caption(import), polymorphic_path([import.importable]) %>
+              <%= importable_type_caption(import) %>:
+              <%= link_to import_caption(import), polymorphic_path([import.importable]) %>
             </td>
             <td><%= import.user.full_name %></td>
             <td><%= l import.created_at, :format => :long %></td>
-            <td class="action">
+            <td class="am-actions">
               <% if import.deletable? %>
-                <%= link_to t('destroy'), '#', {:class => 'delete-import', "data-import-id".to_sym => import.id} %>
+                <%= link_to t('destroy'), '#', {:class => 'delete-import btn btn-mini btn-outline-danger', :role => 'button', "data-import-id".to_sym => import.id} %>
               <% else %>
-                non cancellabile
+                <span class="am-muted-note">non cancellabile</span>
               <%end%>
             </td>
           </tr>
-      <% end %>
         <% end %>
       </tbody>
     </table>
 
     <div class="modal hide fade" id="confirm-delete-import">
       <div class="modal-header">
-        <a class="close" data-dismiss="modal">×</a>
+        <a class="close" data-dismiss="modal" role="button" aria-label="Chiudi">×</a>
         <h3>Elimina importazione</h3>
       </div>
       <div class="modal-body">
@@ -65,8 +61,7 @@
   <% end %>
 </div>
 
-<div class="span4">
-  <p><strong>Nota bene</strong></p>
-  Le basi di dati eliminate mediante uno strumento diverso dalla funzionalità presente in questa pagina non sono visualizzate in elenco.</p>
-</div>
-
+<aside class="span4 am-note" aria-labelledby="am-note-title">
+  <h2 id="am-note-title">Nota bene</h2>
+  <p>Le basi di dati eliminate mediante uno strumento diverso dalla funzionalità presente in questa pagina non sono visualizzate in elenco.</p>
+</aside>

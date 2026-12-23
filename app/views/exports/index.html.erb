@@ -4,15 +4,17 @@
 <% end %>
 
 <div class="span8">
-  <p style="margin-bottom: 2em;">Puoi esportare i tuoi complessi archivistici nel formato <code>aef</code> adatto all'importazione in un'altra istanza di Archimista.<br>
+  <p>Puoi esportare i tuoi complessi archivistici nel formato <code>aef</code> adatto all'importazione in un'altra istanza di Archimista.<br>
     In alternativa puoi esportare i tuoi complessi archivistici nel formato <code>xml</code> adatto all'importazione nei formati CAT-SAN, METS-SAN, EAD e EAC-CPF.<br>
     Seleziona un singolo complesso archivistico o un insieme di complessi collegati a un soggetto conservatore o a un progetto.</p>
+  <fieldset class="am-export-options">
+    <legend>Opzioni</legend>
   <p><%= check_box_tag 'inc_digit'%><%= label_tag 'inc_digit', 'Includi gli oggetti digitali', :class => 'digital_checkbox exports_checkbox' %></p>
   <p><%= check_box_tag 'inc_entities'%><%= label_tag 'inc_entities', 'Includi le entità correlate all\'oggetto da esportare', :class => 'digital_checkbox exports_checkbox' %></p>
   <p><%= check_box_tag 'inc_san'%><%= label_tag 'inc_san', 'Esporta le entità selezionate in formato CAT-SAN e METS-SAN', :class => 'digital_checkbox exports_checkbox' %></p>
   <p><%= check_box_tag 'inc_ead'%><%= label_tag 'inc_ead', 'Esporta il complesso selezionato in formato ICAR-IMPORT', :class => 'digital_checkbox exports_checkbox' %></p>
+  </fieldset>
 
-  <br>
   <ul class="nav nav-tabs" id="export-tabs">
     <li><a href="#fonds" data-toggle="tab"><%= t('fonds')%></a></li>
     <li><a href="#custodians" data-toggle="tab"><%= t('custodians')%></a></li>
@@ -43,13 +45,13 @@
                       <br><span class="light"><%= fond.db_source %></span>
                     <% end %>
                   </td>
-                  <td><%= l fond.updated_at, :format => :long %></td>
+                  <td class="am-updated"><%= l fond.updated_at, :format => :long %></td>
                 </tr>
               <% end %>
             </tbody>
           </table>
         <% else %>
-          <%= render :partial => "form_fonds" %>
+          <%= render "form_choice", :kind => "fond", :intro => "Cerca il complesso archivistico" %>
         <% end %>
       <% else %>
         <p>Non sono presenti schede complesso archivistico. Export non disponibili.</p>
@@ -68,19 +70,18 @@
                 <tr>
                   <td>
                     <%= link_to custodian.name, '#', {:class => "export-trigger-wait", "target-id".to_sym => custodian.id, "target-class" => "custodian", "target-mode" => "full"} %><br>
-<%# TAI cambiato XXXX.human_name in XXXX.model_name.human %>
                     <span class="muted"><%= custodian.num %> <%= Fond.model_name.human(:count => custodian.num.to_i).downcase %></span>
                     <% if Rails.env == "development" && custodian.db_source.present? %>
                       <span class="light">(<%= custodian.db_source %>)</span>
                     <% end %>
                   </td>
-                  <td><%= l custodian.updated_at, :format => :long %></td>
+                  <td class="am-updated"><%= l custodian.updated_at, :format => :long %></td>
                 </tr>
               <% end %>
             </tbody>
           </table>
         <% else %>
-          <%= render :partial => "form_custodians" %>
+          <%= render "form_choice", :kind => "custodian", :intro => "Cerca il soggetto conservatore" %>
         <% end %>
       <% else %>
         <p>Non sono presenti schede soggetto conservatore collegate a complessi archivistici.<br>
@@ -100,16 +101,15 @@
                 <tr>
                   <td>
                     <%= link_to project.name, '#', {:class => "export-aef-wait", "target-id".to_sym => project.id, "target-class" => "project", "target-mode" => "full"} %><br>
-<%# TAI cambiato XXXX.human_name in XXXX.model_name.human %>
                     <span class="muted"><%= project.num %> <%= Fond.model_name.human(:count => project.num.to_i).downcase %></span>
                   </td>
-                  <td><%= l project.updated_at, :format => :long %></td>
+                  <td class="am-updated"><%= l project.updated_at, :format => :long %></td>
                 </tr>
               <% end %>
             </tbody>
           </table>
         <% else %>
-          <%= render :partial => "form_projects" %>
+          <%= render "form_choice", :kind => "project", :intro => "Cerca il progetto" %>
         <% end %>
       <% else %>
         <p>Non sono presenti schede progetto collegate a complessi archivistici.<br>
@@ -129,19 +129,18 @@
                 <tr>
                   <td>
                     <%= link_to creator.name, '#', {:class => "export-trigger-wait", "target-id".to_sym => creator.id, "target-class" => "creator", "target-mode" => "full"} %><br>
-<%# TAI cambiato XXXX.human_name in XXXX.model_name.human %>
                     <span class="muted"><%= creator.num %> <%= Fond.model_name.human(:count => creator.num.to_i).downcase %></span>
                     <% if Rails.env == "development" && creator.db_source.present? %>
                       <span class="light">(<%= creator.db_source %>)</span>
                     <% end %>
                   </td>
-                  <td><%= l creator.updated_at, :format => :long %></td>
+                  <td class="am-updated"><%= l creator.updated_at, :format => :long %></td>
                 </tr>
               <% end %>
             </tbody>
           </table>
         <% else %>
-          <%= render :partial => "form_creators" %>
+          <%= render "form_choice", :kind => "creator", :intro => "Cerca il soggetto produttore" %>
         <% end %>
       <% else %>
         <p>Non sono presenti schede soggetto produttore collegate a complessi archivistici.<br>
@@ -162,19 +161,18 @@
                   <td>
                     <%= link_to source.short_title, '#', {:class => "export-trigger-wait", "target-id".to_sym => source.id, "target-class" => "source", "target-mode" => "full"} %>
                     <span class="muted"><%= source.title %></span><br>
-<%# TAI cambiato XXXX.human_name in XXXX.model_name.human %>
                     <span class="muted"><%= source.num %> <%= Fond.model_name.human(:count => source.num.to_i).downcase %></span>
                     <% if Rails.env == "development" && source.db_source.present? %>
                       <span class="light">(<%= source.db_source %>)</span>
                     <% end %>
                   </td>
-                  <td><%= l source.updated_at, :format => :long %></td>
+                  <td class="am-updated"><%= l source.updated_at, :format => :long %></td>
                 </tr>
               <% end %>
             </tbody>
           </table>
         <% else %>
-          <%= render :partial => "form_sources" %>
+          <%= render "form_choice", :kind => "source", :intro => "Cerca la fonte (scegli prima il formato di esportazione)" %>
         <% end %>
       <% else %>
         <p>Non sono presenti schede fonte collegate a complessi archivistici.<br>
@@ -185,8 +183,8 @@
   </div>
 </div>
 
-<div class="span4">
-  <p><strong>Nota bene</strong></p>
+<aside class="span4 am-note" aria-labelledby="am-note-title">
+  <h2 id="am-note-title">Nota bene</h2>
   <p>Per ogni complesso archivistico saranno inclusi nell'esportazione: l'albero completo, le unità archivistiche, le schede complete dei soggetti produttori, dei soggetti conservatori, dei progetti e tutti i dati collegati a queste entità principali.</p>
   <p>I file degli oggetti digitali non sono inclusi.</p>
-</div>
+</aside>
