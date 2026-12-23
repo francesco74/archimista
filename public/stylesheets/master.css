@@ -154,7 +154,7 @@ a.to-index:before {
   border-top: 1px solid #ccc;
   font-size: 11px;
   line-height: 1;
-  color: #999;
+  color: #5d7083;
 }
 
 /* Record pages
@@ -209,7 +209,7 @@ a.add_child:before, a.new:before {
   margin: 0;
 }
 #updater dt {
-  color: #999;
+  color: #5d7083;
   font-weight: normal;
 }
 #updater dd {
@@ -227,7 +227,7 @@ a.add_child:before, a.new:before {
 .destroy-link {
   padding: 0 4px;
   font-size: 11px;
-  color: #999;
+  color: #5d7083;
 }
 .destroy-link:hover {
   padding: 0 4px;
@@ -276,27 +276,27 @@ select {
   margin-top: 0px;
   margin-bottom: 0px;
   margin-left: 10px;
-  color: #999;
+  color: #5d7083;
 }
 .index-item-list
 {
   margin-bottom: 0px;
-  color: #999;
+  color: #5d7083;
 }
 .index-item-list a
 {
-  color: #999;
+  color: #5d7083;
 }
 .fond-units {
   margin: 4px 0;
-  color: #999;
+  color: #5d7083;
 }
 .fond-units i {
   opacity: 0.4;
 }
 .fond-units a {
   text-decoration: underline;
-  color: #999;
+  color: #5d7083;
 }
 .fond-units a:hover {
 /*
@@ -309,11 +309,11 @@ select {
   visibility: hidden;
 */
   font-size: 11px;
-  color: #999;
+  color: #5d7083;
 }
 #units-index .unit-actions a {
   text-decoration: none;
-  color: #999;
+  color: #5d7083;
 }
 #units-index .unit-actions a:hover {
   text-decoration: underline;
@@ -449,7 +449,7 @@ label.inline {
   color: #666;
 }
 .blank {
-  color: #999;
+  color: #5d7083;
 }
 .odd {
   background: #fff;
@@ -594,7 +594,7 @@ h3 {
   margin: 0 0 2px 0;
   text-align: left;
   font-size: 11px;
-  color: #999;
+  color: #5d7083;
 }
 #more-units-controls {
    margin: 0;

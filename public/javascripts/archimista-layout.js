@@ -127,3 +127,34 @@ if (window.jQuery && window.bootstrap && window.bootstrap.Modal) {
     };
   })(jQuery);
 }
+
+// Righe ripetute dei moduli (nomi, URL, contatti...): le intestazioni di colonna stanno in una
+// riga .row-labels e i campi delle righe .fields non hanno un'etichetta propria. Ogni campo
+// senza nome prende l'intestazione della sua colonna; vale anche per le righe aggiunte dopo.
+(function () {
+  var FIELDS = "input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=submit]), select, textarea";
+  function hasName(el) {
+    return el.getAttribute("aria-label") || el.getAttribute("aria-labelledby") || (el.labels && el.labels.length);
+  }
+  function labelRows() {
+    document.querySelectorAll(".row-labels").forEach(function (header) {
+      var cols = [].map.call(header.children, function (c) {
+        return c.textContent.replace(/\*|obbligatorio/g, "").replace(/\s+/g, " ").trim();
+      });
+      header.parentElement.querySelectorAll(".fields").forEach(function (row) {
+        [].forEach.call(row.children, function (cell, i) {
+          if (!cols[i]) { return; }
+          cell.querySelectorAll(FIELDS).forEach(function (el) {
+            if (!hasName(el)) { el.setAttribute("aria-label", cols[i]); }
+          });
+        });
+      });
+    });
+  }
+  labelRows();
+  var pending = null;
+  new MutationObserver(function () {
+    if (pending) { return; }
+    pending = setTimeout(function () { pending = null; labelRows(); }, 100);
+  }).observe(document.body, { childList: true, subtree: true });
+})();

@@ -55,15 +55,15 @@
             <div class="img-container">
               <% if group_image.is_image? %>
                 <% if FileTest.exist?(group_image.asset.path(image_asset_preview_style)) %>
-                  <%= image_tag group_image.asset(image_asset_preview_style) %>
+                  <%= image_tag group_image.asset(image_asset_preview_style), :alt => "Anteprima: #{(group_image.title.presence || group_image.asset_file_name)}" %>
                 <% else %>
-                  <%= image_tag "#{image_asset_missing_prefix}missing-#{image_asset_preview_style}.jpg" %>
+                  <%= image_tag "#{image_asset_missing_prefix}missing-#{image_asset_preview_style}.jpg", :alt => "Immagine non disponibile" %>
                 <% end %>
               <% else %>
                 <% if group_image.is_video? %>
-                  <%= image_tag "mp4-medium.png" %>
+                  <%= image_tag "mp4-medium.png", :alt => "Video" %>
                 <% else %>
-                  <%= image_tag "pdf-medium.png" %>
+                  <%= image_tag "pdf-medium.png", :alt => "Documento PDF" %>
                 <% end %>
               <% end %>
             </div>

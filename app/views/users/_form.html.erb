@@ -89,7 +89,7 @@
                     <input type="hidden" id="user_rel_user_groups_attributes_<%= target_inst_id%>_id" name="user[rel_user_groups_attributes][<%= target_inst_id%>][id]" value ="<%= rug_id %>"/>
                   <% end %>
 
-                  <select id="user_rel_user_groups_attributes_<%= target_inst_id%>_role" name="user[rel_user_groups_attributes][<%= target_inst_id%>][role]" class="user_group_role">
+                  <select id="user_rel_user_groups_attributes_<%= target_inst_id%>_role" name="user[rel_user_groups_attributes][<%= target_inst_id%>][role]" class="user_group_role" aria-label="<%= t('devise.attributes.role') %>: <%= group.name %>">
                     <% usable_roles.each_with_index do |r, role_index| %>
                       <%
                         if target_user_role == ""

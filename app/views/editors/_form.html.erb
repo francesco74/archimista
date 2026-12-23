@@ -6,11 +6,11 @@
   <%= hidden_field_tag 'group_id', current_ability.target_group_id %>
 
 <%# TAI aggiunto parametro per specificare nome e caption, aggiunto raw() %>
-    <%= f.label 'editors_first_name', raw(t('editors_first_name') + required_marker) %>
+    <%= f.label :first_name, raw(t('editors_first_name') + required_marker) %>
     <%= f.text_field :first_name, :class => "span3" %>
 
 <%# TAI aggiunto parametro per specificare nome e caption, aggiunto raw() %>
-    <%= f.label 'editors_last_name', raw(t('editors_last_name') + required_marker) %>
+    <%= f.label :last_name, raw(t('editors_last_name') + required_marker) %>
     <%= f.text_field :last_name, :class => "span3" %>
 
   <p><%= f.submit @editor.new_record? ? t('create_editor') : t('save'), :class => "btn btn-primary" %></p>

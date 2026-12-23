@@ -73,12 +73,12 @@
 
       <div id="div-do-not-paginate-units">
         <%= check_box_tag :do_not_paginate, "1", params[:do_not_paginate], :id => "chk-do-not-paginate-units" %>
-        <%= label_tag "", "Non suddividere in pagine", :id => "lbl_top_level_only" %>
+        <%= label_tag "chk-do-not-paginate-units", "Non suddividere in pagine" %>
       </div>
       <% if @fond.is_root? %>
         <div id="div-select-top-level-units">
           <%= check_box_tag :top_level_only, "1", params[:top_level_only], :id => "chk-select-top-level-units" %>
-          <%= label_tag "", "Mostra solo le unità del complesso di primo livello", :id => "lbl_top_level_only" %>
+          <%= label_tag "chk-select-top-level-units", "Mostra solo le unità del complesso di primo livello" %>
         </div>
       <% end %>
       <%= text_field_tag :q, params[:q], :size => "60", :class => "search-query", :placeholder => "Titolo" %>
@@ -99,7 +99,7 @@
     <col style="width: 150px" />
     <thead>
     <tr>
-      <th><%= check_box_tag 'select_all', nil, false, :id => 'select-all-records' %></th>
+      <th><%= check_box_tag 'select_all', nil, false, :id => 'select-all-records', :"aria-label" => "Seleziona tutte le unità della pagina" %></th>
       <th><%= sortable("sequence_number", t('sequence_number_short')) %></th>
       <th>&nbsp;</th>
       <th><%= sortable("title", t('title')) %></th>
@@ -111,7 +111,7 @@
     <% @units.each do |unit| %>
       <tr class="<%= cycle("odd", "even") %>">
         <td>
-          <%= check_box_tag 'record_ids[]', unit.id, false, :class => 'selected-record-id', :pid => unit.is_root? ? '' : unit.parent_id.to_s, :fid => unit.fond_id.to_s %>
+          <%= check_box_tag 'record_ids[]', unit.id, false, :id => nil, :"aria-label" => "Seleziona: #{unit.title.to_s.truncate(80)}", :class => 'selected-record-id', :pid => unit.is_root? ? '' : unit.parent_id.to_s, :fid => unit.fond_id.to_s %>
         </td>
         <td class="muted am-num">
           <%= unit.display_sequence_number_from_hash(@display_sequence_numbers) %>

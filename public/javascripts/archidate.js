@@ -299,7 +299,7 @@ function setup_year_fields(){
   $year_fields.blur(function(){
     var $year_field = $(this);
     if ($year_field.val().length === 0 || $year_field.val() == $year_field.data('placeholder')) {
-      $year_field.val($year_field.data('placeholder')).css("color","#999");
+      $year_field.val($year_field.data('placeholder')).css("color","#5d7083");
     }
   });
 
@@ -310,7 +310,7 @@ function setup_year_fields(){
   $year_fields.focus(function() {
     var $year_field = $(this);
     if($year_field.val().match(regexp) || $year_field.val() === 0) {
-      $(this).val("").css("color","#000");
+      $(this).val("").css("color","");
     }
   });
 

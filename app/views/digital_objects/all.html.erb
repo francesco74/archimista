@@ -55,15 +55,15 @@
             <td class="center">
               <% if digital_object.is_image? %>
                 <% if FileTest.exist?(digital_object.asset.path(:medium)) %>
-                  <%= link_to image_tag(digital_object.asset(:thumb)), digital_object.asset(:large), :class => "fancybox" %>
+                  <%= link_to image_tag(digital_object.asset(:thumb), :alt => "Ingrandisci: #{(digital_object.title.presence || digital_object.asset_file_name)}"), digital_object.asset(:large), :class => "fancybox" %>
                 <% else %>
-                  <%= image_tag "missing-thumb.jpg" %>
+                  <%= image_tag "missing-thumb.jpg", :alt => "Immagine non disponibile" %>
                 <% end %>
               <% else %>
                 <% if digital_object.is_video? %>
-                  <%= image_tag "mp4-medium.png" %>
+                  <%= image_tag "mp4-medium.png", :alt => "Video" %>
                 <% else %>
-                  <%= image_tag "pdf-medium.png" %>
+                  <%= image_tag "pdf-medium.png", :alt => "Documento PDF" %>
                 <% end %>
               <% end %>
             </td>

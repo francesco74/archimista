@@ -30,7 +30,7 @@
               <%= terms_select(f, "creators.creator_type", { :class => "span2", :selected => params[:type] || @creator.creator_type }) %>
             </div>
             <div class="span5">
-              <%= f.label :creator_corporate_type, t('creator_corporate_type'), {:class => "hide"} %>
+              <%= f.label :creator_corporate_type_id, t('creator_corporate_type'), {:class => "hide"} %>
               <%= select( "creator", "creator_corporate_type_id",
                 CreatorCorporateType.all.collect {|p| [ p.corporate_type.capitalize, p.id ] },
                 {:include_blank => "---",

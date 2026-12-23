@@ -196,6 +196,11 @@ $(document).ready(function(){
         id:'select-all-records',
         tabindex: '-1'
       });
+      $check_button.attr('aria-label', 'Seleziona tutte le righe');
+
+      // jqGrid: ruoli ARIA non validi (riga di intestazione "rowheader", tabella del pager "row")
+      $("table.ui-jqgrid-htable tr[role=rowheader]").attr("role", "row");
+      $(".ui-pg-table[role=row]").removeAttr("role");
 
       $check_all_wrapper.empty();
       if ($.archigrid.commons.jqgrid_table.data('total-entries') > 0) {

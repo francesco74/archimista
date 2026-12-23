@@ -51,6 +51,7 @@
     });
 
     var toolbar = wrapper.querySelector('.ql-toolbar');
+    toolbar.setAttribute('role', 'toolbar');
     toolbar.setAttribute('aria-label', 'Formattazione');
     Object.keys(TITLES).forEach(function (sel) {
       var parts = sel.split('[');
@@ -60,6 +61,8 @@
         el.setAttribute('aria-label', TITLES[sel]);
       });
     });
+    quill.root.setAttribute('role', 'textbox');
+    quill.root.setAttribute('aria-multiline', 'true');
     quill.root.setAttribute('aria-label', textarea.labels && textarea.labels[0] ? textarea.labels[0].textContent : 'Testo');
 
     // Passaggio tra editor visuale e codice HTML

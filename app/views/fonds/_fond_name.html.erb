@@ -1,9 +1,9 @@
 <div class="fields row-fluid">
   <div class="span6">
-    <%= f.text_field :name, :class => "span6" %>
+    <%= f.text_field :name, :class => "span6", :"aria-label" => t('name') %>
   </div>
   <div class="span5">
-    <%= f.text_field :note, :class => "span5" %>
+    <%= f.text_field :note, :class => "span5", :"aria-label" => t('note') %>
     <%= f.hidden_field :qualifier, :value => f.object.qualifier %>
   </div>
   <div class="span1 destroy">

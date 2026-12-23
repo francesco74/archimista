@@ -155,6 +155,7 @@
 
     var quill = new Quill(box, { theme: 'snow', modules: { toolbar: TOOLBAR }, formats: FORMATS });
     var toolbar = wrapper.querySelector('.ql-toolbar');
+    toolbar.setAttribute('role', 'toolbar');
     toolbar.setAttribute('aria-label', 'Formattazione');
     Object.keys(TITLES).forEach(function (sel) {
       Array.prototype.forEach.call(toolbar.querySelectorAll(sel), function (el) {
@@ -163,6 +164,8 @@
       });
     });
     var label = textarea.id && document.querySelector('label[for="' + textarea.id + '"]');
+    quill.root.setAttribute('role', 'textbox');
+    quill.root.setAttribute('aria-multiline', 'true');
     quill.root.setAttribute('aria-label', label ? label.textContent.trim() : 'Testo');
 
     var toggle = document.createElement('button');

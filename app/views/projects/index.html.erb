@@ -15,8 +15,8 @@
     <% filter_used = (!q_value.nil? || !qpt_value.nil? || !qps_value.nil?) %>
     <%= form_tag('/projects', :method => :get, :class => "skip-prompt form-search pull-right", :style => "margin-bottom: 0") do %>
       <%= text_field_tag :q, q_value, :class => "search-query", :placeholder => "Denominazione" %>
-      <%= select_tag :qpt, options_for_select(project_type_voc_terms.map {|a| [ t(a.term_key), a.term_value ]},:selected=>qpt_value), { :class=>"span4", :prompt=>"--" + t('project_type') + "--"} %>
-      <%= select_tag :qps, options_for_select(project_status_voc_terms.map {|a| [ t(a.term_key), a.term_value ]},:selected=>qps_value), { :class=>"span2", :prompt=>"--" + t('status') + "--" } %>
+      <%= select_tag :qpt, options_for_select(project_type_voc_terms.map {|a| [ t(a.term_key), a.term_value ]},:selected=>qpt_value), { :class=>"span4", :prompt=>"--" + t('project_type') + "--", :"aria-label" => t('project_type')} %>
+      <%= select_tag :qps, options_for_select(project_status_voc_terms.map {|a| [ t(a.term_key), a.term_value ]},:selected=>qps_value), { :class=>"span2", :prompt=>"--" + t('status') + "--", :"aria-label" => t('status') } %>
       <%= submit_tag "Cerca", :name => "", :class => "btn btn-small" %>
     <% end %>
 

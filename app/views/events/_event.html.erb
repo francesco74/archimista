@@ -47,7 +47,7 @@
             note_css_class << " active" if is_template
           %>
           <%# NOTA: per il momento decidiamo di non usare toggle di campo note (che per altro non stava funzionando) %>
-          <%= event_form.label :note, t('event_note'), :class => 'date-note-toggler' %>
+          <%= event_form.label :note, t('event_note'), :class => 'date-note-toggler', :for => "archidate-text-note" %>
           <%= event_form.text_field :note, :class => note_css_class + ' span9', :id => "archidate-text-note" %>
         </p>
       <%#= render :partial => "events/debug", :locals => {:event => (flash[:last_event] || event)} %>

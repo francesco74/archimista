@@ -1,4 +1,5 @@
 <% event = event_form.object %>
+<% bound_label = bound.to_s == "start" ? "estremo iniziale" : "estremo finale" %>
 
 <%
   fields_wrapper_css_class = +'archidate-format-wrapper C'
@@ -17,7 +18,7 @@
                           event.send("#{bound}_century").to_s
                         ),
                         options={},
-                        html_options={:class => "input-small archidate-field"} %>
+                        html_options={:class => "input-small archidate-field", :"aria-label" => "Secolo, #{bound_label}"} %>
 
   <%= event_form.select :"#{bound}_century_interval",
                         options_for_select(
@@ -25,7 +26,7 @@
                           event.send("#{bound}_century_interval")
                         ),
                         options={:include_blank => "parte..."},
-                        html_options={:class => "input-medium archidate-field"} %>
+                        html_options={:class => "input-medium archidate-field", :"aria-label" => "Parte del secolo, #{bound_label}"} %>
 
   <%= event_form.select :"#{bound}_date_valid",
                         options_for_select(
@@ -33,6 +34,6 @@
                           (event.send("#{bound}_date_valid") || event.class.default_validity_code)
                         ),
                         options={},
-                        html_options={:class => "input-medium archidate-field"} %>
+                        html_options={:class => "input-medium archidate-field", :"aria-label" => "Validità, #{bound_label}"} %>
 <% end %>
 

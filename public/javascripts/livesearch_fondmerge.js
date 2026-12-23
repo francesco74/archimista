@@ -27,8 +27,8 @@ jQuery.fn.liveUpdateFondMerge = function (list, options) {
       liHtml += '" value="';
       liHtml += val.id;
       liHtml += '" type="radio">';
-      liHtml += val.value;
-      liHtml += '<span class="sub-selected"></span></label></li>';
+      liHtml += $('<div>').text(val.value).html();
+      liHtml += '<span class="sub-selected"></span></label>';
       liHtml += '<div id="fondmerge-' + val.id + '" class="dropdown divmerge">';
       //<%= render :partial => 'fonds/jump_to', :locals => {:fond => fond, :root => fond.root} %>
       liHtml += '<div id="jump-to-dialog" class="dropdown-menu">';
@@ -52,7 +52,7 @@ jQuery.fn.liveUpdateFondMerge = function (list, options) {
       liHtml += '></div>';
 
       liHtml += '</div>';
-      liHtml += '</div>';
+      liHtml += '</div></li>';
 
       items.push(liHtml);
     });

@@ -370,7 +370,7 @@ body.am-hide-empty .am-empty-row, body.am-hide-empty .am-empty-section { display
 #content .table-show th { width: 28%; padding-left: 0; border-right: 0; font-size: .875rem; font-weight: 600; color: var(--am-muted); }
 #content .table-show td { padding-left: .5rem; color: var(--am-ink); }
 #content .table-show td p:last-child { margin-bottom: 0; }
-#content .blank { color: #8e9195; font-style: italic; }
+#content .blank { color: var(--am-muted); font-style: italic; }
 #content h3.section + .table-show { margin-top: -.25rem; }
 
 /* Colonna laterale delle schede (tutte le sezioni) */
@@ -381,7 +381,7 @@ body.am-hide-empty .am-empty-row, body.am-hide-empty .am-empty-section { display
 #side-primary-actions .btn { padding: .45rem 1.25rem; font-size: .9375rem; }
 #record-side .destroy-link { padding: .3rem .6rem; font-size: .875rem; font-weight: 600; color: #c02 !important; text-decoration: none; border: 1px solid transparent; border-radius: 4px; }
 #record-side a.destroy-link:hover { color: #fff !important; background: #c02; }
-#record-side span.destroy-link { color: #8e9195 !important; cursor: help; }
+#record-side span.destroy-link { color: var(--am-muted) !important; cursor: help; }
 #side-nav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 #side-nav .nav-counter { font-size: .9375rem; color: var(--am-ink); }
 #content .am-nav-btn { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; padding: 0; background: #fff; border: 1px solid var(--am-border); border-radius: 4px; }
@@ -473,7 +473,7 @@ body.am-hide-empty .am-empty-row, body.am-hide-empty .am-empty-section { display
 #content .index-item-info { margin: .35rem 0 0; color: var(--am-muted); font-size: .9375rem; }
 #content .index-item-list { margin: .15rem 0 0 1.1rem; padding: 0; color: var(--am-muted); }
 #content .index-item-list a { color: var(--am-primary); }
-#units-index .unit-actions { margin-top: .35rem; color: #8e9195; }
+#units-index .unit-actions { margin-top: .35rem; color: var(--am-muted); }
 #units-index .unit-actions a { color: var(--am-muted); text-decoration: none; }
 #units-index .unit-actions a:hover { color: var(--am-primary); text-decoration: underline; }
 #units-index .unit-actions a[data-method="delete"] { color: #a32a2a; }
@@ -489,7 +489,7 @@ body.am-hide-empty .am-empty-row, body.am-hide-empty .am-empty-section { display
 #content td.am-actions .btn { display: inline-flex; align-items: center; gap: .25rem; }
 #content td.am-actions .btn .icon { fill: currentColor; }
 #content td.am-actions .dropdown-menu { right: 0; left: auto; min-width: 13rem; text-align: left; }
-#content .dropdown-menu > li.disabled > span { display: block; padding: .3rem 1.25rem; color: #8e9195; cursor: not-allowed; font-size: .9375rem; }
+#content .dropdown-menu > li.disabled > span { display: block; padding: .3rem 1.25rem; color: var(--am-muted); cursor: not-allowed; font-size: .9375rem; }
 #content .dropdown-menu > li > a.am-danger { color: #a32a2a; }
 #content .table-sortable td a[data-method="delete"] { color: #a32a2a; }
 
@@ -513,9 +513,9 @@ body.am-hide-empty .am-empty-row, body.am-hide-empty .am-empty-section { display
 #content .am-filter { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .8rem; border: 1px solid var(--am-border); border-radius: 999px; font-size: .9375rem; line-height: 1.4; color: var(--am-primary); text-decoration: none; background: #fff; }
 #content a.am-filter:hover { border-color: var(--am-primary); background: #f2f7fc; }
 #content .am-filter.is-current { background: var(--am-primary); border-color: var(--am-primary); color: #fff; font-weight: 600; }
-#content .am-filter.is-disabled { color: #8e9195; }
+#content .am-filter.is-disabled { color: var(--am-muted); }
 .am-filter-count { font-size: .8125rem; color: var(--am-muted); }
-.am-filter.is-current .am-filter-count { color: rgba(255, 255, 255, .85); }
+.am-filter.is-current .am-filter-count { color: #fff; }
 
 /* master.css fissava 980px minimi per il contenuto: su finestre più strette la pagina scorreva di lato */
 #content .container, #content .container-fluid { min-width: 0; }
@@ -864,3 +864,5 @@ td.am-updated { white-space: nowrap; color: var(--am-muted); font-size: .875rem;
 .modal .modal-header .modal-title { margin: 0; }
 .modal .modal-footer { gap: .5rem; }
 .modal .modal-footer > * { margin: 0; }
+.am-import-file { margin: 1.25rem 0 1rem; }
+.am-import-file label { display: block; margin: 0 0 .3rem; font-weight: 600; }

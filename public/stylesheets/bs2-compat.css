@@ -22,7 +22,7 @@
 ul.unstyled,ol.unstyled{margin-left:0;list-style:none}
 .dl-horizontal dt{float:left;clear:left;width:120px;text-align:right}
 .dl-horizontal dd{margin-left:130px}
-.muted{color:#999999}
+.muted{color:#5d7083}
 blockquote.pull-right{float:right;padding-left:0;padding-right:15px;border-left:0;border-right:5px solid #eeeeee}
 blockquote.pull-right p,blockquote.pull-right small{text-align:right}
 pre.prettyprint{margin-bottom:18px}

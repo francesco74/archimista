@@ -39,7 +39,7 @@ $(document).ready(function(){
 
     // FIXME: rinominare in check_record
     destroy_record : function(cellvalue, options, rowObject){
-      var checkbox = '<input type="checkbox" class="record-ids selected-record-id" name="record_ids[]" value="'+ cellvalue +'" tabindex="-1" />';
+      var checkbox = '<input type="checkbox" class="record-ids selected-record-id" name="record_ids[]" value="'+ cellvalue +'" tabindex="-1" aria-label="Seleziona la riga" />';
       return checkbox;
     }
   };

@@ -38,15 +38,15 @@
             <td class="center">
               <% if group_image.is_image? %>
                 <% if FileTest.exist?(group_image.asset.path(image_asset_reference_style)) %>
-                  <%= link_to image_tag(group_image.asset(:thumb)), group_image.asset(image_asset_zoom_style), :class => "fancybox" %>
+                  <%= link_to image_tag(group_image.asset(:thumb), :alt => "Ingrandisci: #{(group_image.title.presence || group_image.asset_file_name)}"), group_image.asset(image_asset_zoom_style), :class => "fancybox" %>
                 <% else %>
-                  <%= image_tag "#{image_asset_missing_prefix}missing-thumb.jpg" %>
+                  <%= image_tag "#{image_asset_missing_prefix}missing-thumb.jpg", :alt => "Immagine non disponibile" %>
                 <% end %>
               <% else %>
                 <% if group_image.is_video? %>
-                  <%= image_tag "mp4-medium.png" %>
+                  <%= image_tag "mp4-medium.png", :alt => "Video" %>
                 <% else %>
-                  <%= image_tag "pdf-medium.png" %>
+                  <%= image_tag "pdf-medium.png", :alt => "Documento PDF" %>
                 <% end %>
               <% end %>
             </td>

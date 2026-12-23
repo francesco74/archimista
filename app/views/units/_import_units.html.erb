@@ -15,14 +15,15 @@
       <%= hidden_field_tag 'ref_root_fond_id', @fond.root_id %>
       <%= hidden_field_tag 'import[group_id]', current_ability.target_group_id %>
       
-      <p style="margin: 1.5em 0 1em 0;">
-        <%= f.file_field :data %>
+      <p class="am-import-file">
+        <%= f.label :data, "File da importare" %>
+        <%= f.file_field :data, :accept => ".aef,.csv" %>
       </p>
       <p><%= f.submit t('import_file'), :name => "save", :class => "btn btn-primary" %></p>
     <% end %>  
   </div>
   <div class="modal-footer">
-    <button id="close-mass-export" class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
+    <button id="close-mass-import" type="button" class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
   </div>
 </div>
 </div>
