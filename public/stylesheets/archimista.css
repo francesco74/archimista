@@ -51,6 +51,15 @@ body.am-body {
 
 /* Menu principale compatto */
 .am-nav.it-header-navbar-wrapper { padding: 0; }
+/* Sotto i 992px Bootstrap Italia lascia la barra trasparente (il pulsante del menu starebbe nell'intestazione
+   centrale, che qui non c'è): resta blu, altrimenti il contenuto che scorre si vede attraverso. */
+@media (max-width: 991.98px) {
+  .am-nav.it-header-navbar-wrapper { background: var(--am-primary); }
+  .am-nav .navbar { padding: 0; min-height: 0; }
+  .am-nav .custom-navbar-toggler { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 0; color: #fff; font-size: 1rem; font-weight: 600; }
+  .am-nav .custom-navbar-toggler .icon { width: 1.5rem; height: 1.5rem; fill: #fff; }
+  .am-nav .custom-navbar-toggler .am-menu-label { font-size: 1rem; line-height: 1.5; }
+}
 @media (min-width: 992px) {
   .am-nav .navbar .navbar-collapsable .navbar-nav li a.nav-link { padding: .6rem 1rem; font-size: 1rem; }
   .am-nav .navbar .navbar-collapsable .navbar-nav li a.nav-link.active { border-bottom-width: 3px; }
