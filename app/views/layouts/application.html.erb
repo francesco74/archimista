@@ -112,7 +112,7 @@
           <div class="span9">
             <div class="alert alert-<%= status %>">
               <% if status == "error" %>
-                <a class="close" data-dismiss="alert">×</a>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Chiudi avviso"></button>
               <% end %>
 <%# TAI aggiunto raw() %>
               <%= raw(message) %>
@@ -134,8 +134,8 @@
       <%= link_to "Informazioni e Copyright", "/about" %>
     </div>
   </footer>
-  <%# Bootstrap Italia: menu e componenti con data-bs-*. Il JavaScript di Bootstrap 2 (application.js)
-      resta per le viste non ancora convertite (data-toggle, $.fn.modal). %>
+  <%# Bootstrap Italia: menu, schede, finestre modali e sezioni a scomparsa con data-bs-*.
+      archimista-layout.js tiene $(...).modal() per il codice che lo usa ancora. %>
   <%= javascript_include_tag public_asset("/bootstrap-italia/js/bootstrap-italia.bundle.min.js") %>
   <%= javascript_include_tag "archimista-layout" %>
 </body>

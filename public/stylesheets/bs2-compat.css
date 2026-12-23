@@ -615,17 +615,15 @@ a.thumbnail:hover{border-color:#0088cc;-webkit-box-shadow:0 1px 4px rgba(0, 105,
 .btn.disabled, .btn[disabled] { opacity: .55; pointer-events: none; }
 .btn [class^="icon-"], .btn [class*=" icon-"] { vertical-align: -2px; }
 
-/* Schede (nav-tabs) e pillole con li > a */
-.nav-tabs, .nav-pills { list-style: none; padding-left: 0; }
-.nav-tabs > li > a, .nav-pills > li > a {
+/* Schede (nav-tabs): Bootstrap Italia, con il tratto sotto la scheda attiva */
+.nav-tabs { list-style: none; padding-left: 0; }
+.nav-tabs .nav-link {
   display: block; padding: .5rem 1rem; text-decoration: none; color: #06c; font-weight: 600;
-  border: 0; border-bottom: 3px solid transparent; white-space: nowrap;
+  border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; white-space: nowrap;
 }
-.nav-tabs > li > a:hover { color: #004d99; border-bottom-color: #b3d1f0; }
-.nav-tabs > li.active > a, .nav-tabs > li.active > a:hover { color: #17324d; border-bottom-color: #06c; background: transparent; }
-.nav-pills > li > a { border-radius: 4px; border-bottom: 0; }
-.nav-pills > li.active > a { background: #06c; color: #fff; }
-.nav-tabs > li.disabled > a, .nav-pills > li.disabled > a { color: #8e9195; pointer-events: none; }
+.nav-tabs .nav-link:hover { color: #004d99; border-bottom-color: #b3d1f0; }
+.nav-tabs .nav-link.active, .nav-tabs .nav-link.active:hover { color: #17324d; border-bottom-color: #06c; background: transparent; }
+.nav-tabs .nav-link.disabled { color: #8e9195; pointer-events: none; }
 .tabbable .tab-content { padding-top: 1rem; }
 
 /* Menu a tendina aperti dal JavaScript di Bootstrap 2 (classe .open sul genitore) */
@@ -648,6 +646,7 @@ a.thumbnail:hover{border-color:#0088cc;-webkit-box-shadow:0 1px 4px rgba(0, 105,
 .modal:not(:has(> .modal-dialog)) > .modal-header h3 { margin: 0; font-size: 1.25rem; }
 .modal:not(:has(> .modal-dialog)) > .modal-body { padding: 1rem 1.25rem; }
 .modal:not(:has(> .modal-dialog)) > .modal-footer { display: flex; gap: .5rem; justify-content: flex-end; padding: .75rem 1.25rem; border-top: 1px solid #e3e4e6; background: #f5f6f7; }
+.alert > .btn-close { float: right; margin: 0 0 .25rem 1rem; }
 .modal-header .close, .alert .close {
   float: right; border: 0; background: none; font-size: 1.5rem; line-height: 1; color: #5d7083; opacity: .8; text-decoration: none; cursor: pointer;
 }

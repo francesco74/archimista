@@ -198,7 +198,7 @@ svg.icon.icon-xs { width: 1rem; height: 1rem; }
 svg.icon.icon-sm { width: 1.5rem; height: 1.5rem; }
 
 /* Caratteri minimi: i fogli storici usano 10-12px in molti punti, qui almeno 14px */
-#content .nav-tabs > li > a, #content .nav-pills > li > a { font-size: .9375rem; }
+#content .nav-tabs .nav-link { font-size: .9375rem; }
 #content .table th, #content .table-sortable th, #content .table th a { font-size: .875rem; }
 #units-index .unit-actions, #index-controls #view-options, .page-entries-info, .counter,
 .destroy label, .destroy_fe label, .destroy_fsc label, #record-main div.destroy label,
@@ -326,9 +326,9 @@ svg.icon.icon-sm { width: 1.5rem; height: 1.5rem; }
   display: inline-flex; align-items: center; gap: .3rem; margin: 0; padding: .1rem .4rem; font: inherit; color: var(--am-primary);
   background: #fff; border: 1px solid var(--am-border); border-radius: 4px; cursor: pointer;
 }
-#header #status-bar .am-crumb-toggle:hover, #jump-to-wrap.open .am-crumb-toggle { border-color: var(--am-primary); background: #e3edf9; }
+#header #status-bar .am-crumb-toggle:hover, #header #status-bar #jump-to-wrap .am-crumb-toggle[aria-expanded="true"] { border-color: var(--am-primary); background: #e3edf9; }
 #header #status-bar .am-crumb-toggle .icon { width: 1rem; height: 1rem; fill: currentColor; transition: transform .15s; }
-#jump-to-wrap.open .am-crumb-toggle .icon { transform: rotate(180deg); }
+#jump-to-wrap .am-crumb-toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
 #jump-to-wrap > .dropdown-menu#jump-to-dialog {
   top: calc(100% + .4rem); left: 0; margin: 0; width: min(42rem, 90vw); height: auto; max-height: min(30rem, 70vh);
   padding: 0; border: 1px solid #e3e4e6; border-radius: 6px; box-shadow: 0 8px 24px rgba(23, 50, 77, .18); overflow: hidden;
@@ -866,3 +866,6 @@ td.am-updated { white-space: nowrap; color: var(--am-muted); font-size: .875rem;
 .modal .modal-footer > * { margin: 0; }
 .am-import-file { margin: 1.25rem 0 1rem; }
 .am-import-file label { display: block; margin: 0 0 .3rem; font-weight: 600; }
+
+/* Oggetti digitali senza ImageMagick sul server */
+.am-im-missing { display: block; color: var(--am-muted); font-size: .875rem; }

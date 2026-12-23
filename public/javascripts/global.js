@@ -294,7 +294,7 @@ $(document).ready(function() {
           $('#add-editor-dialog').modal("hide");
         } else {
           $("#editor_form_error").
-          html('<div class="alert alert-error"><a class="close" data-dismiss="alert">×</a>' + data.msg + '.</div>');
+          html('<div class="alert alert-error"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Chiudi avviso"></button>' + data.msg + '.</div>');
         }
       },'json');
     event.stopImmediatePropagation();
@@ -607,11 +607,6 @@ $(document).ready(function() {
 
   $("a.fancybox-gallery").magnificPopup({ type: 'image', gallery: { enabled: true } });
 
-  $("#digital-objects-warning").popover({
-    title: "Oggetti digitali non disponibili",
-    content: "Per accedere a questa funzionalità è necessario installare il programma ImageMagick.",
-    placement: 'bottom'
-  });
 
 });
 

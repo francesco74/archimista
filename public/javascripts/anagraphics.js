@@ -80,7 +80,7 @@ $(document).ready(function () {
         getAnagraphicList();
       } else {
         $("#anagraphic_form_error").
-        html('<div class="alert alert-error"><a class="close" data-dismiss="alert">×</a>' + data.msg + '.</div>');
+        html('<div class="alert alert-error"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Chiudi avviso"></button>' + data.msg + '.</div>');
       }
     }, 'json');
     event.stopImmediatePropagation();

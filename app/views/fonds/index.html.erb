@@ -83,7 +83,7 @@
               <%= link_to t('show'), fond, :class => "btn btn-small" %>
               <% if can? :manage, fond %>
                 <div class="btn-group am-more">
-                  <button type="button" class="btn btn-small dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Altre azioni per <%= fond.name %>">
+                  <button type="button" class="btn btn-small dropdown-toggle" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" title="Altre azioni per <%= fond.name %>">
                     Azioni <%= it_icon("expand", "icon-xs") %>
                   </button>
                   <ul class="dropdown-menu pull-right">

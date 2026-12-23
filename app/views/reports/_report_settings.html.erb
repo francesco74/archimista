@@ -19,13 +19,13 @@
     <%= form_tag({:action => @report_settings.action.to_s}, {:method => :post, :id => "report-settings-form", :class => "skip-prompt modal-form"}) do %>
       <ul class="nav nav-tabs" id="report-tabs">
         <% @report_settings.entities.each_with_index do |ers, entity_index| %>
-          <li><a href="#<%= ers.entity_name %>" data-toggle="tab"><%= t("activerecord.models." + ers.entity_name.to_s + ".one")%></a></li>
+          <li class="nav-item" role="presentation"><a class="nav-link<%= " active" if entity_index == 0 %>" href="#<%= ers.entity_name %>" data-bs-toggle="tab" role="tab" aria-controls="<%= ers.entity_name %>" aria-selected="<%= entity_index == 0 %>"><%= t("activerecord.models." + ers.entity_name.to_s + ".one")%></a></li>
         <% end %>
       </ul>
       
       <div class="tab-content">
         <% @report_settings.entities.each_with_index do |ers, entity_index| %>
-          <div class="tab-pane" id="<%= ers.entity_name %>">
+          <div class="tab-pane<%= " active" if entity_index == 0 %>" id="<%= ers.entity_name %>">
             <div id="div<%=ers.entity_name.to_s%>-options-area" class="options-area">
               <%= label_tag "Impostazioni generali", nil, { id: "lbl" + ers.entity_name.to_s + "-OptionsTitle", class: "lblOptionsTitle" } %>
               <div id="div<%=ers.entity_name.to_s%>-options-spec" class="options-spec">

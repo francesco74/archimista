@@ -1,6 +1,5 @@
 $(document).ready(function () {
 
-  $('#report-tabs a:first').tab('show');
 
   $("[id$='-name-autocomplete']").keypress(function (event) {
     if (event.keyCode === 13) {

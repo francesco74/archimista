@@ -21,7 +21,7 @@
         <p class="am-dash-count"><%= number_with_delimiter(@fonds_count) %></p>
         <h3 class="card-title"><%= link_to t('fonds'), fonds_path %></h3>
         <div class="am-dash-actions">
-          <%= link_to "#add_fond_modal", "data-toggle": "modal", class: "btn btn-outline-primary btn-sm" do %>
+          <%= link_to "#add_fond_modal", "data-bs-toggle": "modal", class: "btn btn-outline-primary btn-sm" do %>
             <%= it_icon("plus", "icon-xs icon-primary") %> <%= t('new') %>
           <% end %>
           <%= link_to "Vai all'elenco", fonds_path, class: "am-dash-link" %>
@@ -36,7 +36,7 @@
         <h3 class="card-title"><%= link_to t('creators'), creators_path %></h3>
         <div class="am-dash-actions">
           <% if current_user.is_multi_group_user? %>
-            <%= link_to "#add_creator_modal", "data-toggle": "modal", class: "btn btn-outline-primary btn-sm" do %>
+            <%= link_to "#add_creator_modal", "data-bs-toggle": "modal", class: "btn btn-outline-primary btn-sm" do %>
               <%= it_icon("plus", "icon-xs icon-primary") %> <%= t('new') %>
             <% end %>
           <% else %>
@@ -67,7 +67,7 @@
         <p class="am-dash-count"><%= number_with_delimiter(@custodians_count) %></p>
         <h3 class="card-title"><%= link_to t('custodians'), custodians_path %></h3>
         <div class="am-dash-actions">
-          <% new_custodian_opts = current_user.is_multi_group_user? ? ["#select_custodian_group_modal", { "data-toggle": "modal" }] : [new_custodian_path, {}] %>
+          <% new_custodian_opts = current_user.is_multi_group_user? ? ["#select_custodian_group_modal", { "data-bs-toggle": "modal" }] : [new_custodian_path, {}] %>
           <%= link_to new_custodian_opts[0], new_custodian_opts[1].merge(class: "btn btn-outline-primary btn-sm") do %>
             <%= it_icon("plus", "icon-xs icon-primary") %> <%= t('new') %>
           <% end %>

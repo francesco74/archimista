@@ -1,7 +1,7 @@
 <% if object.errors.any? %>
 <div class="span9">
   <div class="alert alert-error">
-    <a class="close" data-dismiss="alert">×</a>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Chiudi avviso"></button>
     <%= t('activerecord.generic_record_invalid') %>
     <%# OPTIMIZE: aggiungere errors di events %>
     <ul>

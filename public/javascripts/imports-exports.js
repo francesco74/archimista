@@ -455,13 +455,12 @@ $(document).ready(function() {
                 if (data.status === "success") {
                     location.reload();
                 } else {
-                    $("div.container").prepend('<div class="alert alert-error"><a class="close" data-dismiss="alert">×</a>' + data.msg + '.</div>');
+                    $("div.container").prepend('<div class="alert alert-error"><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Chiudi avviso"></button>' + data.msg + '.</div>');
                 }
             }
         });
     });
 
-    $('#export-tabs a:first').tab('show');
 
     $('#export-tabs li a').click(function(event) {
         $("#inc_digit").prop('checked', false);

@@ -33,11 +33,11 @@ function isNumberKey(evt)
   <div id="record-main" class="span9">
     <div class="tabbable">
       <ul class="nav nav-tabs">
-        <li class="active"><a href="#tab-description" data-toggle="tab"><%= t('description_area') %></a></li>
-        <li><a href="#tab-physical_description" data-toggle="tab"><%= t('physical_description_area') %></a></li>
-        <li><a href="#tab-access" data-toggle="tab"><%= t('access_area') %></a></li>
-        <li><a href="#tab-sources" data-toggle="tab"><%= t('sources_area')%></a></li>
-        <li><a href="#tab-credits" data-toggle="tab"><%= t('editors') %></a></li>
+        <li class="nav-item" role="presentation"><a class="nav-link active" href="#tab-description" data-bs-toggle="tab" role="tab" aria-controls="tab-description" aria-selected="true"><%= t('description_area') %></a></li>
+        <li class="nav-item" role="presentation"><a class="nav-link" href="#tab-physical_description" data-bs-toggle="tab" role="tab" aria-controls="tab-physical_description" aria-selected="false"><%= t('physical_description_area') %></a></li>
+        <li class="nav-item" role="presentation"><a class="nav-link" href="#tab-access" data-bs-toggle="tab" role="tab" aria-controls="tab-access" aria-selected="false"><%= t('access_area') %></a></li>
+        <li class="nav-item" role="presentation"><a class="nav-link" href="#tab-sources" data-bs-toggle="tab" role="tab" aria-controls="tab-sources" aria-selected="false"><%= t('sources_area')%></a></li>
+        <li class="nav-item" role="presentation"><a class="nav-link" href="#tab-credits" data-bs-toggle="tab" role="tab" aria-controls="tab-credits" aria-selected="false"><%= t('editors') %></a></li>
       </ul>
 
       <div class="tab-content">

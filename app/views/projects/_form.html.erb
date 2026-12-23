@@ -13,10 +13,10 @@
   <div class="tabbable">
 
     <ul class="nav nav-tabs">
-      <li class="active"><a href="#tab-identification" data-toggle="tab"><%= t('identification_area') %></a></li>
+      <li class="nav-item" role="presentation"><a class="nav-link active" href="#tab-identification" data-bs-toggle="tab" role="tab" aria-controls="tab-identification" aria-selected="true"><%= t('identification_area') %></a></li>
 <%# TAI aggiunto raw() %>
-      <li><a href="#tab-credits" data-toggle="tab"><%= raw(t('credits_area')) %></a></li>
-      <li><a href="#tab-relations"data-toggle="tab"><%= t('relationships_area')%></a></li>
+      <li class="nav-item" role="presentation"><a class="nav-link" href="#tab-credits" data-bs-toggle="tab" role="tab" aria-controls="tab-credits" aria-selected="false"><%= raw(t('credits_area')) %></a></li>
+      <li class="nav-item" role="presentation"><a class="nav-link" href="#tab-relations" data-bs-toggle="tab" role="tab" aria-controls="tab-relations" aria-selected="false"><%= t('relationships_area')%></a></li>
     </ul>
 
     <div class="tab-content">

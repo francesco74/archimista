@@ -17,7 +17,7 @@
       <% if current_user.is_multi_group_user?() %>
         <%= link_to raw(t('new') + '&nbsp;&nbsp;&nbsp;'), "#add_source_modal", { :"data-bs-toggle" => "modal", :class => "btn btn-mini new" } %>
       <% else %>
-        <%= link_to raw(t('new') + '<span class="caret"></span>'), "#", { :class => "btn btn-small dropdown-toggle new", :'data-toggle' => "dropdown" } %>
+        <%= link_to raw(t('new') + '<span class="caret"></span>'), "#", { :class => "btn btn-small dropdown-toggle new", role: "button", "data-bs-toggle": "dropdown", "data-bs-display": "static", "aria-expanded": "false" } %>
         <ul class="dropdown-menu">
           <li><%= link_to "Bibliografia", new_source_path(:type => 1) %></li>
           <li><%= link_to "Strumento di corredo", new_source_path(:type => 2) %></li>

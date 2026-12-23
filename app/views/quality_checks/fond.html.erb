@@ -14,7 +14,7 @@
   <% if @fonds_with_no_name.count.zero? %>
     <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %> <%= raw(t('count.fonds.success', :count => @fonds.count, :field => t('name'))) %></p>
   <% else %>
-    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-toggle="collapse" data-target="#fonds-no-name" aria-expanded="false" aria-controls="fonds-no-name">
+    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#fonds-no-name" aria-expanded="false" aria-controls="fonds-no-name">
       <%= it_icon("error", "icon-sm") %> <%= raw(t('count.fonds.failure', :count => @fonds_with_no_name.count,
         :total => @fonds.count,
         :percentage => number_to_percentage(@fonds_with_no_name.count.to_f/@fonds.count.to_f * 100,:precision => 2),
@@ -29,7 +29,7 @@
   <% if @fonds_with_no_event.count.zero? %>
     <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %> <%= raw(t('count.fonds.success', :count => @fonds.count, :field => t('date_event'))) %></p>
   <% else %>
-    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-toggle="collapse" data-target="#fonds-no-event" aria-expanded="false" aria-controls="fonds-no-event">
+    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#fonds-no-event" aria-expanded="false" aria-controls="fonds-no-event">
       <%= it_icon("error", "icon-sm") %> <%= raw(t('count.fonds.failure', :count => @fonds_with_no_event.count,
         :total => @fonds.count,
         :percentage => number_to_percentage(@fonds_with_no_event.count.to_f/@fonds.count.to_f * 100,:precision => 2),
@@ -44,7 +44,7 @@
   <% if @fonds_with_no_fond_type.count.zero? %>
     <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %> <%= raw(t('count.fonds.success', :count => @fonds.count, :field => t('short_fond_type'))) %></p>
   <% else %>
-    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-toggle="collapse" data-target="#fonds-no-type" aria-expanded="false" aria-controls="fonds-no-type">
+    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#fonds-no-type" aria-expanded="false" aria-controls="fonds-no-type">
       <%= it_icon("error", "icon-sm") %> <%= raw(t('count.fonds.failure', :count => @fonds_with_no_fond_type.count,
         :total => @fonds.count,
         :percentage => number_to_percentage(@fonds_with_no_fond_type.count.to_f/@fonds.count.to_f * 100,:precision => 2),
@@ -60,7 +60,7 @@
   <% if @fonds_with_no_units.count.zero? %>
     <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %> <%= raw(t('count.units.success', :count => @fonds.count, :field => t('short_units_count'))) %></p>
   <% else %>
-    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-toggle="collapse" data-target="#fonds-no-units" aria-expanded="false" aria-controls="fonds-no-units">
+    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#fonds-no-units" aria-expanded="false" aria-controls="fonds-no-units">
       <%= it_icon("error", "icon-sm") %> <%= raw(t('count.units.failure', :count => @fonds_with_no_units.count,
         :total => @fonds.count,
         :percentage => number_to_percentage(@fonds_with_no_units.count.to_f/@fonds.count.to_f * 100,:precision => 2),
@@ -76,7 +76,7 @@
   <% if @fonds_with_no_description.count.zero? %>
     <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %> <%= raw(t('count.fonds.success', :count => @fonds.count, :field => t('description'))) %></p>
   <% else %>
-    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-toggle="collapse" data-target="#fonds-no-description" aria-expanded="false" aria-controls="fonds-no-description">
+    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#fonds-no-description" aria-expanded="false" aria-controls="fonds-no-description">
       <%= it_icon("error", "icon-sm") %> <%= raw(t('count.fonds.failure', :count => @fonds_with_no_description.count,
         :total => @fonds.count,
         :percentage => number_to_percentage(@fonds_with_no_description.count.to_f/@fonds.count.to_f * 100,
@@ -91,7 +91,7 @@
   <% if @fonds_with_no_history.count.zero? %>
     <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %> <%= raw(t('count.fonds.success', :count => @fonds.count, :field => t('history'))) %></p>
   <% else %>
-    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-toggle="collapse" data-target="#fonds-no-history" aria-expanded="false" aria-controls="fonds-no-history">
+    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#fonds-no-history" aria-expanded="false" aria-controls="fonds-no-history">
       <%= it_icon("error", "icon-sm") %> <%= raw(t('count.fonds.failure', :count => @fonds_with_no_history.count,
         :total => @fonds.count,
         :percentage => number_to_percentage(@fonds_with_no_history.count.to_f/@fonds.count.to_f * 100,:precision => 2),
@@ -106,7 +106,7 @@
   <% if @fonds_with_no_length.count.zero? %>
     <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %> <%= raw(t('count.fonds.success', :count => @fonds.count, :field => t('length'))) %></p>
   <% else %>
-    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-toggle="collapse" data-target="#fonds-no-length" aria-expanded="false" aria-controls="fonds-no-length">
+    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#fonds-no-length" aria-expanded="false" aria-controls="fonds-no-length">
       <%= it_icon("error", "icon-sm") %> <%= raw(t('count.fonds.failure', :count => @fonds_with_no_length.count,
         :total => @fonds.count,
         :percentage => number_to_percentage(@fonds_with_no_length.count.to_f/@fonds.count.to_f * 100,:precision => 2),
@@ -130,7 +130,7 @@
   <% if @fonds_with_sources.count.empty? %>
     <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %> <%= raw(t('count.sources', :count => @fonds_with_sources.length)) %></p>
   <% else %>
-    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-toggle="collapse" data-target="#fonds-no-sources" aria-expanded="false" aria-controls="fonds-no-sources">
+    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#fonds-no-sources" aria-expanded="false" aria-controls="fonds-no-sources">
       <%= it_icon("error", "icon-sm") %> <%= raw(t('count.sources', :count => @fonds_with_sources.length,
         :total => @fonds.count,
         :percentage => number_to_percentage(@fonds_with_sources.length/@fonds.count.to_f * 100,:precision => 2),

@@ -12,9 +12,9 @@ class QualityChecksTest < ActionDispatch::IntegrationTest
   test "complesso: campi mancanti con pulsante che apre l'elenco" do
     get "/quality_checks/#{@fond.id}/fond"
     assert_response :success
-    assert_select 'p.am-qc-warn button.am-qc-toggle[data-target="#fonds-no-event"][aria-expanded="false"][aria-controls="fonds-no-event"]'
+    assert_select 'p.am-qc-warn button.am-qc-toggle[data-bs-toggle=collapse][data-bs-target="#fonds-no-event"][aria-expanded="false"][aria-controls="fonds-no-event"]'
     assert_select '#fonds-no-event.collapse'
-    assert_select 'p[data-toggle]', 0
+    assert_select '[data-toggle], [data-target]', 0
     assert_select 'p.am-qc-ok svg.icon'
   end
 

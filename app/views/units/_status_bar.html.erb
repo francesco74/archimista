@@ -8,8 +8,8 @@
       <% end %>
       <%# livello corrente: apre l'albero per passare alle unità di un altro livello %>
       <li class="breadcrumb-item dropdown" id="jump-to-wrap">
-        <button id="jump-to" type="button" class="am-crumb-toggle dropdown-toggle" data-toggle="dropdown"
-                aria-haspopup="true" title="Scegli un altro livello del complesso">
+        <button id="jump-to" type="button" class="am-crumb-toggle dropdown-toggle" data-bs-toggle="dropdown"
+                data-bs-auto-close="outside" data-bs-display="static" aria-expanded="false" title="Scegli un altro livello del complesso">
           <span><%= levels.last.name %></span><%= it_icon("expand", "icon-xs") %>
         </button>
         <%= render partial: 'units/jump_to', locals: { fond: @fond, root: @fond.root } %>

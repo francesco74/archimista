@@ -26,14 +26,15 @@ class AssetsTest < ActionDispatch::IntegrationTest
     assert_equal 1, app.scan('jQuery JavaScript Library v').size
   end
 
-  # Bootstrap 2 non ha più correzioni ufficiali: data-target, href e data-parent
-  # vanno cercati come selettori nel documento, mai passati a $() che li
-  # interpreterebbe come HTML (CVE-2018-14040/14041/14042, CVE-2019-8331).
-  test "bootstrap.min.js ha le correzioni XSS" do
-    js = File.read(Rails.root.join('vendor/assets/javascripts/bootstrap.min.js'))
-    assert_equal 8, js.scan('a(document).find(').size
-    assert_includes js, 'delete d.template;delete d.selector'
-    assert_includes js, 'delete d.menu;delete d.item'
-    refute_includes js, 'e=a(c.attr("data-target")'
+  # Il JavaScript di Bootstrap 2 (senza più correzioni ufficiali) è stato tolto: schede, menu,
+  # sezioni a scomparsa e finestre modali passano da Bootstrap Italia (data-bs-*).
+  test "niente JavaScript di Bootstrap 2" do
+    refute File.exist?(Rails.root.join('vendor/assets/javascripts/bootstrap.min.js'))
+    refute_match(/require bootstrap/, File.read(Rails.root.join('app/assets/javascripts/application.js')))
+    app = Rails.application.assets ? Rails.application.assets['application.js'].to_s : ''
+    skip 'asset pipeline non disponibile' if app.empty?
+    refute_match(/\.fn\.(tab|dropdown|collapse|popover|typeahead)\s*=/, app)
+    get '/'
+    assert_match %r{/bootstrap-italia/js/bootstrap-italia\.bundle\.min\.js}, response.body
   end
 end

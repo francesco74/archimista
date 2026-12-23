@@ -37,7 +37,7 @@ class FondsToolsPagesTest < ActionDispatch::IntegrationTest
     assert_select 'label[for="template-text"]'
     assert_select 'textarea#template-text[name=tree_template]'
     assert_select 'aside.am-note h2#tree-rules-title'
-    assert_select 'button[data-toggle=collapse][aria-controls="fond-types"][aria-expanded=false]'
+    assert_select 'button[data-bs-toggle=collapse][aria-controls="fond-types"][aria-expanded=false]'
     assert_select 'form.am-form [style], aside.am-note [style]', 0
   end
 end

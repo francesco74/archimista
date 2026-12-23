@@ -52,8 +52,9 @@
 <% if @counts %>
   <ul class="nav nav-tabs" id="search-scopes">
     <% @counts.each do |scope, count| %>
-      <li<%= ' class="active"'.html_safe if scope == @scope %>>
-        <%= link_to "#{RecordSearch::SCOPE_LABELS[scope]} (#{number_with_delimiter(count)})", search_link(scope) %>
+      <li class="nav-item">
+        <%= link_to "#{RecordSearch::SCOPE_LABELS[scope]} (#{number_with_delimiter(count)})", search_link(scope),
+              class: ["nav-link", ("active" if scope == @scope)], "aria-current": ("page" if scope == @scope) %>
       </li>
     <% end %>
   </ul>

@@ -88,17 +88,15 @@ document.addEventListener("keydown", function (event) {
   }
 });
 
-// Sezioni che si aprono (collapse di Bootstrap 2): il pulsante dice se la sezione è aperta.
-if (window.jQuery) {
-  jQuery(document).on("show hide", ".collapse", function (event) {
-    if (event.target !== this) { return; }
-    var open = event.type === "show";
-    jQuery('[data-toggle="collapse"][data-target="#' + this.id + '"]')
-      .attr("aria-expanded", open ? "true" : "false")
-      .toggleClass("collapsed", !open)
-      .find(".am-qc-more").text(open ? "Nascondi" : "Mostra");
+// Sezioni che si aprono (collapse): Bootstrap aggiorna aria-expanded, qui cambia il testo
+// "Mostra"/"Nascondi" del pulsante.
+["show.bs.collapse", "hide.bs.collapse"].forEach(function (type) {
+  document.addEventListener(type, function (event) {
+    var open = type === "show.bs.collapse";
+    document.querySelectorAll('[data-bs-toggle="collapse"][data-bs-target="#' + event.target.id + '"] .am-qc-more')
+      .forEach(function (label) { label.textContent = open ? "Nascondi" : "Mostra"; });
   });
-}
+});
 
 // Finestre modali: Bootstrap Italia (Bootstrap 5) al posto di Bootstrap 2.
 // Il codice esistente chiama ancora $(...).modal("show"/"hide"/{opzioni}) e ascolta gli eventi

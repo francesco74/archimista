@@ -19,7 +19,6 @@
 // ATTENZIONE: la riga sopra NON è commentata per Sprockets ("//#=" è una direttiva valida):
 // tutti i file di questa cartella vengono inclusi qui.
 
-//= require bootstrap.min
 //= require jquery-ui-1.13.3.min
 //= require jquery.ui.datepicker-it
 //= require jquery.cookie

@@ -37,8 +37,8 @@
       <% end %>
     </div>
   <% else %>
-    <div id="digital-objects-warning" class="am-form-link">
-      <span class="muted"><%= t('group_carousel_images') %></span>
+    <div class="am-form-link">
+      <span class="muted"><%= t('group_carousel_images') %></span> <small class="am-im-missing">Non disponibile: sul server manca ImageMagick.</small>
     </div>
   <% end %>
 
@@ -52,8 +52,8 @@
       <% end %>
     </div>
   <% else %>
-    <div id="digital-objects-warning" class="am-form-link">
-      <span class="muted"><%= t('group_logo_images') %></span>
+    <div class="am-form-link">
+      <span class="muted"><%= t('group_logo_images') %></span> <small class="am-im-missing">Non disponibile: sul server manca ImageMagick.</small>
     </div>
   <% end %>
 
