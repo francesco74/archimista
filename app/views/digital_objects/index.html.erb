@@ -56,13 +56,9 @@
                 <%= link_to it_icon_label("download", t('download')), digital_object.asset(:original), :class => "btn", :title => t('download'), :target => "new" %>
               <% end %>
               <%= link_to it_icon_label("pencil", t('edit')), edit_polymorphic_path([@attachable, digital_object]), :class => "btn", :title => t('edit') %>
-              <%= if !ENV['IIIF_SERVER_URL'].nil?
-                    digital_object_relative_url = digital_object.asset(:original)
-                    iiif_image_server_url = digital_object_relative_url[1..digital_object_relative_url.length - 1]
-                    iiif_image_server_url.gsub!('/', '%2f')
-                    link_to it_icon_label("link", "IIIF"), '#', :class => "btn getiiiflink", :data => {:id => ENV['IIIF_SERVER_URL'] + iiif_image_server_url }, :title => 'IIIF' 
-                  end
-              %>
+              <% if (iiif_url = iiif_image_url(digital_object)) %>
+                <button type="button" class="btn getiiiflink" data-url="<%= iiif_url %>" title="Copia link IIIF"><%= it_icon_label("link", "Copia link IIIF") %></button>
+              <% end %>
               <%= link_to it_icon_label("delete", t('destroy')), digital_object, data: {:confirm => t('are_you_sure')}, :method => :delete, :class => "btn", :title => t('destroy') %>
               <%= check_box_tag "digital_object_ids[#{digital_object.id}]", digital_object.id, false, :name => "digital_object_ids[]", :class => "check-digital-object", :"aria-label" => "Seleziona per l'eliminazione", :title => "Seleziona per l'eliminazione" %>
             </div>

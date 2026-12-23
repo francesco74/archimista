@@ -873,3 +873,7 @@ td.am-updated { white-space: nowrap; color: var(--am-muted); font-size: .875rem;
 /* Numero di oggetti digitali / immagini accanto al link */
 a .badge.am-count { display: inline-block; min-width: 1.5em; margin-left: .25rem; padding: .15em .45em; border-radius: 1em;
   background: var(--am-primary); color: #fff; font-size: .8125rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; vertical-align: .1em; }
+
+/* Conferma "Link IIIF copiato" accanto al pulsante */
+#content #sortable .actions:has(.am-copied:not(:empty)) { flex-wrap: wrap; }
+.am-copied:not(:empty) { display: block; order: 99; flex-basis: 100%; margin-top: .25rem; color: #00703c; font-size: .8125rem; font-weight: 600; }

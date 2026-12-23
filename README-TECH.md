@@ -71,7 +71,7 @@ Prima di pubblicare un'immagine: `docker/run-tests.sh` (MySQL temporaneo, nessun
 | `REMEMBER_ME_DAYS` | 14 | durata di "Ricordami" (chi lo spunta non è soggetto alla scadenza per inattività) |
 | `DEVISE_SECRET_KEY` | `SECRET_KEY_BASE` | chiave dei token di Devise, se la si vuole separata |
 | `CSRF_MODE` | (vuota) | solo in emergenza: `log` registra le richieste senza token CSRF invece di bloccarle |
-| `IIIF_SERVER_URL` | (vuota) | indirizzo del server IIIF (es. Cantaloupe) per il visualizzatore degli oggetti digitali |
+| `IIIF_SERVER_URL` | (vuota) | base IIIF di Cantaloupe, con la barra finale (es. `https://iiif.example.org/iiif/3/`): nella lista degli oggetti digitali compare il pulsante "Copia link IIIF"; vuota = nessun pulsante |
 | `PDF_TIMEOUT_SECONDS` | 900 | tempo massimo di un report PDF (11.000 unità, 3.500 pagine: circa un minuto) |
 | `PDF_SPLIT_MIN_BLOCKS` | 1000 | oltre questo numero di blocchi (unità/complessi) il report si stampa a pezzi |
 | `RAILS_LOG_TO_FILE` | (vuota) | `true`: log in `log/production.log` invece che sullo standard output |

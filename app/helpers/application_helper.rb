@@ -275,6 +275,15 @@ module ApplicationHelper
     link_to(name, "javascript:void(0)", :class => "add_child anag_child", :"data-association" => association, :replace_reference => replace_reference_string)
   end
 
+  # Indirizzo dell'immagine sul server IIIF (Cantaloupe): IIIF_SERVER_URL seguito dal percorso
+  # del file originale con le "/" codificate (%2f). Senza il ?timestamp di Paperclip, che
+  # romperebbe gli indirizzi .../info.json dei visualizzatori. nil se il server non è configurato.
+  def iiif_image_url(digital_object)
+    base = ENV['IIIF_SERVER_URL'].to_s.strip
+    return nil if base.empty?
+    base + digital_object.asset.url(:original, timestamp: false).delete_prefix('/').gsub('/', '%2f')
+  end
+
   # Testo di un link seguito dal numero di elementi (oggetti digitali, immagini), se ce ne sono
   def label_with_count(label, count)
     return label if count.to_i.zero?

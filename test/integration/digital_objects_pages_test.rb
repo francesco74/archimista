@@ -68,4 +68,21 @@ class DigitalObjectsPagesTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?] span.badge.am-count", "/units/#{unit.id}/digital_objects", text: '1'
     assert_select 'a.badge', 0
   end
+
+  test "pulsante Copia link IIIF solo con IIIF_SERVER_URL valorizzata, senza timestamp" do
+    old = ENV['IIIF_SERVER_URL']
+    ENV['IIIF_SERVER_URL'] = ''
+    get "/fonds/#{@fond.id}/digital_objects"
+    assert_select '.getiiiflink', 0
+
+    ENV['IIIF_SERVER_URL'] = 'https://iiif.example.test/iiif/3/'
+    get "/fonds/#{@fond.id}/digital_objects"
+    assert_response :success
+    url = css_select('button.getiiiflink[type=button]').first&.[]('data-url')
+    assert url, 'pulsante IIIF mancante'
+    assert_match %r{\Ahttps://iiif\.example\.test/iiif/3/digital_objects%2f\w+%2foriginal\.jpg\z}, url
+    assert_select 'button.getiiiflink .visually-hidden', text: 'Copia link IIIF'
+  ensure
+    ENV['IIIF_SERVER_URL'] = old
+  end
 end
