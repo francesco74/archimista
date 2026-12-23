@@ -46,6 +46,16 @@ class UsersTest < ActionDispatch::IntegrationTest
           rel_user_groups_attributes: { '0' => { id: superadmin.rel_user_groups.first.id, role: 'author' } } } }
     assert_equal [[@group_a.id, 'superadmin']], roles_of(superadmin)
   end
+
+  test "l'indirizzo di un utente porta alla modifica, o all'elenco se non modificabile" do
+    author = create_user('autore_a', @group_a => 'author')
+    superadmin = create_user('super', @group_a => 'superadmin')
+    login create_user('admin_a', @group_a => 'admin')
+    get "/users/#{author.id}"
+    assert_redirected_to edit_user_path(author)
+    get "/users/#{superadmin.id}"
+    assert_redirected_to users_path
+  end
 end
 
 # Import di zip con oggetti digitali: nessun file fuori da public/digital_objects (zip slip)

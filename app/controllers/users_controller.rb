@@ -9,8 +9,10 @@ class UsersController < ApplicationController
     @inactive_users = @users.select { |u| u.active? == false }
   end
 
+  # Non c'è una scheda utente (la vista non è mai esistita: /users/:id dava errore):
+  # si va alla modifica, se permessa, altrimenti all'elenco.
   def show
-    @user = User.find(params[:id])
+    redirect_to(can?(:update, @user) ? edit_user_path(@user) : users_path)
   end
 
   def new
