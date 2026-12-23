@@ -99,7 +99,10 @@ class Project < ActiveRecord::Base
 
   private
 
+  # Gli anni non sono obbligatori: il confronto vale solo se ci sono entrambi
+  # (prima un anno mancante faceva fallire il salvataggio con NoMethodError su nil).
   def end_year_greater_than_start_year
+    return if start_year.blank? || end_year.blank?
     unless self.end_year >= self.start_year
       errors.add(:start_year, "should be prior to the end date")
       errors.add(:end_year, "should be greater than end date")
