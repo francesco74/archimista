@@ -1,30 +1,32 @@
 <% content_for :status_bar do %>
-  <%= am_breadcrumb([t('listing_lang')]) %>
+  <%= am_breadcrumb([t('vocabularies'), vocabularies_path], [t('listing_lang')]) %>
 <% end %>
 
 <div class="span9">
-<table class="table">
-  <tr>
-    <th><%= t('code') %></th>
-    <th><%= t('en_name') %></th>
-    <th><%= t('it_name') %></th>
-    <th>&nbsp;</th>
-  </tr>
-  </thead>
-  <tbody>
+  <%= display_page_entries_info @langs %>
+  <table class="table am-vocabulary">
+    <caption class="visually-hidden"><%= t('listing_lang') %></caption>
+    <thead>
+      <tr>
+        <th scope="col"><%= t('code') %></th>
+        <th scope="col"><%= t('en_name') %></th>
+        <th scope="col"><%= t('it_name') %></th>
+        <th scope="col">In uso</th>
+      </tr>
+    </thead>
+    <tbody>
     <% @langs.each do |lang| %>
-    <tr class="<%= cycle("odd", "even") %>">
-      <td><%= lang.code %></td>
-      <td><%= lang.en_name %></td>
-      <td><%= lang.it_name %></td>
-      <td><% if lang.active == true %><i class="icon-ok"></i> <% end %></td>
-    </tr>
+      <tr>
+        <td><code><%= lang.code %></code></td>
+        <td><%= lang.en_name %></td>
+        <td><%= lang.it_name %></td>
+        <td><%= lang.active ? it_icon("check", "icon-sm") + content_tag(:span, "sì", :class => "visually-hidden") : content_tag(:span, "no", :class => "visually-hidden") %></td>
+      </tr>
     <% end %>
-  </tbody>
-</table> 
+    </tbody>
+  </table>
 
   <div class="digg_pagination">
     <%= will_paginate @langs, :container => false %>
   </div>
-
 </div>

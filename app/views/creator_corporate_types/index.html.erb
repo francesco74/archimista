@@ -1,19 +1,21 @@
 <% content_for :status_bar do %>
-  <%= am_breadcrumb([t('listing_creator_corporate_types')]) %>
+  <%= am_breadcrumb([t('vocabularies'), vocabularies_path], [t('listing_creator_corporate_types')]) %>
 <% end %>
+
 <div class="span9">
-<table class="table">
-  <thead>
-    <tr>
-      <th><%= t('creator_corporate_type') %></th>
-    </tr>
-  </thead>
-  <tbody>
-  <% @creator_corporate_types.each do |creator_corporate_type| %>
-    <tr class="<%= cycle("odd", "even") %>">
-      <td><%=h creator_corporate_type.corporate_type.capitalize %></td>
-    </tr>
-  <% end %>
-  </tbody>
-</table>
+  <table class="table am-vocabulary">
+    <caption class="visually-hidden"><%= t('listing_creator_corporate_types') %></caption>
+    <thead>
+      <tr>
+        <th scope="col"><%= t('creator_corporate_type') %></th>
+      </tr>
+    </thead>
+    <tbody>
+    <% @creator_corporate_types.each do |creator_corporate_type| %>
+      <tr>
+        <td><%= creator_corporate_type.corporate_type.capitalize %></td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
 </div>

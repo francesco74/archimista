@@ -69,6 +69,16 @@ class SiteSettingsTest < ActionDispatch::IntegrationTest
     File.delete(path) if path && File.exist?(path)
   end
 
+  test "modulo: campi raggruppati con suggerimenti collegati" do
+    login @super
+    get '/site_setting/edit'
+    assert_response :success
+    assert_select 'form.am-form fieldset.am-fieldset legend', 2
+    assert_select 'input#site_setting_owner_name[aria-describedby="owner-name-help"]'
+    assert_select 'p#owner-name-help'
+    assert_select 'form [style]', 0
+  end
+
   test "l'admin di un gruppo non può modificare il sito pubblico" do
     login @admin
     get '/site_setting/edit'

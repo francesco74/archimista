@@ -1,19 +1,44 @@
 <% content_for :status_bar do %>
-  <%= status_bar_breadcrumb %>
+  <%= am_breadcrumb([t('vocabularies')]) %>
 <% end %>
 
+<%
+  vocabulary_card = lambda do |title, url, text, count: nil|
+    content_tag(:li, :class => "am-report-card#{' am-report-card-off' unless url}") do
+      content_tag(:h3, url ? link_to(title, url) : content_tag(:span, title)) +
+        content_tag(:p, text) +
+        (count ? content_tag(:p, count, :class => "am-report-count") : "".html_safe)
+    end
+  end
+%>
+
 <div class="span12">
-<p>I vocabolari sono liste controllate di valori, disponibili in varie parti dell'applicazione. I principali sono:</p>
-<ul>
-  <li><%= link_to t('creator_corporate_types'), creator_corporate_types_path %></li>
-  <li><%= link_to t('custodian_types'), custodian_types_path %></li>
-</ul>
-<ul>
-  <li><%= link_to t('source_types'), source_types_path %></li>
-</ul>
-<ul>
-  <li><%= t('activities') %></li>
-  <li><%= link_to t('places'), places_path %></li>
-  <li><%= link_to t('langs'), langs_path %></li>
-</ul>
+  <p class="am-lead">I vocabolari sono liste controllate di valori, proposte nei moduli di compilazione delle schede. Qui si possono consultare.</p>
+
+  <h2 class="am-report-group">Soggetti produttori e conservatori</h2>
+  <ul class="am-report-cards">
+    <%= vocabulary_card.(t('creator_corporate_types'), creator_corporate_types_path,
+          "Tipologie dei soggetti produttori di tipo ente.",
+          :count => "#{CreatorCorporateType.count} voci") %>
+    <%= vocabulary_card.(t('custodian_types'), custodian_types_path,
+          "Tipologie dei soggetti conservatori.",
+          :count => "#{CustodianType.count} voci") %>
+  </ul>
+
+  <h2 class="am-report-group">Fonti</h2>
+  <ul class="am-report-cards">
+    <%= vocabulary_card.(t('source_types'), source_types_path,
+          "Tipologie e sottotipologie delle fonti e degli strumenti di ricerca.") %>
+  </ul>
+
+  <h2 class="am-report-group">Altri vocabolari</h2>
+  <ul class="am-report-cards">
+    <%= vocabulary_card.(t('activities'), nil, "Vocabolario non disponibile.") %>
+    <%= vocabulary_card.(t('places'), places_path,
+          "Comuni italiani, proposti nei campi dei luoghi.",
+          :count => "#{number_with_delimiter(Place.where(qualifier: 'comune').count)} comuni") %>
+    <%= vocabulary_card.(t('langs'), langs_path,
+          "Lingue (codici ISO 639) per la descrizione delle unità.",
+          :count => "#{Lang.count} lingue") %>
+  </ul>
 </div>

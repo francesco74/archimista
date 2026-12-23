@@ -1,86 +1,72 @@
-<%# OPTIMIZE: spostare style no-status-bar in helper (comune per ora a about e dashboard) %>
-<% content_for :stylesheets do %>
-  <style type="text/css">
-    body { padding-top: 104px; }
-  #status-bar { display: none; }
-  </style>
+<% content_for :status_bar do %>
+  <%= am_breadcrumb(["Informazioni e Copyright"]) %>
 <% end %>
 
-<div class="span8" style="text-align: justify;">
-  <div style="margin-top: 1em;">
-    <p style="margin-bottom: 0px;">
-      Promozione e finanziamento
-      <ul>
-        <li>
-          <%= link_to_unless(APP_EDITION == "standalone", "Direzione Generale per gli Archivi", "http://www.archivi.beniculturali.it/", { target: "_blank" }) %>
-        </li>
-        <li>
-          <%= link_to_unless(APP_EDITION == "standalone", "ICAR - Istituto Centrale per gli Archivi", "http://www.icar.beniculturali.it/", { target: "_blank" }) %>
-        </li>
-        <li>
-          <%= link_to_unless(APP_EDITION == "standalone", "Regione Lombardia, Direzione Generale Autonomia e Cultura",  "http://www.regione.lombardia.it/wps/portal/istituzionale/HP/istituzione/direzioni-generali/direzione-generale-autonomia-e-cultura", { target: "_blank" }) %>
-        </li>
-        <li>
-          <%= link_to_unless(APP_EDITION == "standalone", raw("Universit&agrave; degli Studi di Pavia"), "http://www.unipv.eu/site/home.html", { target: "_blank" }) %>
-        </li>
-        <li>
-          <%= link_to_unless(APP_EDITION == "standalone", "Politecnico di Milano", "http://www.polimi.it/", { target: "_blank" }) %>
-        </li>
-        <li>
-          <%= link_to_unless(APP_EDITION == "standalone", "Regione Piemonte", "http://www.regione.piemonte.it/", { target: "_blank" }) %>
-        </li>
-      </ul>
-    </p>
-    <p style="margin-bottom: 0px;">
-      Comitato di pilotaggio
-      <ul>
-        <li>
-          <%= link_to_unless(APP_EDITION == "standalone", "Politecnico di Milano", "http://www.polimi.it/", { target: "_blank" }) %>
-        </li>
-        <li>
-          <%= link_to_unless(APP_EDITION == "standalone", raw("Regione Lombardia - Direzione Generale Culture, Identit&agrave; e Autonomie"), "http://www.cultura.regione.lombardia.it/", { target: "_blank" }) %>
-        </li>
-        <li>
-          <%= link_to_unless(APP_EDITION == "standalone", "Soprintendenza Archivistica per la Lombardia", "http://www.sa-lom.archivi.beniculturali.it/", { target: "_blank" }) %>
-        </li>
-      </ul>
-    </p>
-  </div>
+<%
+  standalone = APP_EDITION == "standalone"
+  ext = lambda { |label, url| link_to_unless(standalone, label, url, target: "_blank", rel: "noopener") }
+%>
 
-  <div style="margin-top: 2em;">
-    <strong>Informazioni</strong>
+<div class="span9 am-about">
+  <section aria-labelledby="about-app">
+    <h2 id="about-app"><%= APP_NAME %> <span class="am-about-version"><%= APP_VERSION %></span></h2>
+    <p>Software per la descrizione archivistica, sviluppato in origine per conto della Direzione Generale
+      per gli Archivi e oggi mantenuto dalla Rete Documentaria Lucchese (Provincia di Lucca).</p>
+    <dl class="am-about-credits">
+      <dt>Versione 4</dt>
+      <dd>Rete Documentaria Lucchese (Provincia di Lucca)</dd>
+      <dt>Sino alla versione 3.1.1</dt>
+      <dd><%= ext.("INGLOBA360 s.r.l.", "http://www.ingloba360.it/") %>, Matera</dd>
+      <dt>Sino alla versione 2.2.0</dt>
+      <dd><%= ext.("TAI S.a.s.", "http://www.taisas.com/") %>, Milano</dd>
+      <dt>Sino alla versione 1.2.1</dt>
+      <dd><%= ext.("Codex Società Cooperativa", "http://www.codexcoop.it/") %>, Pavia</dd>
+    </dl>
+    <p>Per la storia del progetto Archimista:
+      <%= ext.("sito dell'Istituto Centrale per gli Archivi", "https://www.icar.beniculturali.it/attivita-e-progetti/progetti-icar-1/software-open-source-archimista-versione-311") %>.</p>
+  </section>
+
+  <section aria-labelledby="about-contacts">
+    <h2 id="about-contacts">Informazioni</h2>
     <ul>
-      <li>
-        Sito ufficiale: <%= link_to_unless(APP_EDITION == "standalone", "urls.provincia.lucca.it/archimista", "https://urls.provincia.lucca.it/archimista", { target: "_blank", rel: "noopener" }) %>
-      </li>
-      <li>
-        <%= link_to_unless(APP_EDITION == "standalone", "archivi@provincia.lucca.it", "mailto:archivi@provincia.lucca.it") %>
-      </li>
+      <li>Sito ufficiale: <%= ext.("urls.provincia.lucca.it/archimista", "https://urls.provincia.lucca.it/archimista") %></li>
+      <li>Posta elettronica: <%= link_to_unless(standalone, "archivi@provincia.lucca.it", "mailto:archivi@provincia.lucca.it") %></li>
     </ul>
-  </div>
+  </section>
 
-  <div style="margin-top: 2em;">
-    <strong><%= APP_NAME %></strong>
-    <p>
-      Versione 4.0: Rete Documentaria Lucchese (Provincia di Lucca)
-      <br/>
-      Sino alla versione 3.1.1: <%= link_to_unless(APP_EDITION == "standalone", "INGLOBA360 s.r.l.", "http://www.ingloba360.it/", { target: "_blank" }) %>, Matera
-      <br/>
-      Sino alla versione 2.2.0: <%= link_to_unless(APP_EDITION == "standalone", raw("TAI S.a.s."), "http://www.taisas.com/", { target: "_blank" }) %>, Milano
-      <br/>
-      Sino alla versione 1.2.1: <%= link_to_unless(APP_EDITION == "standalone", raw("Codex Societ&agrave; Cooperativa"), "http://www.codexcoop.it/", { target: "_blank" }) %>, Pavia
-      <br/>
-      Per la storia del progetto Archimista consultare il sito ufficiale <%= link_to_unless(APP_EDITION == "standalone", "www.icar.beniculturali.it/attivita-e-progetti/progetti-icar-1/software-open-source-archimista-versione-311", "https://www.icar.beniculturali.it/attivita-e-progetti/progetti-icar-1/software-open-source-archimista-versione-311", { target: "_blank" }) %>
-      <br/>
-    </p>
-  </div>
+  <section aria-labelledby="about-history">
+    <h2 id="about-history">Il progetto originale</h2>
+    <div class="am-about-columns">
+      <div>
+        <h3>Promozione e finanziamento</h3>
+        <ul>
+          <li><%= ext.("Direzione Generale per gli Archivi", "http://www.archivi.beniculturali.it/") %></li>
+          <li><%= ext.("ICAR - Istituto Centrale per gli Archivi", "http://www.icar.beniculturali.it/") %></li>
+          <li><%= ext.("Regione Lombardia, Direzione Generale Autonomia e Cultura", "http://www.regione.lombardia.it/wps/portal/istituzionale/HP/istituzione/direzioni-generali/direzione-generale-autonomia-e-cultura") %></li>
+          <li><%= ext.("Università degli Studi di Pavia", "http://www.unipv.eu/site/home.html") %></li>
+          <li><%= ext.("Politecnico di Milano", "http://www.polimi.it/") %></li>
+          <li><%= ext.("Regione Piemonte", "http://www.regione.piemonte.it/") %></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Comitato di pilotaggio</h3>
+        <ul>
+          <li><%= ext.("Politecnico di Milano", "http://www.polimi.it/") %></li>
+          <li><%= ext.("Regione Lombardia - Direzione Generale Culture, Identità e Autonomie", "http://www.cultura.regione.lombardia.it/") %></li>
+          <li><%= ext.("Soprintendenza Archivistica per la Lombardia", "http://www.sa-lom.archivi.beniculturali.it/") %></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <div style="margin-top: 2em;">
-    <strong>Licenza</strong>.&nbsp;
-    Questo programma &egrave; software libero; &egrave; lecito redistribuirlo o modificarlo secondo i termini della GNU General Public License come &egrave; pubblicata dalla Free Software Foundation; o la versione 2 della licenza o una versione successiva.
-  </div>
-
-  <div id="read-license">
-    <pre class="pre-scrollable"><%= File.read(Rails.root.join("LICENSE")) %></pre>
-  </div>
+  <section aria-labelledby="about-license">
+    <h2 id="about-license">Licenza</h2>
+    <p>Questo programma è software libero; è lecito redistribuirlo o modificarlo secondo i termini della
+      GNU General Public License come è pubblicata dalla Free Software Foundation; o la versione 2 della
+      licenza o una versione successiva.</p>
+    <details class="am-about-license">
+      <summary>Testo completo della licenza</summary>
+      <pre tabindex="0"><%= File.read(Rails.root.join("LICENSE")) %></pre>
+    </details>
+  </section>
 </div>

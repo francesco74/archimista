@@ -1,24 +1,26 @@
 <% content_for :status_bar do %>
-  <%= am_breadcrumb([t('listing_places')]) %>
+  <%= am_breadcrumb([t('vocabularies'), vocabularies_path], [t('listing_places')]) %>
 <% end %>
 
 <div class="span9">
-  <table class="table">
+  <%= display_page_entries_info @places %>
+  <table class="table am-vocabulary">
+    <caption class="visually-hidden"><%= t('listing_places') %></caption>
     <thead>
       <tr>
-        <th><%= t('name') %></th>
+        <th scope="col"><%= t('name') %></th>
       </tr>
     </thead>
     <tbody>
     <% @places.each do |place| %>
-    <tr class="<%= cycle("odd", "even") %>">
-      <td><%=h place.display_name %></td>
-    </tr>
+      <tr>
+        <td><%= place.display_name %></td>
+      </tr>
     <% end %>
+    </tbody>
   </table>
 
   <div class="digg_pagination">
     <%= will_paginate @places, :container => false %>
   </div>
-
 </div>

@@ -5,40 +5,41 @@
 <%= render :partial => "shared/generic_error_message", object: @site_setting, as: "object" %>
 
 <div class="span9">
-  <p class="muted">Logo e testi dell'intestazione di ArchiVista. Nelle pagine di un gruppo che ha un
+  <p class="am-lead">Logo e testi dell'intestazione di ArchiVista. Nelle pagine di un gruppo che ha un
   proprio logo, ArchiVista mostra il logo del gruppo.</p>
 
-  <%= form_for @site_setting, :url => site_setting_path, :method => :patch, :html => { :multipart => true } do |f| %>
-    <fieldset>
+  <%= form_for @site_setting, :url => site_setting_path, :method => :patch, :html => { :multipart => true, :class => "am-form am-form-card" } do |f| %>
+    <fieldset class="am-fieldset">
       <legend>Logo</legend>
       <% if @site_setting.logo.present? && @site_setting.persisted? && !@site_setting.logo.dirty? %>
         <p>
-          <%= image_tag @site_setting.logo.url(:header), :alt => "Logo attuale", :style => "max-height: 96px; background: #06c; padding: 8px;" %>
+          <%= image_tag @site_setting.logo.url(:header), :alt => "Logo attuale", :class => "am-site-logo" %>
         </p>
-        <label class="checkbox">
-          <%= f.check_box :remove_logo %> Togli il logo (ArchiVista torna al logo predefinito)
-        </label>
+        <div class="am-check">
+          <%= f.check_box :remove_logo %>
+          <%= f.label :remove_logo, "Togli il logo (ArchiVista torna al logo predefinito)" %>
+        </div>
       <% else %>
-        <p class="muted">Nessun logo caricato: ArchiVista usa il logo predefinito.</p>
+        <p class="help-block">Nessun logo caricato: ArchiVista usa il logo predefinito.</p>
       <% end %>
       <%= f.label :logo, "Nuovo logo" %>
-      <%= f.file_field :logo, :accept => "image/jpeg,image/png" %>
-      <p class="help-block muted">JPEG o PNG, al massimo 2 MB. Viene ridotto a 128 pixel di lato;
+      <%= f.file_field :logo, :accept => "image/jpeg,image/png", :"aria-describedby" => "logo-help" %>
+      <p class="help-block" id="logo-help">JPEG o PNG, al massimo 2 MB. Viene ridotto a 128 pixel di lato;
       è mostrato su fondo blu, accanto al nome del sito.</p>
     </fieldset>
 
-    <fieldset>
+    <fieldset class="am-fieldset">
       <legend>Intestazione</legend>
       <%= f.label :owner_name, "Ente di appartenenza" %>
-      <%= f.text_field :owner_name, :class => "span6", :maxlength => 150 %>
-      <p class="help-block muted">Nella barra sottile in cima alla pagina e nel piè di pagina. Vuoto = barra non mostrata.</p>
+      <%= f.text_field :owner_name, :maxlength => 150, :"aria-describedby" => "owner-name-help" %>
+      <p class="help-block" id="owner-name-help">Nella barra sottile in cima alla pagina e nel piè di pagina. Vuoto = barra non mostrata.</p>
 
       <%= f.label :owner_url, "Sito dell'ente" %>
-      <%= f.url_field :owner_url, :class => "span6", :maxlength => 255, :placeholder => "https://" %>
+      <%= f.url_field :owner_url, :maxlength => 255, :placeholder => "https://" %>
 
       <%= f.label :tagline, "Sottotitolo" %>
-      <%= f.text_field :tagline, :class => "span6", :maxlength => 150 %>
-      <p class="help-block muted">Sotto il nome del sito, es. "Banca dati archivistica".</p>
+      <%= f.text_field :tagline, :maxlength => 150, :"aria-describedby" => "tagline-help" %>
+      <p class="help-block" id="tagline-help">Sotto il nome del sito, es. "Banca dati archivistica".</p>
     </fieldset>
 
     <div class="form-actions">

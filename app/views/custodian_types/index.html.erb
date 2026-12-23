@@ -1,20 +1,21 @@
 <% content_for :status_bar do %>
-  <%= am_breadcrumb([t('listing_custodian_type')]) %>
+  <%= am_breadcrumb([t('vocabularies'), vocabularies_path], [t('listing_custodian_type')]) %>
 <% end %>
-                   
+
 <div class="span9">
-  <table class="table">
+  <table class="table am-vocabulary">
+    <caption class="visually-hidden"><%= t('listing_custodian_type') %></caption>
     <thead>
       <tr>
-        <th><%= t('custodian_type') %></th>
+        <th scope="col"><%= t('custodian_type') %></th>
       </tr>
-  </thead>
-  <tbody>
-  <% @custodian_types.each do |custodian_type| %>
-    <tr class="<%= cycle("odd", "even") %>">
-      <td><%=h custodian_type.custodian_type.capitalize %></td>
-    </tr>
-  <% end %>
-  </tbody>
-</table>  
+    </thead>
+    <tbody>
+    <% @custodian_types.each do |custodian_type| %>
+      <tr>
+        <td><%= custodian_type.custodian_type.capitalize %></td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
 </div>

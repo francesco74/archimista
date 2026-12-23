@@ -1,16 +1,20 @@
 <% content_for :status_bar do %>
-  <%= am_breadcrumb([t('listing_source_types')]) %>
+  <%= am_breadcrumb([t('vocabularies'), vocabularies_path], [t('listing_source_types')]) %>
 <% end %>
 
-<div class="span6">
-  <ul>
+<div class="span9">
+  <ul class="am-type-tree">
   <% @source_types.each do |source_type| %>
-    <li><%= source_type.source_type %>
-      <ul>
-        <% SourceType.subtypes_of(source_type.code).each do |source_subtype| %>
-          <li><%= source_subtype.source_type %></li>
-        <% end %>
-      </ul>
+    <% subtypes = SourceType.subtypes_of(source_type.code) %>
+    <li>
+      <span class="am-type-name"><%= source_type.source_type %></span>
+      <% if subtypes.any? %>
+        <ul>
+          <% subtypes.each do |source_subtype| %>
+            <li><%= source_subtype.source_type %></li>
+          <% end %>
+        </ul>
+      <% end %>
     </li>
   <% end %>
   </ul>

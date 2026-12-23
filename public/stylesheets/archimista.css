@@ -688,7 +688,7 @@ td.am-updated { white-space: nowrap; color: var(--am-muted); font-size: .875rem;
 #order-choice p { font-size: .9375rem; }
 #content h2.am-report-title { margin: 0 0 1.25rem; font-size: 1.5rem; line-height: 1.3; }
 #content h2.am-report-title .date { display: block; margin-top: .2rem; font-size: 1rem; font-weight: 400; color: var(--am-muted); }
-#content h3.am-report-group { margin: 1.5rem 0 .75rem; font-size: 1rem; line-height: 1.4; text-transform: uppercase; letter-spacing: .04em; color: var(--am-muted); }
+#content h3.am-report-group, #content h2.am-report-group { margin: 1.5rem 0 .75rem; font-size: 1rem; line-height: 1.4; text-transform: uppercase; letter-spacing: .04em; color: var(--am-muted); }
 .am-report-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
 .am-report-card { position: relative; padding: 1rem 1.25rem; border: 1px solid #e3e4e6; border-radius: 8px; background: #fff; }
 .am-report-card:hover, .am-report-card:focus-within { border-color: var(--am-primary); box-shadow: 0 2px 8px rgba(0, 102, 204, .12); }
@@ -786,7 +786,42 @@ td.am-updated { white-space: nowrap; color: var(--am-muted); font-size: .875rem;
 .am-asset-fields label { display: block; margin: 0 0 .3rem; font-weight: 600; }
 .am-asset-fields input[type="text"], .am-asset-fields textarea { width: 100%; max-width: 100%; }
 .am-asset-fields input[type="file"] { display: block; margin-bottom: .875rem; }
-.am-asset-fields .am-check { display: flex; align-items: center; gap: .5rem; margin: 0 0 1rem; }
-.am-asset-fields .am-check input { margin: 0; }
-.am-asset-fields .am-check label { margin: 0; }
+#content .am-check { display: flex; align-items: center; gap: .5rem; margin: 0 0 1rem; }
+#content .am-check input { margin: 0; }
+#content .am-check label, #content form.am-form .am-check label { font-weight: 400; margin: 0; }
 @media (max-width: 767px) { .am-asset-edit { grid-template-columns: 1fr; } }
+
+/* Vocabolari */
+#content .am-lead { max-width: 48rem; margin: 0 0 .5rem; color: var(--am-muted); }
+#content .am-vocabulary { max-width: 48rem; }
+#content .am-vocabulary code { padding: 0; background: none; color: var(--am-ink); font-size: .875rem; }
+#content .am-vocabulary td .icon { fill: var(--am-primary); }
+.am-type-tree, .am-type-tree ul { list-style: none; margin: 0; padding: 0; }
+.am-type-tree > li { padding: .75rem 0; border-bottom: 1px solid #e3e4e6; }
+.am-type-tree .am-type-name { font-weight: 600; color: var(--am-ink); }
+.am-type-tree ul { margin-top: .4rem; padding-left: 1.25rem; border-left: 2px solid #e3e4e6; }
+.am-type-tree ul li { padding: .15rem 0; font-size: .9375rem; }
+
+/* Moduli con gruppi di campi (Sito pubblico) */
+#content form.am-form input[type="url"] { width: 100%; max-width: 100%; margin: 0; }
+#content form.am-form .am-fieldset { margin: 0 0 1.5rem; padding: 0; border: 0; }
+#content form.am-form .am-fieldset legend { float: left; width: 100%; margin: 0 0 .75rem; padding: 0; border: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.4; color: var(--am-ink); }
+#content form.am-form .am-fieldset + .am-fieldset { margin-top: 2rem; }
+#content form.am-form .am-check { margin: .75rem 0 0; }
+.am-site-logo { max-height: 96px; padding: 8px; background: var(--am-primary); border-radius: 4px; }
+
+/* Informazioni e Copyright */
+.am-about { max-width: 52rem; }
+.am-about section { margin: 0 0 2rem; }
+#content .am-about h2 { margin: 0 0 .75rem; font-size: 1.25rem; line-height: 1.4; }
+#content .am-about h3 { margin: 0 0 .5rem; font-size: 1rem; line-height: 1.4; }
+.am-about-version { font-size: .875rem; font-weight: 400; color: var(--am-muted); }
+.am-about-credits { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.25rem; margin: 0 0 1rem; }
+.am-about-credits dt { font-weight: 600; color: var(--am-muted); }
+.am-about-credits dd { margin: 0; }
+.am-about-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem 2rem; }
+.am-about-license summary { cursor: pointer; color: var(--am-primary); font-weight: 600; }
+.am-about-license pre { max-height: 24rem; overflow: auto; margin-top: .75rem; font-size: .8125rem; white-space: pre-wrap; }
+@media (max-width: 575px) { .am-about-credits { grid-template-columns: 1fr; } }
+#content form.am-form .am-fieldset legend + * { clear: left; }
+#content form.am-form .am-fieldset legend + label { margin-top: 0; }
