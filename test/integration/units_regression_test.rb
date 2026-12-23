@@ -213,4 +213,17 @@ class ServerManagedAttributesTest < ActionDispatch::IntegrationTest
     get "/projects", params: { q: "inventario", qpt: "x", qps: "y" }
     assert_response :success
   end
+
+  # --- progetti: un anno mancante faceva fallire la validazione (nil >= ...) ---
+
+  test "progetto senza anni o con un solo anno si salva; anni invertiti no" do
+    group = Group.first || create_group('Gruppo progetti')
+    assert Project.new(name: 'Senza anni', group: group).valid?
+    assert Project.new(name: 'Solo inizio', group: group, start_year: 2020).valid?
+    assert Project.new(name: 'Solo fine', group: group, end_year: 2021).valid?
+    assert Project.new(name: 'Corretto', group: group, start_year: 2020, end_year: 2021).valid?
+    invertito = Project.new(name: 'Invertito', group: group, start_year: 2022, end_year: 2020)
+    assert_not invertito.valid?
+    assert invertito.errors[:end_year].any?
+  end
 end
