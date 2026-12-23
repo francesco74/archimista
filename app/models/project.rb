@@ -63,8 +63,9 @@ class Project < ActiveRecord::Base
       sql_stmt = sql_stmt + "status = :qps"
       params_hash[:qps] = "#{qps}"
     end
-    where(sql_stmt, params_hash)
-  }  
+    # Rails 8: where("", {}) produce "WHERE " vuoto (errore SQL) invece di essere ignorato
+    sql_stmt.empty? ? all : where(sql_stmt, params_hash)
+  }
 
   scope :export_list, -> { select("projects.id, projects.name, projects.updated_at, count(projects.id) AS num").joins([:fonds]).group("projects.id").order("projects.name") }
 

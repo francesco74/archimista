@@ -204,4 +204,13 @@ class ServerManagedAttributesTest < ActionDispatch::IntegrationTest
       assert_in_delta Time.current, u.created_at, 120
     end
   end
+
+  # --- progetti: senza filtri where("", {}) generava "WHERE " vuoto ---
+
+  test "elenco progetti senza filtri e con filtri" do
+    get "/projects"
+    assert_response :success
+    get "/projects", params: { q: "inventario", qpt: "x", qps: "y" }
+    assert_response :success
+  end
 end
