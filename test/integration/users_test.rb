@@ -56,6 +56,12 @@ class UsersTest < ActionDispatch::IntegrationTest
     get "/users/#{superadmin.id}"
     assert_redirected_to users_path
   end
+
+  test "l'indirizzo di un gruppo porta alla sua modifica" do
+    login create_user('admin_a', @group_a => 'admin')
+    get "/groups/#{@group_a.id}"
+    assert_redirected_to edit_group_path(@group_a)
+  end
 end
 
 # Import di zip con oggetti digitali: nessun file fuori da public/digital_objects (zip slip)
