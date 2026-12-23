@@ -1,0 +1,96 @@
+<%# Intestazione (Bootstrap Italia): riga dell'ente e dell'utente, menu principale, barra di stato.
+    Resta fissa in alto; la sua altezza è in --am-header-h (archimista-layout.js). L'id "header"
+    serve anche a jqFileUpload/master.js e archigrid/setup.js. %>
+<% site = site_setting_with_logo %>
+<header id="header" class="it-header-wrapper am-header">
+  <div class="it-header-slim-wrapper am-slim">
+    <div class="container-fluid">
+      <div class="am-slim-content">
+        <a class="am-brand" href="<%= root_path %>">
+          <% if site %>
+            <%= image_tag site.logo.url(:header), :alt => "", :class => "am-brand-logo" %>
+          <% end %>
+          <span class="am-brand-title"><%= APP_NAME %></span>
+          <% if header_owner_name %>
+            <span class="am-brand-owner d-none d-md-inline"><%= header_owner_name %></span>
+          <% end %>
+        </a>
+        <% if user_signed_in? %>
+          <div class="am-user">
+            <%= it_icon('user', 'icon-sm icon-white') %>
+            <%= link_to current_user.full_name.presence || current_user.username, edit_user_path(current_user), :class => "am-user-name", :title => "Profilo di #{current_user.username}" %>
+            <%= link_to destroy_user_session_path, :method => :delete, :class => "btn btn-sm btn-outline-light am-logout" do %>
+              <%= t('devise.sessions.sign_out') %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="it-header-navbar-wrapper am-nav">
+    <div class="container-fluid">
+      <nav class="navbar navbar-expand-lg has-megamenu" aria-label="Menu principale">
+        <button class="custom-navbar-toggler" type="button" aria-controls="main-menu" aria-expanded="false" aria-label="Apri il menu" data-bs-toggle="navbarcollapsible" data-bs-target="#main-menu">
+          <%= it_icon('burger') %>
+        </button>
+        <div class="navbar-collapsable" id="main-menu" style="display: none;">
+          <div class="overlay" style="display: none;"></div>
+          <div class="close-div">
+            <button class="btn close-menu" type="button">
+              <span class="visually-hidden">Chiudi il menu</span>
+              <%= it_icon('close-big') %>
+            </button>
+          </div>
+          <div class="menu-wrapper">
+            <ul class="navbar-nav">
+              <%= main_nav_link t('dashboard'), root_path, controller_name == "site" && action_name == "dashboard" %>
+              <%= main_nav_dropdown "nav-descriptions", "Schede", %w[fonds units creators custodians sources digital_objects institutions document_forms projects editors] do %>
+                <%= main_nav_item t('fonds'), fonds_path %>
+                <%= main_nav_item t('creators'), creators_path %>
+                <%= main_nav_item t('custodians'), custodians_path %>
+                <%= main_nav_divider %>
+                <%= main_nav_item t('sources'), sources_path %>
+                <%= main_nav_item t('digital_objects'), IM_ENABLED ? all_digital_objects_path : disabled_digital_objects_path %>
+                <%= main_nav_divider %>
+                <%= main_nav_item t('institutions'), institutions_path %>
+                <%= main_nav_item t('document_forms'), document_forms_path %>
+                <%= main_nav_divider %>
+                <%= main_nav_item t('projects'), projects_path %>
+                <%= main_nav_item t('editors'), editors_path %>
+              <% end %>
+              <%= main_nav_dropdown "nav-tools", "Strumenti", %w[headings anagraphics quality_checks reports multiple_occours imports exports exports_batch users groups site_settings] do %>
+                <%= main_nav_item t('headings'), headings_path %>
+                <%= main_nav_item t('personal_details'), anagraphics_path %>
+                <%= main_nav_divider %>
+                <%= main_nav_item "Controllo qualità…", quality_checks_path %>
+                <%= main_nav_item "Report…", reports_path %>
+                <%= main_nav_item "Occorrenze multiple…", multiple_occours_path %>
+                <%= main_nav_divider %>
+                <%= main_nav_item "Importa…", imports_path %>
+                <%= main_nav_item "Esporta…", exports_path %>
+                <%= main_nav_item "Esportazione batch…", exports_batch_index_path %>
+                <% if current_user.is_superadmin? %>
+                  <%= main_nav_divider %>
+                  <%= main_nav_item "Gestione utenti", users_path %>
+                  <%= main_nav_item "Gestione gruppi", groups_path %>
+                  <%= main_nav_item "Sito pubblico", edit_site_setting_path %>
+                <% elsif current_user.is_admin_for_some_group? %>
+                  <%= main_nav_divider %>
+                  <%= main_nav_item "Gestione utenti", users_path %>
+                  <% if current_ability.can?(:manage, Group) %>
+                    <%= main_nav_item "Gestione gruppi", groups_path %>
+                  <% end %>
+                <% end %>
+              <% end %>
+              <%= main_nav_link 'Vocabolari', vocabularies_path, controller_name == "vocabularies" %>
+              <%= main_nav_link 'Ricerca', search_path, controller_name == "search" %>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <div id="status-bar"><%= yield :status_bar %></div>
+</header>

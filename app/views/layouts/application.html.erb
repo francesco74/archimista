@@ -1,8 +1,9 @@
-<!DOCTYPE html><%# OPTIMIZE: aggiungere file shim per IE %>
+<!DOCTYPE html>
 <html lang="<%= I18n.default_locale.to_s %>">
 <head>
-  <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
-  <title><%= controller_name %> - <%= action_name %></title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= content_for?(:title) ? "#{yield(:title)} | " : "" %><%= APP_NAME %></title>
   <%= csrf_meta_tags %>
   <%= default_stylesheets %>
   <%= stylesheet_link_tag "treeview" %>
@@ -22,6 +23,7 @@
     <%= stylesheet_link_tag "quill/quill.snow" %>
   <% end %>
   <%= stylesheet_link_tag "provincia" %>  <%# personalizzazioni Provincia: spazio e leggibilità %>
+  <%= theme_stylesheet %>
   <%= yield :stylesheets %>
   <%# JAVASCRIPTS -%>
   <!-- aggiunto nuovo application.js e spostati i .js seguenti nella cartella vendor\assets\javascripts -->
@@ -84,15 +86,11 @@
   <%= yield :javascripts %>
 </head>
 
-<body<%= body_id %>>
-  <div id="header">
-    <div id="header-image-area">
-      <img src="/images/archheader2.jpg"/>
-    </div>
-
-    <%= render :partial => "shared/navbar" %>
-    <div id="status-bar"><%= yield :status_bar %></div>
+<body<%= body_id %> class="am-body">
+  <div class="skiplinks">
+    <a class="visually-hidden-focusable" href="#content">Vai al contenuto</a>
   </div>
+  <%= render :partial => "shared/header" %>
 
   <div id="content">
   <%# container_class = yield(:container_class) || "container" %>
@@ -130,10 +128,16 @@
   </div>
   </div>
 
-  <div id="footer">
-    <div class="pull-right"><%= link_to "Informazioni e Copyright", "/about" %></div>
-    <%= "#{APP_NAME} #{APP_VERSION} #{APP_STATUS}" %>
-  </div>
+  <footer id="footer" class="am-footer">
+    <div class="container-fluid">
+      <span><%= "#{APP_NAME} #{APP_VERSION} #{APP_STATUS}".strip %></span>
+      <%= link_to "Informazioni e Copyright", "/about" %>
+    </div>
+  </footer>
+  <%# Bootstrap Italia: menu e componenti con data-bs-*. Il JavaScript di Bootstrap 2 (application.js)
+      resta per le viste non ancora convertite (data-toggle, $.fn.modal). %>
+  <%= javascript_include_tag public_asset("/bootstrap-italia/js/bootstrap-italia.bundle.min.js") %>
+  <%= javascript_include_tag "archimista-layout" %>
 </body>
 </html>
 

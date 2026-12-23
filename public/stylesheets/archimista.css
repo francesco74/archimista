@@ -1,0 +1,191 @@
+/*
+  Archimista 4.1: tema su Bootstrap Italia (linee guida Designers Italia).
+  Caricato dopo i fogli storici (master.css, provincia.css...), di cui sostituisce intestazione,
+  barra di stato, piè di pagina, caratteri e campi dei form.
+  --am-header-h: altezza dell'intestazione fissa, aggiornata da archimista-layout.js.
+*/
+:root {
+  --am-header-h: 150px;
+  --am-primary: #06c;
+  --am-primary-dark: #004d99;
+  --am-ink: #17324d;
+  --am-muted: #5d7083;
+  --am-border: #c5c7c9;
+  --am-surface: #f5f6f7;
+  --am-focus: #f90;
+}
+
+/* Base: testo più compatto che nel sito pubblico (backoffice, molti campi per pagina) */
+body.am-body {
+  padding-top: var(--am-header-h) !important;
+  font-size: .9375rem;
+  line-height: 1.5;
+  color: var(--am-ink);
+  background: #fff;
+}
+.am-body a { color: var(--am-primary); }
+.am-body a:hover { color: var(--am-primary-dark); }
+.am-body h1, .am-body h2, .am-body h3, .am-body h4 { color: var(--am-ink); font-weight: 600; }
+.am-body h1 { font-size: 1.75rem; }
+.am-body h2 { font-size: 1.375rem; }
+.am-body h3 { font-size: 1.125rem; }
+.am-body h4 { font-size: 1rem; }
+.am-body small { font-size: .8125rem; }
+.am-body :focus-visible { outline: 2px solid var(--am-focus); outline-offset: 2px; box-shadow: none; }
+
+/* Intestazione fissa */
+#header.am-header { position: fixed; top: 0; left: 0; right: 0; z-index: 1030; }
+.am-slim.it-header-slim-wrapper { padding: 0; height: auto; }
+.am-slim-content { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; }
+.am-brand { display: flex; align-items: center; gap: .75rem; color: #fff !important; text-decoration: none; min-width: 0; }
+.am-brand:hover { text-decoration: none; }
+.am-brand-logo { max-height: 30px; width: auto; }
+.am-brand-title { font-weight: 700; font-size: 1.125rem; letter-spacing: .01em; }
+.am-brand-owner { padding-left: .75rem; border-left: 1px solid rgba(255, 255, 255, .4); font-size: .875rem; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.am-user { display: flex; align-items: center; gap: .6rem; font-size: .875rem; }
+.am-user .icon { fill: #fff; }
+.am-user-name { color: #fff !important; text-decoration: none; white-space: nowrap; }
+.am-user-name:hover { text-decoration: underline; }
+.am-logout.btn { --bs-btn-padding-y: .15rem; --bs-btn-padding-x: .6rem; --bs-btn-font-size: .8125rem; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7) !important; color: #fff !important; }
+.am-logout.btn:hover { background: rgba(255, 255, 255, .15); }
+
+/* Menu principale compatto */
+.am-nav.it-header-navbar-wrapper { padding: 0; }
+@media (min-width: 992px) {
+  .am-nav .navbar .navbar-collapsable .navbar-nav li a.nav-link { padding: .6rem 1rem; font-size: .9375rem; }
+  .am-nav .navbar .navbar-collapsable .navbar-nav li a.nav-link.active { border-bottom-width: 3px; }
+  .am-nav .navbar .dropdown-menu { min-width: 15rem; }
+  .am-nav .navbar .dropdown-menu .link-list-wrapper ul li a.list-item { padding: .3rem 1.25rem; }
+  .am-nav .navbar .dropdown-menu .link-list-wrapper ul li a.list-item span { font-size: .9375rem; }
+}
+.am-nav .link-list .divider { display: block; height: 1px; margin: .35rem 1.25rem; background: #e3e4e6; padding: 0; }
+
+/* Barra di stato: percorso della scheda e collegamenti a destra */
+#header #status-bar {
+  position: static !important; top: auto !important; height: auto; min-height: 42px;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .45rem 1.25rem; background: var(--am-surface); border-bottom: 1px solid #e3e4e6;
+  background-image: none; filter: none;
+}
+#header #status-bar:empty { display: none; }
+#header #status-bar h2 { width: auto; margin: 0; padding: 0; font-size: .9375rem; font-weight: 400; line-height: 1.4; text-shadow: none; color: var(--am-ink); }
+#header #status-bar h2 a { text-decoration: none; }
+#header #status-bar #links { position: static; font-size: .875rem; white-space: nowrap; }
+#header #status-bar #links a { text-decoration: none; }
+#header .divider { color: #8e9195; }
+
+/* Contenuto */
+#content .container, #content .container-fluid { margin: 1.25rem 0; padding: 0 1.25rem; }
+#content .container { max-width: none; }
+
+/* Campi dei form senza classi (la maggior parte delle viste): stile riquadrato e compatto */
+#content input[type="text"], #content input[type="password"], #content input[type="email"],
+#content input[type="number"], #content input[type="search"], #content input[type="url"],
+#content input[type="tel"], #content input[type="date"], #content input:not([type]),
+#content select, #content textarea {
+  display: inline-block; max-width: 100%; height: auto; min-height: 2.25rem;
+  padding: .3rem .55rem; font-family: inherit; font-size: .9375rem; line-height: 1.4; color: var(--am-ink);
+  background-color: #fff; border: 1px solid var(--am-border); border-radius: 4px; box-shadow: none;
+}
+#content select { padding-right: 1.75rem; }
+#content textarea { min-height: 4.5rem; }
+#content input:focus, #content select:focus, #content textarea:focus { border-color: var(--am-primary); outline: 2px solid var(--am-focus); outline-offset: 0; }
+#content input[disabled], #content select[disabled], #content textarea[disabled], #content input[readonly] { background-color: var(--am-surface); }
+#content label { display: block; margin-bottom: .2rem; font-size: .875rem; font-weight: 600; color: var(--am-ink); }
+#content label.checkbox, #content label.radio, #content label.inline { display: inline-block; font-weight: 400; }
+#content input[type="checkbox"], #content input[type="radio"] { width: 1rem; height: 1rem; margin: 0 .3rem 0 0; vertical-align: -2px; accent-color: var(--am-primary); }
+#content legend { font-size: 1.0625rem; font-weight: 600; border-bottom: 1px solid #e3e4e6; padding-bottom: .25rem; margin-bottom: .75rem; }
+
+/* Pulsanti nei contenuti: dimensioni da backoffice */
+#content .btn { --bs-btn-padding-y: .375rem; --bs-btn-padding-x: .9rem; --bs-btn-font-size: .875rem; --bs-btn-font-weight: 600; }
+#content .btn.btn-mini { --bs-btn-padding-y: .125rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; }
+#content .btn.btn-small { --bs-btn-padding-y: .25rem; --bs-btn-padding-x: .65rem; --bs-btn-font-size: .8125rem; }
+
+/* Tabelle */
+#content .table { font-size: .9375rem; }
+#content .table th { font-weight: 600; }
+
+/* Albero dei complessi e griglia: sotto l'intestazione, qualunque sia la sua altezza */
+#treeview-content { top: var(--am-header-h) !important; }
+#treeview #footer, #gridview #footer { display: none; }
+
+/* Piè di pagina */
+.am-footer { margin-top: 2rem; border-top: 1px solid #e3e4e6; background: var(--am-surface); font-size: .8125rem; color: var(--am-muted); }
+.am-footer .container-fluid { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 1.25rem; }
+.am-footer a { text-decoration: none; }
+
+/* Testo: Bootstrap Italia ingrandisce p/li/dl a 18px, i fogli storici usano 11-12px. Si uniforma. */
+#content p, #content li, #content dl, #content dd, #content dt, #content td, #content th,
+#content address, #content blockquote { font-size: inherit; line-height: 1.5; }
+#content .table th { font-size: .8125rem; color: var(--am-muted); text-transform: none; }
+#content small, #content .muted, #content .help-block, #content .help-inline, #side-meta,
+.destroy-link, a.add_child, #record-main label, #ajax-form-wrapper label { font-size: .8125rem; }
+#record-main label, #ajax-form-wrapper label, #record-main .row-labels, #ajax-form-wrapper .row-labels { color: var(--am-ink); }
+#content .table td .label, #content .label { font-size: .75rem; }
+
+/* Pulsanti: le variabili non bastano contro alcune regole di Bootstrap Italia */
+#header .am-logout.btn { padding: .15rem .6rem; font-size: .8125rem; line-height: 1.4; min-height: 0; }
+#content .btn { padding: .375rem .9rem; font-size: .875rem; line-height: 1.3; }
+#content .btn.btn-mini { padding: .15rem .5rem; font-size: .75rem; }
+#content .btn.btn-small { padding: .25rem .65rem; font-size: .8125rem; }
+#content .btn.btn-large { padding: .5rem 1.1rem; font-size: 1rem; }
+
+/* Intestazioni di sezione nelle schede (h3.section) */
+#content h3.section {
+  margin: 1.25rem 0 .5rem; padding: .35rem .75rem; border-radius: 0;
+  font-size: .9375rem; font-weight: 700; line-height: 1.4; text-shadow: none;
+  color: var(--am-ink); background: #e8f0fa; border-left: 4px solid var(--am-primary);
+}
+#content h3.section:first-child { margin-top: 0; }
+
+/* Colonna laterale della scheda */
+#record-side { font-size: .875rem; }
+#record-side h3, #record-side h4 { font-size: 1rem; margin: .25rem 0 .5rem; }
+#updater dt { color: var(--am-muted); }
+
+/* Albero dei complessi */
+#tree { font-size: .875rem; background: #eef2f7; }
+#tree .jstree a, #tree a { font-size: .875rem; line-height: 1.6; }
+#treeview-content #main-form-controls { height: auto; padding: .4rem 1rem; background: var(--am-surface); border-top: 1px solid var(--am-border); }
+
+/* Scheda: corpo + colonna laterale affiancati (al posto della posizione assoluta di master.css),
+   sia quando sono dentro .row sia quando sono figli diretti del form */
+*:has(> #record-side) { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 1.5rem; }
+*:has(> #record-side) > :not(#record-side) { flex: 1 1 auto; min-width: 0; width: auto; margin-left: 0; }
+#record-side {
+  position: sticky; top: calc(var(--am-header-h) + 1rem); left: auto; right: auto;
+  flex: 0 0 280px; width: 280px; margin-left: 0;
+}
+@media (max-width: 991.98px) {
+  *:has(> #record-side) { flex-direction: column; align-items: stretch; }
+  #record-side { position: static; width: 100%; flex-basis: auto; }
+}
+#record-container { width: auto; max-width: 1400px; }
+
+/* Accesso */
+body.am-login { display: flex; flex-direction: column; min-height: 100vh; padding-top: 0 !important; background: var(--am-surface); }
+#login-main { flex: 1 0 auto; display: flex; align-items: flex-start; justify-content: center; padding: 4rem 1rem 2rem; }
+#login-form { width: 100%; max-width: 400px; border: 1px solid #e3e4e6; border-radius: 8px; padding: 0; margin: 0; }
+#login-form .card-body { padding: 2rem; }
+.am-login-title { font-size: 1.5rem; margin: 0 0 1.5rem; padding: 0; border: 0; }
+#login-form .am-field { margin-bottom: 1.1rem; }
+#login-form label { display: block; margin-bottom: .3rem; font-size: .875rem; font-weight: 600; color: var(--am-ink); }
+#login-form input[type="text"], #login-form input[type="password"] {
+  display: block; width: 100%; height: auto; padding: .5rem .7rem; font-size: 1rem; color: var(--am-ink);
+  border: 1px solid var(--am-border); border-radius: 4px; box-shadow: none;
+}
+#login-form input:focus { border-color: var(--am-primary); outline: 2px solid var(--am-focus); outline-offset: 0; }
+#login-form .am-check { display: flex; align-items: center; gap: .5rem; margin-bottom: 1.25rem; }
+#login-form .am-check label { margin: 0; font-weight: 400; }
+#login-form .am-check input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--am-primary); }
+#login-form .alert { font-size: .9375rem; padding: .75rem 1rem; margin-bottom: 1.25rem; }
+.am-login .am-footer { margin-top: 0; }
+
+/* Menu: niente doppia freccia (quella di Bootstrap 5 oltre all'icona) */
+.am-nav .dropdown-toggle::after { display: none !important; }
+/* Finestre Bootstrap 2: titolo a sinistra, chiusura a destra */
+.modal:not(:has(> .modal-dialog)) > .modal-header .close { order: 2; }
+/* Le icone SVG di Bootstrap Italia (icon-xs, icon-sm...) non devono ricevere lo sprite glyphicons di Bootstrap 2 */
+svg.icon[class*="icon-"] { background-image: none !important; width: auto; height: auto; }
+svg.icon.icon-xs { width: 1rem; height: 1rem; }
+svg.icon.icon-sm { width: 1.5rem; height: 1.5rem; }

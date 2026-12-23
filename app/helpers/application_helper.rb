@@ -1,8 +1,66 @@
 module ApplicationHelper
 
   # AssetTagHelper
+  # Bootstrap Italia (linee guida Designers Italia) al posto di Bootstrap 2; bs2-compat tiene
+  # funzionanti le viste non ancora convertite; archimista è il tema (dopo i fogli storici).
   def default_stylesheets
-    stylesheet_link_tag "bootstrap.min", "jquery-ui-1.13.3", "master", "markitup", "magnific-popup", "pagination", :cache => "/assets/application"
+    safe_join([
+      stylesheet_link_tag(public_asset("/bootstrap-italia/css/bootstrap-italia.min.css")),
+      stylesheet_link_tag("jquery-ui-1.13.3", "bs2-compat", "master", "markitup", "magnific-popup", "pagination")
+    ], "\n")
+  end
+
+  def theme_stylesheet
+    stylesheet_link_tag "archimista"
+  end
+
+  # Icona di Bootstrap Italia (sprite SVG)
+  def it_icon(name, css = nil)
+    href = "#{public_asset('/bootstrap-italia/svg/sprites.svg')}#it-#{name}"
+    content_tag(:svg, tag.use(href: href), class: ["icon", css].compact.join(" "), 'aria-hidden': "true", focusable: "false")
+  end
+
+  # File in public/ con "?v=" e l'impronta del contenuto
+  def public_asset(path)
+    PublicFolderAssets.versioned(path)
+  end
+
+  # Menu principale (Bootstrap Italia)
+  def main_nav_link(label, path, active = false)
+    content_tag(:li, class: "nav-item") do
+      link_to(content_tag(:span, label), path, class: ["nav-link", ("active" if active)].compact.join(" "),
+              "aria-current": (active ? "page" : nil))
+    end
+  end
+
+  # Voce con sottomenu; attiva se il controller corrente è tra quelli indicati
+  def main_nav_dropdown(id, label, controllers, &block)
+    active = controllers.include?(controller_name)
+    content_tag(:li, class: "nav-item dropdown") do
+      toggle = link_to("#", id: id, class: ["nav-link", "dropdown-toggle", ("active" if active)].compact.join(" "),
+                       role: "button", "data-bs-toggle": "dropdown", "aria-expanded": "false") do
+        safe_join([content_tag(:span, label), it_icon("expand", "icon-xs")])
+      end
+      menu = content_tag(:div, class: "dropdown-menu", "aria-labelledby": id) do
+        content_tag(:div, class: "link-list-wrapper") { content_tag(:ul, class: "link-list", &block) }
+      end
+      toggle + menu
+    end
+  end
+
+  def main_nav_item(label, path)
+    content_tag(:li) { link_to(content_tag(:span, label), path, class: "dropdown-item list-item") }
+  end
+
+  def main_nav_divider
+    content_tag(:li) { content_tag(:span, "", class: "divider") }
+  end
+
+  # Ente indicato in Strumenti > "Sito pubblico" (lo stesso di ArchiVista)
+  def header_owner_name
+    SiteSetting.first&.owner_name.presence
+  rescue ActiveRecord::StatementInvalid
+    nil
   end
 
   # Impostazioni di "Sito pubblico" con un logo, o nil (anche se la tabella non c'è ancora:
