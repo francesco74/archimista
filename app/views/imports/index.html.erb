@@ -42,21 +42,25 @@
       </tbody>
     </table>
 
-    <div class="modal hide fade" id="confirm-delete-import">
+    <div class="modal fade" id="confirm-delete-import" tabindex="-1" aria-labelledby="confirm-delete-import-title" aria-hidden="true">
+<div class="modal-dialog modal-dialog-scrollable">
+<div class="modal-content">
       <div class="modal-header">
-        <a class="close" data-dismiss="modal" role="button" aria-label="Chiudi">×</a>
-        <h3>Elimina importazione</h3>
-      </div>
+        <h2 class="modal-title h5" id="confirm-delete-import-title">Elimina importazione</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+  </div>
       <div class="modal-body">
         <p>Sei sicuro di voler eliminare definitivamente tutti gli elementi di questa importazione?</p>
         <p class="muted">Saranno eliminate tutte le schede importate, comprese le modifiche successive.</p>
         <p class="muted">Non puoi annullare questa azione.</p>
       </div>
       <div class="modal-footer">
-        <button class="btn" data-dismiss="modal"><%= t('cancel') %></button>
+        <button class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
         <button id="confirm-delete-btn" class="btn btn-danger"><%= t('destroy') %></button>
       </div>
     </div>
+</div>
+</div>
 
   <% end %>
 </div>

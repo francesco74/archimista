@@ -36,10 +36,12 @@
     })
   });
 </script>
-<div class="modal hide fade" id="move-unit-modal">
+<div class="modal fade" id="move-unit-modal" tabindex="-1" aria-labelledby="move-unit-modal-title" aria-hidden="true">
+<div class="modal-dialog modal-dialog-scrollable">
+<div class="modal-content">
   <div class="modal-header">
-    <a class="close" data-dismiss="modal">×</a>
-    <h3>Modifica livello</h3>
+    <h2 class="modal-title h5" id="move-unit-modal-title">Modifica livello</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
   </div>
   <div class="modal-body">
     <p><span class="muted">[<%= object.level_type %>]
@@ -101,7 +103,9 @@
   </div>
   <div class="modal-footer">
     <button id="back" class="btn pull-left hide"><%= t('back') %></button>
-    <button class="btn" data-dismiss="modal"><%= t('cancel') %></button>
+    <button class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
     <button id="confirm-move" class="submit btn btn-primary disabled">Trasforma</button>
   </div>
+</div>
+</div>
 </div>

@@ -1,7 +1,9 @@
-<div class="modal hide fade" id="mass-add-modal">
+<div class="modal fade" id="mass-add-modal" tabindex="-1" aria-labelledby="mass-add-modal-title" aria-hidden="true">
+<div class="modal-dialog modal-dialog-scrollable">
+<div class="modal-content">
   <div class="modal-header">
-    <a class="close" data-dismiss="modal">×</a>
-    <h3>Aggiungi unità</h3>
+    <h2 class="modal-title h5" id="mass-add-modal-title">Aggiungi unità</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
   </div>
   <div id="add-rows-dialog" class="modal-body">
 <%# TAI aggiunto = prima di form_tag %>
@@ -35,7 +37,9 @@
       <strong><%= @fond.name %></strong></p>
   </div>
   <div class="modal-footer">
-    <button id="close-mass-add" class="btn" data-dismiss="modal"><%= t('cancel') %></button>
+    <button id="close-mass-add" class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
     <button id="confirm-mass-add" class="btn btn-primary"><%= t('confirm') %></button>
   </div>
+</div>
+</div>
 </div>

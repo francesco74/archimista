@@ -1,7 +1,9 @@
-<div class="modal hide fade" id="mass-import-modal">
+<div class="modal fade" id="mass-import-modal" tabindex="-1" aria-labelledby="mass-import-modal-title" aria-hidden="true">
+<div class="modal-dialog modal-dialog-scrollable modal-lg">
+<div class="modal-content">
   <div class="modal-header">
-    <a class="close" data-dismiss="modal">×</a>
-    <h3>Importa unità</h3>
+    <h2 class="modal-title h5" id="mass-import-modal-title">Importa unità</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
   </div>
   <div class="modal-body">
     <p>Puoi importare i dati da un file in formato <code>aef</code> oppure <code>csv</code> che contenga i dati prodotti mediante esportazione di unità.</p>
@@ -20,6 +22,8 @@
     <% end %>  
   </div>
   <div class="modal-footer">
-    <button id="close-mass-export" class="btn" data-dismiss="modal"><%= t('cancel') %></button>
+    <button id="close-mass-export" class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
   </div>
+</div>
+</div>
 </div>

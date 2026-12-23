@@ -1,19 +1,23 @@
-<div class="modal hide fade" id="mass-classify-modal">
+<div class="modal fade" id="mass-classify-modal" tabindex="-1" aria-labelledby="mass-classify-modal-title" aria-hidden="true">
+<div class="modal-dialog modal-dialog-scrollable modal-lg">
+<div class="modal-content">
   <div class="modal-header">
-    <a class="close" data-dismiss="modal">×</a>
-    <h3>Classifica unità</h3>
+    <h2 class="modal-title h5" id="mass-classify-modal-title">Classifica unità</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
   </div>
   <div class="modal-body">
     <p>Seleziona il nuovo livello per le unità selezionate e tutte le sottounità dipendenti</p>
 <%# TAI aggiunto = prima di content_tag %>
     <%= content_tag :div,
       nil,
-      :id => 'classify-tree',
+      :id => 'classify-tree', :class => 'am-tree',
       :'data-fond-id' => fond.id,
       :'data-root-fond-id' => root_fond.id %>
   </div>
   <div class="modal-footer">
-    <button id="close-mass-classify" class="btn" data-dismiss="modal"><%= t('cancel') %></button>
+    <button id="close-mass-classify" class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
     <button id="confirm-classify" class="submit btn btn-primary disabled"><%= t('classify') %></button>
   </div>
+</div>
+</div>
 </div>

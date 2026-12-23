@@ -9,10 +9,12 @@
   });
 </script>
 
-<div class="modal hide fade" id="link-anagraphic-dialog">
+<div class="modal fade" id="link-anagraphic-dialog" tabindex="-1" aria-labelledby="link-anagraphic-dialog-title" aria-hidden="true">
+<div class="modal-dialog modal-dialog-scrollable">
+<div class="modal-content">
   <div class="modal-header">
-    <a class="close close-link-anagraphic-dialog" data-dismiss="modal">×</a>
-    <h3><%= t('link_anagraphic')  %></h3>
+    <h2 class="modal-title h5" id="link-anagraphic-dialog-title"><%= t('link_anagraphic')  %></h2>
+    <button type="button" class="btn-close close-link-anagraphic-dialog" data-bs-dismiss="modal" aria-label="Chiudi"></button>
   </div>
   <div class="modal-body">
     <div id="anagraphic_form_error"></div>
@@ -30,7 +32,9 @@
 
   </div>
   <div class="modal-footer">
-    <button class="btn" data-dismiss="modal"><%= t('cancel') %></button>
+    <button class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
     <button id="link-anagraphic-btn" class="btn btn-primary disabled"><%= t('link') %></button>
   </div>
+</div>
+</div>
 </div>

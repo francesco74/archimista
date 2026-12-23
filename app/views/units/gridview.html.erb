@@ -46,20 +46,20 @@
 
   <div id="buttons" class="am-toolbar" role="toolbar" aria-label="Comandi della tabella">
     <div class="am-toolbar-group">
-      <button id="add-rows" type="button" data-target="#mass-add-modal" data-toggle="modal" class="btn btn-small new">
+      <button id="add-rows" type="button" data-bs-target="#mass-add-modal" data-bs-toggle="modal" class="btn btn-small new">
         <%= it_icon("plus", "icon-xs") %> <%= t('add_rows') %>
       </button>
     </div>
     <div class="am-toolbar-group" aria-label="Unità selezionate">
-      <button id="mass-classify" type="button" data-target="#mass-classify-modal" data-toggle="modal" class="btn btn-small disabled" disabled>
+      <button id="mass-classify" type="button" data-bs-target="#mass-classify-modal" data-bs-toggle="modal" class="btn btn-small disabled" disabled>
         <%= it_icon("folder", "icon-xs") %> <%= t('classify') %>
       </button>
-      <button id="mass-remove" type="button" data-target="#mass-remove-modal" data-toggle="modal" class="btn btn-small disabled" disabled>
+      <button id="mass-remove" type="button" data-bs-target="#mass-remove-modal" data-bs-toggle="modal" class="btn btn-small disabled" disabled>
         <%= it_icon("delete", "icon-xs") %> <%= t('destroy') %>
       </button>
     </div>
     <div class="am-toolbar-group">
-      <button id="select-columns" type="button" data-target="#select-columns-dialog" data-toggle="modal" class="btn btn-small">
+      <button id="select-columns" type="button" data-bs-target="#select-columns-dialog" data-bs-toggle="modal" class="btn btn-small">
         <%= it_icon("settings", "icon-xs") %> <%= t('column_layout') %>
       </button>
       <button id="toggleToolbar" type="button" class="btn btn-small">

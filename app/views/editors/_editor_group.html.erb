@@ -1,16 +1,18 @@
-<div class="modal hide fade" id="select_editor_group_modal">
+<div class="modal fade" id="select_editor_group_modal" tabindex="-1" aria-labelledby="select_editor_group_modal-title" aria-hidden="true">
+<div class="modal-dialog modal-dialog-scrollable">
+<div class="modal-content">
   <div class="modal-header">
-    <a class="close close_editor" data-dismiss="modal">×</a>
-    <h3>Nuovo compilatore</h3>
+    <h2 class="modal-title h5" id="select_editor_group_modal-title">Nuovo compilatore</h2>
+    <button type="button" class="btn-close close_editor" data-bs-dismiss="modal" aria-label="Chiudi"></button>
   </div>
   <div class="modal-body">
     <div>
       <% if current_user.is_multi_group_user?() %>
-        <div style="text-align: justify;">
+        <div>
           Per eseguire l'operazione è necessario selezionare il gruppo cui associare il nuovo compilatore scegliendolo tra i gruppi associati all'utente corrente.
         </div>
         <div style="margin-top: 10px;">
-          <%= label_tag :group_id, raw(t('devise.attributes.group_id') + required_marker + '<span class="inline-msg hide">obbligatorio</span>'), :class => "control-label" %>            
+          <%= label_tag "editor_group_id", raw(t('devise.attributes.group_id') + required_marker + '<span class="inline-msg hide">obbligatorio</span>'), :class => "control-label" %>            
           <%= select :editor, :group_id, rel_user_groups_select(current_user.rel_user_groups), {:prompt => t('devise.attributes.group_id_prompt'), :selected => current_user.rel_user_groups[0].group_id} %>
         </div>
       <% else %>
@@ -19,7 +21,9 @@
     </div>
   </div>
   <div class="modal-footer">
-    <button class="btn" data-dismiss="modal">Annulla</button>
+    <button class="btn" data-bs-dismiss="modal">Annulla</button>
     <button id="create_editor" class="submit btn btn-primary">Crea scheda</button>
   </div>
+</div>
+</div>
 </div>

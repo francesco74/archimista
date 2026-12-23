@@ -1,8 +1,10 @@
 
-<div class="modal hide fade" id="sc2-openvoc-dialog" >
+<div class="modal fade" id="sc2-openvoc-dialog" tabindex="-1" aria-labelledby="lblVocCaption" aria-hidden="true">
+<div class="modal-dialog modal-dialog-scrollable">
+<div class="modal-content">
   <div class="modal-header">
-    <a class="close" data-dismiss="modal">×</a>
-    <label id="lblVocCaption"></label>
+    <h2 class="modal-title h5" id="lblVocCaption"></h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
   </div>
   <div class="modal-body">
     <div id="divInfo"><label id="lblInfo"></label></div>
@@ -12,6 +14,8 @@
     </table>
   </div>
   <div class="modal-footer">
-    <button id="btnClose" class="btn" data-dismiss="modal"><%= t('cancel') %></button>
+    <button id="btnClose" class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
   </div>
+</div>
+</div>
 </div>

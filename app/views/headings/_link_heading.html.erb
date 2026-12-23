@@ -9,10 +9,12 @@
   });
 </script>
 
-<div class="modal hide fade" id="link-heading-dialog">
+<div class="modal fade" id="link-heading-dialog" tabindex="-1" aria-labelledby="link-heading-dialog-title" aria-hidden="true">
+<div class="modal-dialog modal-dialog-scrollable">
+<div class="modal-content">
   <div class="modal-header">
-    <a class="close close-link-heading-dialog" data-dismiss="modal">×</a>
-    <h3><%= t('link_heading')  %></h3>
+    <h2 class="modal-title h5" id="link-heading-dialog-title"><%= t('link_heading')  %></h2>
+    <button type="button" class="btn-close close-link-heading-dialog" data-bs-dismiss="modal" aria-label="Chiudi"></button>
   </div>
   <div class="modal-body">
     <div id="heading_form_error"></div>
@@ -31,7 +33,9 @@
 
   </div>
   <div class="modal-footer">
-    <button class="btn" data-dismiss="modal"><%= t('cancel') %></button>
+    <button class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
     <button id="link-heading-btn" class="btn btn-primary disabled"><%= t('link') %></button>
   </div>
+</div>
+</div>
 </div>

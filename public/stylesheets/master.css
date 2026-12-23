@@ -489,14 +489,6 @@ label.inline {
 
 /* Units: modals + misc
 ----------------------------------------------------- */
-#mass-classify-modal {
-  width: 700px;
-  margin-left: -350px; /* margine negativo = metà dell'ampiezza */
-}
-#mass-reorder-modal {
-  width: 860px;
-  margin-left: -430px;
-}
 /* FIXME: non vanno bene proprietà hover su elementi <a> jump-to-tree. Bootstrap sovrascrive jsTree */
 #jump-to-wrap {
   float: left;

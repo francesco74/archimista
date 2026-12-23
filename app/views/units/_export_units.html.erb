@@ -1,7 +1,9 @@
-<div class="modal hide fade" id="mass-export-modal">
+<div class="modal fade" id="mass-export-modal" tabindex="-1" aria-labelledby="mass-export-modal-title" aria-hidden="true">
+<div class="modal-dialog modal-dialog-scrollable">
+<div class="modal-content">
   <div class="modal-header">
-    <a class="close" data-dismiss="modal">×</a>
-    <h3>Esporta unità</h3>
+    <h2 class="modal-title h5" id="mass-export-modal-title">Esporta unità</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
   </div>
   <div class="modal-body">
     <div id="confirm-msg-area"><%= t('confirm_export') %></div>
@@ -24,7 +26,9 @@
     <div id="error-msg-area"></div>
   </div>
   <div class="modal-footer">
-    <button id="close-mass-export" class="btn" data-dismiss="modal"><%= t('cancel') %></button>
+    <button id="close-mass-export" class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
     <button id="confirm-mass-export" class="btn btn-primary disabled"><%= t('unit_export') %></button>
   </div>
+</div>
+</div>
 </div>

@@ -701,8 +701,7 @@ td.am-updated { white-space: nowrap; color: var(--am-muted); font-size: .875rem;
 .am-report-card-off:hover { border-color: #e3e4e6; box-shadow: none; }
 #content .am-report-card-off h3 { color: var(--am-muted); }
 /* Finestra delle impostazioni del report: più larga, contenuto scorrevole */
-#report-settings-dialog.modal { width: 48rem; } /* centrata da bs2-compat.css (translateX) */
-#report-settings-dialog .modal-body { max-height: 60vh; overflow: auto; padding: .75rem 1.25rem 0; }
+#report-settings-dialog .modal-body { padding: .75rem 1.25rem 0; }
 #report-settings-dialog #report-tabs { display: flex; flex-wrap: wrap; gap: 0 .25rem; margin: 0 0 .75rem; }
 #report-settings-dialog #report-tabs li a { padding: .4rem .75rem; }
 #report-settings-dialog .options-area, #report-settings-dialog .list-area { margin: 0 0 1rem; }
@@ -858,3 +857,10 @@ td.am-updated { white-space: nowrap; color: var(--am-muted); font-size: .875rem;
 #content .am-trash .tree-item { max-width: 40rem; overflow: hidden; }
 #content #index-controls .am-lead { margin: 0; }
 #content .am-trash td.am-updated { text-align: left; }
+
+/* Finestre modali (Bootstrap Italia): Bootstrap Italia dà 48px di margine alla finestra,
+   la variante scorrevole deve tenerne conto, altrimenti i pulsanti in fondo escono dallo schermo */
+.modal .modal-dialog-scrollable { height: calc(100% - 96px); }
+.modal .modal-header .modal-title { margin: 0; }
+.modal .modal-footer { gap: .5rem; }
+.modal .modal-footer > * { margin: 0; }

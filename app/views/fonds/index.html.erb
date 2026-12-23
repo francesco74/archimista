@@ -18,7 +18,7 @@
       <% end %>
     <% end %>
     <% # OPTIMIZE: qui forse div contenitore toolbar o buttons ? %>
-    <%= link_to t('new'), "#add_fond_modal", {:"data-toggle" => "modal", :class => "btn btn-small new"} %>
+    <%= link_to t('new'), "#add_fond_modal", {:"data-bs-toggle" => "modal", :class => "btn btn-small new"} %>
     <%= link_to raw('<i class="icon-share"></i> ' + t('import_tree')), save_a_tree_fonds_path, { :class => "btn btn-small" } %>
     <%= render :partial => "new_fond" %>
   </div>

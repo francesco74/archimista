@@ -8,10 +8,12 @@
 %>
 <input id="hdfReportSettingsCfg" type="hidden" value="<%= jsParams.to_json %>" />
 
-<div class="modal hide fade" id="report-settings-dialog" role="dialog" aria-modal="true" aria-labelledby="report-settings-title">
+<div class="modal fade" id="report-settings-dialog" tabindex="-1" aria-labelledby="report-settings-title" aria-hidden="true">
+<div class="modal-dialog modal-dialog-scrollable modal-lg">
+<div class="modal-content">
   <div class="modal-header">
-    <a class="close" data-dismiss="modal" role="button" tabindex="0" aria-label="Chiudi">×</a>
-    <h3 id="report-settings-title"><%= @report_settings.report_caption %>: impostazioni</h3>
+    <h2 class="modal-title h5" id="report-settings-title"><%= @report_settings.report_caption %>: impostazioni</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
   </div>
   <div class="modal-body">
     <%= form_tag({:action => @report_settings.action.to_s}, {:method => :post, :id => "report-settings-form", :class => "skip-prompt modal-form"}) do %>
@@ -81,7 +83,9 @@
     <% end %>
   </div>
   <div class="modal-footer">
-    <button type="button" id="close-select-columns" class="btn" data-dismiss="modal"><%= t('cancel') %></button>
+    <button type="button" id="close-select-columns" class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
     <button type="button" id="confirm-columns" class="submit btn btn-primary"><%= t('save_and_update') %></button>
   </div>
+</div>
+</div>
 </div>

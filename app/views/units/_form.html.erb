@@ -210,7 +210,7 @@ function isNumberKey(evt)
               <% end %>
             <div class="sc2_voc_ref_container sc2_all">
               <div class="sc2_openedvoc_link_wrapper">
-                <a href="javascript:void(0)" class="sc2_openedvoc_link sc2_voc_add_empty sc2_all" data_voc_name="fsc.field_type" data_voc_caption="<%= t('personal_fsc')%>" data-toggle="modal"><%= t('add_fsc') %></a>
+                <a href="javascript:void(0)" class="sc2_openedvoc_link sc2_voc_add_empty sc2_all" data_voc_name="fsc.field_type" data_voc_caption="<%= t('personal_fsc')%>"><%= t('add_fsc') %></a>
               </div>
             </div>
 
@@ -298,7 +298,7 @@ function isNumberKey(evt)
 <%# da span1 a span2 %>
             <div class="span2 am-inline-btns">
               <%= link_to t('create_reference_number'), '#', :id => 'create_reference_number', :class => 'btn btn-small' %>
-              <%= link_to it_icon("settings", "icon-xs"), "#create-unit-reference-number-options-dialog", { :"data-toggle" => "modal", :class => "btn btn-small", :title => "Opzioni di calcolo della segnatura", :"aria-label" => "Opzioni di calcolo della segnatura" } %>
+              <%= link_to it_icon("settings", "icon-xs"), "#create-unit-reference-number-options-dialog", { :"data-bs-toggle" => "modal", :class => "btn btn-small", :title => "Opzioni di calcolo della segnatura", :"aria-label" => "Opzioni di calcolo della segnatura" } %>
             </div>
             <div class="span3"><%= f.text_field :reference_number, :class => "span3" %></div>
           </div>
@@ -394,7 +394,7 @@ function isNumberKey(evt)
           <div class="sc2_voc_ref_container sc2_all">
             <div class="sc2_openedvoc_link_wrapper">
               <label for="unit_medium" class="sc2_openedvoc_label"><%= t('medium')%></label>
-              <a href="javascript:void(0)" class="sc2_openedvoc_link sc2_voc_add_empty sc2_all" data_voc_name="units.medium" data_voc_caption="<%= t('medium')%>" data-toggle="modal"><%= t('sc2_openedvoc') %></a>
+              <a href="javascript:void(0)" class="sc2_openedvoc_link sc2_voc_add_empty sc2_all" data_voc_name="units.medium" data_voc_caption="<%= t('medium')%>"><%= t('sc2_openedvoc') %></a>
             </div>
             <%= f.text_field :medium, :class => "span7 sc2_voc" %>
           </div>
@@ -414,7 +414,7 @@ function isNumberKey(evt)
             <div class="sc2_container sc2_voc_ref_container sc2_dt">
               <div class="sc2_openedvoc_link_wrapper">
                 <label for="unit_sc2_attributes_mtce" class="sc2_openedvoc_label"><%= t('sc2_mtce')%></label>
-                <a href="javascript:void(0)" class="sc2_openedvoc_link sc2_voc_add_empty sc2_dt" data_voc_name="sc2.mtce" data_voc_caption="<%= t('sc2_mtce')%>" data-toggle="modal"><%= t('sc2_openedvoc') %></a>
+                <a href="javascript:void(0)" class="sc2_openedvoc_link sc2_voc_add_empty sc2_dt" data_voc_name="sc2.mtce" data_voc_caption="<%= t('sc2_mtce')%>"><%= t('sc2_openedvoc') %></a>
               </div>
               <%= id_form.text_field :mtce, :class => "span7 sc2_field sc2_voc" %>
             </div>
@@ -435,7 +435,7 @@ function isNumberKey(evt)
             <div class="sc2_container sc2_voc_ref_container sc2_cars sc2_dt">
               <div class="sc2_openedvoc_link_wrapper">
                 <label for="unit_sc2_attributes_sdtt" class="sc2_openedvoc_label"><%= t('sc2_sdtt')%></label>
-                <a href="javascript:void(0)" class="sc2_openedvoc_link sc2_voc_add_empty sc2_cars sc2_dt" data_voc_name="sc2.sdtt" data_voc_caption="<%= t('sc2_sdtt')%>" data-toggle="modal"><%= t('sc2_openedvoc') %></a>
+                <a href="javascript:void(0)" class="sc2_openedvoc_link sc2_voc_add_empty sc2_cars sc2_dt" data_voc_name="sc2.sdtt" data_voc_caption="<%= t('sc2_sdtt')%>"><%= t('sc2_openedvoc') %></a>
               </div>
               <%= id_form.text_field :sdtt, :class => "span7 sc2_field sc2_voc" %>
             </div>
@@ -443,7 +443,7 @@ function isNumberKey(evt)
             <div class="sc2_container sc2_voc_ref_container sc2_cars">
               <div class="sc2_openedvoc_link_wrapper">
                 <label for="unit_sc2_attributes_sdts" class="sc2_openedvoc_label"><%= t('sc2_sdts')%></label>
-                <a href="javascript:void(0)" class="sc2_openedvoc_link sc2_voc_add_empty sc2_cars" data_voc_name="sc2.sdts" data_voc_caption="<%= t('sc2_sdts')%>" data-toggle="modal"><%= t('sc2_openedvoc') %></a>
+                <a href="javascript:void(0)" class="sc2_openedvoc_link sc2_voc_add_empty sc2_cars" data_voc_name="sc2.sdts" data_voc_caption="<%= t('sc2_sdts')%>"><%= t('sc2_openedvoc') %></a>
               </div>
               <%= id_form.text_field :sdts, :class => "span7 sc2_field sc2_voc" %>
             </div>

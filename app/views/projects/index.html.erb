@@ -22,7 +22,7 @@
 
     <div>
       <% if current_user.is_multi_group_user?() %>
-        <%= link_to raw(t('new') + '&nbsp;&nbsp;&nbsp;'), "#select_project_group_modal", { :"data-toggle" => "modal", :class => "btn btn-mini new" } %>
+        <%= link_to raw(t('new') + '&nbsp;&nbsp;&nbsp;'), "#select_project_group_modal", { :"data-bs-toggle" => "modal", :class => "btn btn-mini new" } %>
       <% else %>
         <%= link_to t('new'), new_project_path, {:class => "btn btn-small new"} %>
       <% end %>

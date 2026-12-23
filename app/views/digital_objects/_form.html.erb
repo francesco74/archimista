@@ -112,10 +112,12 @@
   {% } %}
 </script>
 
-<div id="pending" class="modal hide fade">
+<div class="modal fade" id="pending" tabindex="-1" aria-labelledby="pending-title" aria-hidden="true">
+<div class="modal-dialog">
+<div class="modal-content">
   <div class="modal-header">
-    <a class="close" data-dismiss="modal" role="button" tabindex="0" aria-label="Chiudi">×</a>
-    <h3>Nota bene</h3>
+    <h2 class="modal-title h5" id="pending-title">Nota bene</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
   </div>
   <div class="modal-body">
     <p>Al momento ci sono <strong><span id="pending-number"></span> upload in coda</strong>.</p>
@@ -123,6 +125,8 @@
   </div>
   <div class="modal-footer">
     <%= link_to "Annulla upload", new_polymorphic_path([@attachable, :digital_object]), :class => "btn" %>
-    <button class="btn btn-primary" data-dismiss="modal">Rimani sulla pagina</button>
+    <button class="btn btn-primary" data-bs-dismiss="modal">Rimani sulla pagina</button>
   </div>
+</div>
+</div>
 </div>

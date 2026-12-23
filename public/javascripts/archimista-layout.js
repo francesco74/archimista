@@ -99,3 +99,31 @@ if (window.jQuery) {
       .find(".am-qc-more").text(open ? "Nascondi" : "Mostra");
   });
 }
+
+// Finestre modali: Bootstrap Italia (Bootstrap 5) al posto di Bootstrap 2.
+// Il codice esistente chiama ancora $(...).modal("show"/"hide"/{opzioni}) e ascolta gli eventi
+// "show", "shown", "hide", "hidden": qui li si passa a bootstrap.Modal, che porta con sé
+// focus dentro la finestra, Esc per chiudere e aria-modal.
+if (window.jQuery && window.bootstrap && window.bootstrap.Modal) {
+  (function ($) {
+    var legacy = { "show.bs.modal": "show", "shown.bs.modal": "shown", "hide.bs.modal": "hide", "hidden.bs.modal": "hidden" };
+    $.each(legacy, function (bsEvent, oldEvent) {
+      document.addEventListener(bsEvent, function (event) {
+        if (event.target.classList && event.target.classList.contains("modal")) {
+          $(event.target).triggerHandler(oldEvent);
+        }
+      });
+    });
+    $.fn.modal = function (option) {
+      return this.each(function () {
+        var config = $.isPlainObject(option) ? option : {};
+        var modal = bootstrap.Modal.getOrCreateInstance(this, config);
+        if (typeof option === "string") {
+          if (typeof modal[option] === "function") { modal[option](); }
+        } else {
+          modal.show();
+        }
+      });
+    };
+  })(jQuery);
+}

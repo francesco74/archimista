@@ -25,26 +25,26 @@
   <div id="buttons" class="am-toolbar" role="toolbar" aria-label="Comandi dell'elenco">
     <div class="am-toolbar-group">
       <%= link_to t('new'), new_fond_unit_path(@fond), :class => "btn btn-small new" %>
-      <button id="add-rows" type="button" data-target="#mass-add-modal" data-toggle="modal" class="btn btn-small new">
+      <button id="add-rows" type="button" data-bs-target="#mass-add-modal" data-bs-toggle="modal" class="btn btn-small new">
         <%= it_icon("plus", "icon-xs") %> <%= t('add_rows') %>
       </button>
     </div>
     <div class="am-toolbar-group" aria-label="Unità selezionate">
-      <button id="mass-classify" type="button" data-target="#mass-classify-modal" data-toggle="modal" class="btn btn-small disabled" disabled>
+      <button id="mass-classify" type="button" data-bs-target="#mass-classify-modal" data-bs-toggle="modal" class="btn btn-small disabled" disabled>
         <%= it_icon("folder", "icon-xs") %> <%= t('classify') %>
       </button>
-      <button id="mass-remove" type="button" data-target="#mass-remove-modal" data-toggle="modal" class="btn btn-small disabled" disabled>
+      <button id="mass-remove" type="button" data-bs-target="#mass-remove-modal" data-bs-toggle="modal" class="btn btn-small disabled" disabled>
         <%= it_icon("delete", "icon-xs") %> <%= t('destroy') %>
       </button>
-      <button id="mass-export" type="button" data-target="#mass-export-modal" data-toggle="modal" class="btn btn-small disabled" disabled ref_fond_id="<%=@fond.id %>">
+      <button id="mass-export" type="button" data-bs-target="#mass-export-modal" data-bs-toggle="modal" class="btn btn-small disabled" disabled ref_fond_id="<%=@fond.id %>">
         <%= it_icon("download", "icon-xs") %> <%= t('unit_export') %>
       </button>
     </div>
     <div class="am-toolbar-group">
-      <button id="mass-reorder" type="button" data-target="#mass-reorder-modal" data-toggle="modal" class="btn btn-small<%= " disabled" if @units.size == 0 %>"<%= " disabled" if @units.size == 0 %>>
+      <button id="mass-reorder" type="button" data-bs-target="#mass-reorder-modal" data-bs-toggle="modal" class="btn btn-small<%= " disabled" if @units.size == 0 %>"<%= " disabled" if @units.size == 0 %>>
         <%= it_icon("exchange-circle", "icon-xs") %> <%= t('reorder') %>
       </button>
-      <button id="mass-import" type="button" data-target="#mass-import-modal" data-toggle="modal" class="btn btn-small">
+      <button id="mass-import" type="button" data-bs-target="#mass-import-modal" data-bs-toggle="modal" class="btn btn-small">
         <%= it_icon("upload", "icon-xs") %> <%= t('unit_import') %>
       </button>
     </div>

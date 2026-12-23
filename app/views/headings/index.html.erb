@@ -12,7 +12,7 @@
   <%# end %>
     <div id="buttons">
       <% if current_user.is_multi_group_user?() %>
-        <%= link_to raw(t('new') + '&nbsp;&nbsp;&nbsp;'), "#select_heading_group_modal", { :"data-toggle" => "modal", :class => "btn btn-small new" } %>
+        <%= link_to raw(t('new') + '&nbsp;&nbsp;&nbsp;'), "#select_heading_group_modal", { :"data-bs-toggle" => "modal", :class => "btn btn-small new" } %>
       <% else %>
         <%= link_to t('new_heading'), new_heading_path, { :class => "btn btn-small new" } %>
       <% end %>

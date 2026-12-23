@@ -1,7 +1,9 @@
-<div class="modal hide fade" id="create-unit-reference-number-options-dialog">
+<div class="modal fade" id="create-unit-reference-number-options-dialog" tabindex="-1" aria-labelledby="create-unit-reference-number-options-dialog-title" aria-hidden="true">
+<div class="modal-dialog modal-dialog-scrollable">
+<div class="modal-content">
   <div class="modal-header">
-    <a class="close" data-dismiss="modal">×</a>
-    <h3>Impostazioni per composizione valore del campo "<%= t('reference_number') %>"</h3>
+    <h2 class="modal-title h5" id="create-unit-reference-number-options-dialog-title">Impostazioni per composizione valore del campo "<%= t('reference_number') %>"</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
   </div>
   <div class="modal-body">
     <div>
@@ -22,8 +24,10 @@
     </div>
   </div>
   <div class="modal-footer">
-    <button class="btn" data-dismiss="modal"><%= t('cancel') %></button>
+    <button class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
     <button id="default-create-unit-reference-number-options" class="btn">Ripristina valori di default</button>
     <button id="confirm-create-unit-reference-number-options" class="btn btn-primary"><%= t('save') %></button>
   </div>
+</div>
+</div>
 </div>

@@ -1,7 +1,9 @@
-<div class="modal hide fade" id="select-columns-dialog">
+<div class="modal fade" id="select-columns-dialog" tabindex="-1" aria-labelledby="select-columns-dialog-title" aria-hidden="true">
+<div class="modal-dialog modal-dialog-scrollable">
+<div class="modal-content">
   <div class="modal-header">
-    <a class="close" data-dismiss="modal">×</a>
-    <h3>Seleziona colonne</h3>
+    <h2 class="modal-title h5" id="select-columns-dialog-title">Seleziona colonne</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
   </div>
   <div class="modal-body">
 <%# TAI aggiunto = prima di form_tag %>
@@ -15,7 +17,9 @@
     <% end %>
   </div>
   <div class="modal-footer">
-    <button id="close-select-columns" class="btn" data-dismiss="modal"><%= t('cancel') %></button>
+    <button id="close-select-columns" class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
     <button id="confirm-columns" class="submit btn btn-primary"><%= t('save') %></button>
   </div>
+</div>
+</div>
 </div>

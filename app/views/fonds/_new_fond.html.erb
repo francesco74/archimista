@@ -1,7 +1,9 @@
-<div class="modal hide fade" id="add_fond_modal">
+<div class="modal fade" id="add_fond_modal" tabindex="-1" aria-labelledby="add_fond_modal-title" aria-hidden="true">
+<div class="modal-dialog modal-dialog-scrollable">
+<div class="modal-content">
   <div class="modal-header">
-    <a class="close close_fond" data-dismiss="modal">×</a>
-    <h3>Nuovo complesso archivistico</h3>
+    <h2 class="modal-title h5" id="add_fond_modal-title">Nuovo complesso archivistico</h2>
+    <button type="button" class="btn-close close_fond" data-bs-dismiss="modal" aria-label="Chiudi"></button>
   </div>
   <div class="modal-body">
     <div id="fond_form_error"></div>
@@ -11,11 +13,11 @@
 
       <div>
         <% if current_user.is_multi_group_user?() %>
-          <div style="text-align: justify;">
+          <div>
             Per eseguire l'operazione è necessario selezionare il gruppo cui associare il nuovo complesso archivistico scegliendolo tra i gruppi associati all'utente corrente.
           </div>
           <div style="margin-top: 10px;">
-            <%= label_tag :group_id, raw(t('devise.attributes.group_id') + required_marker + '<span class="inline-msg hide">obbligatorio</span>'), :class => "control-label" %>            
+            <%= label_tag "fond_group_id", raw(t('devise.attributes.group_id') + required_marker + '<span class="inline-msg hide">obbligatorio</span>'), :class => "control-label" %>            
             <%= select :fond, :group_id, rel_user_groups_select(current_user.rel_user_groups), {:prompt => t('devise.attributes.group_id_prompt'), :selected => current_user.rel_user_groups[0].group_id} %>
           </div>
         <% else %>
@@ -23,7 +25,7 @@
         <% end %>
       </div>
       <div style="margin-top: 20px;">
-        <div style="text-align: justify;">
+        <div>
           Selezionare la denominazione del complesso archivistico
         </div>
         <div style="margin-top: 10px;">
@@ -36,7 +38,9 @@
     <% end %>
   </div>
   <div class="modal-footer">
-    <a href="#" class="close_fond btn" data-dismiss="modal">Annulla</a>
+    <a href="#" class="close_fond btn" data-bs-dismiss="modal">Annulla</a>
     <a href="#" id="create_fond" class="btn btn-primary">Crea scheda</a>
   </div>
+</div>
+</div>
 </div>

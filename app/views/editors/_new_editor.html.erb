@@ -1,7 +1,9 @@
-<div class="modal hide fade" id="add-editor-dialog">
+<div class="modal fade" id="add-editor-dialog" tabindex="-1" aria-labelledby="add-editor-dialog-title" aria-hidden="true">
+<div class="modal-dialog modal-dialog-scrollable">
+<div class="modal-content">
   <div class="modal-header">
-    <a class="close close-add-editor-dialog" data-dismiss="modal">×</a>
-    <h3><%= t('new_editor') %></h3>
+    <h2 class="modal-title h5" id="add-editor-dialog-title"><%= t('new_editor') %></h2>
+    <button type="button" class="btn-close close-add-editor-dialog" data-bs-dismiss="modal" aria-label="Chiudi"></button>
   </div>
   <div class="modal-body">
     <div id="editor_form_error"></div>
@@ -19,7 +21,9 @@
     <% end %>
   </div>
   <div class="modal-footer">
-    <button class="btn" data-dismiss="modal"><%= t('cancel') %></button>
+    <button class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
     <button id="create-editor-btn" class="btn btn-primary"><%= t('create_editor') %></button>
   </div>
+</div>
+</div>
 </div>

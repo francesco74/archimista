@@ -663,8 +663,6 @@ function pbl_openedvoc_open(jqCtlVocTrigger)
       $("#lblVocCaption").text(voc_caption);
 
       jqDialog = $('#sc2-openvoc-dialog').modal({backdrop: "static"});
-      $(".modal-backdrop").css("background-color", "#CCCCCC");
-      jqDialog.show();
 
       jqCtlParent = jqCtlVocTrigger.parent();
       if (jqCtlParent.hasClass("sc2_openedvoc_link_right_side"))

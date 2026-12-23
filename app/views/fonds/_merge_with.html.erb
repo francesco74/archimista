@@ -10,10 +10,12 @@
   });
 </script>
 <%= stylesheet_link_tag "fonds_modal" %>
-<div class="modal hide fade" id="merge-fonds-modal">
+<div class="modal fade" id="merge-fonds-modal" tabindex="-1" aria-labelledby="merge-fonds-modal-title" aria-hidden="true">
+<div class="modal-dialog modal-dialog-scrollable modal-lg">
+<div class="modal-content">
   <div class="modal-header">
-    <a class="close" data-dismiss="modal">×</a>
-    <h3>Unisci complessi archivistici</h3>
+    <h2 class="modal-title h5" id="merge-fonds-modal-title">Unisci complessi archivistici</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
   </div>
   <div class="modal-body">
     <p>Unisci il complesso <strong><%= object.name %></strong> con uno di tua scelta.</p>
@@ -34,7 +36,9 @@
 
   </div>
   <div class="modal-footer">
-    <button class="btn" data-dismiss="modal"><%= t('cancel') %></button>
+    <button class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
     <button id="confirm-merge" class="submit btn btn-primary disabled">Unisci</button>
   </div>
+</div>
+</div>
 </div>

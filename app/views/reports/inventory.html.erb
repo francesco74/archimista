@@ -5,7 +5,7 @@
   <div id="index-controls" class="am-toolbar am-report-toolbar">
     <%= link_to it_icon("download", "icon-xs") + " Genera RTF", inventory_report_path(@root_fond, :format => "rtf"), {:class => "rtf btn btn-small"} %>
     <%= link_to it_icon("download", "icon-xs") + " Genera PDF", inventory_report_path(@root_fond, :format => "pdf"), {:class => "pdf btn btn-small btn-primary"} %>
-    <button type="button" id="select-report-columns" data-target="#report-settings-dialog" data-toggle="modal" class="btn btn-small am-push-right">
+    <button type="button" id="select-report-columns" data-bs-target="#report-settings-dialog" data-bs-toggle="modal" class="btn btn-small am-push-right">
       <%= it_icon("settings", "icon-xs") %> Impostazioni report
     </button>
     <%= render :partial => 'reports/report_settings' %>
