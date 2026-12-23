@@ -178,7 +178,7 @@ $(document).ready(function () {
     return false;
   });
 
-  $("span.jstree-action").click(function(event) {
+  $(".jstree-action").click(function(event) {
     $("#tree").jstree(this.id);
     event.preventDefault();
   });

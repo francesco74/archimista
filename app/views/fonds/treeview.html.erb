@@ -11,15 +11,15 @@
 
 <div id="treeview-content" class="span12">
   <div id="tree-wrapper" class="span3" style="width: <%= css_size_by_cookie("tree_width", "280") %>;">
-    <div id="tree">
+    <nav id="tree" aria-label="Struttura del complesso archivistico">
 <%# filled by jsTree %>
-    </div>
+    </nav>
     <div id="tree-controls">
-      <span id="create" class="jstree-action btn" title="Aggiungi livello"><i class="icon-plus"></i></span>
-      <span id="remove-node" class="jstree-action btn" title="Rimuovi livello"><i class="icon-minus"></i></span>
-      <span id="trash" data-target="<%= @root_fond.id %>" style="display: <%= @trash.present? ? "block" : "none" %>">Cestino</span>
-      <span id="handle" class="ui-resizable-handle">|||</span>
+      <button type="button" id="create" class="jstree-action btn" title="Aggiungi livello" aria-label="Aggiungi livello"><%= it_icon("plus", "icon-sm") %></button>
+      <button type="button" id="remove-node" class="jstree-action btn" title="Rimuovi livello" aria-label="Rimuovi livello"><%= it_icon("minus", "icon-sm") %></button>
+      <button type="button" id="trash" class="btn" data-target="<%= @root_fond.id %>" style="display: <%= @trash.present? ? "inline-flex" : "none" %>"><%= it_icon("delete", "icon-sm") %> Cestino</button>
     </div>
+    <span id="handle" class="ui-resizable-handle" title="Trascina per cambiare la larghezza" aria-hidden="true"></span>
   </div>
 
   <div id="main" style="left: <%= css_size_by_cookie("tree_width", "280") %>">
