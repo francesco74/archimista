@@ -95,7 +95,7 @@
       </div>
     </td>
     <td><%= project.display_date %></td>
-    <td><%= if project.published == true then t('published') else  t('unpublished') end %></td>
+    <td><%= publication_badge(project.published) %></td>
     <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
       <td class="am-group-name"><%= project.group.short_name %></td>
     <% end %>

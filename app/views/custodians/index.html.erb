@@ -44,7 +44,7 @@
       <tr class="<%= cycle("odd", "even") %>">
         <td><%= link_to custodian.name, edit_custodian_path(custodian) %></td>
 <%# aggiunta visualizzazione stato pubblicazione %>
-        <td><%= if custodian.published == true then t('published') else  t('unpublished') end %></td>
+        <td><%= publication_badge(custodian.published) %></td>
         <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
           <td class="am-group-name"><%= custodian.group.short_name %></td>
         <% end %>

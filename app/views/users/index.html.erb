@@ -11,12 +11,10 @@
 <div id="index-controls">
   <%= link_to t('new'), new_user_path, { :class => "btn btn-small new" } %>
 </div>
-<p>
-  <%= link_to_unless(params[:view].nil?, "Attivi", users_path) %>
-  <span class='muted'>(<%= @active_users.length %>)</span> |
-  <%= link_to_unless(params[:view] == "inactive" || @inactive_users.length == 0, "Non attivi", users_path(:view => "inactive")) %>
-  <span class='muted'>(<%= @inactive_users.length %>)</span>
-</p>
+<%= am_filters([
+      ["Attivi", users_path, @active_users.length, params[:view].nil?],
+      ["Non attivi", users_path(:view => "inactive"), @inactive_users.length, params[:view] == "inactive", @inactive_users.length == 0]
+    ]) %>
 
 <table class="table table-striped">
   <thead>

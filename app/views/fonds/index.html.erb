@@ -1,5 +1,5 @@
 <% content_for :status_bar do %>
-  <h2><%= t('listing_fonds') %></h2>
+  <%= status_bar_breadcrumb %>
 <% end %>
 
 <% content_for :javascripts do %>
@@ -40,13 +40,7 @@
           <% end %>
 <%# cambiato nome campo da updated_at a fonds.updated_at %>
           <th class="span2"><%= sortable("fonds.updated_at", t('updated_at')) %></th>
-          <th>&nbsp;</th>
-          <th>&nbsp;</th>
-<%# aggiunta colonna per azione Dividi %>
-<%# aggiunta colonna per azione Pubblica %>
-          <th>&nbsp;</th>
-          <th>&nbsp;</th>
-          <th>&nbsp;</th>
+          <th class="am-actions-col"><span class="visually-hidden">Azioni</span></th>
         </tr>
       </thead>
       <tbody>
@@ -80,53 +74,41 @@
               </div>
             </td>
 <%# aggiunta visualizzazione stato pubblicazione %>
-            <td><%= if fond.published == true then t('published') else  t('unpublished') end %></td>
+            <td><%= publication_badge(fond.published) %></td>
             <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
               <td class="am-group-name"><%= fond.group.short_name %></td>
             <% end %>
             <td><%= l fond.updated_at, :format => :long %></td>
-            <td><%= link_to t('show'), fond %></td>
-<%# aggiunta gestione permessi su funzionalità unisci %> 
-            <% if can? :manage, fond %>
-              <td class="action">
-              <%= link_to_if(@fonds.size > 1, t('merge_with'), '#', {:class => 'merge', :"data-id" => fond.id})%>
-            <% else %>
-              <td class="muted">
-              <%= t('merge_with') %>
-            <% end %> 
-            </td>  
-<%# aggiunto link di divisione fondo e gestione permessi %> 
-            <% if can? :manage, fond %>
-              <td class="action">
-                <%= f = Fond.find(fond.id)
-                link_to_unless(!f.children?, t('split_fond'), '#' , {:class => 'fondsplit', :"data-id" => fond.id}) do |name| raw("<span class='muted' title='Il complesso non è divisibile.'>#{name}</span>") end %>
-            <% else %>
-              <td class="muted">
-                <%= t('split_fond') %>
-            <% end %> 
-            </td> 
-<%# aggiunto link di pubblicazione %>  
-            <% if fond.published == true %>  
+            <td class="am-actions">
+              <%= link_to t('show'), fond, :class => "btn btn-small" %>
               <% if can? :manage, fond %>
-                <td class="action">
-                <%= link_to t('unpublish'), unpublish_fond_path({:id => fond.id}), data: {:confirm => t('are_you_sure')}, method: 'put'%>
-              <% else %>
-                <td class="muted">
-                <%= t('unpublish') %>
-              <% end %> 
-            </td>
-            <% else %>
-              <% if can? :manage, fond %>
-                <td class="action">
-                <%= link_to t('publish'), publish_fond_path({:id => fond.id}), data: {:confirm => t('are_you_sure')}, method: 'put'%>
-              <% else %>
-                <td class="muted">
-                <%= t('publish') %>
-              <% end %> 
-              </td>
-            <% end %>  
-            <td>
-              <%= link_to_unless(@units_counts[fond.id], t('destroy'), fond, data: {:confirm => t('are_you_sure')}, :method => :delete) do |name| raw("<span class='muted' title='Per poter eliminare il complesso devi prima eliminare le unità collegate.'>#{name}</span>") end %>
+                <div class="btn-group am-more">
+                  <button type="button" class="btn btn-small dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Altre azioni per <%= fond.name %>">
+                    Azioni <%= it_icon("expand", "icon-xs") %>
+                  </button>
+                  <ul class="dropdown-menu pull-right">
+                    <% if @fonds.size > 1 %>
+                      <li><%= link_to t('merge_with'), '#', {:class => 'merge', :"data-id" => fond.id} %></li>
+                    <% end %>
+                    <% if Fond.find(fond.id).children? %>
+                      <li><%= link_to t('split_fond'), '#', {:class => 'fondsplit', :"data-id" => fond.id} %></li>
+                    <% else %>
+                      <li class="disabled"><span title="Il complesso non è divisibile."><%= t('split_fond') %></span></li>
+                    <% end %>
+                    <% if fond.published == true %>
+                      <li><%= link_to t('unpublish'), unpublish_fond_path({:id => fond.id}), data: {:confirm => t('are_you_sure')}, method: 'put' %></li>
+                    <% else %>
+                      <li><%= link_to t('publish'), publish_fond_path({:id => fond.id}), data: {:confirm => t('are_you_sure')}, method: 'put' %></li>
+                    <% end %>
+                    <li class="divider"></li>
+                    <% if @units_counts[fond.id] %>
+                      <li class="disabled"><span title="Per poter eliminare il complesso devi prima eliminare le unità collegate."><%= t('destroy') %></span></li>
+                    <% else %>
+                      <li><%= link_to t('destroy'), fond, data: {:confirm => t('are_you_sure')}, :method => :delete, :class => "am-danger" %></li>
+                    <% end %>
+                  </ul>
+                </div>
+              <% end %>
             </td>
           </tr>
         <% end %>

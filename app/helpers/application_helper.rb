@@ -20,6 +20,36 @@ module ApplicationHelper
     content_tag(:svg, tag.use(href: href), class: ["icon", css].compact.join(" "), 'aria-hidden': "true", focusable: "false")
   end
 
+  # Filtri sopra un elenco (Tutti / Ente / Persona..., Attivi / Non attivi).
+  # items: [etichetta, url, conteggio (o nil), attivo?, disattivato?]
+  def am_filters(items, label: "Filtra l'elenco")
+    content_tag(:nav, class: "am-filters", "aria-label": label) do
+      content_tag(:ul) do
+        safe_join(items.map do |text, url, count, current, disabled|
+          inner = safe_join([text, (content_tag(:span, number_with_delimiter(count), class: "am-filter-count") unless count.nil?)].compact, " ")
+          content_tag(:li) do
+            if current
+              content_tag(:span, inner, class: "am-filter is-current", "aria-current": "true")
+            elsif disabled
+              content_tag(:span, inner, class: "am-filter is-disabled")
+            else
+              link_to(inner, url, class: "am-filter")
+            end
+          end
+        end)
+      end
+    end
+  end
+
+  # Stato di pubblicazione negli elenchi: etichetta colorata (testo, non solo colore)
+  def publication_badge(published)
+    if published
+      content_tag(:span, t('published'), class: "badge am-badge-published")
+    else
+      content_tag(:span, t('unpublished'), class: "badge am-badge-unpublished")
+    end
+  end
+
   # File in public/ con "?v=" e l'impronta del contenuto
   def public_asset(path)
     PublicFolderAssets.versioned(path)

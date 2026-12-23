@@ -65,7 +65,7 @@
             
         </td>
 <%# aggiunta visualizzazione stato pubblicazione %>
-        <td><%= if creator.published == true then t('published') else  t('unpublished') end %></td>
+        <td><%= publication_badge(creator.published) %></td>
         <td><%= show_value(creator.creator_type, "t") %></td>
 
         <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>

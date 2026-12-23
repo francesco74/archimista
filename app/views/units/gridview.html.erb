@@ -40,8 +40,8 @@
 <%= render :partial => 'units/status_bar', :locals => {:fond => @fond} %>
 
 <div id="index-controls" class="units">
-  <div id="view-options">
-    Modalità: <%= link_to "elenco sommario", fond_units_path(@fond) %> | tabella
+  <div id="view-options" class="am-view-switch" role="group" aria-label="Modalità di visualizzazione">
+    <%= link_to raw(it_icon("list", "icon-xs") + " Elenco"), fond_units_path(@fond) %><span class="am-view-current" aria-current="page"><%= it_icon("software", "icon-xs") %> Tabella</span>
   </div>
 
   <div id="buttons">

@@ -1,5 +1,5 @@
 <% content_for :status_bar do %>
-  <h2>Sito pubblico</h2>
+  <%= am_breadcrumb(["Sito pubblico"]) %>
 <% end %>
 
 <%= render :partial => "shared/generic_error_message", object: @site_setting, as: "object" %>

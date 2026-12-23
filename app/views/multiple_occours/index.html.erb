@@ -1,6 +1,6 @@
 <% container_class "container-fluid" %>
 <% content_for :status_bar do %>
-  <h2><%= t('multiple_occurs') %></h2>
+  <%= am_breadcrumb([t('multiple_occurs')]) %>
 <% end %>
 <% class_name = if current_user.is_multi_group_user?() || current_user.is_superadmin?() then "span4" else "span5" end %>
 <% if @multiple_sources.size > 0 %>

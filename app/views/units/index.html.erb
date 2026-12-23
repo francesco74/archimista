@@ -22,35 +22,36 @@
 <%= render :partial => 'units/status_bar', :locals => {:fond => @fond} %>
 
 <div id="index-controls" class="units">
-  <div id="view-options">
-    Modalità: elenco sommario | <%= link_to "tabella", gridview_fond_units_path(@fond) %>
+  <div id="buttons" class="am-toolbar" role="toolbar" aria-label="Comandi dell'elenco">
+    <div class="am-toolbar-group">
+      <%= link_to t('new'), new_fond_unit_path(@fond), :class => "btn btn-small new" %>
+      <button id="add-rows" type="button" data-target="#mass-add-modal" data-toggle="modal" class="btn btn-small new">
+        <%= it_icon("plus", "icon-xs") %> <%= t('add_rows') %>
+      </button>
+    </div>
+    <div class="am-toolbar-group" aria-label="Unità selezionate">
+      <button id="mass-classify" type="button" data-target="#mass-classify-modal" data-toggle="modal" class="btn btn-small disabled" disabled>
+        <%= it_icon("folder", "icon-xs") %> <%= t('classify') %>
+      </button>
+      <button id="mass-remove" type="button" data-target="#mass-remove-modal" data-toggle="modal" class="btn btn-small disabled" disabled>
+        <%= it_icon("delete", "icon-xs") %> <%= t('destroy') %>
+      </button>
+      <button id="mass-export" type="button" data-target="#mass-export-modal" data-toggle="modal" class="btn btn-small disabled" disabled ref_fond_id="<%=@fond.id %>">
+        <%= it_icon("download", "icon-xs") %> <%= t('unit_export') %>
+      </button>
+    </div>
+    <div class="am-toolbar-group">
+      <button id="mass-reorder" type="button" data-target="#mass-reorder-modal" data-toggle="modal" class="btn btn-small<%= " disabled" if @units.size == 0 %>"<%= " disabled" if @units.size == 0 %>>
+        <%= it_icon("exchange-circle", "icon-xs") %> <%= t('reorder') %>
+      </button>
+      <button id="mass-import" type="button" data-target="#mass-import-modal" data-toggle="modal" class="btn btn-small">
+        <%= it_icon("upload", "icon-xs") %> <%= t('unit_import') %>
+      </button>
+    </div>
   </div>
 
-  <div id="buttons">
-    <%= link_to t('new'), new_fond_unit_path(@fond),  :class => "btn btn-small new" %> |
-
-    <button id="add-rows" data-target="#mass-add-modal" data-toggle="modal" class="btn btn-small new">
-      <%= "+ #{t('add_rows')}" %>
-    </button>
-
-    <button id="mass-classify" data-target="#mass-classify-modal" data-toggle="modal" class="btn btn-small disabled">
-      <i class="icon-folder-open"></i>&nbsp;&nbsp;<%= t('classify') %>
-    </button>
-
-    <button id="mass-remove" data-target="#mass-remove-modal" data-toggle="modal" class="btn btn-small disabled">
-      <i class="icon-trash"></i>&nbsp;&nbsp;<%= t('destroy') %>
-    </button>
-    |
-    <button id="mass-reorder" data-target="#mass-reorder-modal" data-toggle="modal" class="btn btn-small<%= " disabled" if @units.size == 0 %>">
-      <i class="icon-resize-vertical"></i>&nbsp;<%= t('reorder') %>
-    </button>
-    |
-    <button id="mass-export" data-target="#mass-export-modal" data-toggle="modal" class="btn btn-small disabled" ref_fond_id="<%=@fond.id %>">
-      <%= t('unit_export') %>
-    </button>
-    <button id="mass-import" data-target="#mass-import-modal" data-toggle="modal" class="btn btn-small">
-      <%= t('unit_import') %>
-    </button>
+  <div id="view-options" class="am-view-switch" role="group" aria-label="Modalità di visualizzazione">
+    <span class="am-view-current" aria-current="page"><%= it_icon("list", "icon-xs") %> Elenco</span><%= link_to raw(it_icon("software", "icon-xs") + " Tabella"), gridview_fond_units_path(@fond) %>
   </div>
 </div>
 
@@ -112,12 +113,11 @@
         <td>
           <%= check_box_tag 'record_ids[]', unit.id, false, :class => 'selected-record-id', :pid => unit.is_root? ? '' : unit.parent_id.to_s, :fid => unit.fond_id.to_s %>
         </td>
-        <%# OPTIMIZE: togliere stile in linea e fare classe %>
-        <td class="muted" style="text-align: right; padding-right: 20px;">
+        <td class="muted am-num">
           <%= unit.display_sequence_number_from_hash(@display_sequence_numbers) %>
         </td>
 <%# aggiunta visualizzazione stato pubblicazione %>
-        <td><%= if unit.published == true then t('published') else  t('unpublished') end %></td>
+        <td><%= publication_badge(unit.published) %></td>
         <td>
 <%# TAI aggiunto raw() %>
           <%= raw("&mdash;" * unit.ancestry_depth) %>
