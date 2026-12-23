@@ -15,3 +15,64 @@
     new ResizeObserver(update).observe(document.getElementById("header"));
   }
 })();
+
+// Schede in visualizzazione (table.table-show): i campi «[non compilato]» si possono nascondere.
+// Una sezione con soli campi vuoti sparisce insieme al suo titolo. La scelta resta nel browser.
+(function () {
+  var tables = document.querySelectorAll("#content table.table-show");
+  if (!tables.length) { return; }
+  var blankEl = document.querySelector("#content .blank");
+  var blankText = blankEl ? blankEl.textContent.replace(/\s+/g, " ").trim() : null;
+  var emptyRows = 0;
+
+  Array.prototype.forEach.call(tables, function (table) {
+    var rows = table.querySelectorAll(":scope > tbody > tr, :scope > tr");
+    var withData = 0, counted = 0;
+    Array.prototype.forEach.call(rows, function (row) {
+      var td = row.querySelector(":scope > td");
+      if (!td) { return; }
+      counted++;
+      var text = td.textContent.replace(/\s+/g, " ").trim();
+      var hasMedia = td.querySelector("img, iframe, input, video, audio, object");
+      if (!hasMedia && (text === "" || (blankText && text === blankText))) {
+        row.classList.add("am-empty-row");
+        emptyRows++;
+      } else {
+        withData++;
+      }
+    });
+    if (counted && !withData) {
+      table.classList.add("am-empty-section");
+      var title = table.previousElementSibling;
+      if (title && title.matches("h3.section")) { title.classList.add("am-empty-section"); }
+    }
+  });
+  if (!emptyRows) { return; }
+
+  var KEY = "am-show-empty";
+  var show = false;
+  try { show = window.localStorage.getItem(KEY) === "1"; } catch (e) { /* storage non disponibile */ }
+
+  var box = document.createElement("div");
+  box.className = "am-empty-toggle toggles";
+  box.innerHTML = '<label for="am-show-empty">Mostra i campi non compilati (' + emptyRows + ')' +
+    '<input type="checkbox" id="am-show-empty"><span class="lever"></span></label>';
+  var input = box.querySelector("input");
+  input.checked = show;
+
+  function apply() {
+    document.body.classList.toggle("am-hide-empty", !input.checked);
+    try { window.localStorage.setItem(KEY, input.checked ? "1" : "0"); } catch (e) { /* ignorato */ }
+  }
+  input.addEventListener("change", apply);
+
+  var head = document.querySelector("#content .am-record-head");
+  if (head) {
+    head.appendChild(box);
+  } else {
+    var first = tables[0];
+    var anchor = (first.previousElementSibling && first.previousElementSibling.matches("h3.section")) ? first.previousElementSibling : first;
+    anchor.parentNode.insertBefore(box, anchor);
+  }
+  apply();
+})();

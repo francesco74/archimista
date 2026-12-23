@@ -5,6 +5,23 @@
 <% end %>
 
 <div class="span9">
+  <header class="am-record-head">
+    <p class="am-record-kicker">
+      <%= @unit.level_type %><% if @unit.unit_type.present? %> · <%= @unit.unit_type %><% end %>
+    </p>
+    <h1><%= @unit.title.presence || "Unità #{@unit.display_sequence_number}" %></h1>
+    <ul class="am-record-meta">
+      <li><span class="am-meta-label">N.</span> <%= @unit.display_sequence_number %></li>
+      <% if (date = @unit.events.first&.full_display_date).present? %>
+        <li><%= it_icon("calendar", "icon-xs") %> <%= date %></li>
+      <% end %>
+      <% if @unit.reference_number.present? %>
+        <li><span class="am-meta-label">Segnatura</span> <%= @unit.reference_number %></li>
+      <% end %>
+      <li><span class="badge <%= @unit.published ? "bg-success" : "bg-secondary" %>"><%= @unit.published ? "Pubblicato" : "Non pubblicato" %></span></li>
+    </ul>
+  </header>
+
   <h3 class="section"><%= t('description_area') %></h3>
   <table class="table-show">
     <tr>

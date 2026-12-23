@@ -2,9 +2,9 @@
   <div class="well"  style="padding-top: 5px; padding-bottom: 5px;">
     <div id="side-primary-actions" class="clearfix">
       <% if action_name == "show" %>
-        <%= link_to t('edit'), edit_object_path(object), :class => "btn pull-left" %>
+        <%= link_to t('edit'), edit_object_path(object), :class => "btn btn-primary pull-left" %>
       <% elsif action_name == "show_iccd" %>
-        <%= link_to t('edit'), edit_iccd_unit_path(@unit, :t => "#{@unit.tsk}"), :class => "btn pull-left" %>
+        <%= link_to t('edit'), edit_iccd_unit_path(@unit, :t => "#{@unit.tsk}"), :class => "btn btn-primary pull-left" %>
       <% elsif action_name == "edit_iccd" %>
         <%= submit_tag " " + t('save_and_continue') + " ", :name => "save_and_continue_iccd", :class => "btn btn-primary pull-left" %>
       <% else %>

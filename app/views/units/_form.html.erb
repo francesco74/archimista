@@ -284,25 +284,23 @@ function isNumberKey(evt)
             <div class="span6"><%= f.text_field :tmp_reference_string, :class => "span6" %></div>
           </div>
           <div class="row">
-            <div class="span3"><%= f.label :folder_number, t('folder_number') %></div>
+            <div class="span2"><%= f.label :folder_number, t('folder_number') %></div>
 <%# da span3 a span2 %>
             <div class="span2"><%= f.label :file_number, t('file_number') %></div>
 <%# da span1 a span2; + style %>
-            <div class="span2" style="width: 100px; margin-left: 5px;">&nbsp;</div>
-<%# da span2 a span3; + style %>
-            <div class="span3" style="width: 200px; margin-left: 5px;"><%= f.label :reference_number, t('reference_number') %></div>
+            <div class="span2">&nbsp;</div>
+            <div class="span3"><%= f.label :reference_number, t('reference_number') %></div>
           </div>
           <div class="row">
-            <div class="span3"><%= f.text_field :folder_number, :class => "span3" %></div>
+            <div class="span2"><%= f.text_field :folder_number, :class => "span2" %></div>
 <%# da span3 a span2 %>
             <div class="span2"><%= f.text_field :file_number, :class => "span2" %></div>
 <%# da span1 a span2 %>
-            <div class="span2" style="width: 100px; margin-left: 5px;">
+            <div class="span2 am-inline-btns">
               <%= link_to t('create_reference_number'), '#', :id => 'create_reference_number', :class => 'btn btn-small' %>
-              <%= link_to raw("<i class=\"icon-cog\"></i>"), "#create-unit-reference-number-options-dialog", { :"data-toggle" => "modal", :class => "btn btn-small" } %>
+              <%= link_to it_icon("settings", "icon-xs"), "#create-unit-reference-number-options-dialog", { :"data-toggle" => "modal", :class => "btn btn-small", :title => "Opzioni di calcolo della segnatura", :"aria-label" => "Opzioni di calcolo della segnatura" } %>
             </div>
-<%# da span2 a span3; + style %>
-            <div class="span3" style="width: 200px; margin-left: 5px;"><%= f.text_field :reference_number, :class => "span3", :style => "width: 200px;"  %></div>
+            <div class="span3"><%= f.text_field :reference_number, :class => "span3" %></div>
           </div>
 
           <%= f.label :arrangement_note, t('arrangement_note') %>

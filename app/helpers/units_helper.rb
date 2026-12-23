@@ -1,13 +1,14 @@
 module UnitsHelper
 
   def prev_or_next_link(direction, object, action_name)
-    icon = raw("<i class=\"icon-chevron-#{direction}\"></i>")
-    classes = "btn pull-#{direction}"
+    label = direction == "left" ? "Unità precedente" : "Unità successiva"
+    icon  = it_icon(direction == "left" ? "chevron-left" : "chevron-right", "icon-sm")
+    classes = "btn am-nav-btn pull-#{direction}"
     if object
       path = action_name == "show" ? unit_path(object) : edit_unit_path(object)
-      link_to icon, path, :class => classes
+      link_to icon, path, class: classes, title: label, "aria-label": label
     else
-      link_to icon, "#", :class => classes + " disabled"
+      content_tag(:span, icon, class: classes + " disabled", "aria-disabled": "true", title: label)
     end
   end
 

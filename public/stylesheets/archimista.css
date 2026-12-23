@@ -334,3 +334,66 @@ svg.icon.icon-sm { width: 1.5rem; height: 1.5rem; }
 #header #status-bar #jump-to-tree a { color: var(--am-ink); font-weight: 400; }
 #header #status-bar #jump-to-tree a:hover { text-decoration: none; }
 #header #status-bar #jump-to-tree a.jstree-clicked { color: #fff; font-weight: 600; }
+
+/* Campi con classe spanN: larghi quanto la loro colonna (la griglia è fluida, i 610px fissi di Bootstrap 2 no) */
+#content input[class*="span"]:not([type="checkbox"]):not([type="radio"]),
+#content textarea[class*="span"], #content select[class*="span"] { width: 100%; max-width: 100%; }
+
+/* Intestazione della scheda in visualizzazione */
+.am-record-head { margin: 0 0 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #e3e4e6; }
+.am-record-kicker { margin: 0 0 .25rem; font-size: .8125rem !important; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--am-muted) !important; }
+.am-record-head h1 { margin: 0 0 .6rem; font-size: 1.625rem; line-height: 1.3; }
+.am-record-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.25rem; margin: 0 0 .75rem; padding: 0; list-style: none; }
+#content .am-record-meta li { display: inline-flex; align-items: center; gap: .3rem; font-size: .9375rem; }
+.am-record-meta .icon { fill: var(--am-muted); }
+.am-meta-label { color: var(--am-muted); }
+.am-record-meta .badge { font-size: .8125rem; font-weight: 600; padding: .3em .6em; }
+
+/* Interruttore «Mostra i campi non compilati» */
+.am-empty-toggle { display: inline-block; margin: 0 0 1rem; }
+.am-empty-toggle.toggles label { display: inline-flex; align-items: center; gap: .75rem; margin: 0; font-size: .9375rem !important; font-weight: 400 !important; color: var(--am-ink); cursor: pointer; }
+.am-empty-toggle.toggles label .lever { margin-top: 0; float: none; }
+body.am-hide-empty .am-empty-row, body.am-hide-empty .am-empty-section { display: none; }
+
+/* Dati della scheda: etichetta e valore in due colonne, righe leggere */
+#content .table-show { width: 100%; margin: 0 0 1.75rem; border-collapse: collapse; }
+#content .table-show th, #content .table-show td { padding: .6rem .75rem; line-height: 1.5; border-bottom: 1px solid #eceef0; vertical-align: top; }
+#content .table-show th { width: 28%; padding-left: 0; border-right: 0; font-size: .875rem; font-weight: 600; color: var(--am-muted); }
+#content .table-show td { padding-left: .5rem; color: var(--am-ink); }
+#content .table-show td p:last-child { margin-bottom: 0; }
+#content .blank { color: #8e9195; font-style: italic; }
+#content h3.section + .table-show { margin-top: -.25rem; }
+
+/* Colonna laterale delle schede (tutte le sezioni) */
+#record-side .well { margin-bottom: 1rem; padding: 1rem 1.25rem !important; background: #fff; border: 1px solid #e3e4e6; border-radius: 8px; box-shadow: 0 2px 6px rgba(23, 50, 77, .06); }
+#record-side hr { margin: .9rem 0; border: 0; border-top: 1px solid #e3e4e6; opacity: 1; }
+#record-side .pull-left, #record-side .pull-right { float: none !important; }
+#side-primary-actions { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+#side-primary-actions .btn { padding: .45rem 1.25rem; font-size: .9375rem; }
+#record-side .destroy-link { padding: .3rem .6rem; font-size: .875rem; font-weight: 600; color: #c02 !important; text-decoration: none; border: 1px solid transparent; border-radius: 4px; }
+#record-side a.destroy-link:hover { color: #fff !important; background: #c02; }
+#record-side span.destroy-link { color: #8e9195 !important; cursor: help; }
+#side-nav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+#side-nav .nav-counter { font-size: .9375rem; color: var(--am-ink); }
+#content .am-nav-btn { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; padding: 0; background: #fff; border: 1px solid var(--am-border); border-radius: 4px; }
+#content .am-nav-btn .icon { width: 1.25rem; height: 1.25rem; fill: var(--am-primary); }
+#content a.am-nav-btn:hover { background: #e3edf9; border-color: var(--am-primary); }
+#content .am-nav-btn.disabled { opacity: .35; }
+#side-secondary-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+#record-side h3 { margin: 0 0 .6rem; font-size: 1rem; }
+#record-side #anagraphic > div > p, #record-side #heading > div > p { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .5rem; }
+#record-side #updater dt { margin-top: .3rem; font-size: .8125rem; font-weight: 400; }
+#record-side #updater dd { font-size: .9375rem; color: var(--am-ink); }
+#record-side .badge { margin-left: .35rem; background: var(--am-primary); }
+
+/* Schede lunghe: le schede (tab) restano visibili scorrendo */
+#record-main .tabbable > .nav-tabs { position: sticky; top: var(--am-header-h); z-index: 6; background: #fff; }
+#treeview-content #main .tabbable > .nav-tabs { position: sticky; top: 0; z-index: 6; background: #fff; }
+.am-inline-btns { display: flex; gap: .35rem; align-items: center; }
+.am-inline-btns .btn { display: inline-flex; align-items: center; min-height: 2.25rem; }
+.am-inline-btns .btn .icon { fill: currentColor; }
+/* spazio tra una riga di campi e le etichette della riga successiva */
+#record-main input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+#record-main select, #record-main textarea,
+#ajax-form-wrapper input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+#ajax-form-wrapper select, #ajax-form-wrapper textarea { margin-bottom: .875rem; }
