@@ -97,7 +97,7 @@
     <td><%= project.display_date %></td>
     <td><%= if project.published == true then t('published') else  t('unpublished') end %></td>
     <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
-      <td style="font-size: 11px;"><%= project.group.short_name %></td>
+      <td class="am-group-name"><%= project.group.short_name %></td>
     <% end %>
     <td><%= l project.updated_at, :format => :long %></td>
     <td class="action"><%= link_to t('show'), project %></td>

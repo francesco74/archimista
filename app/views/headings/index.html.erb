@@ -69,7 +69,7 @@
       <td><%= heading.qualifier %></td>
       <td><%= link_to "#{number_with_delimiter(@units_counts[heading.id] || "0")} unità", heading_path(heading) %></td>
         <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
-          <td style="font-size: 11px;"><%= heading.group.short_name %></td>
+          <td class="am-group-name"><%= heading.group.short_name %></td>
         <% end %>
       <td>
         <%= link_to t('destroy'), heading, data: {:confirm => t('are_you_sure')}, :method => :delete %>

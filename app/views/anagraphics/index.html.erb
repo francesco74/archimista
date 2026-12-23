@@ -55,7 +55,7 @@
       <td><%= (if anagraphic.start_date.nil? then "" else l anagraphic.start_date, :format => :long end) %></td>
       <td><%= link_to "#{number_with_delimiter(@units_counts[anagraphic.id] || "0")} unità", anagraphic_path(anagraphic) %></td>
         <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
-          <td style="font-size: 11px;"><%= anagraphic.group.short_name %></td>
+          <td class="am-group-name"><%= anagraphic.group.short_name %></td>
         <% end %>
       <td>
         <%= link_to t('destroy'), anagraphic, data: {:confirm => t('are_you_sure')}, :method => :delete %>

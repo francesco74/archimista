@@ -72,7 +72,7 @@
               </p>
             </td>
             <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
-              <td style="font-size: 11px;"><%= group_image.group.short_name %></td>
+              <td class="am-group-name"><%= group_image.group.short_name %></td>
             <% end %>
 
             <td><%= l group_image.updated_at, :format => :long %></td>

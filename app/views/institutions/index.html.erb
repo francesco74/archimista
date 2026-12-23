@@ -36,7 +36,7 @@
       <td><%= link_to institution.name, edit_institution_path(institution) %></td>
     <%# if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
   <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() || current_user.is_admin_for_some_group?() %>
-      <td style="font-size: 11px;"><%= institution.group.short_name %></td>
+      <td class="am-group-name"><%= institution.group.short_name %></td>
     <% end %>
       <td><%= l institution.updated_at, :format => :long %></td>
       <td><%= link_to t('show'), institution %></td>

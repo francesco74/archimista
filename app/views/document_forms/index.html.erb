@@ -35,7 +35,7 @@
       <td><%= link_to document_form.name, edit_document_form_path(document_form) %></td>
 
         <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
-          <td style="font-size: 11px;"><%= document_form.group.short_name %></td>
+          <td class="am-group-name"><%= document_form.group.short_name %></td>
         <% end %>
 
       <td><%= l document_form.updated_at, :format => :long %></td>

@@ -31,7 +31,7 @@
         <td><%= link_to editor.reverse_full_name, edit_editor_path(editor) %></td>
 
         <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
-          <td style="font-size: 11px;"><% unless editor.group.nil? %><%= editor.group.short_name %><% end %></td>
+          <td class="am-group-name"><% unless editor.group.nil? %><%= editor.group.short_name %><% end %></td>
         <% end %>
 
         <td>

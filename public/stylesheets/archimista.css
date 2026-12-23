@@ -18,7 +18,7 @@
 /* Base: testo più compatto che nel sito pubblico (backoffice, molti campi per pagina) */
 body.am-body {
   padding-top: var(--am-header-h) !important;
-  font-size: .9375rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--am-ink);
   background: #fff;
@@ -30,7 +30,7 @@ body.am-body {
 .am-body h2 { font-size: 1.375rem; }
 .am-body h3 { font-size: 1.125rem; }
 .am-body h4 { font-size: 1rem; }
-.am-body small { font-size: .8125rem; }
+.am-body small { font-size: .875rem; }
 .am-body :focus-visible { outline: 2px solid var(--am-focus); outline-offset: 2px; box-shadow: none; }
 
 /* Intestazione fissa */
@@ -42,21 +42,21 @@ body.am-body {
 .am-brand-logo { max-height: 30px; width: auto; }
 .am-brand-title { font-weight: 700; font-size: 1.125rem; letter-spacing: .01em; }
 .am-brand-owner { padding-left: .75rem; border-left: 1px solid rgba(255, 255, 255, .4); font-size: .875rem; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.am-user { display: flex; align-items: center; gap: .6rem; font-size: .875rem; }
+.am-user { display: flex; align-items: center; gap: .6rem; font-size: .9375rem; }
 .am-user .icon { fill: #fff; }
 .am-user-name { color: #fff !important; text-decoration: none; white-space: nowrap; }
 .am-user-name:hover { text-decoration: underline; }
-.am-logout.btn { --bs-btn-padding-y: .15rem; --bs-btn-padding-x: .6rem; --bs-btn-font-size: .8125rem; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7) !important; color: #fff !important; }
+.am-logout.btn { --bs-btn-padding-y: .15rem; --bs-btn-padding-x: .6rem; --bs-btn-font-size: .875rem; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7) !important; color: #fff !important; }
 .am-logout.btn:hover { background: rgba(255, 255, 255, .15); }
 
 /* Menu principale compatto */
 .am-nav.it-header-navbar-wrapper { padding: 0; }
 @media (min-width: 992px) {
-  .am-nav .navbar .navbar-collapsable .navbar-nav li a.nav-link { padding: .6rem 1rem; font-size: .9375rem; }
+  .am-nav .navbar .navbar-collapsable .navbar-nav li a.nav-link { padding: .6rem 1rem; font-size: 1rem; }
   .am-nav .navbar .navbar-collapsable .navbar-nav li a.nav-link.active { border-bottom-width: 3px; }
   .am-nav .navbar .dropdown-menu { min-width: 15rem; }
   .am-nav .navbar .dropdown-menu .link-list-wrapper ul li a.list-item { padding: .3rem 1.25rem; }
-  .am-nav .navbar .dropdown-menu .link-list-wrapper ul li a.list-item span { font-size: .9375rem; }
+  .am-nav .navbar .dropdown-menu .link-list-wrapper ul li a.list-item span { font-size: 1rem; }
 }
 .am-nav .link-list .divider { display: block; height: 1px; margin: .35rem 1.25rem; background: #e3e4e6; padding: 0; }
 
@@ -68,9 +68,9 @@ body.am-body {
   background-image: none; filter: none;
 }
 #header #status-bar:empty { display: none; }
-#header #status-bar h2 { width: auto; margin: 0; padding: 0; font-size: .9375rem; font-weight: 400; line-height: 1.4; text-shadow: none; color: var(--am-ink); }
+#header #status-bar h2 { width: auto; margin: 0; padding: 0; font-size: 1rem; font-weight: 400; line-height: 1.4; text-shadow: none; color: var(--am-ink); }
 #header #status-bar h2 a { text-decoration: none; }
-#header #status-bar #links { position: static; font-size: .875rem; white-space: nowrap; }
+#header #status-bar #links { position: static; font-size: .9375rem; white-space: nowrap; }
 #header #status-bar #links a { text-decoration: none; }
 #header .divider { color: #8e9195; }
 
@@ -84,25 +84,25 @@ body.am-body {
 #content input[type="tel"], #content input[type="date"], #content input:not([type]),
 #content select, #content textarea {
   display: inline-block; max-width: 100%; height: auto; min-height: 2.25rem;
-  padding: .3rem .55rem; font-family: inherit; font-size: .9375rem; line-height: 1.4; color: var(--am-ink);
+  padding: .3rem .55rem; font-family: inherit; font-size: 1rem; line-height: 1.4; color: var(--am-ink);
   background-color: #fff; border: 1px solid var(--am-border); border-radius: 4px; box-shadow: none;
 }
 #content select { padding-right: 1.75rem; }
 #content textarea { min-height: 4.5rem; }
 #content input:focus, #content select:focus, #content textarea:focus { border-color: var(--am-primary); outline: 2px solid var(--am-focus); outline-offset: 0; }
 #content input[disabled], #content select[disabled], #content textarea[disabled], #content input[readonly] { background-color: var(--am-surface); }
-#content label { display: block; margin-bottom: .2rem; font-size: .875rem; font-weight: 600; color: var(--am-ink); }
+#content label { display: block; margin-bottom: .2rem; font-size: .9375rem; font-weight: 600; color: var(--am-ink); }
 #content label.checkbox, #content label.radio, #content label.inline { display: inline-block; font-weight: 400; }
 #content input[type="checkbox"], #content input[type="radio"] { width: 1rem; height: 1rem; margin: 0 .3rem 0 0; vertical-align: -2px; accent-color: var(--am-primary); }
 #content legend { font-size: 1.0625rem; font-weight: 600; border-bottom: 1px solid #e3e4e6; padding-bottom: .25rem; margin-bottom: .75rem; }
 
 /* Pulsanti nei contenuti: dimensioni da backoffice */
-#content .btn { --bs-btn-padding-y: .375rem; --bs-btn-padding-x: .9rem; --bs-btn-font-size: .875rem; --bs-btn-font-weight: 600; }
-#content .btn.btn-mini { --bs-btn-padding-y: .125rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; }
-#content .btn.btn-small { --bs-btn-padding-y: .25rem; --bs-btn-padding-x: .65rem; --bs-btn-font-size: .8125rem; }
+#content .btn { --bs-btn-padding-y: .375rem; --bs-btn-padding-x: .9rem; --bs-btn-font-size: .9375rem; --bs-btn-font-weight: 600; }
+#content .btn.btn-mini { --bs-btn-padding-y: .125rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .875rem; }
+#content .btn.btn-small { --bs-btn-padding-y: .25rem; --bs-btn-padding-x: .65rem; --bs-btn-font-size: .875rem; }
 
 /* Tabelle */
-#content .table { font-size: .9375rem; }
+#content .table { font-size: 1rem; }
 #content .table th { font-weight: 600; }
 
 /* Albero dei complessi e griglia: sotto l'intestazione, qualunque sia la sua altezza */
@@ -110,42 +110,42 @@ body.am-body {
 #treeview #footer, #gridview #footer { display: none; }
 
 /* Piè di pagina */
-.am-footer { margin-top: 2rem; border-top: 1px solid #e3e4e6; background: var(--am-surface); font-size: .8125rem; color: var(--am-muted); }
+.am-footer { margin-top: 2rem; border-top: 1px solid #e3e4e6; background: var(--am-surface); font-size: .875rem; color: var(--am-muted); }
 .am-footer .container-fluid { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 1.25rem; }
 .am-footer a { text-decoration: none; }
 
 /* Testo: Bootstrap Italia ingrandisce p/li/dl a 18px, i fogli storici usano 11-12px. Si uniforma. */
 #content p, #content li, #content dl, #content dd, #content dt, #content td, #content th,
 #content address, #content blockquote { font-size: inherit; line-height: 1.5; }
-#content .table th { font-size: .8125rem; color: var(--am-muted); text-transform: none; }
+#content .table th { font-size: .875rem; color: var(--am-muted); text-transform: none; }
 #content small, #content .muted, #content .help-block, #content .help-inline, #side-meta,
-.destroy-link, a.add_child, #record-main label, #ajax-form-wrapper label { font-size: .8125rem; }
+.destroy-link, a.add_child, #record-main label, #ajax-form-wrapper label { font-size: .875rem; }
 #record-main label, #ajax-form-wrapper label, #record-main .row-labels, #ajax-form-wrapper .row-labels { color: var(--am-ink); }
-#content .table td .label, #content .label { font-size: .75rem; }
+#content .table td .label, #content .label { font-size: .8125rem; }
 
 /* Pulsanti: le variabili non bastano contro alcune regole di Bootstrap Italia */
-#header .am-logout.btn { padding: .15rem .6rem; font-size: .8125rem; line-height: 1.4; min-height: 0; }
-#content .btn { padding: .375rem .9rem; font-size: .875rem; line-height: 1.3; }
-#content .btn.btn-mini { padding: .15rem .5rem; font-size: .75rem; }
-#content .btn.btn-small { padding: .25rem .65rem; font-size: .8125rem; }
-#content .btn.btn-large { padding: .5rem 1.1rem; font-size: 1rem; }
+#header .am-logout.btn { padding: .2rem .7rem; font-size: .875rem; line-height: 1.4; min-height: 0; }
+#content .btn { padding: .45rem 1rem; font-size: .9375rem; line-height: 1.3; }
+#content .btn.btn-mini { padding: .2rem .6rem; font-size: .875rem; }
+#content .btn.btn-small { padding: .3rem .75rem; font-size: .875rem; }
+#content .btn.btn-large { padding: .5rem 1.1rem; font-size: 1.0625rem; }
 
 /* Intestazioni di sezione nelle schede (h3.section) */
 #content h3.section {
   margin: 1.25rem 0 .5rem; padding: .35rem .75rem; border-radius: 0;
-  font-size: .9375rem; font-weight: 700; line-height: 1.4; text-shadow: none;
+  font-size: 1rem; font-weight: 700; line-height: 1.4; text-shadow: none;
   color: var(--am-ink); background: #e8f0fa; border-left: 4px solid var(--am-primary);
 }
 #content h3.section:first-child { margin-top: 0; }
 
 /* Colonna laterale della scheda */
-#record-side { font-size: .875rem; }
+#record-side { font-size: .9375rem; }
 #record-side h3, #record-side h4 { font-size: 1rem; margin: .25rem 0 .5rem; }
 #updater dt { color: var(--am-muted); }
 
 /* Albero dei complessi */
-#tree { font-size: .875rem; background: #eef2f7; }
-#tree .jstree a, #tree a { font-size: .875rem; line-height: 1.6; }
+#tree { font-size: .9375rem; background: #eef2f7; }
+#tree .jstree a, #tree a { font-size: .9375rem; line-height: 1.6; }
 #treeview-content #main-form-controls { height: auto; padding: .4rem 1rem; background: var(--am-surface); border-top: 1px solid var(--am-border); }
 
 /* Scheda: corpo + colonna laterale affiancati (al posto della posizione assoluta di master.css),
@@ -169,7 +169,7 @@ body.am-login { display: flex; flex-direction: column; min-height: 100vh; paddin
 #login-form .card-body { padding: 2rem; }
 .am-login-title { font-size: 1.5rem; margin: 0 0 1.5rem; padding: 0; border: 0; }
 #login-form .am-field { margin-bottom: 1.1rem; }
-#login-form label { display: block; margin-bottom: .3rem; font-size: .875rem; font-weight: 600; color: var(--am-ink); }
+#login-form label { display: block; margin-bottom: .3rem; font-size: .9375rem; font-weight: 600; color: var(--am-ink); }
 #login-form input[type="text"], #login-form input[type="password"] {
   display: block; width: 100%; height: auto; padding: .5rem .7rem; font-size: 1rem; color: var(--am-ink);
   border: 1px solid var(--am-border); border-radius: 4px; box-shadow: none;
@@ -178,7 +178,7 @@ body.am-login { display: flex; flex-direction: column; min-height: 100vh; paddin
 #login-form .am-check { display: flex; align-items: center; gap: .5rem; margin-bottom: 1.25rem; }
 #login-form .am-check label { margin: 0; font-weight: 400; }
 #login-form .am-check input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--am-primary); }
-#login-form .alert { font-size: .9375rem; padding: .75rem 1rem; margin-bottom: 1.25rem; }
+#login-form .alert { font-size: 1rem; padding: .75rem 1rem; margin-bottom: 1.25rem; }
 .am-login .am-footer { margin-top: 0; }
 
 /* Menu: niente doppia freccia (quella di Bootstrap 5 oltre all'icona) */
@@ -189,3 +189,25 @@ body.am-login { display: flex; flex-direction: column; min-height: 100vh; paddin
 svg.icon[class*="icon-"] { background-image: none !important; width: auto; height: auto; }
 svg.icon.icon-xs { width: 1rem; height: 1rem; }
 svg.icon.icon-sm { width: 1.5rem; height: 1.5rem; }
+
+/* Caratteri minimi: i fogli storici usano 10-12px in molti punti, qui almeno 14px */
+#content .nav-tabs > li > a, #content .nav-pills > li > a { font-size: .9375rem; }
+#content .table th, #content .table-sortable th, #content .table th a { font-size: .875rem; }
+#units-index .unit-actions, #index-controls #view-options, .page-entries-info, .counter,
+.destroy label, .destroy_fe label, .destroy_fsc label, #record-main div.destroy label,
+.textile-editor-notice, #side-meta { font-size: .875rem; }
+#tree-controls span.jstree-action, #tree-controls span#trash, #treeview-content #main-form-controls { font-size: .875rem; }
+#content .pagination a, #content .pagination span, #content .pagination em { font-size: .9375rem; }
+#content .dropdown-menu > li > a { font-size: .9375rem; }
+.ui-widget, .ui-dialog .ui-dialog-title { font-size: 1rem; }
+.modal:not(:has(> .modal-dialog)) .modal-body, .modal:not(:has(> .modal-dialog)) .modal-footer { font-size: 1rem; }
+#content h3.row-header { font-size: 1.0625rem; font-weight: 700; }
+#content td.am-group-name { font-size: .875rem; color: var(--am-muted); }
+/* Casella seguita dalla sua etichetta: sulla stessa riga */
+#content input[type="checkbox"] + label, #content input[type="radio"] + label { display: inline; font-weight: 400; }
+/* Barra in fondo all'albero: dentro lo schermo */
+#treeview-content #main-form-controls { width: auto; right: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+#treeview-content #main-form-controls { margin: 0; flex-wrap: nowrap; }
+#treeview-content #main-form-controls > * { width: auto; max-width: none; flex: 0 0 auto; margin: 0 !important; padding: 0; }
+#treeview-content #main-form-controls > .offset4 { margin-left: auto !important; display: flex; align-items: center; gap: .5rem; min-width: 0; }
+#treeview-content #main-form-controls .btn.span2 { width: 9rem; }

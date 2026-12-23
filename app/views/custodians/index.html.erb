@@ -46,7 +46,7 @@
 <%# aggiunta visualizzazione stato pubblicazione %>
         <td><%= if custodian.published == true then t('published') else  t('unpublished') end %></td>
         <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
-          <td style="font-size: 11px;"><%= custodian.group.short_name %></td>
+          <td class="am-group-name"><%= custodian.group.short_name %></td>
         <% end %>
 
         <td><%= l custodian.updated_at, :format => :long %></td>
