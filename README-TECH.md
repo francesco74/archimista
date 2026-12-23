@@ -60,7 +60,7 @@ Prima di pubblicare un'immagine: `docker/run-tests.sh` (MySQL temporaneo, nessun
 
 | Variabile | Default | Uso |
 |---|---|---|
-| `SECRET_KEY_BASE` | (obbligatoria) | chiave di Rails per sessioni e cookie. Aggiornando dalla 3.1.1, riusare quella di `config/secrets.yml` della vecchia installazione per non chiudere le sessioni aperte |
+| `SECRET_KEY_BASE` | (obbligatoria) | chiave di Rails per sessioni e cookie, condivisa con ArchiVista: generarne una nuova (`openssl rand -hex 64`). Non riusare quella della 3.1.1: l'immagine pubblica di ICAR la contiene |
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`, `DB_POOL` | `db`, 3306, `archimista`, `root`, —, 5 | database. In alternativa si può montare un proprio `config/database.yml` |
 | `DB_WAIT_SECONDS` | 60 | attesa del database per il controllo di versione all'avvio; scaduta, il container prosegue con un avviso |
 | `DB_MIGRATE` | (vuota) | `true`: `rake db:migrate` all'avvio. Una sola replica |
@@ -219,9 +219,9 @@ Indicazioni per un'installazione con Deployment, PVC e Ingress (ingress-nginx):
 1. **Copia di sicurezza** del database e dei volumi.
 2. **Database da MySQL 5.7 a 8.4**, prima di avviare la 4.0: la 4.0 non parte con un database
    più vecchio di 8.4 (sezione "Database: MySQL 8.4").
-3. **`SECRET_KEY_BASE`**: recuperare quella attuale (`config/secrets.yml` nella vecchia immagine,
-   sezione `production`) e passarla come variabile, così sessioni e cookie "Ricordami" restano
-   validi.
+3. **`SECRET_KEY_BASE`**: generarne una nuova (`openssl rand -hex 64`) e passarla come variabile.
+   Non riusare quella di `config/secrets.yml` della 3.1.1: è anche nell'immagine pubblica di ICAR, e
+   chi la conosce può falsificare i cookie. Gli utenti dovranno solo rifare il login.
 4. **Volumi**: se `public/` era montata per intero, montare solo le sottocartelle (i dati sono
    già lì); permessi per l'utente 1000 (sezione "Container senza root").
 5. **Avvio con `DB_MIGRATE=true`**: due migrazioni, entrambe ignorate dalla 3.1.1:
