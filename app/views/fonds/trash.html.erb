@@ -45,7 +45,7 @@
           <% end %>
         </td>
         <%# TODO: aggiungere custom dialog; valutare se usare ajax anche qui %>
-        <td><%=  link_to 'Elimina', destroy_subtree_fond_path(trashed_root.id), :confirm => "Sei sicuro di voler eliminare definitivamente questo livello e i livelli dipendenti?\nNon puoi annullare questa azione", :method => :delete, :class => "btn btn-mini btn-danger pull-right confirm" %></td>
+        <td><%=  link_to 'Elimina', destroy_subtree_fond_path(trashed_root.id), :data => { :confirm => "Sei sicuro di voler eliminare definitivamente questo livello e i livelli dipendenti?\nNon puoi annullare questa azione" }, :method => :delete, :class => "btn btn-mini btn-danger pull-right confirm" %></td>
       </tr>
       <% end %>
     </tbody>
