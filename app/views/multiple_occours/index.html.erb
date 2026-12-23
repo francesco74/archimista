@@ -17,7 +17,8 @@
 	    		</tr>
 	    	</thead>
 	    	<tbody>
-			<% @sources = Source.where({:short_title => source_title}) %>
+			<%# solo le fonti visibili all'utente: prima comparivano anche quelle omonime degli altri gruppi %>
+			<% @sources = Source.accessible_by(current_ability, :read).where({:short_title => source_title}) %>
 			<% @sources.each do |source| %>
 				<tr class="<%= cycle("odd", "even") %>">
 					<td><%= link_to source.short_title, edit_source_path(source) %></td>

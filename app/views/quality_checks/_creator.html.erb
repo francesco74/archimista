@@ -65,7 +65,7 @@
               <%= raw(t('count.creator_history.failure', :field => t('creator_history'))) %>
             </td>
             <td>
-              <%= link_to 'modifica', edit_source_path(creator) %>
+              <%= link_to 'modifica', edit_creator_path(creator) %>
             </td>
           </tr>
       </tbody>
@@ -74,7 +74,8 @@
 
 <h4>2. <%= t('sources')  %> </h4>
   <%  cr_s = creator_source(creator.id)  %>
-  <% f = creator_fond(fond) %>
+  <%# fond c'è solo arrivando dal controllo di un complesso; dalla pagina del soggetto produttore no %>
+  <% f = local_assigns[:fond].present? ? creator_fond(fond) : nil %>
   <% if cr_s.count.zero? %>
     <p><i class="icon-exclamation-sign"></i> <%= raw(t('count.creator_sources.failure', :count => cr_s.count )) %></p>
   <% else %>
@@ -91,7 +92,7 @@
               <%= raw(t('count.creator_sources.success', :count => cr_s.count)) %>
             </td>
             <td>
-              <%= link_to 'modifica', treeview_fond_path(f) %>
+              <%= link_to 'modifica', f ? treeview_fond_path(f) : edit_creator_path(creator) %>
             </td>
           </tr>
       </tbody>
