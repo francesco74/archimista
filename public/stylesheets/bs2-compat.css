@@ -508,6 +508,11 @@ a.thumbnail:hover{border-color:#0088cc;-webkit-box-shadow:0 1px 4px rgba(0, 105,
 .dropdown-menu > li.divider { height: 1px; margin: .375rem 0; padding: 0; overflow: hidden; background: #e3e4e6; }
 .dropdown-menu { list-style: none; padding: .375rem 0; min-width: 12rem; }
 
+/* jQuery File Upload (oggetti digitali, immagini dei gruppi) mostra le righe dei file e la
+   barra di avanzamento aggiungendo .in agli elementi .fade, come in Bootstrap 2.
+   Bootstrap Italia usa .show: senza questa regola le righe restano trasparenti. */
+.fade.in { opacity: 1; }
+
 /* Pulsante di chiusura degli avvisi */
 .alert > .btn-close { float: right; margin: 0 0 .25rem 1rem; }
 

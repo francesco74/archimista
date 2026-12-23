@@ -37,4 +37,12 @@ class AssetsTest < ActionDispatch::IntegrationTest
     get '/'
     assert_match %r{/bootstrap-italia/js/bootstrap-italia\.bundle\.min\.js}, response.body
   end
+
+  # jQuery File Upload mostra le righe dei file aggiungendo .in a .fade (Bootstrap 2):
+  # senza la regola l'immagine selezionata non compare
+  test "le righe del caricamento file sono visibili" do
+    css = File.read(Rails.root.join('public/stylesheets/bs2-compat.css'))
+    assert_match(/^\.fade\.in\s*\{\s*opacity:\s*1;?\s*\}/, css)
+    assert_includes File.read(Rails.root.join('public/javascripts/jqFileUpload/jquery.fileupload-ui.js')), "toggleClass('in')"
+  end
 end
