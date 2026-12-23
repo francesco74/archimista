@@ -192,8 +192,20 @@ module ApplicationHelper
     name && truncate(name.squish, length: 70, separator: " ")
   end
 
-  # Sezione / scheda della scheda a cui sono collegati oggetti digitali o immagini
+  # Percorso della scheda a cui sono collegati oggetti digitali o immagini. Unità e complessi
+  # hanno tutta la gerarchia, come nelle loro schede; le altre schede: Sezione / scheda.
   def owner_crumbs(owner, record_url)
+    case owner
+    when Unit
+      return safe_join([units_breadcrumb_levels(owner.fond),
+                        breadcrumb_item(t('listing_units'), fond_units_path(owner.fond_id)),
+                        breadcrumb_item(unit_crumb_title(owner), record_url)])
+    when Fond
+      levels = owner.path_items.to_a
+      return safe_join([breadcrumb_item(t('fonds'), fonds_path)] +
+        levels[0..-2].map { |level| breadcrumb_item(truncate(level.name.to_s.squish, length: 70, separator: " "), fond_path(level.id)) } +
+        [breadcrumb_item(truncate(owner.name.to_s.squish, length: 70, separator: " "), record_url)])
+    end
     section_url = (polymorphic_path(owner.class) rescue nil)
     name = owner.try(:display_name).presence || owner.try(:name).to_s
     safe_join([breadcrumb_item(t(owner.class.name.underscore.pluralize), section_url),

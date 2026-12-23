@@ -37,4 +37,23 @@ class DigitalObjectsPagesTest < ActionDispatch::IntegrationTest
     assert_select '#record-main [style]', 0
     assert_select '#record-side'
   end
+
+  test "briciole: percorso completo dell'unità e del complesso" do
+    sub  = create_fond(@group, 'Serie B', parent: @fond)
+    unit = create_unit(sub, 'Registro C')
+    %W[/units/#{unit.id}/digital_objects /units/#{unit.id}/digital_objects/new].each do |path|
+      get path
+      assert_response :success
+      crumbs = css_select('#status-bar nav.am-breadcrumb li.breadcrumb-item').map { |li| li.text.gsub('/', '').squish }
+      assert_equal ['Complessi archivistici', 'Fondo A', 'Serie B', 'Unità archivistiche', 'Registro C'], crumbs[0, 5], path
+      assert_select '#status-bar nav.am-breadcrumb a[href=?]', "/fonds/#{sub.id}/units", minimum: 1
+      assert_select '#status-bar nav.am-breadcrumb a[href=?]', "/units/#{unit.id}"
+    end
+
+    get "/fonds/#{sub.id}/digital_objects"
+    assert_response :success
+    crumbs = css_select('#status-bar nav.am-breadcrumb li.breadcrumb-item').map { |li| li.text.gsub('/', '').squish }
+    assert_equal ['Complessi archivistici', 'Fondo A', 'Serie B'], crumbs[0, 3]
+    assert_select '#status-bar nav.am-breadcrumb a[href=?]', "/fonds/#{@fond.id}"
+  end
 end
