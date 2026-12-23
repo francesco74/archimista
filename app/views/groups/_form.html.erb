@@ -2,7 +2,7 @@
 
 <div class="span9">
 <%# TAI aggiunto = prima di form_for %>
-<%= form_for @group do |f| %>
+<%= form_for @group, :html => { :class => "am-form" } do |f| %>
 <%# TAI aggiunto raw() %>
 <%# TAI aggiunto parametro per specificare nome e caption, cambiato t('name') in t('group_name') %>
   <%= f.label :name, raw(t('group_name') + required_marker) %>
@@ -28,7 +28,7 @@
   <%= f.text_area :credits, :class => "long-content span6", :data => { :html_editor => true } %>
 
   <% if IM_ENABLED %>
-    <div class="well" style="padding-top: 5px; padding-bottom: 5px;">
+    <div class="am-form-link">
       <% if %w[new create].include?(action_name) %>
         <span class="muted"><%= t('group_carousel_images') %></span>
       <% else %>
@@ -37,13 +37,13 @@
       <% end %>
     </div>
   <% else %>
-    <div id="digital-objects-warning" class="well">
+    <div id="digital-objects-warning" class="am-form-link">
       <span class="muted"><%= t('group_carousel_images') %></span>
     </div>
   <% end %>
 
   <% if IM_ENABLED %>
-    <div class="well" style="padding-top: 5px; padding-bottom: 5px;">
+    <div class="am-form-link">
       <% if %w[new create].include?(action_name) %>
         <span class="muted"><%= t('group_logo_images') %></span>
       <% else %>
@@ -52,7 +52,7 @@
       <% end %>
     </div>
   <% else %>
-    <div id="digital-objects-warning" class="well">
+    <div id="digital-objects-warning" class="am-form-link">
       <span class="muted"><%= t('group_logo_images') %></span>
     </div>
   <% end %>

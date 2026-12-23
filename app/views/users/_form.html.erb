@@ -1,7 +1,7 @@
 <%= render :partial => "shared/generic_error_message", object: @user, as: "object"  %>
 
 <div class="span8">
-<%= form_for @user, :html => { :id => "user-form", :class => "form-horizontal well" } do |f| %>
+<%= form_for @user, :html => { :id => "user-form", :class => "form-horizontal am-form am-form-card" } do |f| %>
   <div class="control-group">
     <%= f.label :username, raw(required_marker + t('devise.attributes.username')), :class => "control-label" %>
     <div class="controls">

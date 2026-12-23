@@ -615,3 +615,28 @@ body.am-hide-empty .am-empty-row, body.am-hide-empty .am-empty-section { display
 #content :is(.item-action-add-suggested, .item-action-trash):focus-visible { outline: 2px solid var(--am-focus); outline-offset: 2px; }
 #treeview-content #main-form-controls .btn, #treeview-content #main-form-controls input[type="submit"] { display: inline-flex; align-items: center; justify-content: center; height: 2.25rem; margin: 0; padding: 0 1rem; line-height: 1; }
 .am-relation-search > .icon { display: block; }
+
+/* ===== Utenti e gruppi ===== */
+/* Intestazioni anche quando la tabella non ha <thead> (gruppi, ruoli dell'utente) */
+#content :is(.table-sortable, .table:not(.table-show)) > tbody > tr > th { background: #fff; color: var(--am-ink); font-size: .875rem; font-weight: 700; vertical-align: bottom; padding: .6rem .75rem; border: 0; border-bottom: 2px solid var(--am-ink); }
+#content :is(.table-sortable, .table:not(.table-show)) > tbody > tr:has(> th) > td { border-top: 0; }
+/* Moduli fuori dalle schede (gruppo, utente): etichetta sopra il campo e spazio tra i campi */
+#content form.am-form { max-width: 48rem; }
+#content form.am-form label { display: block; margin: 1rem 0 .3rem; font-size: .875rem; font-weight: 600; color: var(--am-ink); }
+#content form.am-form > label:first-of-type, #content form.am-form .control-group:first-child label { margin-top: 0; }
+#content form.am-form :is(input[type="text"], input[type="email"], input[type="password"], textarea) { width: 100%; max-width: 100%; margin: 0; }
+#content form.am-form .help-block { margin: .3rem 0 0; font-size: .875rem; color: var(--am-muted); }
+#content form.am-form .control-group { margin: 0 0 .25rem; }
+#content form.am-form-card { padding: 1.5rem; border: 1px solid #e3e4e6; border-radius: 8px; background: #fff; box-shadow: none; }
+#content form.am-form > p:last-child { margin-top: 1.5rem; }
+.am-form-link { margin: 1rem 0 0; padding: .75rem 1rem; border: 1px solid #e3e4e6; border-radius: 4px; background: var(--am-surface); }
+.am-form-link .badge { margin-left: .4rem; }
+/* Editor HTML (descrizione e credits del gruppo, schede): largo come gli altri campi */
+.html-editor-field { width: 100%; }
+/* Elenco utenti: icona per scrivere */
+a.am-mail { display: inline-flex; vertical-align: -.25rem; margin-right: .35rem; }
+a.am-mail .icon { fill: var(--am-primary); }
+#content #user-form .user_groups_column { width: 55%; white-space: normal; }
+#content #user-form select.user_group_role { width: 100%; max-width: 16rem; margin: 0; }
+#content #user-form .table td { vertical-align: middle; padding: .45rem .75rem; }
+#content form.am-form .form-actions { display: flex; align-items: center; gap: .75rem; margin: 1.5rem 0 0; padding: 1rem 0 0; background: none; border-top: 1px solid #e3e4e6; }
