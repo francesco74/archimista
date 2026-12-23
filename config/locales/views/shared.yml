@@ -39,12 +39,12 @@ it:
         search_invite: "Sono presenti %{available_related} schede <em>%{relation_name}</em>. Cerca quella di tuo interesse:"
         add_invite: "Aggiungi:"
         no_related_records_available: "Non sono presenti schede <em>%{relation_name}</em>."
-        remove_item: "[rimuovi]"
-        add_item: "[aggiungi]"
+        remove_item: "Rimuovi"
+        add_item: "Aggiungi"
         single_selection: "(una sola selezione)"
         no_results: "nessun risultato"
-        link_item: "[+ collega]"
-        detach_item: "[- scollega]"
+        link_item: "Collega"
+        detach_item: "Scollega"
       relation:
         <<: *defaults
       autocomplete:

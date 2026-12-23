@@ -21,8 +21,8 @@
         <%= through_record_form.hidden_field :id %>
       <% end %>
     </td>
-    <td style="width:70px; text-align:right; padding-top:6px;">
-      <span class="item-action-trash" style="cursor:pointer; font-size:0.85em; color:red;">
+    <td class="am-relation-actions">
+      <span class="item-action-trash" role="button" tabindex="0">
         <%= t('.remove_item') %>
       </span>
       <%# example: foreign_key.to_sym # => :creator_id %>

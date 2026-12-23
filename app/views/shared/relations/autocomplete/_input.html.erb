@@ -3,17 +3,15 @@
           :available_related => available_related,
           :relation_name => t("activerecord.models.#{related_model.name.underscore}",
                               :count => 1).downcase)) %></p>
-<div style="margin: 7px 0 0 0;">
-  <div>
-    <span class="ui-icon ui-icon-search" style="display:inline; float:left; margin: 5px 0 0 0;">&nbsp;</span>
-  </div>
-  <div style="margin-left:16px; padding-left:10px;">
-    <%= text_field_tag foreign_key, "", :id => "#{related_to}-autocomplete",
-                                        :class => "relation-autocomplete",
-                                        :'data-autocompletion-controller' => autocompletion_controller, # creators
-                                        :'data-autocompletion-action' => autocompletion_action, # list
-                                        :'data-excluded-ids' => excluded_ids.to_json,
-                                        :style => "width:600px;" %>
-  </div>
+<div class="am-relation-search">
+  <%= label_tag "#{related_to}-autocomplete", "Cerca #{t("activerecord.models.#{related_model.name.underscore}", :count => 1).downcase}", :class => "visually-hidden" %>
+  <%= it_icon("search", "icon-sm") %>
+  <%= text_field_tag foreign_key, "", :id => "#{related_to}-autocomplete",
+                                      :class => "relation-autocomplete",
+                                      :'data-autocompletion-controller' => autocompletion_controller, # creators
+                                      :'data-autocompletion-action' => autocompletion_action, # list
+                                      :'data-excluded-ids' => excluded_ids.to_json,
+                                      :autocomplete => "off" %>
 </div>
+
 

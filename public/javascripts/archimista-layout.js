@@ -76,3 +76,14 @@
   }
   apply();
 })();
+
+// Elementi con role="button" che non sono pulsanti (es. «Aggiungi»/«Rimuovi» nelle relazioni):
+// Invio e Spazio li attivano come un clic.
+document.addEventListener("keydown", function (event) {
+  var el = event.target;
+  if (!el || el.getAttribute("role") !== "button" || /^(BUTTON|A|INPUT)$/.test(el.tagName)) { return; }
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    el.click();
+  }
+});

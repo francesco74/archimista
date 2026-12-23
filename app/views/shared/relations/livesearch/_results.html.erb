@@ -15,8 +15,7 @@
           <span class="choice-item-label-full"><%= selected_label_full.call(source, self) %></span>
         </td>
         <td style="width:70px; text-align:right;">
-          <%= link_to t('.link_item'), "#", :style => "color:green; font-size:0.85em;",
-                                            :class => "item-action-add-suggested",
+          <%= link_to t('.link_item'), "#", :class => "item-action-add-suggested am-relation-link",
                                             :'data-selected-id' => source.id.to_json,
                                             :'data-selected-value-short' => selected_label_short.call(source),
                                             :'data-selected-value-full' => selected_label_full.call(source, self) %>

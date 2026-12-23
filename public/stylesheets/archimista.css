@@ -582,3 +582,36 @@ body.am-hide-empty .am-empty-row, body.am-hide-empty .am-empty-section { display
 #search-page .search-results .search-snippet { margin-top: .25rem; font-size: .9375rem; color: var(--am-ink); }
 #search-page .search-results .badge { margin-left: .4rem; vertical-align: .1em; }
 #search-page .search-results mark { padding: 0 .1em; background: #fff1a8; color: inherit; border-radius: 2px; }
+
+/* ===== Moduli delle schede ===== */
+/* Etichette delle righe ripetibili (denominazioni, compilatori...): come le altre etichette */
+#record-main .row-labels, #ajax-form-wrapper .row-labels { font-size: .875rem; font-weight: 600; line-height: 1.4; margin-bottom: .3rem; }
+#record-main .row-labels > [class*="span"], #ajax-form-wrapper .row-labels > [class*="span"] { min-height: 0; }
+/* Fonti e utenti: etichetta sopra il campo invece che a sinistra */
+#content form.form-horizontal .control-group { margin-bottom: 0; }
+#content form.form-horizontal .tab-content { padding-top: 1rem; }
+#content form.form-horizontal .control-label { float: none; width: auto; padding-top: 0; margin-bottom: .3rem; text-align: left; font-size: .875rem; font-weight: 600; }
+#content form.form-horizontal .controls { margin-left: 0; }
+#content form.form-horizontal .controls > select[class*="span"] { max-width: 28rem; }
+/* Editor di testo (Quill): stesso corpo del resto del modulo, elenchi compresi */
+#content .ql-editor { font-size: 1rem; line-height: 1.55; }
+#content .ql-editor :is(ul, ol, li, p) { font-size: inherit; line-height: inherit; }
+/* Righe ripetibili: «Elimina» allineata ai campi, «Aggiungi» come comando */
+#record-main .fields .destroy, #ajax-form-wrapper .fields .destroy { display: flex; align-items: center; min-height: 2.5rem; }
+#record-main a.add_child, #ajax-form-wrapper a.add_child, #record-main a.add-child, #ajax-form-wrapper a.add-child { display: inline-flex; align-items: center; gap: .3rem; font-weight: 600; text-decoration: none; }
+#record-main a.add_child:hover, #ajax-form-wrapper a.add_child:hover, #record-main a.add-child:hover, #ajax-form-wrapper a.add-child:hover { text-decoration: underline; }
+
+/* Relazioni tra schede: ricerca e azioni Aggiungi / Rimuovi / Collega / Scollega */
+.am-relation-search { position: relative; max-width: 40rem; margin: .5rem 0 1rem; }
+.am-relation-search > .icon { position: absolute; left: .6rem; top: 50%; transform: translateY(-50%); fill: var(--am-muted); pointer-events: none; }
+#content .am-relation-search input[type="text"] { width: 100%; height: 2.5rem; margin: 0; padding-left: 2.4rem; }
+#content table.interactive-list { width: 100%; max-width: 40rem; }
+#content table.interactive-list td { padding: .35rem .5rem; vertical-align: middle; }
+#content .am-relation-actions, #content table.interactive-list td.choice-item-label { width: 1%; white-space: nowrap; text-align: right; }
+#content :is(.item-action-add-suggested, .item-action-trash) { display: inline-flex; align-items: center; padding: .15rem .6rem; border: 1px solid currentColor; border-radius: 4px; font-size: .875rem; font-weight: 600; line-height: 1.4; text-decoration: none; cursor: pointer; white-space: nowrap; }
+#content .item-action-add-suggested { color: #00703c; }
+#content .item-action-trash { color: #a32a2a; }
+#content :is(.item-action-add-suggested, .item-action-trash):hover { background: #f2f7fc; text-decoration: none; }
+#content :is(.item-action-add-suggested, .item-action-trash):focus-visible { outline: 2px solid var(--am-focus); outline-offset: 2px; }
+#treeview-content #main-form-controls .btn, #treeview-content #main-form-controls input[type="submit"] { display: inline-flex; align-items: center; justify-content: center; height: 2.25rem; margin: 0; padding: 0 1rem; line-height: 1; }
+.am-relation-search > .icon { display: block; }

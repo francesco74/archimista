@@ -2,8 +2,7 @@
 <%# TAI aggiunto = prima di content_tag %>
 <%= content_tag :table,  :id => "suggested-#{related_to}", # => "suggested-creators"
                         :class => 'interactive-list suggested-list',
-                        :'data-excluded-ids' => excluded_ids.to_json,
-                        :style => 'width:670px;' do %>
+                        :'data-excluded-ids' => excluded_ids.to_json do %>
   <% suggested_list.each do |suggested_record| %>
 <%# TAI aggiunto = prima di content_tag %>
     <%= content_tag  :tr,
@@ -16,12 +15,11 @@
         <em><%= suggested_label.call(suggested_record) %></em>
       </td>
 <%# TAI aggiunto = prima di content_tag %>
-      <%= content_tag :td, :class => 'choice-item-label',
-                          :style => "width:70px; padding-left:10px; text-align:right;" do %>
+      <%= content_tag :td, :class => 'choice-item-label' do %>
 <%# TAI aggiunto = prima di content_tag %>
         <%= content_tag  :span,
                         :class => 'item-action-add-suggested',
-                        :style => 'cursor:pointer; font-size:0.85em; color:green;',
+                        :role => 'button', :tabindex => 0,
                         :'data-selected-id' => suggested_record.id.to_json,
                         :'data-selected-value' => suggested_label.call(suggested_record) do %>
           <%= t('.add_item') %>
