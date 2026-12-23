@@ -3,8 +3,8 @@
 <% end %>
 
 <div class="span9">
-  <div id="index-controls">
-    <%= link_to raw('<i class="icon-download-alt"></i> Genera PDF'), creators_report_path(@fond, :format => "pdf"),  {:class => "btn btn-small pdf"}  %>
+  <div id="index-controls" class="am-toolbar am-report-toolbar">
+    <%= link_to it_icon("download", "icon-xs") + " Genera PDF", creators_report_path(@fond, :format => "pdf"),  {:class => "btn btn-small btn-primary pdf"}  %>
   </div>
 
   <table class="table">

@@ -1,0 +1,13 @@
+<%# Scelta per nome quando le schede sono 100 o più: kind = fond, custodian, project; param = f, c, p (gli id servono a reports.js) %>
+<%= form_tag("/reports", :method => :get, :id => "reports-#{kind}-choice", :class => "skip-prompt") do %>
+  <%= label_tag "reports-#{kind}-name-autocomplete", intro, :class => "am-choice-label" %>
+  <div class="am-relation-search">
+    <%= it_icon("search", "icon-sm") %>
+    <%= text_field_tag :q, params[:q], :id => "reports-#{kind}-name-autocomplete",
+          :class => "autocomplete",
+          :'data-autocompletion-controller' => kind.pluralize,
+          :'data-autocompletion-action' => 'list',
+          :autocomplete => "off" %>
+    <%= hidden_field_tag param, "", :id => "reports-#{kind}-id-autocomplete" %>
+  </div>
+<% end %>

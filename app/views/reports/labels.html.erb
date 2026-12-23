@@ -3,10 +3,10 @@
 <% end %>
 
 <div class="span12">
-  <div id="index-controls">
-    <%= link_to raw('<i class="icon-download-alt"></i> Genera CSV'), labels_report_path(@fond, current_query_params({:format => "csv", :mode => nil})), {:class => "csv btn btn-small"} %>
-    <%= link_to raw('<i class="icon-download-alt"></i> Genera XLS'), labels_report_path(@fond, current_query_params({:format => "xls", :mode => nil})), {:class => "xls btn btn-small"} %>
-    <%= link_to raw('<i class="icon-download-alt"></i> Genera PDF'), labels_report_path(@fond, current_query_params({:format => "pdf", :mode => nil})), {:class => "pdf btn btn-small"} %>
+  <div id="index-controls" class="am-toolbar am-report-toolbar">
+    <%= link_to it_icon("download", "icon-xs") + " Genera CSV", labels_report_path(@fond, current_query_params({:format => "csv", :mode => nil})), {:class => "csv btn btn-small"} %>
+    <%= link_to it_icon("download", "icon-xs") + " Genera XLS", labels_report_path(@fond, current_query_params({:format => "xls", :mode => nil})), {:class => "xls btn btn-small"} %>
+    <%= link_to it_icon("download", "icon-xs") + " Genera PDF", labels_report_path(@fond, current_query_params({:format => "pdf", :mode => nil})), {:class => "pdf btn btn-small btn-primary"} %>
   </div>
 
   <%= render :partial => 'subtree_selector', :locals => {:root_id => @fond.root.id, :fond_id => @fond.id} %>

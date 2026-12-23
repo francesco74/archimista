@@ -8,13 +8,13 @@
 %>
 <input id="hdfReportSettingsCfg" type="hidden" value="<%= jsParams.to_json %>" />
 
-<div class="modal hide fade" id="report-settings-dialog">
+<div class="modal hide fade" id="report-settings-dialog" role="dialog" aria-modal="true" aria-labelledby="report-settings-title">
   <div class="modal-header">
-    <a class="close" data-dismiss="modal">×</a>
-    <h3><%= @report_settings.report_caption %>: impostazioni</h3>
+    <a class="close" data-dismiss="modal" role="button" tabindex="0" aria-label="Chiudi">×</a>
+    <h3 id="report-settings-title"><%= @report_settings.report_caption %>: impostazioni</h3>
   </div>
   <div class="modal-body">
-    <%= form_tag({:action => @report_settings.action.to_s}, {:method => :post, :id => "report-settings-dialog", :class => "skip-prompt modal-form"}) do %>
+    <%= form_tag({:action => @report_settings.action.to_s}, {:method => :post, :id => "report-settings-form", :class => "skip-prompt modal-form"}) do %>
       <ul class="nav nav-tabs" id="report-tabs">
         <% @report_settings.entities.each_with_index do |ers, entity_index| %>
           <li><a href="#<%= ers.entity_name %>" data-toggle="tab"><%= t("activerecord.models." + ers.entity_name.to_s + ".one")%></a></li>
@@ -39,13 +39,13 @@
             <div id="div<%=ers.entity_name.to_s%>-list-area" class="list-area">
               <%= label_tag "Selezionare i campi da utilizzare per il report", nil, { id: "lbl" + ers.entity_name.to_s + "-ListTitle", class: "lblListTitle" } %>
 							<div id="div<%=ers.entity_name.to_s%>-list-area-cmd" class="list-area-cmd">
-								<button id="btn<%=ers.entity_name.to_s%>-select-all" class="btn btn-small list-area-cmd-btn list-area-cmd-btn-select" tabindex="-1">
+								<button id="btn<%=ers.entity_name.to_s%>-select-all" type="button" class="btn btn-small list-area-cmd-btn list-area-cmd-btn-select">
 									Seleziona tutti i campi
 								</button>
-								<button id="btn<%=ers.entity_name.to_s%>-unselect-all" class="btn btn-small list-area-cmd-btn list-area-cmd-btn-unselect" tabindex="-1">
+								<button id="btn<%=ers.entity_name.to_s%>-unselect-all" type="button" class="btn btn-small list-area-cmd-btn list-area-cmd-btn-unselect">
 									Deseleziona tutti i campi
 								</button>
-								<button id="btn<%=ers.entity_name.to_s%>-reset" class="btn btn-small list-area-cmd-btn list-area-cmd-btn-reset" tabindex="-1">
+								<button id="btn<%=ers.entity_name.to_s%>-reset" type="button" class="btn btn-small list-area-cmd-btn list-area-cmd-btn-reset">
 									Ripristina i valori predefiniti
 								</button>
 							</div>
@@ -81,7 +81,7 @@
     <% end %>
   </div>
   <div class="modal-footer">
-    <button id="close-select-columns" class="btn" data-dismiss="modal"><%= t('cancel') %></button>
-    <button id="confirm-columns" class="submit btn btn-primary"><%= t('save_and_update') %></button>
+    <button type="button" id="close-select-columns" class="btn" data-dismiss="modal"><%= t('cancel') %></button>
+    <button type="button" id="confirm-columns" class="submit btn btn-primary"><%= t('save_and_update') %></button>
   </div>
 </div>

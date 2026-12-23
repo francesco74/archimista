@@ -55,7 +55,8 @@ $(document).ready(function () {
   });
 
   if($('#turn-off-buttons').length) {
-    $(".btn").each(function() {
+    // solo i pulsanti "Genera": quelli per scegliere un altro livello restano attivi
+    $("#index-controls .btn").each(function() {
       $(this).prop('disabled', true).addClass('disabled');
       $(this).prop("href","#");
     });

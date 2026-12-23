@@ -4,11 +4,11 @@
 
 <div class="span12">
 
-  <div id="index-controls">
-    <%= link_to raw('<i class="icon-download-alt"></i> Genera RTF'), custodian_report_path(@custodian, :format => "rtf"),  {:class => "rtf btn btn-small"}  %>
-    <%= link_to raw('<i class="icon-download-alt"></i> Genera PDF'), custodian_report_path(@custodian, :format => "pdf"),  {:class => "pdf btn btn-small"}  %>
-    <button id="select-report-columns" data-target="#report-settings-dialog" data-toggle="modal" class="btn btn-small" tabindex="-1">
-      <i class="icon-cog"></i>&nbsp;Impostazioni report
+  <div id="index-controls" class="am-toolbar am-report-toolbar">
+    <%= link_to it_icon("download", "icon-xs") + " Genera RTF", custodian_report_path(@custodian, :format => "rtf"),  {:class => "rtf btn btn-small"}  %>
+    <%= link_to it_icon("download", "icon-xs") + " Genera PDF", custodian_report_path(@custodian, :format => "pdf"),  {:class => "pdf btn btn-small btn-primary"}  %>
+    <button type="button" id="select-report-columns" data-target="#report-settings-dialog" data-toggle="modal" class="btn btn-small am-push-right">
+      <%= it_icon("settings", "icon-xs") %> Impostazioni report
     </button>
     <%= render :partial => 'reports/report_settings' %>
   </div>

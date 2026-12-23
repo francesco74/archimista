@@ -2,44 +2,43 @@
   <%= am_breadcrumb ["Report", reports_path], [@fond.name, nil] %>
 <% end %>
 
+<%
+  units = number_with_delimiter(@units_count) || "0"
+  creators = @fond.creators.size
+  report_card = lambda do |title, url, text, count: nil, enabled: true|
+    content_tag(:li, :class => "am-report-card#{' am-report-card-off' unless enabled}") do
+      heading = enabled ? link_to(title, url) : content_tag(:span, title)
+      content_tag(:h3, heading) +
+        content_tag(:p, text) +
+        (count ? content_tag(:p, count, :class => "am-report-count") : "".html_safe)
+    end
+  end
+%>
 
-<div class="span8">
-  <h2>
+<div class="span9">
+  <h2 class="am-report-title">
     <%= @fond.name %>
-    <span class="date"><%= @fond.preferred_event.try(:full_display_date) %></span>
+    <% if @fond.preferred_event.present? %><span class="date"><%= @fond.preferred_event.full_display_date %></span><% end %>
   </h2>
 
-  <!-- <h3>Placeholder</h3> -->
+  <h3 class="am-report-group">Da stampare</h3>
+  <ul class="am-report-cards">
+    <%= report_card.("Inventario", inventory_report_path(@fond),
+          "Descrizione completa del complesso, dei suoi livelli e delle unità. In PDF o RTF.") %>
+    <%= report_card.("Etichette unità", labels_report_path(@fond, :mode => "preview"),
+          "Etichette per le unità archivistiche. In PDF, CSV o XLS.",
+          :count => "#{units} unità", :enabled => @units_count > 0) %>
+  </ul>
 
-  <table class="table" style="margin-top: 1em">
-    <tbody>
-      <tr>
-        <td><%= link_to 'Inventario', inventory_report_path(@fond) %></td>
-      </tr>
-      <tr>
-        <td><%= link_to_if @units_count > 0, 'Etichette unità', labels_report_path(@fond, :mode => "preview") %>
-            (<%= number_with_delimiter(@units_count) || "0" %>)
-          </td>
-      </tr>
-    </tbody>
-  </table>
-
-  <!-- <h3>Placeholder</h3> -->
-
-  <table class="table">
-    <tbody>
-      <tr>
-        <td><%= link_to 'Struttura complesso archivistico', summary_report_path(@fond) %></td>
-      </tr>
-      <tr>
-        <td><%= link_to_if @units_count > 0, "Lista unità", units_report_path(@fond, :mode => "preview") %>
-           (<%= number_with_delimiter(@units_count) || "0" %>)</td>
-      </tr>
-      <tr>
-        <td><%= link_to_if @fond.creators.present?, "Lista soggetti produttori", creators_report_path(@fond) %>
-          (<%= @fond.creators.size || "0" %>)</td>
-      </tr>
-    </tbody>
-  </table>
-
+  <h3 class="am-report-group">Elenchi</h3>
+  <ul class="am-report-cards">
+    <%= report_card.("Struttura complesso archivistico", summary_report_path(@fond),
+          "Livelli del complesso, con estremi cronologici e numero di unità. In PDF.") %>
+    <%= report_card.("Lista unità", units_report_path(@fond, :mode => "preview"),
+          "Elenco delle unità, ordinabile per sequenza o segnatura. In PDF, CSV o XLS.",
+          :count => "#{units} unità", :enabled => @units_count > 0) %>
+    <%= report_card.("Lista soggetti produttori", creators_report_path(@fond),
+          "Soggetti produttori collegati al complesso. In PDF.",
+          :count => "#{creators} #{creators == 1 ? 'soggetto' : 'soggetti'}", :enabled => @fond.creators.present?) %>
+  </ul>
 </div>

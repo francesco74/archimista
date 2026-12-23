@@ -394,7 +394,7 @@ button.btn.btn-mini,input[type="submit"].btn.btn-mini{}
 .modal-open .popover{z-index:2060}
 .modal-open .tooltip{z-index:2070}
 .modal-backdrop.fade.in{opacity:0.8}
-.modal.fade.in{top:50%}
+.modal.fade.in{top:8%} /* come .modal più sotto: con top:50% le finestre alte uscivano dallo schermo */
 .modal-form{margin-bottom:0}
 .tooltip.in{opacity:0.8}
 .tooltip.top{margin-top:-2px}

@@ -1,10 +1,9 @@
-<%# OPTIMIZE: coerenza breadcrumbs %>
 <% content_for :status_bar do %>
   <%= am_breadcrumb(["Report"]) %>
 <% end %>
 
-<div class="span12">
-  <p style="margin-bottom: 2em;">Puoi produrre report relativi a un singolo complesso archivistico oppure per soggetto conservatore o per progetto.</p>
+<div class="span9">
+  <p>Puoi produrre report relativi a un singolo complesso archivistico oppure per soggetto conservatore o per progetto.</p>
   <ul class="nav nav-tabs" id="report-tabs">
     <li><a href="#fonds" data-toggle="tab"><%= t('fonds')%></a></li>
     <li><a href="#custodians" data-toggle="tab"><%= t('custodians')%></a></li>
@@ -28,13 +27,13 @@
                     <span class="light">(<%= fond.fond_type %>)</span>
                   <% end %>
                   </td>
-                  <td><%= l fond.updated_at, :format => :long %></td>
+                  <td class="am-updated"><%= l fond.updated_at, :format => :long %></td>
                 </tr>
               <% end %>
             </tbody>
           </table>
         <% else %>
-          <%= render :partial => "form_fonds" %>
+          <%= render "form_choice", :kind => "fond", :param => :f, :intro => "Cerca il complesso archivistico" %>
         <% end %>
       <% else %>
         <p>Non sono presenti schede complesso archivistico. Report non disponibili.</p>
@@ -53,16 +52,15 @@
                 <tr>
                   <td>
                     <%= link_to custodian.name, custodian_report_path(custodian), {:class => "export-aef-wait", "target-id".to_sym => custodian.id, "target-class" => "custodian", "target-mode" => "full"} %><br>
-<%# TAI cambiato XXXX.human_name in XXXX.model_name.human %>
                     <span class="muted"><%= custodian.num %> <%= Fond.model_name.human(:count => custodian.num.to_i).downcase %></span>
                   </td>
-                  <td><%= l custodian.updated_at, :format => :long %></td>
+                  <td class="am-updated"><%= l custodian.updated_at, :format => :long %></td>
                 </tr>
               <% end %>
             </tbody>
           </table>
         <% else %>
-          <%= render :partial => "form_custodians" %>
+          <%= render "form_choice", :kind => "custodian", :param => :c, :intro => "Cerca il soggetto conservatore" %>
         <% end %>
       <% else %>
         <p>Non sono presenti schede soggetto conservatore collegate a complessi archivistici.<br>
@@ -82,16 +80,15 @@
                 <tr>
                   <td>
                     <%= link_to project.name, project_report_path(project), {:class => "export-aef-wait", "target-id".to_sym => project.id, "target-class" => "project", "target-mode" => "full"} %><br>
-<%# TAI cambiato XXXX.human_name in XXXX.model_name.human %>
                     <span class="muted"><%= project.num %> <%= Fond.model_name.human(:count => project.num.to_i).downcase %></span>
                   </td>
-                  <td><%= l project.updated_at, :format => :long %></td>
+                  <td class="am-updated"><%= l project.updated_at, :format => :long %></td>
                 </tr>
               <% end %>
             </tbody>
           </table>
         <% else %>
-          <%= render :partial => "form_projects" %>
+          <%= render "form_choice", :kind => "project", :param => :p, :intro => "Cerca il progetto" %>
         <% end %>
       <% else %>
         <p>Non sono presenti schede progetto collegate a complessi archivistici.<br>
