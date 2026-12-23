@@ -1,101 +1,122 @@
-<% content_for :stylesheets do %>
-  <style type="text/css">
-    body { padding-top: 104px; }
+<% content_for :title, "Bacheca" %>
 
-    #status-bar { display: none; }
-    .thumbnails .logo { display: block; border: 1px solid #ccc; }
-    #supervisors .history { display: block; text-align: center; margin: 6px 0 0 6px; font-size: 10px; line-height: 10px; color: #666; }
-  </style>
-<% end %>
+<div class="am-dashboard">
+  <div class="am-dash-head">
+    <h1>Bacheca</h1>
+    <%= form_tag search_path, method: :get, class: "am-dash-search skip-prompt", role: "search" do %>
+      <%= label_tag :dash_q, "Cerca nelle schede", class: "visually-hidden" %>
+      <%= search_field_tag :q, nil, id: "dash_q", placeholder: "Cerca nelle schede…" %>
+      <button type="submit" class="btn btn-primary">
+        <%= it_icon("search", "icon-sm icon-white") %><span class="visually-hidden">Cerca</span>
+      </button>
+    <% end %>
+  </div>
 
-<div class="span6">
-  <h2 style="font-size: 14px; font-weight: normal;">Schede principali</h2>
-  <table class="table table-summary">
-    <tr>
-      <td><%= link_to t('fonds'), fonds_path %>&nbsp;(<%= number_with_delimiter(@fonds_count) %>)</td>
-      <td><%= link_to raw(t('new') + '&nbsp;&nbsp;&nbsp;'), "#add_fond_modal", { :"data-toggle" => "modal", :class => "btn btn-mini new" } %></td>
-    </tr>
-    <tr>
-      <td><%= link_to t('creators'), creators_path%>&nbsp;(<%= number_with_delimiter(@creators_count) %>)</td>
-      <td>
-        <div class="btn-group">
-          <% if current_user.is_multi_group_user?() %>
-            <%= link_to raw(t('new') + '&nbsp;&nbsp;&nbsp;'), "#add_creator_modal", { :"data-toggle" => "modal", :class => "btn btn-mini new" } %>
-          <% else %>
-            <%= link_to raw(t('new') + '&nbsp;<span class="caret"></span>'), "#", { :class => "btn btn-mini dropdown-toggle new", :'data-toggle' => "dropdown" } %>
-            <ul class="dropdown-menu">
-              <li><%= link_to t('C'), new_creator_path(:type => "C") %></li>
-              <li><%= link_to t('P'), new_creator_path(:type => "P") %></li>
-              <li><%= link_to t('F'), new_creator_path(:type => "F") %></li>
-            </ul>
+  <h2 class="am-dash-section">Schede principali</h2>
+  <div class="am-dash-cards">
+
+    <div class="card am-dash-card">
+      <div class="card-body">
+        <%= it_icon("folder", "am-dash-icon") %>
+        <p class="am-dash-count"><%= number_with_delimiter(@fonds_count) %></p>
+        <h3 class="card-title"><%= link_to t('fonds'), fonds_path %></h3>
+        <div class="am-dash-actions">
+          <%= link_to "#add_fond_modal", "data-toggle": "modal", class: "btn btn-outline-primary btn-sm" do %>
+            <%= it_icon("plus", "icon-xs icon-primary") %> <%= t('new') %>
           <% end %>
+          <%= link_to "Vai all'elenco", fonds_path, class: "am-dash-link" %>
         </div>
-      </td>
-    </tr>
-    <tr>
-      <td><%= link_to t('custodians'), custodians_path %>&nbsp;(<%= number_with_delimiter(@custodians_count) %>)</td>
-      <td>
-        <% if current_user.is_multi_group_user?() %>
-          <%= link_to raw(t('new') + '&nbsp;&nbsp;&nbsp;'), "#select_custodian_group_modal", { :"data-toggle" => "modal", :class => "btn btn-mini new" } %>
-        <% else %>
-          <%= link_to raw(t('new')+ '&nbsp;&nbsp;&nbsp;'), new_custodian_path, :class => "btn btn-mini new" %>
-        <% end %>
-      </td>
-    </tr>
-  </table>
-</div>
-
-<div style="text-align: justify;">
-  <div class="span8" style="margin-top: 1em; padding-top: 0em; border-top: 2px solid #eee;">
-    <h2 style="font-size: 14px; font-weight: normal;">
-      Benvenuto in <strong><%= "#{APP_NAME} #{APP_VERSION} #{APP_STATUS}" %></strong>
-    </h2>
-    <p>
-      Applicazione web multipiattaforma gratuita ed open source per la descrizione di archivi storici e la realizzazione di inventari, censimenti e guide.
-    </p>
-    <p>
-      <strong>Versione 4.0</strong>, a cura della Rete Documentaria Lucchese (Provincia di Lucca): piattaforma aggiornata (Ruby 3.4, Rails 8.1, MySQL 8.4), numerose correzioni di sicurezza,
-      ricerca nel backoffice (menu &laquo;Ricerca&raquo;), report PDF con Chromium, editor visuale per i testi dei gruppi e,
-      nel menu Strumenti, la pagina &laquo;Sito pubblico&raquo; per logo e testi di ArchiVista.
-      <br />
-      Sito ufficiale:&nbsp;<%= link_to_unless(APP_EDITION == "standalone", "urls.provincia.lucca.it/archimista", "https://urls.provincia.lucca.it/archimista", { target: "_blank", rel: "noopener" }) %>
-      <br />
-      Sorgenti e documentazione:&nbsp;<%= link_to_unless(APP_EDITION == "standalone", "github.com/francesco74/archimista", "https://github.com/francesco74/archimista", { target: "_blank", rel: "noopener" }) %>
-    </p>
-  </div>
-
-  <div class="span8" style="margin-top: 1em;">
-    <h2 style="font-size: 14px; font-weight: normal;">
-      <strong>Il progetto <%= "#{APP_NAME}" %></strong>
-    </h2>
-    <p>
-      Sito del progetto ICAR (versione 3.1.1):&nbsp;<%= link_to_unless(APP_EDITION == "standalone", "www.icar.beniculturali.it", "https://www.icar.beniculturali.it/attivita-e-progetti/progetti-icar-1/software-open-source-archimista-versione-311", { target: "_blank", rel: "noopener" } ) %>
-      <br />
-      Archimista nasce da un accordo tra Regione Lombardia, Regione Piemonte e Direzione Generale per gli Archivi, con il coinvolgimento di CSI Piemonte e Universit&agrave; degli Studi di Pavia. A partire dalla versione 1.1.0 il soggetto coordinatore del progetto &egrave; il Politecnico di Milano.
-      <br />
-      Dalla versione 3.0.0 alla 3.1.1 Archimista &egrave; stato sviluppato da INGLOBA360 s.r.l.
-      <br />
-      Archimista &egrave; rilasciato con licenza open source GPL nella prospettiva di incentivarne lo sviluppo e la crescita.
-      <br />
-      Archimista &egrave; realizzato nel rispetto degli standard archivistici, dei parametri del SAN e di NIERA. Gestisce oggetti digitali, profili istituzionali e profili documentali, vocabolari e tesauri, oltre a schede unità con attributi specifici per fotografie, disegni, disegni tecnici e cartografia storica.
-    </p>
-  </div>
-
-  <%# logo dell'ente, da Strumenti > "Sito pubblico" (su fondo blu come in ArchiVista) %>
-  <% site = site_setting_with_logo %>
-  <% if site %>
-    <div class="span8" style="margin-top: 3em;">
-      <% logo = image_tag(site.logo.url(:header), :alt => site.owner_name.presence || "Logo dell'ente", :style => "max-height: 64px; background: #06c; padding: 10px; border-radius: 4px;") %>
-      <%= site.owner_url.present? ? link_to(logo, site.owner_url, :target => "_blank", :rel => "noopener") : logo %>
+      </div>
     </div>
-  <% end %>
+
+    <div class="card am-dash-card">
+      <div class="card-body">
+        <%= it_icon("user", "am-dash-icon") %>
+        <p class="am-dash-count"><%= number_with_delimiter(@creators_count) %></p>
+        <h3 class="card-title"><%= link_to t('creators'), creators_path %></h3>
+        <div class="am-dash-actions">
+          <% if current_user.is_multi_group_user? %>
+            <%= link_to "#add_creator_modal", "data-toggle": "modal", class: "btn btn-outline-primary btn-sm" do %>
+              <%= it_icon("plus", "icon-xs icon-primary") %> <%= t('new') %>
+            <% end %>
+          <% else %>
+            <div class="dropdown">
+              <button type="button" class="btn btn-outline-primary btn-sm dropdown-toggle" id="dash-new-creator"
+                      data-bs-toggle="dropdown" aria-expanded="false">
+                <%= it_icon("plus", "icon-xs icon-primary") %> <%= t('new') %> <%= it_icon("expand", "icon-xs icon-primary") %>
+              </button>
+              <div class="dropdown-menu" aria-labelledby="dash-new-creator">
+                <div class="link-list-wrapper">
+                  <ul class="link-list">
+                    <% %w[C P F].each do |type| %>
+                      <li><%= link_to content_tag(:span, t(type)), new_creator_path(type: type), class: "dropdown-item list-item" %></li>
+                    <% end %>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          <% end %>
+          <%= link_to "Vai all'elenco", creators_path, class: "am-dash-link" %>
+        </div>
+      </div>
+    </div>
+
+    <div class="card am-dash-card">
+      <div class="card-body">
+        <%= it_icon("pa", "am-dash-icon") %>
+        <p class="am-dash-count"><%= number_with_delimiter(@custodians_count) %></p>
+        <h3 class="card-title"><%= link_to t('custodians'), custodians_path %></h3>
+        <div class="am-dash-actions">
+          <% new_custodian_opts = current_user.is_multi_group_user? ? ["#select_custodian_group_modal", { "data-toggle": "modal" }] : [new_custodian_path, {}] %>
+          <%= link_to new_custodian_opts[0], new_custodian_opts[1].merge(class: "btn btn-outline-primary btn-sm") do %>
+            <%= it_icon("plus", "icon-xs icon-primary") %> <%= t('new') %>
+          <% end %>
+          <%= link_to "Vai all'elenco", custodians_path, class: "am-dash-link" %>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <h2 class="am-dash-section">Informazioni</h2>
+  <div class="am-dash-info">
+    <section class="am-dash-about">
+      <h3>Benvenuto in <%= "#{APP_NAME} #{APP_VERSION} #{APP_STATUS}".strip %></h3>
+      <p>Applicazione web multipiattaforma gratuita ed open source per la descrizione di archivi storici e la realizzazione di inventari, censimenti e guide.</p>
+      <p>
+        <strong>Versione 4.0</strong>, a cura della Rete Documentaria Lucchese (Provincia di Lucca): piattaforma aggiornata (Ruby 3.4, Rails 8.1, MySQL 8.4), numerose correzioni di sicurezza,
+        ricerca nel backoffice (menu &laquo;Ricerca&raquo;), report PDF con Chromium, editor visuale per i testi dei gruppi e,
+        nel menu Strumenti, la pagina &laquo;Sito pubblico&raquo; per logo e testi di ArchiVista.
+      </p>
+      <ul class="am-dash-links">
+        <li>Sito ufficiale: <%= link_to_unless(APP_EDITION == "standalone", "urls.provincia.lucca.it/archimista", "https://urls.provincia.lucca.it/archimista", target: "_blank", rel: "noopener") %></li>
+        <li>Sorgenti e documentazione: <%= link_to_unless(APP_EDITION == "standalone", "github.com/francesco74/archimista", "https://github.com/francesco74/archimista", target: "_blank", rel: "noopener") %></li>
+      </ul>
+      <%# logo dell'ente, da Strumenti > "Sito pubblico" (su fondo blu come in ArchiVista) %>
+      <% site = site_setting_with_logo %>
+      <% if site %>
+        <div class="am-dash-owner">
+          <% logo = image_tag(site.logo.url(:header), alt: site.owner_name.presence || "Logo dell'ente") %>
+          <%= site.owner_url.present? ? link_to(logo, site.owner_url, target: "_blank", rel: "noopener") : logo %>
+        </div>
+      <% end %>
+    </section>
+
+    <section class="am-dash-about">
+      <h3>Il progetto <%= APP_NAME %></h3>
+      <p>Archimista nasce da un accordo tra Regione Lombardia, Regione Piemonte e Direzione Generale per gli Archivi, con il coinvolgimento di CSI Piemonte e Universit&agrave; degli Studi di Pavia. A partire dalla versione 1.1.0 il soggetto coordinatore del progetto &egrave; il Politecnico di Milano. Dalla versione 3.0.0 alla 3.1.1 Archimista &egrave; stato sviluppato da INGLOBA360 s.r.l.</p>
+      <p>Archimista &egrave; rilasciato con licenza open source GPL ed &egrave; realizzato nel rispetto degli standard archivistici, dei parametri del SAN e di NIERA. Gestisce oggetti digitali, profili istituzionali e profili documentali, vocabolari e tesauri, oltre a schede unit&agrave; con attributi specifici per fotografie, disegni, disegni tecnici e cartografia storica.</p>
+      <ul class="am-dash-links">
+        <li>Sito del progetto ICAR (versione 3.1.1): <%= link_to_unless(APP_EDITION == "standalone", "www.icar.beniculturali.it", "https://www.icar.beniculturali.it/attivita-e-progetti/progetti-icar-1/software-open-source-archimista-versione-311", target: "_blank", rel: "noopener") %></li>
+      </ul>
+    </section>
+  </div>
 </div>
 
-<%# hidden dialog %>
-<%= render :partial => "fonds/new_fond" %>
+<%# finestre nascoste %>
+<%= render partial: "fonds/new_fond" %>
 
-<% if current_user.is_multi_group_user?() %>
-<%= render :partial => "creators/new_creator" %>
-<%= render :partial => "custodians/custodian_group" %>
+<% if current_user.is_multi_group_user? %>
+<%= render partial: "creators/new_creator" %>
+<%= render partial: "custodians/custodian_group" %>
 <% end %>
-

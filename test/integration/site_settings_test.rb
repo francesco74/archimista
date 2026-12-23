@@ -82,7 +82,7 @@ class SiteSettingsTest < ActionDispatch::IntegrationTest
     login @admin
     get '/'
     assert_response :success
-    assert_select 'h2 strong', text: /Archimista #{Regexp.escape(APP_VERSION)}/
+    assert_select '.am-dash-about h3', text: /Archimista #{Regexp.escape(APP_VERSION)}/
     assert_match 'Versione 4.0', response.body
     assert_select 'img[src*="logo-lombardia"]', count: 0
     assert_select 'img[src*="/group_images/site/"]', count: 0
