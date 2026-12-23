@@ -92,6 +92,84 @@ module ApplicationHelper
   end
 
   # StatusBarContext
+  # Briciole di pane (Bootstrap Italia) nella barra di stato.
+  # crumbs: elementi già pronti (breadcrumb_item) o coppie [etichetta, url]; l'ultimo è la pagina corrente
+  def am_breadcrumb(*crumbs)
+    items = crumbs.compact
+    content_tag(:nav, class: "breadcrumb-container am-breadcrumb", "aria-label": "Percorso") do
+      content_tag(:ol, class: "breadcrumb") do
+        safe_join(items.each_with_index.map do |item, i|
+          last = i == items.size - 1
+          item.is_a?(Array) ? breadcrumb_item(item[0], (item[1] unless last), current: last) : item
+        end)
+      end
+    end
+  end
+
+  def breadcrumb_item(label, url = nil, current: false)
+    if current
+      content_tag(:li, label, class: "breadcrumb-item active", "aria-current": "page")
+    else
+      content_tag(:li, class: "breadcrumb-item") do
+        safe_join([url ? link_to(label, url) : label, breadcrumb_separator])
+      end
+    end
+  end
+
+  def breadcrumb_separator
+    content_tag(:span, "/", class: "separator", "aria-hidden": "true")
+  end
+
+  # Complessi archivistici / livello / livello...: ogni livello porta all'elenco delle sue unità
+  def units_breadcrumb_levels(fond, link_last: true)
+    levels = fond.path_items
+    safe_join([breadcrumb_item(t('fonds'), fonds_path)] +
+      levels.each_with_index.map do |item, i|
+        breadcrumb_item(item.name, (fond_units_path(item.id) if link_last || i < levels.size - 1))
+      end)
+  end
+
+  # Barra di stato generica: Sezione (link all'elenco) / scheda / azione
+  def status_bar_breadcrumb
+    section   = t(controller_name)
+    index_url = (url_for(controller: controller_name, action: "index", only_path: true) rescue nil)
+    return am_breadcrumb([section, nil]) if %w[index list all disabled].include?(action_name) || index_url.nil?
+
+    record = instance_variable_get("@#{controller_name.singularize}")
+    name   = record_crumb_name(record)
+    record_url = (polymorphic_path(record) rescue nil) if record&.persisted?
+
+    case action_name
+    when "new", "create" then am_breadcrumb [section, index_url], ["Nuova scheda", nil]
+    when "show"          then am_breadcrumb [section, index_url], [name || t("show_record"), nil]
+    when "edit", "update", "treeview"
+      name ? am_breadcrumb([section, index_url], [name, record_url], ["Modifica", nil]) :
+             am_breadcrumb([section, index_url], [t("edit_record"), nil])
+    else
+      name ? am_breadcrumb([section, index_url], [name, nil]) : am_breadcrumb([section, nil])
+    end
+  end
+
+  def record_crumb_name(record)
+    return nil if record.nil? || !record.respond_to?(:persisted?) || !record.persisted?
+    name = %i[display_name name short_title title full_name username].lazy.
+      map { |m| record.try(m) }.find { |v| v.is_a?(String) && v.present? }
+    name && truncate(name.squish, length: 70, separator: " ")
+  end
+
+  # Sezione / scheda della scheda a cui sono collegati oggetti digitali o immagini
+  def owner_crumbs(owner, record_url)
+    section_url = (polymorphic_path(owner.class) rescue nil)
+    name = owner.try(:display_name).presence || owner.try(:name).to_s
+    safe_join([breadcrumb_item(t(owner.class.name.underscore.pluralize), section_url),
+               breadcrumb_item(truncate(name.squish, length: 70, separator: " "), record_url)])
+  end
+
+  def unit_crumb_title(unit)
+    title = unit.title.to_s.squish.presence || "Unità #{unit.sequence_number}"
+    truncate(title, length: 70, separator: " ")
+  end
+
   def path_separator
     raw('<span class="divider">/</span>')
   end

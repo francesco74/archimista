@@ -1,8 +1,5 @@
 <% content_for :status_bar do %>
-  <h2>Controllo qualità<%= path_separator %><%= t('custodians') %></h2>
-  <div id="links">
-    <%= link_to_index "Controllo qualità", quality_checks_path %>
-  </div>
+  <%= am_breadcrumb ["Controllo qualità", quality_checks_path], [t('custodians'), nil] %>
 <% end %>
 <div class="span12">
   <%= render :partial => "custodian", :object => @custodian, as: "custodian" %>

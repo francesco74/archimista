@@ -1,5 +1,5 @@
 <% content_for :status_bar do %>
-  <h2><%= status_bar_context %></h2>
+  <%= status_bar_breadcrumb %>
   <%# if current_user.is_at_least_admin? %>
   <% if current_user.is_superadmin? || current_user.is_admin_for_some_group? %>
     <div id="links">

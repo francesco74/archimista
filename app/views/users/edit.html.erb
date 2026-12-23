@@ -1,16 +1,10 @@
 <% content_for :status_bar do %>
-  <h2>
-    <% if current_user == @user %>
-      Modifica profilo
-    <% else %>
-      <%= status_bar_context %>
-    <% end %>
-  </h2>
-  <%# if current_user.is_at_least_admin? %>
-  <% if current_user.is_superadmin? || current_user.is_admin_for_some_group? %>
-    <div id="links">
-      <%= link_to_index t('index_users'), users_path %>
-    </div>
+  <% if current_user == @user %>
+    <%= am_breadcrumb ["Modifica profilo", nil] %>
+  <% elsif current_user.is_superadmin? || current_user.is_admin_for_some_group? %>
+    <%= status_bar_breadcrumb %>
+  <% else %>
+    <%= am_breadcrumb [t('users'), nil], ["Modifica", nil] %>
   <% end %>
 <% end %>
 

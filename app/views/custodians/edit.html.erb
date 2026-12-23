@@ -1,7 +1,6 @@
 <% content_for :status_bar do %>
-  <h2><%= status_bar_context %></h2>
+  <%= status_bar_breadcrumb %>
   <div id="links">
-    <%= link_to_index t("index_custodians"), custodians_path %>
   </div>
 <% end %>
 

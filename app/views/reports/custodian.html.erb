@@ -1,8 +1,5 @@
 <% content_for :status_bar do %>
-  <h2>Report soggetto conservatore<%= path_separator %><%= @custodian.display_name %></h2>
-  <div id="links">
-    <%= link_to_index "Report", reports_path %>
-  </div>
+  <%= am_breadcrumb ["Report", reports_path], [@custodian.display_name, nil] %>
 <% end %>
 
 <div class="span12">

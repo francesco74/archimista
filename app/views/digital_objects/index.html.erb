@@ -8,12 +8,7 @@
 <% container_class "container-fluid" %>
 
 <% content_for :status_bar do %>
-<%# TAI aggiunto raw() %>
-  <h2><%= safe_path([t(@attachable.class.name.underscore.pluralize), truncate(@attachable.display_name, :length => 100), status_bar_context]) %></h2>
-  <div id="links">
-    <% target_link = @attachable.class.name == "Source" ? edit_polymorphic_path(@attachable) : polymorphic_path(@attachable) %>
-    <%= link_to_index "Scheda " + t("activerecord.models.#{@attachable.class.name.underscore}.one").downcase, target_link %>
-  </div>
+  <%= am_breadcrumb owner_crumbs(@attachable, (@attachable.is_a?(Source) ? edit_polymorphic_path(@attachable) : polymorphic_path(@attachable))), [t('index_digital_objects'), nil] %>
 <% end %>
 
 <div class="span12">

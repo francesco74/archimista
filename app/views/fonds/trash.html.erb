@@ -6,10 +6,7 @@
 <% end %>
 
 <% content_for :status_bar do %>
-  <h2><%= t('listing_fonds') %><%= path_separator %><%= @fond.name %><%= path_separator %>Cestino</h2>
-  <div id="links">
-   <%= link_to_index "Scheda complesso", treeview_fond_path(@fond) %>
-  </div>
+  <%= am_breadcrumb [t('fonds'), fonds_path], [@fond.name, treeview_fond_path(@fond)], ["Cestino", nil] %>
 <% end %>
 
 <div class="span12">

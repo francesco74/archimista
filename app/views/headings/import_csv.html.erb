@@ -1,8 +1,5 @@
 <% content_for :status_bar do %>
-  <h2><%= t('headings') %><%= path_separator %><%= t('import_heading') %></h2>
-  <div id="links">
-    <%= link_to_index t('listing_headings'), headings_path %>
-  </div>
+  <%= am_breadcrumb [t('headings'), headings_path], [t('import_heading'), nil] %>
 <% end %>
 
 <div class="span12">

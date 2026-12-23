@@ -1,9 +1,8 @@
 <% container_class "container-fluid" %>
 
 <% content_for :status_bar do %>
-  <h2><%= status_bar_context %></h2>
+  <%= status_bar_breadcrumb %>
   <div id="links">
-    <%= link_to_index "Lista complessi", fonds_path %>
   </div>
 <% end %>
 
@@ -11,7 +10,7 @@
 
 <div id="treeview-content" class="span12">
   <div id="tree-wrapper" class="span3" style="width: <%= css_size_by_cookie("tree_width", "280") %>;">
-    <nav id="tree" aria-label="Struttura del complesso archivistico">
+    <nav id="tree" class="am-tree" aria-label="Struttura del complesso archivistico">
 <%# filled by jsTree %>
     </nav>
     <div id="tree-controls">

@@ -27,11 +27,7 @@
 %>
 
 <% content_for :status_bar do %>
-  <h2><%= safe_path([t(@group.class.name.underscore.pluralize), truncate(@group.name, :length => 100), context_caption]) %></h2>
-  <div id="links">
-    <% target_link = edit_group_path(@group) %>
-    <%= link_to_index "Scheda " + t("activerecord.models.#{@group.class.name.underscore}.one").downcase, target_link %>
-  </div>
+  <%= am_breadcrumb owner_crumbs(@group, edit_group_path(@group)), [context_caption, nil] %>
 <% end %>
 
 <div class="span12">

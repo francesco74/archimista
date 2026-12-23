@@ -11,10 +11,7 @@
 %>
 
 <% content_for :status_bar do %>
-    <h2><%= safe_path([t(@group.class.name.underscore.pluralize), @group.name, context_caption, t("edit_record")]) %></h2>
-  <div id="links">
-    <%= link_to_index goto_list_caption, @group_image.group_group_images_path(@group) %>
-  </div>
+  <%= am_breadcrumb owner_crumbs(@group, edit_group_path(@group)), [goto_list_caption, @group_image.group_group_images_path(@group)], ["Modifica", nil] %>
 <% end %>
 
 <%= render :partial => "form_single" %>

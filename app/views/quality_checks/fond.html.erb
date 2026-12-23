@@ -1,12 +1,5 @@
 <% content_for :status_bar do %>
-  <% if params[:complete] %>
-    <h2>Controllo qualità<%= path_separator %>descrizione completa</h2>
-  <% else %>
-    <h2>Controllo qualità<%= path_separator %>complesso archivistico</h2>
-  <% end %>
-  <div id="links">
-    <%=  link_to_index "Controllo qualità", quality_checks_path %>
-  </div>
+  <%= am_breadcrumb ["Controllo qualità", quality_checks_path], [(params[:complete] ? "Descrizione completa" : "Complesso archivistico"), nil] %>
 <% end %>
 
 <div class="span12">

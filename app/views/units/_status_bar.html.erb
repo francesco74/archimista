@@ -1,19 +1,26 @@
 <% content_for :status_bar do %>
-  <div class="dropdown" id="jump-to-wrap">
-    <button id="jump-to" class="btn btn-small dropdown-toggle" data-toggle="dropdown" title="Vai alle unit&agrave;" tabindex="-1">
-      <i class="icon-align-left"></i>
-    </button>
-    <%= render :partial => 'units/jump_to', :locals => {:fond => @fond, :root => @fond.root} %>
-  </div>
-
-  <h2>
-    <%= t('listing_units') %>:
-    <% @fond.path_items.each_with_index do |item, index| %>
-      <%= path_separator unless index == 0 %>
-      <%= link_to_unless item.id == params[:fond_id].to_i, item.name, fond_units_path(item.id) %>
+  <% levels = @fond.path_items %>
+  <nav class="breadcrumb-container am-breadcrumb" aria-label="Percorso">
+    <ol class="breadcrumb">
+      <%= breadcrumb_item t('fonds'), fonds_path %>
+      <% levels[0..-2].each do |item| %>
+        <%= breadcrumb_item item.name, (action_name == "gridview" ? gridview_fond_units_path(item.id) : fond_units_path(item.id)) %>
+      <% end %>
+      <%# livello corrente: apre l'albero per passare alle unità di un altro livello %>
+      <li class="breadcrumb-item dropdown" id="jump-to-wrap">
+        <button id="jump-to" type="button" class="am-crumb-toggle dropdown-toggle" data-toggle="dropdown"
+                aria-haspopup="true" title="Scegli un altro livello del complesso">
+          <span><%= levels.last.name %></span><%= it_icon("expand", "icon-xs") %>
+        </button>
+        <%= render partial: 'units/jump_to', locals: { fond: @fond, root: @fond.root } %>
+        <%= breadcrumb_separator %>
+      </li>
+      <li class="breadcrumb-item active" aria-current="page"><%= t('listing_units') %></li>
+    </ol>
+  </nav>
+  <div class="am-status-actions">
+    <%= link_to treeview_fond_path(@fond.id), class: "btn btn-outline-primary btn-sm" do %>
+      <%= it_icon("pencil", "icon-xs") %> Scheda del livello
     <% end %>
-  </h2>
-  <div id="links">
-    <%= link_to_index "Scheda complesso", treeview_fond_path(@fond.id) %>
   </div>
 <% end %>

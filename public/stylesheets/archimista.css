@@ -249,36 +249,36 @@ svg.icon.icon-sm { width: 1.5rem; height: 1.5rem; }
 #tree-wrapper { background: #f5f7fa; border-right: 1px solid var(--am-border); overflow: visible; }
 #treeview-content #main { border-left: 0; }
 #tree { bottom: 3.25rem; padding: .75rem .5rem 1rem .25rem; background: transparent; font-size: .9375rem; }
-#tree.jstree-apple > ul { background: none; }
-#tree.jstree-apple.jstree-focused { background: transparent; }
-#tree.jstree li { min-height: 1.875rem; line-height: 1.875rem; white-space: nowrap; background: none !important; margin-left: 1.125rem; }
-#tree.jstree > ul > li { margin-left: 0; }
+.am-tree.jstree-apple > ul { background: none; }
+.am-tree.jstree-apple.jstree-focused { background: transparent; }
+.am-tree.jstree li { min-height: 1.875rem; line-height: 1.875rem; white-space: nowrap; background: none !important; margin-left: 1.125rem; }
+.am-tree.jstree > ul > li { margin-left: 0; }
 /* freccia apri/chiudi */
-#tree.jstree li > ins.jstree-icon { position: relative; width: 1.25rem; height: 1.875rem; vertical-align: top; background: none !important; cursor: pointer; }
-#tree.jstree li.jstree-closed > ins.jstree-icon::before,
-#tree.jstree li.jstree-open > ins.jstree-icon::before {
+.am-tree.jstree li > ins.jstree-icon { position: relative; width: 1.25rem; height: 1.875rem; vertical-align: top; background: none !important; cursor: pointer; }
+.am-tree.jstree li.jstree-closed > ins.jstree-icon::before,
+.am-tree.jstree li.jstree-open > ins.jstree-icon::before {
   content: ""; position: absolute; left: .35rem; top: 50%; width: .45rem; height: .45rem;
   border: solid var(--am-muted); border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg);
 }
-#tree.jstree li.jstree-closed > ins.jstree-icon::before { transform: translateY(-50%) rotate(-45deg); left: .25rem; }
-#tree.jstree li > ins.jstree-icon:hover::before { border-color: var(--am-primary); }
+.am-tree.jstree li.jstree-closed > ins.jstree-icon::before { transform: translateY(-50%) rotate(-45deg); left: .25rem; }
+.am-tree.jstree li > ins.jstree-icon:hover::before { border-color: var(--am-primary); }
 /* nome del livello: va a capo invece di essere tagliato */
-#tree.jstree a {
+.am-tree.jstree a {
   display: inline-block; max-width: calc(100% - 1.5rem); height: auto; margin: .125rem 0; padding: .2rem .5rem .2rem .35rem;
   line-height: 1.35; white-space: normal; vertical-align: top; color: var(--am-ink); text-shadow: none;
   border: 0; border-radius: 4px; text-decoration: none;
 }
-#tree.jstree a > ins.jstree-icon {
+.am-tree.jstree a > ins.jstree-icon {
   width: 1rem; height: 1rem; margin: 0 .4rem 0 0; vertical-align: -.15rem; background-position: center !important; background-size: contain !important;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%235c8fd6' d='M2 5.5A1.5 1.5 0 0 1 3.5 4H9l2 2h9.5A1.5 1.5 0 0 1 22 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5z'/%3E%3C/svg%3E") !important;
 }
-#tree.jstree a.jstree-loading > ins.jstree-icon { background-image: url("../javascripts/jsTree/themes/apple/throbber.gif") !important; background-size: auto !important; }
-#tree.jstree a.jstree-hovered { background: #e3edf9; border: 0; padding: .2rem .5rem .2rem .35rem; text-shadow: none; }
-#tree.jstree a.jstree-clicked { background: var(--am-primary); color: #fff; border: 0; padding: .2rem .5rem .2rem .35rem; }
-#tree.jstree a.jstree-clicked > ins.jstree-icon { filter: brightness(0) invert(1); }
-#tree.jstree li[data-is-root="true"] > a { font-weight: 700; }
-#tree.jstree a:focus-visible { outline: 2px solid var(--am-focus); outline-offset: 1px; }
-#tree.jstree input.jstree-rename-input, #tree .jstree-rename-input { font-size: .9375rem; padding: .1rem .3rem; border: 1px solid var(--am-primary); border-radius: 3px; }
+.am-tree.jstree a.jstree-loading > ins.jstree-icon { background-image: url("../javascripts/jsTree/themes/apple/throbber.gif") !important; background-size: auto !important; }
+.am-tree.jstree a.jstree-hovered { background: #e3edf9; border: 0; padding: .2rem .5rem .2rem .35rem; text-shadow: none; }
+.am-tree.jstree a.jstree-clicked { background: var(--am-primary); color: #fff; border: 0; padding: .2rem .5rem .2rem .35rem; }
+.am-tree.jstree a.jstree-clicked > ins.jstree-icon { filter: brightness(0) invert(1); }
+.am-tree.jstree li[data-is-root="true"] > a { font-weight: 700; }
+.am-tree.jstree a:focus-visible { outline: 2px solid var(--am-focus); outline-offset: 1px; }
+.am-tree.jstree input.jstree-rename-input, #tree .jstree-rename-input { font-size: .9375rem; padding: .1rem .3rem; border: 1px solid var(--am-primary); border-radius: 3px; }
 #jstree-marker.jstree-apple { filter: hue-rotate(180deg); }
 
 /* comandi sotto l'albero */
@@ -295,3 +295,42 @@ svg.icon.icon-sm { width: 1.5rem; height: 1.5rem; }
 
 /* master.css fissa tutte le select a 140px: si adattano al contenuto */
 #content select { width: auto; min-width: 4rem; max-width: 100%; }
+
+/* Briciole di pane nella barra di stato */
+#header #status-bar .am-breadcrumb { min-width: 0; flex: 1 1 auto; }
+#header #status-bar .breadcrumb { margin: 0; padding: 0; background: none; flex-wrap: wrap; align-items: center; font-size: 1rem; line-height: 1.4; }
+#header #status-bar .breadcrumb-item { display: inline-flex; align-items: center; padding: 0; color: var(--am-ink); }
+#header #status-bar .breadcrumb-item + .breadcrumb-item { padding-left: 0; }
+#header #status-bar .breadcrumb-item + .breadcrumb-item::before { display: none; }
+#header #status-bar .breadcrumb-item a { text-decoration: none; }
+#header #status-bar .breadcrumb-item a:hover { text-decoration: underline; }
+#header #status-bar .breadcrumb-item .separator { display: inline-block; padding: 0 .5rem; color: #8e9195; }
+#header #status-bar .breadcrumb-item.active { font-weight: 600; color: var(--am-ink); }
+.am-status-actions { display: flex; gap: .5rem; flex: 0 0 auto; }
+.am-status-actions .btn { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .75rem; font-size: .875rem; line-height: 1.3; }
+.am-status-actions .btn .icon { fill: currentColor; }
+.am-status-actions .btn:hover .icon { fill: #fff; }
+
+/* Livello corrente con il menu per passare a un altro livello */
+#jump-to-wrap { float: none; position: relative; }
+#header #status-bar .am-crumb-toggle {
+  display: inline-flex; align-items: center; gap: .3rem; margin: 0; padding: .1rem .4rem; font: inherit; color: var(--am-primary);
+  background: #fff; border: 1px solid var(--am-border); border-radius: 4px; cursor: pointer;
+}
+#header #status-bar .am-crumb-toggle:hover, #jump-to-wrap.open .am-crumb-toggle { border-color: var(--am-primary); background: #e3edf9; }
+#header #status-bar .am-crumb-toggle .icon { width: 1rem; height: 1rem; fill: currentColor; transition: transform .15s; }
+#jump-to-wrap.open .am-crumb-toggle .icon { transform: rotate(180deg); }
+#jump-to-wrap > .dropdown-menu#jump-to-dialog {
+  top: calc(100% + .4rem); left: 0; margin: 0; width: min(42rem, 90vw); height: auto; max-height: min(30rem, 70vh);
+  padding: 0; border: 1px solid #e3e4e6; border-radius: 6px; box-shadow: 0 8px 24px rgba(23, 50, 77, .18); overflow: hidden;
+}
+#jump-to-tree { height: auto; max-height: min(30rem, 70vh); padding: .5rem .5rem .75rem .25rem; overflow: auto; font-size: .9375rem; }
+#jump-to-tree em { font-style: normal; color: var(--am-muted); font-size: .875rem; }
+#jump-to-tree.jstree a.jstree-clicked em { color: #fff; }
+#header #status-bar .breadcrumb .breadcrumb-item a { color: var(--am-primary); font-weight: 400; }
+#header #status-bar .breadcrumb .breadcrumb-item.active { font-weight: 600; color: var(--am-ink); }
+#header #status-bar #links:not(:has(*)) { display: none; }
+/* l'albero dei livelli sta dentro le briciole: i colori dei link delle briciole non devono valere qui */
+#header #status-bar #jump-to-tree a { color: var(--am-ink); font-weight: 400; }
+#header #status-bar #jump-to-tree a:hover { text-decoration: none; }
+#header #status-bar #jump-to-tree a.jstree-clicked { color: #fff; font-weight: 600; }

@@ -1,5 +1,5 @@
 <% content_for :status_bar do %>
-  <h2><%= status_bar_context %></h2>
+  <%= status_bar_breadcrumb %>
   <% if current_user.is_superadmin? %>
     <div id="links">
       <%= link_to "Vai alla lista gruppi", groups_path %>

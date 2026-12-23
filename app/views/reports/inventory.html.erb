@@ -1,8 +1,5 @@
 <% content_for :status_bar do %>
-  <h2>Report complesso archivistico<%= path_separator %><%= link_to @root_fond.name, dashboard_report_path %><%= path_separator %>Inventario</h2>
-  <div id="links">
-    <%= link_to_index "Report", reports_path %>
-  </div>
+  <%= am_breadcrumb ["Report", reports_path], [@root_fond.name, dashboard_report_path], ["Inventario", nil] %>
 <% end %>
 <div class="span9">
   <div id="index-controls">

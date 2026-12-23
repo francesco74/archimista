@@ -1,10 +1,7 @@
 <% container_class "container-fluid" %>
 
 <% content_for :status_bar do %>
-  <h2><%= t('listing_fonds') %><%= path_separator %><%= t('import_tree') %></h2>
-  <div id="links">
-    <%= link_to_index "Lista complessi", fonds_path %>
-  </div>
+  <%= am_breadcrumb [t('fonds'), fonds_path], [t('import_tree'), nil] %>
 <% end %>
 
 <div class="span8">

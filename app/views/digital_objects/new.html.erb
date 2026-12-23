@@ -1,11 +1,7 @@
 <% container_class "container-fluid" %>
 
 <% content_for :status_bar do %>
-<%# TAI aggiunto raw() %>
-  <h2><%= safe_path([t(@attachable.class.name.underscore.pluralize), @attachable.display_name, t('new_digital_object')]) %></h2>
-  <div id="links">
-	<%= link_to_index t('index_digital_objects'), polymorphic_path([@attachable, :digital_objects]) %>
-  </div>
+  <%= am_breadcrumb owner_crumbs(@attachable, (@attachable.is_a?(Source) ? edit_polymorphic_path(@attachable) : polymorphic_path(@attachable))), [t('index_digital_objects'), polymorphic_path([@attachable, :digital_objects])], [t('new_digital_object'), nil] %>
 <% end %>
 
 <%= render :partial => "form" %>
