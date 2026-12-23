@@ -9,8 +9,10 @@ class GroupsController < ApplicationController
     @assets = DigitalObject.group("group_id").sum(:asset_file_size)
   end
 
+  # Non c'è una scheda gruppo (la vista non è mai esistita: /groups/:id dava errore):
+  # si va alla modifica, se permessa, altrimenti all'elenco.
   def show
-    @group = Group.find(params[:id])
+    redirect_to(can?(:update, @group) ? edit_group_path(@group) : groups_path)
   end
 
   def new
