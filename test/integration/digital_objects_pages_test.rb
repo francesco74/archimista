@@ -56,4 +56,16 @@ class DigitalObjectsPagesTest < ActionDispatch::IntegrationTest
     assert_equal ['Complessi archivistici', 'Fondo A', 'Serie B'], crumbs[0, 3]
     assert_select '#status-bar nav.am-breadcrumb a[href=?]', "/fonds/#{@fond.id}"
   end
+
+  test "scheda unità: un solo link agli oggetti digitali, con il numero leggibile" do
+    unit = create_unit(@fond, 'Registro D')
+    obj = DigitalObject.new(attachable: unit, title: 'Carta 1', asset_file_name: 'c1.jpg',
+                            asset_content_type: 'image/jpeg', asset_file_size: 1000, group_id: @group.id)
+    obj.save!(validate: false)
+    get "/units/#{unit.id}/edit"
+    assert_response :success
+    assert_select "a[href=?]", "/units/#{unit.id}/digital_objects", 1
+    assert_select "a[href=?] span.badge.am-count", "/units/#{unit.id}/digital_objects", text: '1'
+    assert_select 'a.badge', 0
+  end
 end

@@ -32,8 +32,8 @@
       <% if %w[new create].include?(action_name) %>
         <span class="muted"><%= t('group_carousel_images') %></span>
       <% else %>
-        <%= link_to_carousel_images_by_count(@group.carousel_images.count, t('group_carousel_images'), @group) %>
-        <%= link_to_carousel_images_by_count(@group.carousel_images.count, @group.carousel_images.count, @group, :class => "badge") unless @group.carousel_images.count == 0 %>
+        <% count = @group.carousel_images.count %>
+        <%= link_to_carousel_images_by_count(count, label_with_count(t('group_carousel_images'), count), @group) %>
       <% end %>
     </div>
   <% else %>
@@ -47,8 +47,8 @@
       <% if %w[new create].include?(action_name) %>
         <span class="muted"><%= t('group_logo_images') %></span>
       <% else %>
-        <%= link_to_logo_images_by_count(@group.logo_images.count, t('group_logo_images'), @group) %>
-        <%= link_to_logo_images_by_count(@group.logo_images.count, @group.logo_images.count, @group, :class => "badge") unless @group.logo_images.count == 0 %>
+        <% count = @group.logo_images.count %>
+        <%= link_to_logo_images_by_count(count, label_with_count(t('group_logo_images'), count), @group) %>
       <% end %>
     </div>
   <% else %>

@@ -141,8 +141,8 @@
         <% if %w[new create new_iccd].include?(action_name) %>
           <span class="muted"><%= t('digital_objects') %></span>
         <% else %>
-          <%= link_to_digital_objects_by_count(object.digital_objects.count, t('digital_objects'), object) %>
-          <%= link_to_digital_objects_by_count(object.digital_objects.count, object.digital_objects.count, object, :class => "badge") unless object.digital_objects.count == 0 %>
+          <% count = object.digital_objects.count %>
+          <%= link_to_digital_objects_by_count(count, label_with_count(t('digital_objects'), count), object) %>
         <% end %>
       </div>
     <% else %>

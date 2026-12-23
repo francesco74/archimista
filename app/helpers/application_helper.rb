@@ -275,6 +275,12 @@ module ApplicationHelper
     link_to(name, "javascript:void(0)", :class => "add_child anag_child", :"data-association" => association, :replace_reference => replace_reference_string)
   end
 
+  # Testo di un link seguito dal numero di elementi (oggetti digitali, immagini), se ce ne sono
+  def label_with_count(label, count)
+    return label if count.to_i.zero?
+    safe_join([label, " ", content_tag(:span, count, class: "badge am-count")])
+  end
+
   def link_to_digital_objects_by_count(digital_objects_count, name, object, html_options = {})
     target_link = if digital_objects_count > 0
       polymorphic_path([object, :digital_objects])

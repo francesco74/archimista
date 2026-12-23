@@ -869,3 +869,7 @@ td.am-updated { white-space: nowrap; color: var(--am-muted); font-size: .875rem;
 
 /* Oggetti digitali senza ImageMagick sul server */
 .am-im-missing { display: block; color: var(--am-muted); font-size: .875rem; }
+
+/* Numero di oggetti digitali / immagini accanto al link */
+a .badge.am-count { display: inline-block; min-width: 1.5em; margin-left: .25rem; padding: .15em .45em; border-radius: 1em;
+  background: var(--am-primary); color: #fff; font-size: .8125rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; vertical-align: .1em; }
