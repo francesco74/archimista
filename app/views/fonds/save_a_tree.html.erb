@@ -5,51 +5,49 @@
 <% end %>
 
 <div class="span8">
-<%# TAI aggiunto = prima di form_tag %>
-  <%= form_tag({:action => 'saving_the_tree'}, {:method => 'post', :class => "skip-prompt"}) do %>
-  
-	<% if current_user.is_multi_group_user?() %>
-		<div style="margin-bottom: 10px;">
-			<div style="text-align: justify;">
-				Per eseguire l'operazione è necessario selezionare il gruppo cui associare il nuovo complesso archivistico scegliendolo tra i gruppi associati all'utente corrente.
-			</div>
-			<div style="margin-top: 10px;">
-				<%= label_tag :group_id, raw(t('devise.attributes.group_id') + required_marker + '<span class="inline-msg hide">obbligatorio</span>'), :class => "control-label" %>            
-				<%= select :tree, :group_id, rel_user_groups_select(current_user.rel_user_groups), {:prompt => t('devise.attributes.group_id_prompt'), :selected => current_user.rel_user_groups[0].group_id} %>
-			</div>
-		</div>
-	<% else %>
-		<%= hidden_field_tag 'tree[group_id]', current_ability.target_group_id %>
-	<% end %>
-	
-  <p style="margin-bottom: 2em;">Scrivi la struttura del complesso archivistico nel campo di testo, un livello per riga, oppure scegli un modello predefinito liberamente modificabile.</p>
+  <%= form_tag({:action => 'saving_the_tree'}, {:method => 'post', :class => "skip-prompt am-form am-form-wide"}) do %>
+    <% if current_user.is_multi_group_user? %>
+      <%= label_tag "tree_group_id", raw(t('devise.attributes.group_id') + required_marker) %>
+      <%= select :tree, :group_id, rel_user_groups_select(current_user.rel_user_groups), { :prompt => t('devise.attributes.group_id_prompt'), :selected => current_user.rel_user_groups[0].group_id }, :"aria-describedby" => "tree-group-help" %>
+      <p class="help-block" id="tree-group-help">Il gruppo a cui associare il nuovo complesso archivistico.</p>
+    <% else %>
+      <%= hidden_field_tag 'tree[group_id]', current_ability.target_group_id %>
+    <% end %>
 
-	<p>
-    <%= select(:tree, :predefined_templates, options_from_collection_for_select(@select_options, 'first', 'last'), {:prompt => "--- Scegli modello predefinito ---"}, { :id => 'template-selector', :class => "span5" }) %>
-  </p>
-  <p>
-    <%= text_area_tag :tree_template, content = params[:tree_template], :id => 'template-text', :style => "width: 98%; height: 40em;" %>
-  </p>
-  <p><%= submit_tag t('import_tree'), :class => "btn btn-primary" %></p>
-<% end %>
-</div>
+    <%= label_tag "template-selector", "Modello predefinito" %>
+    <%= select(:tree, :predefined_templates, options_from_collection_for_select(@select_options, 'first', 'last'), { :prompt => "Nessuno: scrivo la struttura" }, { :id => 'template-selector', :"aria-describedby" => "template-help" }) %>
+    <p class="help-block" id="template-help">Il modello scelto viene copiato nel campo qui sotto, dove si può modificare.</p>
 
-<div class="span4">
-    <p><strong>Regole</strong></p>
-    <p>La denominazione del livello deve essere preceduta dal carattere <code>#</code>.</p>
-    <p>Le occorrenze del carattere # denotano il livello: # significa primo livello, ## secondo livello, ### terzo livello, ecc.</p>
-    <p>Dopo il livello, è possibile inserire la tipologia del complesso preceduta dal carattere <code>@</code>.</p>
-    <p>Esempio:</p>
-    <p><pre># Fondo Tal dei Tali @ fondo</pre></p>
+    <%= label_tag "template-text", "Struttura del complesso, un livello per riga" %>
+    <%= text_area_tag :tree_template, params[:tree_template], :id => 'template-text', :rows => 24, :spellcheck => false, :class => "am-tree-text", :"aria-describedby" => "tree-rules-title" %>
 
-    <p style="margin-top: 2em;"><%= link_to "Lista delle tipologie valide", "#", :'data-toggle' => "collapse", :'data-target' => "#fond-types" %></p>
-    <div id="fond-types" class="collapse">
-      <ul>
-      <% @fond_types.each do |ft| %>
-        <li><%= ft %></li>
-      <% end %>
-      </ul>
+    <div class="form-actions">
+      <%= submit_tag t('import_tree'), :class => "btn btn-primary" %>
+      <%= link_to t('cancel'), fonds_path, :class => "btn" %>
     </div>
+  <% end %>
 </div>
 
-</div>
+<aside class="span4 am-note" aria-labelledby="tree-rules-title">
+  <h2 id="tree-rules-title">Regole</h2>
+  <p>Ogni livello inizia con il carattere <code>#</code>, ripetuto quante volte indica la profondità:
+    <code>#</code> primo livello, <code>##</code> secondo, <code>###</code> terzo e così via.</p>
+  <p>Dopo la denominazione si può indicare la tipologia, preceduta da <code>@</code>.</p>
+  <p>Esempio:</p>
+  <pre class="am-csv-sample"># Fondo Tal dei Tali @ fondo
+## Carteggio @ serie
+### Lettere @ sottoserie</pre>
+
+  <p class="am-qc">
+    <button type="button" class="am-qc-toggle collapsed" data-toggle="collapse" data-target="#fond-types" aria-expanded="false" aria-controls="fond-types">
+      Tipologie valide <span class="am-qc-more">Mostra</span>
+    </button>
+  </p>
+  <div id="fond-types" class="collapse">
+    <ul>
+    <% @fond_types.each do |ft| %>
+      <li><%= ft %></li>
+    <% end %>
+    </ul>
+  </div>
+</aside>

@@ -18,32 +18,18 @@ $(document).ready(function () {
   // empty trash
   $(document).ajaxStop($.unblockUI);
 
-  // FIXME: dismettere dialog JqueryUI
-  $("#confirm-empty-trash").dialog({
-    width: 400,
-    buttons: {
-      "Annulla": function() {
-        disabled: true,
-        $(this).dialog("close");
-      },
-      "Vuota il Cestino": function() {
-        disabled: true,
-        $(this).dialog("close");
-        $.blockUI({ message: 'Eliminazione in corso...' });
-        $.ajax({
-          type: "DELETE",
-          url: '/fonds/' + $(this).attr("data-fond-id") + '/destroy_subtree',
-          success: function(){
-            location.reload();
-          }
-        });
-      }
-    }
-  });
-
-  $("#empty-trash").click(function() {
-    $("#confirm-empty-trash").dialog("open");
-    return false;
+  // Conferma nativa, come per gli altri "Elimina" (data-confirm)
+  $("#empty-trash").on("click", function(event) {
+    event.preventDefault();
+    var box = $("#confirm-empty-trash");
+    var message = box.find("p").map(function() { return $(this).text(); }).get().join("\n");
+    if (!window.confirm(message)) { return; }
+    $.blockUI({ message: 'Eliminazione in corso...' });
+    $.ajax({
+      type: "DELETE",
+      url: '/fonds/' + box.attr("data-fond-id") + '/destroy_subtree',
+      success: function() { location.reload(); }
+    });
   });
 
 });

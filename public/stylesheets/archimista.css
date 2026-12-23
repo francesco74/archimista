@@ -842,3 +842,19 @@ td.am-updated { white-space: nowrap; color: var(--am-muted); font-size: .875rem;
 .am-record-facts dd { margin: 0; }
 .am-linked-units .am-col-num { width: 4rem; text-align: right; color: var(--am-muted); }
 .am-linked-units .am-unit-path { font-size: .875rem; color: var(--am-muted); }
+
+/* Importa struttura */
+#content form.am-form-wide { max-width: none; }
+#content .am-tree-text { width: 100%; max-width: 100%; font-family: var(--bs-font-monospace, monospace); font-size: .875rem; line-height: 1.5; }
+.am-note .am-qc { margin: 1rem 0 0; }
+#content .am-note .am-qc-toggle { padding-left: 0; color: var(--am-primary); font-weight: 600; }
+.am-note #fond-types ul { columns: 2; margin: .5rem 0 0; padding-left: 1.25rem; font-size: .875rem; }
+
+/* Cestino */
+#content .am-trash-actions { white-space: nowrap; text-align: right; }
+#content .am-trash-actions form { display: inline-block; margin: 0 .35rem 0 0; }
+#content .am-trash-actions .btn { display: inline-flex; align-items: center; gap: .3rem; }
+#content .am-trash-actions .btn .icon, #content .am-toolbar .btn .icon { fill: currentColor; }
+#content .am-trash .tree-item { max-width: 40rem; overflow: hidden; }
+#content #index-controls .am-lead { margin: 0; }
+#content .am-trash td.am-updated { text-align: left; }

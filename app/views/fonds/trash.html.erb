@@ -11,52 +11,52 @@
 
 <div class="span12">
 <% if @trashed_roots.size > 0 %>
-  <p><%= link_to "Vuota il Cestino", "#", :id => "empty-trash", :class => "btn btn-small btn-primary pull-right" %></p>
-  <p style="margin: 0 0 2em 0">Puoi ripristinare / eliminare i singoli elementi oppure vuotare il cestino.</p>
+  <div id="index-controls" class="am-toolbar">
+    <p class="am-lead">Puoi ripristinare o eliminare i singoli elementi, oppure vuotare il cestino.</p>
+    <div class="am-toolbar-group am-push-right">
+      <%= link_to it_icon("delete", "icon-xs") + " Vuota il cestino", "#", :id => "empty-trash", :class => "btn btn-outline-danger", :role => "button" %>
+    </div>
+  </div>
 
-  <table class="table">
+  <table class="table am-trash">
+    <caption class="visually-hidden">Elementi nel cestino</caption>
     <thead>
       <tr>
-        <th>Eliminato</th>
-        <th>Denominazione</th>
-        <th>&nbsp;</th>
-        <th>&nbsp;</th>
+        <th scope="col">Eliminato</th>
+        <th scope="col">Denominazione</th>
+        <th scope="col"><span class="visually-hidden">Azioni</span></th>
       </tr>
     </thead>
     <tbody>
       <% @trashed_roots.each do |trashed_root| %>
       <tr>
-        <td><%= l trashed_root.updated_at, :format => :long %></td>
+        <td class="am-updated"><%= l trashed_root.updated_at, :format => :long %></td>
         <td>
-          <div class="tree-item span8" style="overflow: hidden"
+          <div class="tree-item am-tree"
                data-record-id="<%= trashed_root.id %>"
-               data-tree-path="<%= trashed_subtree_fond_path(trashed_root) %>">
-          </div>
+               data-tree-path="<%= trashed_subtree_fond_path(trashed_root) %>"><%= trashed_root.name %></div>
         </td>
-        <td>
-<%# TAI aggiunto = prima di form_tag %>
-          <%= form_tag(
-            {:action => 'restore_subtree', :id => trashed_root.id},
-            {:method => 'PUT'}) do %>
-            <div><%= submit_tag "Ripristina", :class => "btn btn-mini btn-success pull-right"%></div>
+        <td class="am-trash-actions">
+          <%= form_tag({:action => 'restore_subtree', :id => trashed_root.id}, {:method => 'PUT'}) do %>
+            <%= button_tag it_icon("restore", "icon-xs") + " Ripristina", :type => "submit", :class => "btn btn-sm btn-outline-primary", :"aria-label" => "Ripristina #{trashed_root.name}" %>
           <% end %>
+          <%= link_to it_icon("delete", "icon-xs") + " Elimina", destroy_subtree_fond_path(trashed_root.id),
+                :data => { :confirm => "Sei sicuro di voler eliminare definitivamente questo livello e i livelli dipendenti?\nNon puoi annullare questa azione" },
+                :method => :delete, :class => "btn btn-sm btn-outline-danger", :"aria-label" => "Elimina definitivamente #{trashed_root.name}" %>
         </td>
-        <%# TODO: aggiungere custom dialog; valutare se usare ajax anche qui %>
-        <td><%=  link_to 'Elimina', destroy_subtree_fond_path(trashed_root.id), :confirm => "Sei sicuro di voler eliminare definitivamente questo livello e i livelli dipendenti?\nNon puoi annullare questa azione", :method => :delete, :class => "btn btn-mini btn-danger pull-right confirm" %></td>
       </tr>
       <% end %>
     </tbody>
   </table>
 
-  <%# TODO: dialog bootstrap %>
-  <div id="confirm-empty-trash" title="Cestino" data-fond-id="<%= @fond.id %>" style="display:none;">
+<div id="confirm-empty-trash" data-fond-id="<%= @fond.id %>" hidden>
     <p>Sei sicuro di voler eliminare definitivamente gli elementi contenuti nel Cestino?</p>
     <p><%= t('alert_no_recovery') %></p>
   </div>
 
 <% else %>
   <p>Non ci sono elementi nel cestino.</p>
-  <p>Torna alla scheda <%= link_to "#{@fond.name}", treeview_fond_path(@fond) %></p>
+  <p><%= link_to "Torna al complesso #{@fond.name}", treeview_fond_path(@fond) %></p>
 <% end %>
 </div>
 
