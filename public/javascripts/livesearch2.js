@@ -19,7 +19,7 @@ jQuery.fn.liveUpdate = function (list, options) {
   function fill(data) {
     var items = [];
     $.each(data, function (key, val) {
-      items.push('<li><label class="radio ' + settings.targetClass + '"><input name="' + settings.field + '" value="' + val.id + '" type="radio">' + val.value + '</label></li>');
+      items.push('<li><label class="radio ' + settings.targetClass + '"><input name="' + settings.field + '" value="' + val.id + '" type="radio">' + $('<div>').text(val.value).html() + '</label></li>');
     });
     if (items.length === 0) {
       list.html('<li>Nessun risultato trovato</li>');

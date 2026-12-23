@@ -27,7 +27,7 @@ jQuery.fn.liveUpdateFondMerge = function (list, options) {
       liHtml += '" value="';
       liHtml += val.id;
       liHtml += '" type="radio">';
-      liHtml += val.value;
+      liHtml += $('<div>').text(val.value).html();
       liHtml += '<span class="sub-selected"></span></label></li>';
       liHtml += '<div id="fondmerge-' + val.id + '" class="dropdown divmerge">';
       //<%= render :partial => 'fonds/jump_to', :locals => {:fond => fond, :root => fond.root} %>
