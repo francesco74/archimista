@@ -31,14 +31,14 @@
 <% end %>
 
 <div class="span12">
-  <div id="index-controls">
-    <%= link_to new_object_caption, new_object_path, :class => "btn btn-small new", :id => 'new-digital-object' %>
-    <div class="pull-right">
+  <div id="index-controls" class="am-toolbar">
+    <%= link_to new_object_caption, new_object_path, :class => "btn btn-small btn-primary new", :id => 'new-digital-object' %>
+    <div class="am-toolbar-group am-push-right">
       <button id="bulk-destroy" type="button" class="btn btn-small delete disabled">
-        <i class="icon-trash"></i>
+        <%= it_icon("delete", "icon-xs") %>
         <span><%= t('delete_selected_files') %></span>
       </button>
-      <input id="toggle-all" type="checkbox" class="toggle" pippo="pluto">
+      <span class="am-check-all"><input id="toggle-all" type="checkbox" class="toggle"><label for="toggle-all">Seleziona tutti</label></span>
     </div>
   </div>
 
@@ -68,15 +68,15 @@
               <% end %>
             </div>
             <p class="title muted"><%= group_image.title.present? ? truncate(group_image.title, :length => 60) : "" %></p>
-            <div class="actions btn-group">
+            <div class="actions">
               <% if group_image.is_image? %>
-                <%= link_to raw('<i class="icon-zoom-in"></i>'), group_image.asset(image_asset_zoom_style), :class => "btn fancybox-gallery", :rel => "gallery", :title => t('zoom_in') %>
+                <%= link_to it_icon_label("zoom-in", t('zoom_in')), group_image.asset(image_asset_zoom_style), :class => "btn fancybox-gallery", :rel => "gallery", :title => t('zoom_in') %>
               <% else %>
-                <%= link_to raw('<i class="icon-download"></i>'), group_image.asset(:original), :class => "btn", :title => t('download'), :target => "new" %>
+                <%= link_to it_icon_label("download", t('download')), group_image.asset(:original), :class => "btn", :title => t('download'), :target => "new" %>
               <% end %>
-              <%= link_to raw('<i class="icon-edit"></i>'), group_image.edit_group_group_image_path(@group), :class => "btn", :title => t('edit') %>
-              <%= link_to raw('<i class="icon-trash"></i>'), group_image_path(group_image), data: {:confirm => t('are_you_sure')}, :method => :delete, :class => "btn", :title => t('destroy') %>
-              <%= check_box_tag "group_image_ids[#{group_image.id}]", group_image.id, false, :name => "group_image_ids[]", :class => "check-digital-object" %>
+              <%= link_to it_icon_label("pencil", t('edit')), group_image.edit_group_group_image_path(@group), :class => "btn", :title => t('edit') %>
+              <%= link_to it_icon_label("delete", t('destroy')), group_image_path(group_image), data: {:confirm => t('are_you_sure')}, :method => :delete, :class => "btn", :title => t('destroy') %>
+              <%= check_box_tag "group_image_ids[#{group_image.id}]", group_image.id, false, :name => "group_image_ids[]", :class => "check-digital-object", :"aria-label" => "Seleziona per l'eliminazione", :title => "Seleziona per l'eliminazione" %>
             </div>
           </div>
         </li>

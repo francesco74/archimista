@@ -12,14 +12,14 @@
 <% end %>
 
 <div class="span12">
-  <div id="index-controls">
-    <%= link_to t('new_digital_object'), new_polymorphic_path([@attachable, :digital_object]), :class => "btn btn-small new", :id => 'new-digital-object' %>
-    <div class="pull-right">
+  <div id="index-controls" class="am-toolbar">
+    <%= link_to t('new_digital_object'), new_polymorphic_path([@attachable, :digital_object]), :class => "btn btn-small btn-primary new", :id => 'new-digital-object' %>
+    <div class="am-toolbar-group am-push-right">
       <button id="bulk-destroy" type="button" class="btn btn-small delete disabled">
-        <i class="icon-trash"></i>
+        <%= it_icon("delete", "icon-xs") %>
         <span><%= t('delete_selected_files') %></span>
       </button>
-      <input id="toggle-all" type="checkbox" class="toggle">
+      <span class="am-check-all"><input id="toggle-all" type="checkbox" class="toggle"><label for="toggle-all">Seleziona tutti</label></span>
     </div>
   </div>
 
@@ -49,22 +49,22 @@
               <% end %>
             </div>
             <p class="title muted"><%= digital_object.title.present? ? truncate(digital_object.title, :length => 60) : "" %></p>
-            <div class="actions btn-group">
+            <div class="actions">
               <% if digital_object.is_image? %>
-                <%= link_to raw('<i class="icon-zoom-in"></i>'), digital_object.asset(:large), :class => "btn fancybox-gallery", :rel => "gallery", :title => t('zoom_in') %>
+                <%= link_to it_icon_label("zoom-in", t('zoom_in')), digital_object.asset(:large), :class => "btn fancybox-gallery", :rel => "gallery", :title => t('zoom_in') %>
               <% else %>
-                <%= link_to raw('<i class="icon-download"></i>'), digital_object.asset(:original), :class => "btn", :title => t('download'), :target => "new" %>
+                <%= link_to it_icon_label("download", t('download')), digital_object.asset(:original), :class => "btn", :title => t('download'), :target => "new" %>
               <% end %>
-              <%= link_to raw('<i class="icon-edit"></i>'), edit_polymorphic_path([@attachable, digital_object]), :class => "btn", :title => t('edit') %>
+              <%= link_to it_icon_label("pencil", t('edit')), edit_polymorphic_path([@attachable, digital_object]), :class => "btn", :title => t('edit') %>
               <%= if !ENV['IIIF_SERVER_URL'].nil?
                     digital_object_relative_url = digital_object.asset(:original)
                     iiif_image_server_url = digital_object_relative_url[1..digital_object_relative_url.length - 1]
                     iiif_image_server_url.gsub!('/', '%2f')
-                    link_to raw('<i class="icon-magnet"></i>'), '#', :class => "btn getiiiflink", :data => {:id => ENV['IIIF_SERVER_URL'] + iiif_image_server_url }, :title => 'IIIF' 
+                    link_to it_icon_label("link", "IIIF"), '#', :class => "btn getiiiflink", :data => {:id => ENV['IIIF_SERVER_URL'] + iiif_image_server_url }, :title => 'IIIF' 
                   end
               %>
-              <%= link_to raw('<i class="icon-trash"></i>'), digital_object, data: {:confirm => t('are_you_sure')}, :method => :delete, :class => "btn", :title => t('destroy') %>
-              <%= check_box_tag "digital_object_ids[#{digital_object.id}]", digital_object.id, false, :name => "digital_object_ids[]", :class => "check-digital-object" %>
+              <%= link_to it_icon_label("delete", t('destroy')), digital_object, data: {:confirm => t('are_you_sure')}, :method => :delete, :class => "btn", :title => t('destroy') %>
+              <%= check_box_tag "digital_object_ids[#{digital_object.id}]", digital_object.id, false, :name => "digital_object_ids[]", :class => "check-digital-object", :"aria-label" => "Seleziona per l'eliminazione", :title => "Seleziona per l'eliminazione" %>
             </div>
           </div>
         </li>

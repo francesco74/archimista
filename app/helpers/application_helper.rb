@@ -20,6 +20,11 @@ module ApplicationHelper
     content_tag(:svg, tag.use(href: href), class: ["icon", css].compact.join(" "), 'aria-hidden': "true", focusable: "false")
   end
 
+  # Icona per un pulsante senza testo visibile: il testo resta per i lettori di schermo.
+  def it_icon_label(name, label)
+    it_icon(name, "icon-xs") + content_tag(:span, label, class: "visually-hidden")
+  end
+
   # Filtri sopra un elenco (Tutti / Ente / Persona..., Attivi / Non attivi).
   # items: [etichetta, url, conteggio (o nil), attivo?, disattivato?]
   def am_filters(items, label: "Filtra l'elenco")

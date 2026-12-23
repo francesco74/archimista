@@ -1,0 +1,40 @@
+require 'test_helper'
+
+# Oggetti digitali: galleria e modifica in stile Bootstrap Italia, con comandi accessibili
+# (icone con testo nascosto, caselle di selezione con etichetta, nessun id ripetuto).
+class DigitalObjectsPagesTest < ActionDispatch::IntegrationTest
+  setup do
+    @group = create_group('Gruppo A')
+    @fond  = create_fond(@group, 'Fondo A')
+    login create_user('autore_a', @group => 'author')
+    @object = DigitalObject.new(attachable: @fond, title: 'Pianta della villa',
+                                asset_file_name: 'pianta.jpg', asset_content_type: 'image/jpeg',
+                                asset_file_size: 1000, group_id: @group.id)
+    @object.save!(validate: false)
+  end
+
+  test "galleria: comandi con testo per i lettori di schermo e selezione etichettata" do
+    get "/fonds/#{@fond.id}/digital_objects"
+    assert_response :success
+    assert_select '#index-controls.am-toolbar a.btn-primary'
+    assert_select 'input#toggle-all'
+    assert_select 'label[for="toggle-all"]', text: 'Seleziona tutti'
+    assert_select 'input[type=checkbox][aria-label]', minimum: 1
+    assert_select '.actions .visually-hidden', minimum: 1
+    assert_select '[pippo]', 0
+    ids = css_select('[id]').map { |e| e['id'] }
+    assert_equal ids.uniq, ids, "id ripetuti nella pagina"
+  end
+
+  test "modifica: anteprima e campi senza stili in linea, pubblicato con etichetta" do
+    get "/fonds/#{@fond.id}/digital_objects/#{@object.id}/edit"
+    assert_response :success
+    assert_select '.am-asset-edit .am-asset-preview'
+    assert_select '.am-asset-fields input#digital_object_title[value=?]', 'Pianta della villa'
+    assert_select '.am-check input#digital_object_published'
+    assert_select 'label[for="digital_object_published"]'
+    assert_select 'label[for="digital_object_asset"]'
+    assert_select '#record-main [style]', 0
+    assert_select '#record-side'
+  end
+end

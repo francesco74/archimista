@@ -24,7 +24,7 @@
       <tbody>
         <% @group_images.each do |group_image| %>
 <%
-  image_asset_missing_prefix = "group_image_"
+  image_asset_missing_prefix = ""
   image_asset_zoom_style = :original
   if group_image.is_carousel?
     image_asset_reference_style = :thumb

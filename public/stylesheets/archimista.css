@@ -746,3 +746,47 @@ td.am-updated { white-space: nowrap; color: var(--am-muted); font-size: .875rem;
 #content h2.am-qc-title { margin: 0 0 1rem; font-size: 1.5rem; line-height: 1.3; }
 #content table.am-occurrences { margin-bottom: 2rem; }
 #content table.am-occurrences caption { caption-side: top; padding: 0 0 .5rem; text-align: left; color: var(--am-ink); font-size: .9375rem; }
+
+/* ---------- Oggetti digitali e immagini del gruppo ---------- */
+.am-check-all { display: inline-flex; align-items: center; gap: .4rem; font-size: .9375rem; }
+#content .am-check-all label { margin: 0; }
+#content .am-check-all input { margin: 0; }
+#content #index-controls.am-toolbar .am-push-right { margin-left: auto; align-items: center; }
+#content ul#sortable.thumbnails { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; margin: 0 0 1.5rem; padding: 0; }
+#content ul#sortable.thumbnails::before, #content ul#sortable.thumbnails::after { display: none; }
+#content #sortable > li { float: none; width: auto; margin: 0; }
+#content #sortable .thumbnail { display: flex; flex-direction: column; height: 100%; padding: .5rem; border: 1px solid #e3e4e6; border-radius: 8px; background: #fff; }
+#content #sortable .thumbnail:hover { border-color: var(--am-primary); }
+#content #sortable .img-container { display: flex; align-items: center; justify-content: center; height: 10rem; margin: 0 0 .5rem; background: var(--am-surface); border-radius: 4px; overflow: hidden; }
+#content #sortable .img-container img { max-height: 100%; object-fit: contain; }
+#content #sortable .title { flex: 1 1 auto; height: auto; min-height: 2.6em; max-height: 4em; margin: 0 0 .5rem; font-size: .875rem; line-height: 1.3; }
+#content #sortable .actions { display: flex; align-items: center; gap: .25rem; padding: .5rem 0 0; border-top: 1px solid #e3e4e6; }
+#content #sortable .actions .btn { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; padding: 0; }
+#content #sortable .actions .btn .icon { width: 1.125rem; height: 1.125rem; fill: var(--am-primary); }
+#content #sortable .actions .btn:hover .icon { fill: var(--am-primary-dark); }
+#content #sortable .check-digital-object { float: none; width: 1.125rem; height: 1.125rem; margin: 0 .25rem 0 auto; }
+#content #sortable .sortable-placeholder { border: 2px dashed var(--am-primary); border-radius: 8px; background: #f0f6fc; }
+#content #bulk-destroy .icon { width: 1rem; height: 1rem; fill: currentColor; }
+/* Caricamento dei file (jQuery File Upload) */
+#content .fileupload-buttonbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 1rem 0; }
+#content .fileupload-buttonbar > [class*="span"] { float: none; width: auto; margin: 0; }
+#content .fileupload-buttonbar .am-toolbar-group { align-items: center; }
+#content .fileupload-buttonbar .btn { display: inline-flex; align-items: center; gap: .35rem; }
+#content .fileupload-buttonbar .btn .icon { width: 1rem; height: 1rem; fill: currentColor; }
+#content .fileupload-buttonbar > .span7 { padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+#content .fileupload-buttonbar > .span5:empty, #content .fileupload-buttonbar .fileupload-progress.fade:not(.in) { display: none; }
+#content .fileinput-button:focus-within { outline: 2px solid var(--am-focus); outline-offset: 2px; }
+#content #files td.fields input, #content #files td.fields textarea { width: 100%; max-width: 28rem; }
+#content .fileupload-buttonbar::before, #content .fileupload-buttonbar::after { display: none; } #content .fileupload-buttonbar { margin-left: 0; margin-right: 0; }
+
+/* Modifica di un oggetto digitale / immagine del gruppo: anteprima e campi */
+.am-asset-edit { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; max-width: 60rem; }
+.am-asset-preview { margin: 0; padding: .5rem; border: 1px solid #e3e4e6; border-radius: 8px; background: #fff; text-align: center; }
+.am-asset-preview img { max-width: 100%; height: auto; }
+.am-asset-fields label { display: block; margin: 0 0 .3rem; font-weight: 600; }
+.am-asset-fields input[type="text"], .am-asset-fields textarea { width: 100%; max-width: 100%; }
+.am-asset-fields input[type="file"] { display: block; margin-bottom: .875rem; }
+.am-asset-fields .am-check { display: flex; align-items: center; gap: .5rem; margin: 0 0 1rem; }
+.am-asset-fields .am-check input { margin: 0; }
+.am-asset-fields .am-check label { margin: 0; }
+@media (max-width: 767px) { .am-asset-edit { grid-template-columns: 1fr; } }

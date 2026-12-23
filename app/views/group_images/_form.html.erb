@@ -9,24 +9,24 @@
     <div class="row fileupload-buttonbar">
       <div class="span7">
         <!-- The fileinput-button span is used to style the file input field as button -->
-        <span class="btn btn-small btn-success fileinput-button">
-          <i class="icon-plus icon-white"></i>
+        <span class="btn btn-small btn-primary fileinput-button">
+          <%= it_icon("plus", "icon-xs") %>
           <span><%= raw(t('add_files')) %></span>
           <%= f.file_field :asset, :multiple => true, :name => "group_image[asset]" %>
         </span>
         <button id="btn-start" type="submit" class="btn btn-small btn-primary start disabled">
-          <i class="icon-upload icon-white"></i>
+          <%= it_icon("upload", "icon-xs") %>
           <span><%= raw(t('start_upload')) %></span>
         </button>
-        <button id="btn-cancel" type="reset" class="btn btn-small btn-warning cancel disabled" style="margin-left: 30px;">
-          <i class="icon-ban-circle icon-white"></i>
+        <button id="btn-cancel" type="reset" class="btn btn-small cancel disabled">
+          <%= it_icon("close-circle", "icon-xs") %>
           <span><%= raw(t('cancel_upload')) %></span>
         </button>
-        <button id="btn-delete" type="button" class="btn btn-small btn-danger delete disabled">
-          <i class="icon-trash icon-white"></i>
+        <button id="btn-delete" type="button" class="btn btn-small btn-outline-danger delete disabled">
+          <%= it_icon("delete", "icon-xs") %>
           <span><%= raw(t('delete_files')) %></span>
         </button>
-        <input id="checkbox-delete" type="checkbox" class="toggle disabled">
+        <span class="am-check-all"><input id="checkbox-delete" type="checkbox" class="toggle disabled"><label for="checkbox-delete">Seleziona tutti</label></span>
       </div>
       <div class="span5">
         <!-- The global progress information -->
@@ -60,15 +60,15 @@
     <td class="error" colspan="3"><span class="label label-important">{%=locale.fileupload.error%}</span> {%=locale.fileupload.errors[file.error]%}</td>
     {% } else if (o.files.valid && !i) { %}
     <td class="fields">
-      <span><%= text_field :group_image, :title, :placeholder => t('group_image_title') %></span><br>
-      <span><%= text_area :group_image, :description, :placeholder => t(@group_image.group_image_description_field_key), :class => "x-short-content" %></span>
+      <span><%= text_field :group_image, :title, :id => nil, :placeholder => t('group_image_title'), :'aria-label' => t('group_image_title') %></span><br>
+      <span><%= text_area :group_image, :description, :id => nil, :placeholder => t(@group_image.group_image_description_field_key), :'aria-label' => t(@group_image.group_image_description_field_key), :class => "x-short-content" %></span>
     </td>
     <td>
       <div class="progress progress-success progress-striped active" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar" style="width:0%;"></div></div>
     </td>
     <td class="start">{% if (!o.options.autoUpload) { %}
       <button class="btn btn-primary btn-small upload">
-        <i class="icon-upload icon-white"></i>
+        <%= it_icon("upload", "icon-xs") %>
         <span>{%=locale.fileupload.start%}</span>
       </button>
       {% } %}</td>
@@ -76,8 +76,8 @@
     <td colspan="2"></td>
     {% } %}
     <td class="cancel">{% if (!i) { %}
-      <button class="btn btn-warning btn-small cancel">
-        <i class="icon-ban-circle icon-white"></i>
+      <button class="btn btn-small cancel">
+        <%= it_icon("close-circle", "icon-xs") %>
         <span>{%=locale.fileupload.cancel%}</span>
       </button>
       {% } %}</td>
@@ -103,11 +103,11 @@
     <td colspan="2"></td>
     {% } %}
     <td class="delete">
-      <button class="btn btn-danger btn-small" data-type="{%=file.delete_type%}" data-url="{%=file.delete_url%}"{% if (file.delete_with_credentials) { %} data-xhr-fields='{"withCredentials":true}'{% } %}>
-              <i class="icon-trash icon-white"></i>
+      <button class="btn btn-outline-danger btn-small" data-type="{%=file.delete_type%}" data-url="{%=file.delete_url%}"{% if (file.delete_with_credentials) { %} data-xhr-fields='{"withCredentials":true}'{% } %}>
+              <%= it_icon("delete", "icon-xs") %>
         <span>{%=locale.fileupload.destroy%}</span>
       </button>
-      <input type="checkbox" name="delete" value="1">
+      <input type="checkbox" name="delete" value="1" aria-label="Seleziona per l'eliminazione">
     </td>
   </tr>
   {% } %}
@@ -115,7 +115,7 @@
 
 <div id="pending" class="modal hide fade">
   <div class="modal-header">
-    <a class="close" data-dismiss="modal">×</a>
+    <a class="close" data-dismiss="modal" role="button" tabindex="0" aria-label="Chiudi">×</a>
     <h3>Nota bene</h3>
   </div>
   <div class="modal-body">
