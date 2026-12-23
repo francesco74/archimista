@@ -22,6 +22,8 @@ class BootstrapItaliaJsTest < ActionDispatch::IntegrationTest
     links.each do |a|
       target = a['href'].delete_prefix('#')
       assert_includes a['class'].split, 'nav-link'
+      assert_equal 'presentation', a.parent['role']
+      assert_equal 'tablist', a.parent.parent['role']
       assert_equal 'tab', a['role']
       assert_equal target, a['aria-controls']
       assert_select ".tab-content > .tab-pane##{target}", { minimum: 1 }, "pannello #{target} mancante"

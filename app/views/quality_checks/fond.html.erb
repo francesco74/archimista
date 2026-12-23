@@ -82,6 +82,7 @@
         :percentage => number_to_percentage(@fonds_with_no_description.count.to_f/@fonds.count.to_f * 100,
           :precision => 2),
         :field => t('description'))) %>
+    <span class="am-qc-more">Mostra</span></button></p>
     <div id="fonds-no-description" class="collapse">
       <%= render :partial => "fond", :object => @fonds_with_no_description, as: "object" %>
     </div>

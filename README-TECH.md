@@ -347,7 +347,7 @@ il campo funziona come prima. Archivista filtra l'HTML con `sanitize` (niente sc
 Due posti diversi:
 
 - `app/assets/javascripts/application.js` (Sprockets): jQuery 3.7.1 (gemma `jquery-rails`),
-  jQuery UI 1.13.3, Bootstrap 2.0.2 (solo JavaScript, con correzioni), Magnific Popup 1.2.0,
+  jQuery UI 1.13.3, Magnific Popup 1.2.0,
   blockUI 2.70, markItUp 1.1 e altri file in `vendor/assets/javascripts`.
 - `public/javascripts` e `public/stylesheets`: codice dell'applicazione e plugin vecchi (jsTree
   1.0-rc3, jqGrid 4.3.1, jQuery File Upload 5.19, Quill 2.0.3), inclusi pagina per pagina. Il loro indirizzo
@@ -358,10 +358,11 @@ Da sapere prima di modificarli:
 
 - Non c'è jQuery Migrate. `vendor/assets/javascripts/jquery.browser-compat.js` reintroduce solo
   quello che serve ai plugin vecchi (`$.browser`, `.andSelf()`, `.size()`, `.unload()`).
-- **Bootstrap 2** non ha più aggiornamenti: `bootstrap.min.js` (e il sorgente in
-  `public/javascripts/_src/bootstrap.js`) contiene a mano le correzioni XSS della 3.4.1
-  (CVE-2018-14040, -14041, -14042, CVE-2019-8331). Non sostituirlo con una copia originale;
-  `test/integration/assets_test.rb` lo verifica.
+- **Bootstrap Italia** (`public/bootstrap-italia`) fornisce CSS e JavaScript: schede, menu,
+  sezioni a scomparsa, avvisi e finestre modali si attivano con gli attributi `data-bs-*`.
+  Bootstrap 2 non c'è più; `public/stylesheets/bs2-compat.css` tiene solo le classi di
+  Bootstrap 2 ancora usate nel markup. `$(...).modal()` funziona ancora grazie a un ponte in
+  `public/javascripts/archimista-layout.js`, che rilancia anche gli eventi `show`/`shown`/`hide`/`hidden`.
 - **jsTree**: `jquery.jstree.js` e `jquery.jstree.min.js` hanno la stessa piccola correzione
   (`initially_open` con selettori che iniziano con `[`); il file non minimizzato ha fine riga CRLF.
 - jQuery UI 1.13 cerca le maniglie di `resizable` date come selettore solo tra i figli diretti:
