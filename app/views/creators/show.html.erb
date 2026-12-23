@@ -93,7 +93,7 @@
         <% if @creator.creator_urls.present? %>
           <ul>
             <% @creator.creator_urls.each do |cu_name| %>
-              <li><%= link_to_unless(APP_EDITION == "standalone", cu_name.url, cu_name.url, { target: "_blank" } ) %> <%= show_item(cu_name.note, ["[","]"]) %></li>
+              <li><%= external_link(cu_name.url) %> <%= show_item(cu_name.note, ["[","]"]) %></li>
             <% end -%>
           </ul>
         <% else %>

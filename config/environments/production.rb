@@ -17,6 +17,14 @@ Rails.application.configure do
   config.action_controller.perform_caching = true
 
   config.log_level = :info
+  # Log sullo standard output: li raccolgono Docker e Kubernetes (docker compose logs, kubectl logs),
+  # che li ruotano; nel container non resta un file che cresce senza limiti e si perde al riavvio.
+  # RAILS_LOG_TO_FILE=true: come prima, in log/production.log.
+  unless ENV['RAILS_LOG_TO_FILE'] == 'true'
+    $stdout.sync = true   # senza, nel container le righe restano in un buffer
+    config.logger = ActiveSupport::TaggedLogging.logger($stdout)
+  end
+  config.log_tags = [:request_id]
 
   # Don't care if the mailer can't send.
 

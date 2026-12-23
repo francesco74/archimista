@@ -39,7 +39,7 @@
       <% if @project.project_urls.present? %>
         <ul>
           <% @project.project_urls.each do |p_name| %>
-            <li><%= link_to_unless(APP_EDITION == "standalone", p_name.url, p_name.url, { target: "_blank" }) %> <%= show_item(p_name.note, ["[","]"]) %></li>
+            <li><%= external_link(p_name.url) %> <%= show_item(p_name.note, ["[","]"]) %></li>
           <% end -%>
         </ul>
       <% else %>
