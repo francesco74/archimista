@@ -17,7 +17,8 @@
         </tr>
       </thead>
       <tbody>
-      <% Source.where({:short_title => source_title}).each do |source| %>
+      <%# solo le fonti visibili all'utente: prima comparivano anche quelle omonime degli altri gruppi %>
+      <% Source.accessible_by(current_ability, :read).where({:short_title => source_title}).each do |source| %>
         <tr>
           <td><%= link_to source.short_title, edit_source_path(source) %></td>
           <td>
