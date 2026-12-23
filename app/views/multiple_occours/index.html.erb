@@ -2,50 +2,42 @@
 <% content_for :status_bar do %>
   <%= am_breadcrumb([t('multiple_occurs')]) %>
 <% end %>
-<% class_name = if current_user.is_multi_group_user?() || current_user.is_superadmin?() then "span4" else "span5" end %>
 <% if @multiple_sources.size > 0 %>
 <div class="span8">
-	<% @multiple_sources.each do |source_title| %>
-		<table class="table table-sortable">
-	    	<thead>
-	    		<tr>
-	    			<th class="span2"><%= t('short_title') %></th>
-			      	<th class="<%= class_name %>"><%= t('full_title') %></th>
-			      	<th class="span2"><%= t('updated_at') %></th>
-			      	<th class="span1">&nbsp;</th>
-			      	<th class="span1">&nbsp;</th>
-	    		</tr>
-	    	</thead>
-	    	<tbody>
-			<% @sources = Source.where({:short_title => source_title}) %>
-			<% @sources.each do |source| %>
-				<tr class="<%= cycle("odd", "even") %>">
-					<td><%= link_to source.short_title, edit_source_path(source) %></td>
-					<td><%=
-			            if source.source_type.present?
-			              formatted_source(source) + raw("<span class='light'>&nbsp;[#{source.source_type.source_type}]</span>")
-			            else
-			              formatted_source(source)
-			            end
-			        %>
-			        </td>
-			        <td><%= l source.updated_at, :format => :long %></td>
-			        <td>
-          			<%= raw('<span class="label">importato</span>') if source.use_legacy? %>
-        			</td>
-        			<td class="action"><%= link_to t('select'), merge_multiple_occour_path({:id => source.id}), data: {:confirm => t('are_you_sure')}, method: 'post'%></td>
-				</tr>
-			<% end %>
-	    	</tbody>
-		</table>
+  <% @multiple_sources.each do |source_title| %>
+    <table class="table table-sortable am-occurrences">
+      <caption><%= t('short_title') %>: <strong><%= source_title %></strong></caption>
+      <thead>
+        <tr>
+          <th><%= t('short_title') %></th>
+          <th><%= t('full_title') %></th>
+          <th><%= t('updated_at') %></th>
+          <th><span class="visually-hidden">Origine</span></th>
+          <th><span class="visually-hidden">Azione</span></th>
+        </tr>
+      </thead>
+      <tbody>
+      <% Source.where({:short_title => source_title}).each do |source| %>
+        <tr>
+          <td><%= link_to source.short_title, edit_source_path(source) %></td>
+          <td>
+            <%= formatted_source(source) %>
+            <% if source.source_type.present? %><span class="light">[<%= source.source_type.source_type %>]</span><% end %>
+          </td>
+          <td class="am-updated"><%= l source.updated_at, :format => :long %></td>
+          <td><% if source.use_legacy? %><span class="badge am-badge-unpublished">importato</span><% end %></td>
+          <td class="am-actions"><%= link_to t('select'), merge_multiple_occour_path({:id => source.id}), data: {:confirm => t('are_you_sure')}, method: 'post', :class => "btn btn-small" %></td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  <% end %>
 </div>
-<% end %>
-<div class="span4">
-  <p><strong><%= t('note_title') %></strong></p>
+<aside class="span4 am-note" aria-labelledby="am-note-title">
+  <h2 id="am-note-title"><%= t('note_title') %></h2>
   <p><%= t('tools_allows') %></p>
   <p><%= t('tools_info') %></p>
-</div>
-	
+</aside>
 <% else %>
-	<p><%= t('no_multiple_occurse_message')%></p>
+  <p><%= t('no_multiple_occurse_message')%></p>
 <% end %>

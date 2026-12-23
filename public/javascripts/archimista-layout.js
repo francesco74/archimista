@@ -87,3 +87,15 @@ document.addEventListener("keydown", function (event) {
     el.click();
   }
 });
+
+// Sezioni che si aprono (collapse di Bootstrap 2): il pulsante dice se la sezione è aperta.
+if (window.jQuery) {
+  jQuery(document).on("show hide", ".collapse", function (event) {
+    if (event.target !== this) { return; }
+    var open = event.type === "show";
+    jQuery('[data-toggle="collapse"][data-target="#' + this.id + '"]')
+      .attr("aria-expanded", open ? "true" : "false")
+      .toggleClass("collapsed", !open)
+      .find(".am-qc-more").text(open ? "Nascondi" : "Mostra");
+  });
+}

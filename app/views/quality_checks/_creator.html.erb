@@ -1,7 +1,7 @@
 <h3 class="section">Requisiti minimi</h3>
-<table class="table">
+<table class="table am-qc-facts">
   <tr>
-    <th style="width:25%;"><%= t('creator_type') %></th>
+    <th><%= t('creator_type') %></th>
     <td>
       <% if creator.creator_type.present? %>
         <%= show_value(creator.creator_type, "t") %>
@@ -50,51 +50,22 @@
 
   <h4>1. <%= t('creator_history')  %> </h4>
   <% if creator.history.present? %>
-    <p><i class="icon-ok-sign"></i> <%= raw(t('count.creator_history.success', :field => t('creator_history'))) %></p>
+    <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %> <%= raw(t('count.creator_history.success', :field => t('creator_history'))) %></p>
   <% else %>
-    <table class="table">
-    <thead>
-        <tr>
-          <th style="width:90%;">&nbsp;</th>
-          <th>&nbsp;</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr>
-            <td>
-              <%= raw(t('count.creator_history.failure', :field => t('creator_history'))) %>
-            </td>
-            <td>
-              <%= link_to 'modifica', edit_source_path(creator) %>
-            </td>
-          </tr>
-      </tbody>
-    </table>
+    <p class="am-qc am-qc-warn"><%= it_icon("error", "icon-sm") %>
+      <span><%= raw(t('count.creator_history.failure', :field => t('creator_history'))) %>
+      <%= link_to 'Modifica', edit_creator_path(creator), :class => "am-qc-fix" %></span></p>
 <% end %>
 
 <h4>2. <%= t('sources')  %> </h4>
   <%  cr_s = creator_source(creator.id)  %>
-  <% f = creator_fond(fond) %>
+  <%# fond c'è solo arrivando dal controllo di un complesso; dalla pagina del soggetto produttore no %>
+  <% f = local_assigns[:fond].present? ? creator_fond(fond) : nil %>
   <% if cr_s.count.zero? %>
-    <p><i class="icon-exclamation-sign"></i> <%= raw(t('count.creator_sources.failure', :count => cr_s.count )) %></p>
+    <p class="am-qc am-qc-warn"><%= it_icon("error", "icon-sm") %> <span><%= raw(t('count.creator_sources.failure', :count => cr_s.count )) %></span></p>
   <% else %>
-    <table class="table">
-    <thead>
-        <tr>
-          <th style="width:90%;">&nbsp;</th>
-          <th>&nbsp;</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr>
-            <td>
-              <%= raw(t('count.creator_sources.success', :count => cr_s.count)) %>
-            </td>
-            <td>
-              <%= link_to 'modifica', treeview_fond_path(f) %>
-            </td>
-          </tr>
-      </tbody>
-    </table>
+    <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %>
+      <span><%= raw(t('count.creator_sources.success', :count => cr_s.count)) %>
+      <%= link_to 'Modifica', f ? treeview_fond_path(f) : edit_creator_path(creator), :class => "am-qc-fix" %></span></p>
   <%  end %>
-<hr style="border-width: 2px 0;">
+<hr class="am-qc-sep">

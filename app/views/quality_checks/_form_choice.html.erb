@@ -1,0 +1,12 @@
+<%# Scelta per nome: kind = fond, creator, custodian; param = fond_id, creator_id, custodian_id (gli id servono a quality_checks.js) %>
+<%= form_tag("/quality_checks", :method => :get, :id => "quality_checks-#{kind}-choice", :class => "skip-prompt") do %>
+  <%= label_tag "quality_checks-#{kind}-name-autocomplete", intro, :class => "am-choice-label" %>
+  <div class="am-relation-search">
+    <%= it_icon("search", "icon-sm") %>
+    <%= text_field_tag :q, params[:q], :id => "quality_checks-#{kind}-name-autocomplete",
+          :class => "autocomplete",
+          :'data-autocompletion-controller' => kind.pluralize,
+          :autocomplete => "off" %>
+    <%= hidden_field_tag param, "", :id => "quality_checks-#{kind}-id-autocomplete" %>
+  </div>
+<% end %>

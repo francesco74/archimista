@@ -12,16 +12,14 @@
   <h4>1. <%=  t('name') %></h4>
 
   <% if @fonds_with_no_name.count.zero? %>
-<%# TAI aggiunto raw() %>
-    <p><i class="icon-ok-sign"></i> <%= raw(t('count.fonds.success', :count => @fonds.count, :field => t('name'))) %></p>
+    <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %> <%= raw(t('count.fonds.success', :count => @fonds.count, :field => t('name'))) %></p>
   <% else %>
-    <p data-toggle="collapse" data-target="#fonds-no-name">
-<%# TAI aggiunto raw() %>
-      <i class="icon-exclamation-sign"></i> <%= raw(t('count.fonds.failure', :count => @fonds_with_no_name.count,
+    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-toggle="collapse" data-target="#fonds-no-name" aria-expanded="false" aria-controls="fonds-no-name">
+      <%= it_icon("error", "icon-sm") %> <%= raw(t('count.fonds.failure', :count => @fonds_with_no_name.count,
         :total => @fonds.count,
         :percentage => number_to_percentage(@fonds_with_no_name.count.to_f/@fonds.count.to_f * 100,:precision => 2),
         :field => t('name'))) %>
-    </p>
+    <span class="am-qc-more">Mostra</span></button></p>
     <div id="fonds-no-name" class="collapse">
       <%= render :partial => "fond", :object => @fonds_with_no_name, as: "object" %>
     </div>
@@ -29,16 +27,14 @@
 
   <h4>2. <%= t('date_event') %></h4>
   <% if @fonds_with_no_event.count.zero? %>
-<%# TAI aggiunto raw() %>
-    <p><i class="icon-ok-sign"></i> <%= raw(t('count.fonds.success', :count => @fonds.count, :field => t('date_event'))) %></p>
+    <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %> <%= raw(t('count.fonds.success', :count => @fonds.count, :field => t('date_event'))) %></p>
   <% else %>
-    <p data-toggle="collapse" data-target="#fonds-no-event">
-<%# TAI aggiunto raw() %>
-      <i class="icon-exclamation-sign"></i> <%= raw(t('count.fonds.failure', :count => @fonds_with_no_event.count,
+    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-toggle="collapse" data-target="#fonds-no-event" aria-expanded="false" aria-controls="fonds-no-event">
+      <%= it_icon("error", "icon-sm") %> <%= raw(t('count.fonds.failure', :count => @fonds_with_no_event.count,
         :total => @fonds.count,
         :percentage => number_to_percentage(@fonds_with_no_event.count.to_f/@fonds.count.to_f * 100,:precision => 2),
         :field => t('date_event'))) %>
-    </p>
+    <span class="am-qc-more">Mostra</span></button></p>
     <div id="fonds-no-event" class="collapse">
       <%= render :partial => "fond", :object => @fonds_with_no_event, as: "object" %>
     </div>
@@ -46,16 +42,14 @@
 
   <h4>3. <%= t('short_fond_type') %></h4>
   <% if @fonds_with_no_fond_type.count.zero? %>
-<%# TAI aggiunto raw() %>
-    <p><i class="icon-ok-sign"></i> <%= raw(t('count.fonds.success', :count => @fonds.count, :field => t('short_fond_type'))) %></p>
+    <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %> <%= raw(t('count.fonds.success', :count => @fonds.count, :field => t('short_fond_type'))) %></p>
   <% else %>
-    <p data-toggle="collapse" data-target="#fonds-no-type">
-<%# TAI aggiunto raw() %>
-      <i class="icon-exclamation-sign"></i> <%= raw(t('count.fonds.failure', :count => @fonds_with_no_fond_type.count,
+    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-toggle="collapse" data-target="#fonds-no-type" aria-expanded="false" aria-controls="fonds-no-type">
+      <%= it_icon("error", "icon-sm") %> <%= raw(t('count.fonds.failure', :count => @fonds_with_no_fond_type.count,
         :total => @fonds.count,
         :percentage => number_to_percentage(@fonds_with_no_fond_type.count.to_f/@fonds.count.to_f * 100,:precision => 2),
         :field => t('short_fond_type'))) %>
-    </p>
+    <span class="am-qc-more">Mostra</span></button></p>
     <div id="fonds-no-type"  class="collapse">
       <%= render :partial => "fond", :object => @fonds_with_no_fond_type, as: "object" %>
     </div>
@@ -64,14 +58,14 @@
 <%# Requisito minimo unità correlate %>
 <h4>4. <%= t('short_units_count') %></h4>
   <% if @fonds_with_no_units.count.zero? %>
-    <p><i class="icon-ok-sign"></i> <%= raw(t('count.units.success', :count => @fonds.count, :field => t('short_units_count'))) %></p>
+    <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %> <%= raw(t('count.units.success', :count => @fonds.count, :field => t('short_units_count'))) %></p>
   <% else %>
-    <p data-toggle="collapse" data-target="#fonds-no-units">
-      <i class="icon-exclamation-sign"></i> <%= raw(t('count.units.failure', :count => @fonds_with_no_units.count,
+    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-toggle="collapse" data-target="#fonds-no-units" aria-expanded="false" aria-controls="fonds-no-units">
+      <%= it_icon("error", "icon-sm") %> <%= raw(t('count.units.failure', :count => @fonds_with_no_units.count,
         :total => @fonds.count,
         :percentage => number_to_percentage(@fonds_with_no_units.count.to_f/@fonds.count.to_f * 100,:precision => 2),
         :field => t('short_units_count'))) %>
-    </p>
+    <span class="am-qc-more">Mostra</span></button></p>
     <div id="fonds-no-units"  class="collapse">
       <%= render :partial => "fond", :object => @fonds_with_no_units, as: "object" %>
     </div>
@@ -80,12 +74,10 @@
   <h3 class="section">Requisiti medi</h3>
   <h4>1. <%= t('description') %> </h4>
   <% if @fonds_with_no_description.count.zero? %>
-<%# TAI aggiunto raw() %>
-    <p><i class="icon-ok-sign"></i> <%= raw(t('count.fonds.success', :count => @fonds.count, :field => t('description'))) %></p>
+    <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %> <%= raw(t('count.fonds.success', :count => @fonds.count, :field => t('description'))) %></p>
   <% else %>
-    <p data-toggle="collapse" data-target="#fonds-no-description">
-<%# TAI aggiunto raw() %>
-      <i class="icon-exclamation-sign"></i> <%= raw(t('count.fonds.failure', :count => @fonds_with_no_description.count,
+    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-toggle="collapse" data-target="#fonds-no-description" aria-expanded="false" aria-controls="fonds-no-description">
+      <%= it_icon("error", "icon-sm") %> <%= raw(t('count.fonds.failure', :count => @fonds_with_no_description.count,
         :total => @fonds.count,
         :percentage => number_to_percentage(@fonds_with_no_description.count.to_f/@fonds.count.to_f * 100,
           :precision => 2),
@@ -97,16 +89,14 @@
 
   <h4>2. <%= t('history')  %> </h4>
   <% if @fonds_with_no_history.count.zero? %>
-<%# TAI aggiunto raw() %>
-    <p><i class="icon-ok-sign"></i> <%= raw(t('count.fonds.success', :count => @fonds.count, :field => t('history'))) %></p>
+    <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %> <%= raw(t('count.fonds.success', :count => @fonds.count, :field => t('history'))) %></p>
   <% else %>
-    <p data-toggle="collapse" data-target="#fonds-no-history">
-<%# TAI aggiunto raw() %>
-      <i class="icon-exclamation-sign"></i> <%= raw(t('count.fonds.failure', :count => @fonds_with_no_history.count,
+    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-toggle="collapse" data-target="#fonds-no-history" aria-expanded="false" aria-controls="fonds-no-history">
+      <%= it_icon("error", "icon-sm") %> <%= raw(t('count.fonds.failure', :count => @fonds_with_no_history.count,
         :total => @fonds.count,
         :percentage => number_to_percentage(@fonds_with_no_history.count.to_f/@fonds.count.to_f * 100,:precision => 2),
         :field =>  t('history'))) %>
-    </p>
+    <span class="am-qc-more">Mostra</span></button></p>
     <div id="fonds-no-history" class="collapse">
       <%= render :partial => "fond", :object => @fonds_with_no_history, as: "object" %>
     </div>
@@ -114,16 +104,14 @@
 
   <h4>3. <%= t('length') %></h4>
   <% if @fonds_with_no_length.count.zero? %>
-<%# TAI aggiunto raw() %>
-    <p><i class="icon-ok-sign"></i> <%= raw(t('count.fonds.success', :count => @fonds.count, :field => t('length'))) %></p>
+    <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %> <%= raw(t('count.fonds.success', :count => @fonds.count, :field => t('length'))) %></p>
   <% else %>
-    <p data-toggle="collapse" data-target="#fonds-no-length">
-<%# TAI aggiunto raw() %>
-      <i class="icon-exclamation-sign"></i> <%= raw(t('count.fonds.failure', :count => @fonds_with_no_length.count,
+    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-toggle="collapse" data-target="#fonds-no-length" aria-expanded="false" aria-controls="fonds-no-length">
+      <%= it_icon("error", "icon-sm") %> <%= raw(t('count.fonds.failure', :count => @fonds_with_no_length.count,
         :total => @fonds.count,
         :percentage => number_to_percentage(@fonds_with_no_length.count.to_f/@fonds.count.to_f * 100,:precision => 2),
         :field =>  t('length'))) %>
-    </p>
+    <span class="am-qc-more">Mostra</span></button></p>
     <div id="fonds-no-length" class="collapse">
       <%= render :partial => "fond", :object => @fonds_with_no_length, as: "object" %>
     </div>
@@ -135,19 +123,19 @@
       <p><%= raw(t('count.projects', :count => @projects.count)) %></p>
       <%= render :partial => "project", :collection => @projects %>
   <% else %>
-    <p class="red">[Nessun progetto associato]</p>
+    <p class="am-qc am-qc-warn"><%= it_icon("error", "icon-sm") %> [Nessun progetto associato]</p>
   <% end %>
 
 <h4>5. <%= t('sources') %></h4>
   <% if @fonds_with_sources.count.empty? %>
-    <p><i class="icon-ok-sign"></i> <%= raw(t('count.sources', :count => @fonds_with_sources.length)) %></p>
+    <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %> <%= raw(t('count.sources', :count => @fonds_with_sources.length)) %></p>
   <% else %>
-    <p data-toggle="collapse" data-target="#fonds-no-sources">
-      <i class="icon-exclamation-sign"></i> <%= raw(t('count.sources', :count => @fonds_with_sources.length,
+    <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-toggle="collapse" data-target="#fonds-no-sources" aria-expanded="false" aria-controls="fonds-no-sources">
+      <%= it_icon("error", "icon-sm") %> <%= raw(t('count.sources', :count => @fonds_with_sources.length,
         :total => @fonds.count,
         :percentage => number_to_percentage(@fonds_with_sources.length/@fonds.count.to_f * 100,:precision => 2),
         :field =>  t('length'))) %>
-    </p>
+    <span class="am-qc-more">Mostra</span></button></p>
     <div id="fonds-no-sources" class="collapse">
       <%= render :partial => "fond", :object => @fonds_with_sources, as: "object" %>
     </div>
@@ -156,24 +144,22 @@
   <h2>Soggetti produttori</h2>
 
   <% if @creators.present? %>
-<%# TAI aggiunto raw() %>
     <p><%= raw(t('count.creators', :count => @creators.length)) %></p>
     <% unless @fonds.first.creators.present? %>
-      <p class="red">[Nessun soggetto produttore associato al complesso archivistico di primo livello]</p>
+      <p class="am-qc am-qc-warn"><%= it_icon("error", "icon-sm") %> [Nessun soggetto produttore associato al complesso archivistico di primo livello]</p>
     <% end %>
     <%= render :partial => 'creator', :collection => @creators, :locals => {:fond => params[:id]} %>
   <% else %>
-    <p class="red">[Nessun soggetto produttore associato]</p>
+    <p class="am-qc am-qc-warn"><%= it_icon("error", "icon-sm") %> [Nessun soggetto produttore associato]</p>
   <% end %>
 
   <h2>Soggetti conservatori</h2>
 
   <% if @custodians.present? %>
-<%# TAI aggiunto raw() %>
     <p><%= raw(t('count.custodians', :count => @custodians.count)) %></p>
     <%= render :partial => "custodian", :collection => @custodians %>
   <% else %>
-    <p class="red">[Nessun soggetto conservatore associato]</p>
+    <p class="am-qc am-qc-warn"><%= it_icon("error", "icon-sm") %> [Nessun soggetto conservatore associato]</p>
   <% end %>
 
 </div>

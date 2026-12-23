@@ -1,6 +1,7 @@
 <% content_for :status_bar do %>
-  <%= am_breadcrumb ["Controllo qualità", quality_checks_path], [t('creators'), nil] %>
+  <%= am_breadcrumb ["Controllo qualità", quality_checks_path], [@creator.preferred_name.try(:name).presence || '[senza nome]', nil] %>
 <% end %>
 <div class="span12">
+  <h2 class="am-qc-title"><%= @creator.preferred_name.try(:name).presence || "[senza nome]" %></h2>
   <%= render :partial => "creator", :object => @creator, as: "creator" %>
 </div>

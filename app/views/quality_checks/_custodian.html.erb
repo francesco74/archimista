@@ -1,7 +1,7 @@
 <h3 class="section">Requisiti minimi</h3>
-<table class="table">
+<table class="table am-qc-facts">
   <tr>
-    <th style="width:25%;"><%= t('preferred_name') %></th>
+    <th><%= t('preferred_name') %></th>
     <td>
       <% if custodian.preferred_name.name.present? %>
         <%= custodian.preferred_name.name %>
@@ -23,8 +23,9 @@
   <% unless custodian.custodian_buildings.size.zero? %>
     <% custodian.custodian_buildings.each do |custodian_building| %>
       <tr>
-        <th><%= show_item(custodian_building.custodian_building_type.capitalize, ["", ""]) %></th>
+        <th><%= custodian_building.custodian_building_type.presence&.capitalize || t('buildings') %></th>
         <td>
+          <% if [custodian_building.name, custodian_building.address, custodian_building.city].all?(&:blank?) %><%= warning_field %><% end %>
           <%= show_item(custodian_building.name, ["", "<br />"]) %>
           <%= show_item(custodian_building.address, ["", "<br />"]) %>
           <%= show_item(custodian_building.postcode) %>   <%= show_item(custodian_building.city, ["", "<br />"]) %>

@@ -2,45 +2,55 @@
   <%= am_breadcrumb(["Controllo qualità"]) %>
 <% end %>
 
-<div class="span12">
-
+<div class="span9">
 <% if @fonds.size > 0 %>
-  <h3>Complessi archivistici</h3>
+  <p>Verifica quali campi importanti sono ancora vuoti in un complesso archivistico, in un soggetto produttore o in un soggetto conservatore.</p>
 
-  <% if @fonds.size < 5 %>
-    <% @fonds.each do |fond| %>
-      <p><%= link_to fond.name, fond_quality_check_path(fond) %></p>
+  <section class="am-panel">
+    <h2>Complessi archivistici</h2>
+    <% if @fonds.size < 5 %>
+      <ul class="am-link-list">
+        <% @fonds.each do |fond| %>
+          <li><%= link_to fond.name, fond_quality_check_path(fond) %></li>
+        <% end %>
+      </ul>
+    <% else %>
+      <%= render "form_choice", :kind => "fond", :param => :fond_id, :intro => "Cerca il complesso archivistico" %>
     <% end %>
-  <% else %>
-    <%= render :partial => "form_fonds" %>
-  <% end %>
+  </section>
 
-  <h3>Soggetti produttori</h3>
-  <% case @creators.size
-  when 0 %>
-    <p>Non sono presenti schede soggetto produttore.</p>
-  <%  when 1..5 %>
-    <%  @creators.each do |creator| %>
-      <p><%= link_to creator.preferred_name.name, creator_quality_check_path(creator) %> </p>
+  <section class="am-panel">
+    <h2>Soggetti produttori</h2>
+    <% case @creators.size
+    when 0 %>
+      <p class="am-muted-note">Non sono presenti schede soggetto produttore.</p>
+    <% when 1..5 %>
+      <ul class="am-link-list">
+        <% @creators.each do |creator| %>
+          <li><%= link_to creator.preferred_name.name, creator_quality_check_path(creator) %></li>
+        <% end %>
+      </ul>
+    <% else %>
+      <%= render "form_choice", :kind => "creator", :param => :creator_id, :intro => "Cerca il soggetto produttore" %>
     <% end %>
-  <% else %>
-    <%= render :partial => "form_creators" %>
-  <% end %>
+  </section>
 
-  <h3>Soggetti conservatori</h3>
-  <% case @custodians.size
-  when 0 %>
-    <p>Non sono presenti schede soggetto conservatore.</p>
-  <%  when 1..5 %>
-    <%  @custodians.each do |custodian| %>
-      <p><%= link_to custodian.preferred_name.name, custodian_quality_check_path(custodian) %> </p>
+  <section class="am-panel">
+    <h2>Soggetti conservatori</h2>
+    <% case @custodians.size
+    when 0 %>
+      <p class="am-muted-note">Non sono presenti schede soggetto conservatore.</p>
+    <% when 1..5 %>
+      <ul class="am-link-list">
+        <% @custodians.each do |custodian| %>
+          <li><%= link_to custodian.preferred_name.name, custodian_quality_check_path(custodian) %></li>
+        <% end %>
+      </ul>
+    <% else %>
+      <%= render "form_choice", :kind => "custodian", :param => :custodian_id, :intro => "Cerca il soggetto conservatore" %>
     <% end %>
-  <% else %>
-    <%= render :partial => "form_custodians" %>
-  <% end %>
-
+  </section>
 <% else %>
   <p>Non sono presenti schede complesso archivistico. Controllo qualità non disponibile.</p>
 <% end %>
-
 </div>
