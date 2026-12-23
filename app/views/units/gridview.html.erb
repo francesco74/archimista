@@ -44,26 +44,28 @@
     <%= link_to raw(it_icon("list", "icon-xs") + " Elenco"), fond_units_path(@fond) %><span class="am-view-current" aria-current="page"><%= it_icon("software", "icon-xs") %> Tabella</span>
   </div>
 
-  <div id="buttons">
-    <button id="add-rows" data-target="#mass-add-modal" data-toggle="modal" class="btn btn-small new" tabindex="-1">
-      <%= "+ #{t('add_rows')}" %>
-    </button>
-
-    <button id="mass-classify" data-target="#mass-classify-modal" data-toggle="modal" class="btn btn-small disabled" tabindex="-1">
-      <i class="icon-folder-open"></i>&nbsp;&nbsp;<%= t('classify') %>
-    </button>
-
-    <button id="mass-remove" data-target="#mass-remove-modal" data-toggle="modal" class="btn btn-small disabled" tabindex="-1">
-      <i class="icon-trash"></i>&nbsp;&nbsp;<%= t('destroy') %>
-    </button> |
-
-    <button id="select-columns" data-target="#select-columns-dialog" data-toggle="modal" class="btn btn-small" tabindex="-1">
-      <i class="icon-cog"></i>&nbsp;<%= t('column_layout') %>
-    </button>
-
-    <button id="toggleToolbar" class="btn btn-small" tabindex="-1">
-      <i class="icon-search"></i>&nbsp;&nbsp;<%= t('filters') %>
-    </button>
+  <div id="buttons" class="am-toolbar" role="toolbar" aria-label="Comandi della tabella">
+    <div class="am-toolbar-group">
+      <button id="add-rows" type="button" data-target="#mass-add-modal" data-toggle="modal" class="btn btn-small new" tabindex="-1">
+        <%= it_icon("plus", "icon-xs") %> <%= t('add_rows') %>
+      </button>
+    </div>
+    <div class="am-toolbar-group" aria-label="Unità selezionate">
+      <button id="mass-classify" type="button" data-target="#mass-classify-modal" data-toggle="modal" class="btn btn-small disabled" disabled tabindex="-1">
+        <%= it_icon("folder", "icon-xs") %> <%= t('classify') %>
+      </button>
+      <button id="mass-remove" type="button" data-target="#mass-remove-modal" data-toggle="modal" class="btn btn-small disabled" disabled tabindex="-1">
+        <%= it_icon("delete", "icon-xs") %> <%= t('destroy') %>
+      </button>
+    </div>
+    <div class="am-toolbar-group">
+      <button id="select-columns" type="button" data-target="#select-columns-dialog" data-toggle="modal" class="btn btn-small" tabindex="-1">
+        <%= it_icon("settings", "icon-xs") %> <%= t('column_layout') %>
+      </button>
+      <button id="toggleToolbar" type="button" class="btn btn-small" tabindex="-1">
+        <%= it_icon("search", "icon-xs") %> <%= t('filters') %>
+      </button>
+    </div>
   </div>
 </div>
 

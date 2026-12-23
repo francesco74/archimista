@@ -39,4 +39,20 @@ class ListsTest < ActionDispatch::IntegrationTest
       assert_select '#status-bar nav.am-breadcrumb li.active', { count: 1 }, path
     end
   end
+
+  test "vista tabella: comandi con le nuove icone e selettore Elenco/Tabella" do
+    get "/fonds/#{@fond.id}/units/gridview"
+    assert_response :success
+    assert_select '#view-options a[href=?]', "/fonds/#{@fond.id}/units", text: /Elenco/
+    assert_select '#view-options [aria-current=page]', text: /Tabella/
+    assert_select '#buttons i[class^="icon-"]', 0
+    assert_select '#mass-classify[disabled]'
+  end
+
+  test "ricerca: percorso in alto e scelta dei complessi apribile" do
+    get "/search", params: { q: 'Unità', fond_ids: [@fond.id] }
+    assert_response :success
+    assert_select '#status-bar nav.am-breadcrumb li.active', text: 'Ricerca'
+    assert_select 'details#search-fonds[open] .am-search-fonds-count', text: '1 scelto'
+  end
 end

@@ -1,35 +1,51 @@
+<% content_for :status_bar do %>
+  <%= am_breadcrumb(["Ricerca"]) %>
+<% end %>
+
 <div id="search-page">
 <h1>Ricerca nelle schede</h1>
 
-<%= form_tag search_path, :method => :get, :class => "skip-prompt", :id => "search-form", :role => "search" do %>
+<%= form_tag search_path, :method => :get, :class => "skip-prompt am-search-card", :id => "search-form", :role => "search" do %>
   <% if @scope_fond %>
     <%= hidden_field_tag :fond_id, @scope_fond.id %>
     <p class="search-scope-fond">Ricerca in: <strong><%= @scope_fond.name %></strong> e nei suoi sottolivelli
-      <%= link_to "(cerca ovunque)", search_path(request.query_parameters.except("fond_id", "page")) %></p>
+      <%= link_to "cerca ovunque", search_path(request.query_parameters.except("fond_id", "page")) %></p>
   <% end %>
-  <div class="search-row">
-    <%= label_tag :q, "Termini di ricerca", :class => "search-label" %>
-    <%= search_field_tag :q, params[:q], :class => "input-xxlarge", :placeholder => "Termini di ricerca", :autofocus => params[:q].blank? %>
-    <%= submit_tag "Cerca", :name => nil, :class => "btn btn-primary" %>
+  <div class="am-search-main">
+    <%= label_tag :q, "Termini di ricerca", :class => "visually-hidden" %>
+    <%= search_field_tag :q, params[:q], :placeholder => "Termini di ricerca", :autofocus => params[:q].blank? %>
+    <button type="submit" class="btn btn-primary"><%= it_icon("search", "icon-sm") %> Cerca</button>
   </div>
-  <div class="search-row">
-    <%= label_tag :mode, "Cerca" %>
-    <%= select_tag :mode, options_for_select([["tutte le parole", "all"], ["almeno una parola", "any"], ["la frase esatta", "phrase"]], params[:mode]), :class => "input-medium" %>
-    <%= label_tag :field, "nel campo" %>
-    <%= select_tag :field, options_for_select([["tutti i campi", ""]] + RecordSearch::FIELD_LABELS.map { |k, v| [v, k] }, params[:field]), :class => "input-large" %>
-    <%= label_tag :published, "Stato" %>
-    <%= select_tag :published, options_for_select([["pubblicate e non", ""], ["solo pubblicate", "1"], ["solo non pubblicate", "0"]], params[:published]), :class => "input-medium" %>
+  <div class="am-search-options">
+    <div class="am-search-option">
+      <%= label_tag :mode, "Cerca" %>
+      <%= select_tag :mode, options_for_select([["tutte le parole", "all"], ["almeno una parola", "any"], ["la frase esatta", "phrase"]], params[:mode]) %>
+    </div>
+    <div class="am-search-option">
+      <%= label_tag :field, "Nel campo" %>
+      <%= select_tag :field, options_for_select([["tutti i campi", ""]] + RecordSearch::FIELD_LABELS.map { |k, v| [v, k] }, params[:field]) %>
+    </div>
+    <div class="am-search-option">
+      <%= label_tag :published, "Stato" %>
+      <%= select_tag :published, options_for_select([["pubblicate e non", ""], ["solo pubblicate", "1"], ["solo non pubblicate", "0"]], params[:published]) %>
+    </div>
   </div>
   <% if @fond_choices.present? %>
-    <fieldset id="search-fonds">
-      <legend>Solo nei complessi archivistici <small>(nessuna scelta: tutti)</small></legend>
-      <div class="search-fonds-list">
-        <% selected = Array(params[:fond_ids]).map(&:to_s) %>
-        <% @fond_choices.each do |id, name| %>
-          <label class="checkbox"><%= check_box_tag "fond_ids[]", id, selected.include?(id.to_s), :id => "fond_ids_#{id}" %> <%= name %></label>
-        <% end %>
-      </div>
-    </fieldset>
+    <% selected = Array(params[:fond_ids]).map(&:to_s) %>
+    <details id="search-fonds"<%= " open" if selected.any? %>>
+      <summary>
+        Solo in alcuni complessi archivistici
+        <span class="am-search-fonds-count"><%= selected.empty? ? "tutti" : (selected.size == 1 ? "1 scelto" : "#{selected.size} scelti") %></span>
+      </summary>
+      <fieldset>
+        <legend class="visually-hidden">Complessi archivistici in cui cercare (nessuna scelta: tutti)</legend>
+        <div class="search-fonds-list">
+          <% @fond_choices.each do |id, name| %>
+            <label class="checkbox"><%= check_box_tag "fond_ids[]", id, selected.include?(id.to_s), :id => "fond_ids_#{id}" %> <%= name %></label>
+          <% end %>
+        </div>
+      </fieldset>
+    </details>
   <% end %>
 <% end %>
 
@@ -45,32 +61,34 @@
   <% if @results.blank? %>
     <p>Nessun risultato. Prova con meno parole, con "almeno una parola" o in tutti i campi.</p>
   <% else %>
-    <p class="muted">Risultati <%= number_with_delimiter(@results.offset + 1) %>–<%= number_with_delimiter(@results.offset + @results.size) %> di <%= number_with_delimiter(@results.total_entries) %></p>
+    <p class="page-entries-info">Risultati <%= number_with_delimiter(@results.offset + 1) %>–<%= number_with_delimiter(@results.offset + @results.size) %> di <%= number_with_delimiter(@results.total_entries) %></p>
     <ol class="search-results" start="<%= @results.offset + 1 %>">
       <% @results.each do |record| %>
         <li>
+          <% badge = record.published ? nil : content_tag(:span, "Non pubblicata", :class => "badge am-badge-unpublished") %>
           <% case @scope %>
           <% when "units" %>
-            <%= link_to search_highlight(record.title.presence || "[senza titolo]", @search.matcher), edit_unit_path(record), :class => "search-title" %>
+            <%= link_to search_highlight(record.title.presence || "[senza titolo]", @search.matcher), edit_unit_path(record), :class => "search-title" %><%= badge %>
             <% if record.reference_number.present? %><span class="muted">(<%= record.reference_number %>)</span><% end %>
             <div class="search-path"><%= link_to @paths[record.fond_id], fond_units_path(record.fond_id) %></div>
           <% when "fonds" %>
-            <%= link_to search_highlight(record.name, @search.matcher), fond_path(record), :class => "search-title" %>
+            <%= link_to search_highlight(record.name, @search.matcher), fond_path(record), :class => "search-title" %><%= badge %>
             <% if record.fond_type.present? %><span class="muted">(<%= record.fond_type %>)</span><% end %>
             <% if record.ancestry.present? %><div class="search-path"><%= @paths[record.id] %></div><% end %>
           <% when "creators" %>
-            <%= link_to search_highlight(record.display_label.presence || "[senza nome]", @search.matcher), creator_path(record), :class => "search-title" %>
+            <%= link_to search_highlight(record.display_label.presence || "[senza nome]", @search.matcher), creator_path(record), :class => "search-title" %><%= badge %>
           <% when "custodians" %>
-            <%= link_to search_highlight(record.display_label.presence || "[senza nome]", @search.matcher), custodian_path(record), :class => "search-title" %>
+            <%= link_to search_highlight(record.display_label.presence || "[senza nome]", @search.matcher), custodian_path(record), :class => "search-title" %><%= badge %>
           <% end %>
-          <% unless record.published %><span class="label">non pubblicata</span><% end %>
           <% if (snippet = @snippets[record.id]) %>
             <div class="search-snippet"><span class="search-field"><%= snippet[0] %>:</span> <%= search_snippet(snippet[1], @search.matcher) %></div>
           <% end %>
         </li>
       <% end %>
     </ol>
-    <%= will_paginate @results, :previous_label => "&laquo; Precedente", :next_label => "Successiva &raquo;" %>
+    <div class="digg_pagination">
+      <%= will_paginate @results, :previous_label => "&laquo; Precedente", :next_label => "Successiva &raquo;", :container => false %>
+    </div>
   <% end %>
 <% end %>
 </div>

@@ -59,7 +59,7 @@ class SearchTest < ActionDispatch::IntegrationTest
 
     get '/search', params: { q: 'pergamena', published: '0' }
     assert_equal ['Registro'], titles
-    assert_select '.label', text: 'non pubblicata'
+    assert_select '.badge', text: 'Non pubblicata'
   end
 
   test "filtro per complesso con i sottocomplessi" do
