@@ -12,7 +12,7 @@ Serve solo Docker:
 docker/run-tests.sh                                        # costruisce l'immagine e lancia tutti i test
 docker/run-tests.sh test/integration/icar_test.rb          # un solo file
 docker/run-tests.sh test/integration/icar_test.rb:37       # un solo test (riga)
-IMAGE=registro/archimista-plu:4.0.0 docker/run-tests.sh    # un'immagine già costruita
+IMAGE=registro/archimista-plu:4.1.0-rc1 docker/run-tests.sh    # un'immagine già costruita
 ```
 
 Lo script avvia un MySQL temporaneo (in memoria, stesso `sql-mode` della produzione), carica

@@ -1,7 +1,7 @@
 # Application metadata
 APP_NAME = "Archimista"
 # Versione mostrata nell'interfaccia
-APP_VERSION = "4.0.0"
+APP_VERSION = "4.1.0-rc1"
 # Versione del formato dei file aef, scritta nei metadati degli export. Resta 3.1.1 perché il formato
 # non è cambiato e le installazioni 3.1.1 rifiutano all'import le versioni che non conoscono
 # (AEF_COMPATIBLE_VERSIONS). Va cambiata solo se cambia il formato dei dati esportati.
