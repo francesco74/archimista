@@ -126,7 +126,9 @@ class UnitsController < ApplicationController
 
   def reorder_fond_rows(root_fond, options, filter)
     valid_and_saved = false
-    if options
+    # senza filtro si riordinerebbe tutto il fondo principale; un livello senza unità si salta
+    return true if filter.blank?
+    if options && options[:order].present?
       valid_and_saved = root_fond.rebuild_external_sequence_by(options[:order], { :joins => options[:joins], :conditions => options[:conditions] }, filter)
     end
     return valid_and_saved

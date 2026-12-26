@@ -144,14 +144,33 @@ module TreeExt
     end
 
     def normalize_params(params)
-      @params = params.clone
-      clone_single_fields_params
+      # da Rails 5 i parametri della richiesta non sono più Hash
+      @params = (params || []).map do |param|
+        (param.respond_to?(:to_unsafe_h) ? param.to_unsafe_h : param).to_h.stringify_keys
+      end
       filter_params_to_use_for_order
       set_defaults_for_fields_params
+      reject_unknown_fields
     end
 
-    def clone_single_fields_params
-      @params.each_with_index { |param, index| @params[index] = param.clone }
+    # tabella e campi finiscono nell'SQL, quindi si accettano solo colonne esistenti
+    # della tabella principale o di quelle collegate con has_many
+    def reject_unknown_fields
+      @params.select! do |field_params|
+        columns = columns_of(field_params['table'])
+        names   = [field_params['attr_name']] + filter_special_keys_from_params(field_params).keys
+        columns.present? && names.all? { |name| columns.include?(name) }
+      end
+    end
+
+    def columns_of(table)
+      return model_class.column_names if table == model_class.table_name
+      association = model_class.reflect_on_all_associations(:has_many).find do |a|
+        !a.options[:through] && a.table_name == table
+      end
+      return [] if association.nil?
+      columns = association.klass.column_names
+      columns.include?(model_class.name.foreign_key) ? columns : []
     end
 
     def filter_params_to_use_for_order
@@ -163,14 +182,12 @@ module TreeExt
     def set_defaults_for_fields_params
       @params.each do |field_params|
         field_params['table'] = get_order_table_from_params(field_params)
-        field_params['foreign_key'] ||= model_class.name.foreign_key
+        field_params['foreign_key'] = model_class.name.foreign_key
       end
     end
 
     def get_order_table_from_params(field_params)
-      field_params['table'] ||
-      ( field_params['class_name'] && field_params['class_name'].to_s.constantize.table_name ) ||
-      model_class.table_name
+      field_params['table'].presence || model_class.table_name
     end
 
     def normalized_param_value(value)
@@ -201,7 +218,8 @@ module TreeExt
     end
 
     def single_field_sql_condition(order_table, field, value)
-      model_class.send( :sanitize_sql_hash, single_field_condition(order_table, field, value) )
+      # sanitize_sql_hash non esiste più da Rails 5
+      model_class.sanitize_sql_array(["#{order_table}.#{field} = ?", value])
     end
 
     def update_order_conditions_with(field_params)

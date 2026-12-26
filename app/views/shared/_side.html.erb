@@ -27,7 +27,10 @@
 
 <%# NOTE: dubbio che vada bene qui e non nella status-bar come prima %>
     <% if controller_name == "units" %>
-      <% if %w[edit update show edit_iccd update_iccd show_iccd].include?(action_name) %>
+      <% if %w[edit update show edit_iccd update_iccd show_iccd].include?(action_name) && @unit.sequence_number.nil? %>
+        <p id="side-nav" class="text-muted">Unità nel cestino</p>
+        <hr />
+      <% elsif %w[edit update show edit_iccd update_iccd show_iccd].include?(action_name) %>
         <div id="side-nav" class="clearfix">
           <%= prev_or_next_link("left", @unit.prev_in_sequence, action_name) %>
           <span class="nav-counter">

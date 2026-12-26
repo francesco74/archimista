@@ -467,12 +467,15 @@ class Unit < ActiveRecord::Base
     self.class.display_sequence_numbers_of(fond.root)[id] || sequence_number
   end
 
+  # un'unità nel cestino non ha numero di sequenza, quindi né precedente né successiva
   def prev_in_sequence
-    self.class.select("id").find_by("root_fond_id = #{root_fond_id} AND sequence_number = #{sequence_number-1}")
+    return nil if sequence_number.nil?
+    self.class.select("id").find_by(root_fond_id: root_fond_id, sequence_number: sequence_number - 1)
   end
 
   def next_in_sequence
-    self.class.select("id").find_by("root_fond_id = #{root_fond_id} AND sequence_number = #{sequence_number+1}")
+    return nil if sequence_number.nil?
+    self.class.select("id").find_by(root_fond_id: root_fond_id, sequence_number: sequence_number + 1)
   end
 
   # Other methods
