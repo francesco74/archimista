@@ -60,8 +60,23 @@ module TreeExt
           self.id_positions = external_nodes_repositioned.map{|node| [node.id, node.position]}
           self.values_for_rearrangement = id_positions
           perform_rearrangement(external_nodes_table, 'position')
-          rebuild_external_sequence
+          filter_ids.blank? ? rebuild_external_sequence : redistribute_external_sequence
         end
+      end
+
+      # riordino di un solo complesso. Le unità si ridistribuiscono i numeri che hanno già,
+      # nel nuovo ordine: nessun numero doppio e nessun effetto sugli altri complessi, anche quando
+      # la numerazione del fondo non segue l'albero. Se segue l'albero, il risultato è quello di sempre.
+      def redistribute_external_sequence
+        ids     = filter_ids.to_s.split(',').map(&:to_i)
+        ordered = flat_ordered_external_nodes(:active_only => true, :ids_only => true) & ids
+        numbers = external_nodes_class.where(:id => ordered).pluck(:sequence_number).compact.uniq.sort
+        # unità ancora senza numero: vale il calcolo sull'albero
+        return rebuild_external_sequence if ordered.empty? || numbers.size != ordered.size
+
+        self.values_for_rearrangement = ordered.zip(numbers)
+        perform_rearrangement(external_nodes_table, 'sequence_number')
+        valid?
       end
 
       def save_new_in_sequence

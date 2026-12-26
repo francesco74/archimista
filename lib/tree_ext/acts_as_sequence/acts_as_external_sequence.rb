@@ -36,7 +36,9 @@ module TreeExt
         list_scope_fields_sql = list_scope_fields.map{|field| "#{table_name}.#{field}"}.join(', ')
         order                 = [list_scope_fields_sql, additional_sql_order].join(', ')
         select                = ["DISTINCT #{table_name}.id, #{table_name}.position", list_scope_fields_sql].join(', ')
-        select(select).order(order)
+        # Rails 8 accetta espressioni SQL (CASE WHEN...) solo se dichiarate; i nomi dei campi
+        # sono controllati in OrderOptionsBuilder
+        select(select).order(Arel.sql(order))
       }
 
       scope :external_descendant_nodes_for, ->(external_node, options) {
@@ -83,10 +85,13 @@ module TreeExt
       self.select_for_tree_options = nil
     end
 
+    # anche l'id del complesso, altrimenti le unità di due complessi fratelli con la stessa
+    # posizione si mescolano e la numerazione esce a blocchi rovesciati
     def order_for_tree_options
       @order_for_tree_options ||= " #{external_parent_class.table_name}.ancestry_depth,
                                     #{external_parent_class.table_name}.ancestry,
                                     #{external_parent_class.table_name}.position,
+                                    #{external_parent_class.table_name}.id,
                                     #{table_name}.ancestry_depth,
                                     #{table_name}.ancestry,
                                     #{table_name}.position".squish
