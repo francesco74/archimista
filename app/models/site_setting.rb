@@ -21,6 +21,10 @@ class SiteSetting < ActiveRecord::Base
   validates :owner_url, :length => { :maximum => 255 },
     :format => { :with => %r{\Ahttps?://[^\s<>"']+\z}i, :allow_blank => true, :message => "deve iniziare con http:// o https://" }
 
+  # Meno di 5 secondi non bastano per leggere una didascalia
+  validates :carousel_interval, :numericality => { :only_integer => true,
+    :greater_than_or_equal_to => 5, :less_than_or_equal_to => 60, :message => "deve essere un numero intero da 5 a 60" }
+
   before_validation :prv_remove_logo
   before_save :prv_new_access_token, :if => -> { logo.dirty? }
 

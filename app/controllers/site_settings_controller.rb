@@ -24,6 +24,7 @@ class SiteSettingsController < ApplicationController
   private
 
   def prv_site_setting_params
-    params.require(:site_setting).permit(:owner_name, :owner_url, :tagline, :logo, :remove_logo)
+    params.require(:site_setting).permit(:owner_name, :owner_url, :tagline, :logo, :remove_logo,
+      :carousel_autoplay, :carousel_interval)
   end
 end

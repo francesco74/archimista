@@ -314,6 +314,9 @@ mostrati nell'intestazione di Archivista, che li legge dal database (tabella `si
 una riga). Il logo è salvato in `public/group_images/site/<token>/` e servito come le immagini
 dei gruppi; il token cambia a ogni caricamento, così i browser non mostrano il logo vecchio.
 Nelle pagine di un gruppo con un proprio logo, Archivista mostra quello del gruppo.
+Nella stessa pagina si può accendere lo scorrimento automatico delle immagini nella home page di
+Archivista (spento in partenza) e sceglierne la durata, da 5 a 60 secondi per immagine: colonne
+`carousel_autoplay` e `carousel_interval`, aggiunte da una migrazione della 4.1.
 Lo stesso logo compare nella pagina iniziale di Archimista (al posto di quello della Regione
 Lombardia della 3.1.1).
 

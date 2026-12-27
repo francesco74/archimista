@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_110000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_27_120000) do
   create_table "activities", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "identifier"
     t.string "identifier_source"
@@ -1355,6 +1355,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_110000) do
     t.integer "updated_by"
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
+    t.boolean "carousel_autoplay", default: false, null: false
+    t.integer "carousel_interval", default: 7, null: false
   end
 
   create_table "source_types", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|

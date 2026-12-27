@@ -5,7 +5,7 @@
 <%= render :partial => "shared/generic_error_message", object: @site_setting, as: "object" %>
 
 <div class="span9">
-  <p class="am-lead">Logo e testi dell'intestazione di ArchiVista. Nelle pagine di un gruppo che ha un
+  <p class="am-lead">Logo, testi dell'intestazione e immagini in home page di ArchiVista. Nelle pagine di un gruppo che ha un
   proprio logo, ArchiVista mostra il logo del gruppo.</p>
 
   <%= form_for @site_setting, :url => site_setting_path, :method => :patch, :html => { :multipart => true, :class => "am-form am-form-card" } do |f| %>
@@ -40,6 +40,22 @@
       <%= f.label :tagline, "Sottotitolo" %>
       <%= f.text_field :tagline, :maxlength => 150, :"aria-describedby" => "tagline-help" %>
       <p class="help-block" id="tagline-help">Sotto il nome del sito, es. "Banca dati archivistica".</p>
+    </fieldset>
+
+    <fieldset class="am-fieldset">
+      <legend>Immagini in home page</legend>
+      <div class="am-check">
+        <%= f.check_box :carousel_autoplay, :"aria-describedby" => "carousel-autoplay-help" %>
+        <%= f.label :carousel_autoplay, "Scorrimento automatico delle immagini" %>
+      </div>
+      <p class="help-block" id="carousel-autoplay-help">Sconsigliato per l'accessibilità: il movimento distrae e
+      chi legge lentamente può perdere la didascalia. Se attivo, sopra le immagini compare un pulsante Pausa/Avvia e
+      lo scorrimento non parte per chi ha chiesto meno animazioni nel proprio dispositivo. Se spento, le immagini
+      si scorrono con le frecce.</p>
+
+      <%= f.label :carousel_interval, "Secondi per ogni immagine" %>
+      <%= f.number_field :carousel_interval, :min => 5, :max => 60, :step => 1, :"aria-describedby" => "carousel-interval-help" %>
+      <p class="help-block" id="carousel-interval-help">Da 5 a 60. Vale solo con lo scorrimento automatico.</p>
     </fieldset>
 
     <div class="form-actions">

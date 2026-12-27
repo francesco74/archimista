@@ -73,10 +73,32 @@ class SiteSettingsTest < ActionDispatch::IntegrationTest
     login @super
     get '/site_setting/edit'
     assert_response :success
-    assert_select 'form.am-form fieldset.am-fieldset legend', 2
+    assert_select 'form.am-form fieldset.am-fieldset legend', 3
     assert_select 'input#site_setting_owner_name[aria-describedby="owner-name-help"]'
     assert_select 'p#owner-name-help'
     assert_select 'form [style]', 0
+  end
+
+  test "scorrimento automatico: spento in partenza, si accende con una durata da 5 a 60 secondi" do
+    login @super
+    get '/site_setting/edit'
+    assert_select 'input[type=checkbox][name="site_setting[carousel_autoplay]"]:not([checked])'
+    assert_select 'input[type=number][name="site_setting[carousel_interval]"][value="7"]'
+
+    patch '/site_setting', params: { site_setting: { carousel_autoplay: '1', carousel_interval: '10' } }
+    assert_redirected_to '/site_setting/edit'
+    s = SiteSetting.instance
+    assert s.carousel_autoplay
+    assert_equal 10, s.carousel_interval
+
+    ['4', '61', '7.5', ''].each do |value|
+      patch '/site_setting', params: { site_setting: { carousel_interval: value } }
+      assert_response :unprocessable_entity, "durata #{value.inspect}"
+    end
+    assert_equal 10, SiteSetting.instance.carousel_interval
+
+    patch '/site_setting', params: { site_setting: { carousel_autoplay: '0' } }
+    refute SiteSetting.instance.carousel_autoplay
   end
 
   test "l'admin di un gruppo non può modificare il sito pubblico" do
