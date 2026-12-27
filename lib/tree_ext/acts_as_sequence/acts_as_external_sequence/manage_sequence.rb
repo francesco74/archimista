@@ -16,6 +16,8 @@ module TreeExt
       end
 
       def insert_in_external_sequence
+        # nel cestino le unità non hanno numero: lo ricevono al ripristino del complesso
+        return if send(self.class.external_parent_association_name).trashed?
         if id.present? && total_external_nodes == 1
           initialize_root_external_sequence
         else

@@ -80,7 +80,6 @@ $(document).ready(function() {
   $("#create_fond").click(function() {
     var name = $("#fond_name").val();
     var group_id = $("#fond_group_id").val();
-    var sequence_number = $("#fond_sequence_number").val();
     var validForm = true;
     validForm = validForm && validatesPresenceOf(name);
 
@@ -89,7 +88,7 @@ $(document).ready(function() {
         url: "/fonds/ajax_create",
         dataType: "json",
         type: "POST",
-        data: '{"fond": { "name": "' + name + '", "group_id": "' + group_id + '", "sequence_number": "' + sequence_number + '"} }',
+        data: JSON.stringify({ fond: { name: name, group_id: group_id } }),
         processData: true,
         contentType: "application/json",
         success: function(data, textStatus, jqXHR){
@@ -100,7 +99,7 @@ $(document).ready(function() {
             window.location = "/fonds/" + final_status.id + "/treeview";
             $('#add_fond_modal').modal('hide');
           }
-          $(":input","#add_fond_modal").val("");
+          $("#fond_name").val(""); // solo il nome: il gruppo serve se si riapre la finestra
           $(".inline-msg").hide();
           $(".alert").replaceWith("<div id=\"fond_form_error\"></div>");
         }
@@ -109,7 +108,7 @@ $(document).ready(function() {
   });
 
   $(".close_fond").click(function() {
-    $(":input","#add_fond_modal").val("");
+    $("#fond_name").val(""); // solo il nome: il gruppo serve se si riapre la finestra
     $(".inline-msg").hide();
     $(".alert").replaceWith("<div id=\"fond_form_error\"></div>");
   });

@@ -248,7 +248,7 @@ class FondsController < ApplicationController
     @fond = Fond.new(fond_params)
 
     respond_to do |format|
-      if @fond.save
+      if @fond.save_new_in_sequence
         format.html { redirect_to(treeview_fond_url(@fond)) }
         format.json { render :json => {:status => "success", :id => "#{@fond.id}", :value => "#{@fond.name}"} }
       else
@@ -290,27 +290,17 @@ class FondsController < ApplicationController
         return
       end
 
-      @new_root = Fond.find(params[:new_root_id])
+      # solo un complesso di questo fondo: l'id arriva dal modulo
+      @new_root = Fond.find(params[:id]).descendants.active.find_by(:id => params[:new_root_id])
 
-      if @new_root.move_with_external_sequence( :new_parent_id => params[:new_root_id], :new_position => 1, :jstree => true )
-        if @new_root.move_with_external_sequence( :new_parent_id => nil, :new_position => 1, :jstree => true )
-          new_tree_ids = Fond.find(@new_root.id).subtree_ids
-          Unit.where({:fond_id => new_tree_ids}).update_all("root_fond_id = #{@new_root.id}")
-          @new_root.update_deletable_status
-          @new_root.update_deletable_status
-          flash[:notice] = 'Complessi archivistici divisi'
-          redirect_to fonds_url
-        else
-          flash[:alert] = 'Divisione complessi archivistici fallita'
-          redirect_to fonds_url
-        end
+      if @new_root && @new_root.split_into_new_root
+        @new_root.update_deletable_status
+        flash[:notice] = 'Complessi archivistici divisi'
       else
         flash[:alert] = 'Divisione complessi archivistici fallita'
-        redirect_to fonds_url
       end
-    else
-      redirect_to fonds_url
     end
+    redirect_to fonds_url
   end
 
   def merge_with
@@ -415,7 +405,6 @@ class FondsController < ApplicationController
     redirect_to fonds_url, :notice => "Complesso <strong>#{h @fond.name}</strong> eliminato"
   end
 
-  # TODO: evitare ricalcolo di sequence_number su units in cancellazione
   def destroy_subtree
     @fond = Fond.find(params[:id])
 

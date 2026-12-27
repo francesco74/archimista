@@ -43,6 +43,10 @@ class Fond < ActiveRecord::Base
 
   has_many :units, -> {order("units.sequence_number")}, :dependent => :destroy
 
+  # Prima di ogni altra cosa si cancellano in blocco le unità di tutto il ramo: una per una,
+  # con la rinumerazione del fondo a ogni passo, un complesso grande richiedeva minuti.
+  before_destroy :delete_subtree_units, :prepend => true
+
   # OPTIMIZE: disambiguare nome dell'associazione => descendant_units_of_root ???
   has_many :descendant_units, -> {readonly}, :class_name => "Unit", :foreign_key => :root_fond_id
 
@@ -247,6 +251,13 @@ class Fond < ActiveRecord::Base
   end
 
   private
+
+  def delete_subtree_units
+    units_to_delete = Unit.where(:fond_id => subtree_ids)
+    numbered        = units_to_delete.where.not(:sequence_number => nil).exists?
+    Unit.delete_with_dependents(units_to_delete.pluck(:id))
+    root.update_full_external_sequence if numbered && !is_root?
+  end
 
   def compact_langs
     fond_langs.to_a.delete_if do |i|

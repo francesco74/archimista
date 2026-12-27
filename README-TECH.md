@@ -265,6 +265,20 @@ la 4.0:
 - Kubernetes: `misc/k8s/archimista-db-8.4.yaml` e la procedura passo passo in `DOCKER.md`.
 - Archivista ricostruisce l'indice di ricerca al riavvio.
 
+### Righe rimaste senza la loro unità
+
+Fino alla 4.0 eliminare un'unità lasciava nel database le righe collegate (schede speciali, lingue,
+compilatori, voci d'indice...). Dalla 4.1 non succede più; per quelle già presenti:
+
+```bash
+docker compose exec archimista bundle exec rake repair:orphans             # le conta, non modifica nulla
+docker compose exec archimista bundle exec rake repair:orphans ESEGUI=si   # le cancella
+```
+
+Su Kubernetes: `kubectl -n <namespace> exec deploy/archimista -- bundle exec rake repair:orphans`.
+La cancellazione è definitiva: prima serve una copia di sicurezza del database. Gli oggetti digitali
+senza unità vengono solo elencati; con `OGGETTI_DIGITALI=si` si cancellano anche loro, file compresi.
+
 ## Sicurezza: note operative
 
 - **Sbloccare un utente** prima della scadenza del blocco:

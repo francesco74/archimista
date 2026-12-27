@@ -22,6 +22,32 @@ module TreeExt
         end
       end
 
+      # Il complesso, con i suoi discendenti e le loro unità, diventa un fondo a sé.
+      # L'ordine resta quello che era: si rinumerano da 1 sia il nuovo fondo sia quello di partenza.
+      def split_into_new_root
+        return false if is_root?
+        old_root = root
+        done     = false
+
+        transaction do
+          remove_from_list
+          raise ActiveRecord::Rollback unless update(:parent_id => nil)
+          insert_at(self.class.roots.maximum(:position).to_i + 1) # in fondo ai fondi
+          external_nodes_class.where(:fond_id => subtree_ids).update_all(:root_fond_id => id)
+
+          # istanze nuove: i metodi sulla sequenza memorizzano gli id dell'albero
+          [old_root.id, id].each do |root_id|
+            node = self.class.find(root_id)
+            node.update_active_sequence
+            node.update_full_external_sequence
+          end
+          done = true
+        end
+
+        reload if done
+        done
+      end
+
       private
 
       def move_with_external_sequence_inside_siblings

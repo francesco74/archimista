@@ -48,6 +48,8 @@ module TreeExt
       # is the last unit or subunit descending from the preceding fonds.
       def preceding_of_a_root_in_first_position
         return unless is_root? && position == 1
+        # fondo senza numero: è comunque il primo dell'albero, nessuna unità lo precede
+        return if structural_parent.sequence_number.nil?
         self.class.
           select("units.id, units.ancestry, units.sequence_number").
           joins([:fond]).

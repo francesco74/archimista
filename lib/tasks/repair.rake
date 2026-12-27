@@ -35,4 +35,32 @@ namespace :repair do
     end
   end
 
+  desc "Righe rimaste senza la loro unità: le conta; con ESEGUI=si le cancella (OGGETTI_DIGITALI=si: anche gli oggetti digitali e i loro file)"
+  task :orphans => :environment do
+    cleaner         = OrphanCleaner.new
+    run             = ENV['ESEGUI'] == 'si'
+    digital_objects = ENV['OGGETTI_DIGITALI'] == 'si'
+    print_counts    = lambda do |counts|
+      counts.each { |model, n| puts "#{n.to_s.rjust(8)}  #{model.table_name}" }
+      puts "#{counts.values.sum.to_s.rjust(8)}  in tutto"
+    end
+
+    puts "Database: #{ActiveRecord::Base.connection.current_database}"
+    puts "Righe senza unità:"
+    print_counts.call(cleaner.counts)
+
+    files = cleaner.digital_objects.order(:id).to_a
+    if files.any?
+      puts "Oggetti digitali senza unità: #{files.size}#{' (esclusi senza OGGETTI_DIGITALI=si)' unless digital_objects}"
+      files.each { |o| puts "  #{o.id}  unità #{o.attachable_id}  #{o.access_token}  #{o.asset_file_name}" }
+    end
+
+    if run
+      puts "Cancellate:"
+      print_counts.call(cleaner.clean(:include_digital_objects => digital_objects))
+    else
+      puts "Nessuna modifica. Per cancellarle, dopo una copia di sicurezza: rake repair:orphans ESEGUI=si"
+    end
+  end
+
 end
