@@ -106,12 +106,40 @@ module UnitSupport
         unit_ids = ids.map{|id| find(id).subtree_ids}.flatten.uniq
         fond_ids =  select("DISTINCT fond_id").where(id: unit_ids).
                     map{|u|u.fond_id} # warning: must be found *before* deletion
-        UnitEvent.where(:unit_id => unit_ids).delete_all
-        DigitalObject.where(:attachable_type => 'Unit', :attachable_id => unit_ids).delete_all
-        where(:id => unit_ids).delete_all
+        delete_with_dependents(unit_ids)
         bulk_update_fonds_units_count(fond_ids) # warning: must be updated *after* deletion
         unit_ids.size
       end
+    end
+
+    # Cancella le unità e tutto ciò che dipende da loro con poche query, senza rinumerare:
+    # ci pensa chi chiama. Gli oggetti digitali passano da destroy, che elimina anche i file.
+    def delete_with_dependents(unit_ids)
+      transaction do
+        unit_ids.each_slice(1000) do |ids|
+          DigitalObject.where(:attachable_type => 'Unit', :attachable_id => ids).destroy_all
+          dependent_models.each do |model|
+            rows = model.where(:unit_id => ids)
+            grandchild_models(model).each do |child, foreign_key|
+              child.where(foreign_key => rows.select(:id)).delete_all
+            end
+            rows.delete_all
+          end
+          where(:id => ids).delete_all
+        end
+      end
+    end
+
+    # Modelli con unit_id, ricavati dalle associazioni di Unit (schede speciali, date, lingue...)
+    def dependent_models
+      reflect_on_all_associations.select { |r|
+        [:has_many, :has_one].include?(r.macro) && !r.through_reflection? && r.foreign_key.to_s == 'unit_id'
+      }.map(&:klass).uniq
+    end
+
+    # Righe che dipendono da quelle di un modello, es. Sc2Author => Sc2AttributionReason
+    def grandchild_models(model)
+      model.reflect_on_all_associations(:has_many).reject(&:through_reflection?).map { |r| [r.klass, r.foreign_key] }
     end
 
     def bulk_update_fonds_units_count(fond_ids)

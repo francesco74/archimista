@@ -159,6 +159,12 @@ class Unit < ActiveRecord::Base
 	has_many :sc2_techniques, :dependent => :destroy
   has_many :sc2_scales, :dependent => :destroy
 
+  # Non basta :dependent => :destroy sui tre has_one: cancellerebbe una riga sola, e nei dati
+  # ci sono unità con più di una scheda.
+  after_destroy do |unit|
+    [Sc2, IccdDescription, IccdTechSpec].each { |model| model.where(:unit_id => unit.id).delete_all }
+  end
+
   accepts_nested_attributes_for :sc2, :allow_destroy => true
   accepts_nested_attributes_for :sc2_textual_elements, :allow_destroy => true, :reject_if => proc { |a| a['isri'].blank? }
   accepts_nested_attributes_for :sc2_visual_elements, :allow_destroy => true, :reject_if => proc { |a| a['stmd'].blank? }
