@@ -63,6 +63,7 @@ Il modo di inventariare resta lo stesso e gli archivi già descritti si conserva
   corsivi ed elenchi con un pulsante, senza scrivere codici. I file di scambio non cambiano.
 - **Report anche per fondi molto grandi**, con migliaia di unità, con lo stesso aspetto di prima.
 - **Scambio ICAR** allineato alla versione in uso presso l'Istituto.
+- **Eliminazione di grandi complessi** in pochi secondi, senza lasciare dati residui.
 - **Logo e intestazione del sito pubblico** modificabili da Archimista.
 - **Sicurezza** molto rafforzata. **Chi usa ancora la 3.1.1 con accesso da Internet dovrebbe
   aggiornare.**
@@ -72,7 +73,6 @@ Con la **4.1**, in preparazione:
 - **Nuova grafica** secondo le linee guida di Designers Italia, con caratteri più grandi, uso da
   tastiera e su schermi piccoli.
 - **Percorso sempre visibile** in alto: da un'unità si risale alla serie, al fondo e all'elenco.
-- **Eliminazione di grandi complessi** in pochi secondi, senza lasciare dati residui.
 - **Scorrimento automatico delle immagini** nella home page del sito pubblico, se lo si desidera.
 
 Non sono più disponibili la versione per singolo computer (*standalone*), i pacchetti per Windows e
