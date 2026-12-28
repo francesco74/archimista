@@ -13,12 +13,15 @@
         Il riordino si applicherà a tutte le unità del complesso archivistico <strong><%= @fond.name %></strong></p>
   <%#= @fond.unit_ids.sort.inspect # Solo per debug %>
 
-      <div style="line-height: 1;">
+      <div class="reorder-subtree">
         <%= check_box_tag "include_subtree", "include_subtree", false, { id: "chkIncludeSubTree" } %>
-        <%= label_tag "chkIncludeSubTree", raw("Ordina anche tutte le unità dei complessi archivistici discendenti dal complesso archivistico <strong>" + h(@fond.name) + "</strong>"), :style => "display: inline-block;" %>
+        <%= label_tag "chkIncludeSubTree", raw("Ordina anche tutte le unità dei complessi archivistici discendenti dal complesso archivistico <strong>" + h(@fond.name) + "</strong>") %>
       </div>
       
 			<div><%= hidden_field_tag "filter_ids", @fond.unit_ids.sort.join(",") %></div>
+      <div class="reorder-columns">
+      <div>
+      <h3>Campi disponibili</h3>
       <div class="reorder-attributes available">
         <div class="reorder-attribute">
           <div class="reorder-label">
@@ -109,9 +112,14 @@
           <div class="reorder-remove"><%= link_to t('reorder_remove'), '#' %></div>
         </div>
       </div>
+      </div>
 
+      <div>
+      <h3>Campi scelti, in ordine di importanza</h3>
       <div class="reorder-attributes selected">
   <%# filled by Javascript %>
+      </div>
+      </div>
       </div>
     <% end %>
   </div>
