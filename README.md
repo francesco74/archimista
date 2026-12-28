@@ -2,64 +2,88 @@
 
 Archimista è un'applicazione web open source per la descrizione di archivi storici: complessi
 archivistici, unità, soggetti produttori, soggetti conservatori, strumenti di ricerca, fonti e
-oggetti digitali, secondo gli standard archivistici (ISAD, ISAAR, EAD, EAC, SAN, ICAR).
+oggetti digitali.
 
 Questo repository contiene la versione adottata dalla **Rete Documentaria Lucchese** (Provincia di
 Lucca), derivata da Archimista 3.1.1 di ICAR e mantenuta dalla Provincia. Archimista è la banca
 dati unica della Rete: vi confluiscono i risultati dei vari progetti di inventariazione, e i
 professionisti incaricati vi lavorano via web, anche da remoto.
 
-## Come è fatto il sistema
+## Cosa permette di fare
 
-| Componente | Ruolo |
+- **Descrivere gli archivi per livelli**: complessi archivistici con il loro albero (fondi, serie,
+  sottoserie...), unità con sottounità e sotto-sottounità. L'albero si riordina, un complesso si può
+  dividere o unire a un altro, le unità si riclassificano da un livello all'altro.
+- **Collegare i soggetti e il contesto**: soggetti produttori, soggetti conservatori, profili
+  istituzionali e documentari, progetti, strumenti di ricerca e altre fonti, compilatori.
+- **Usare schede speciali** per fotografie, stampe, disegni artistici e tecnici e cartografia storica.
+- **Indicizzare** con lemmi (voci d'indice) e schede anagrafiche, anche importati da elenchi CSV, e
+  con vocabolari controllati.
+- **Collegare oggetti digitali** (JPEG, PDF e video MP4) a complessi, unità, soggetti e fonti.
+- **Controllare la qualità** delle descrizioni: quali campi importanti mancano, quali fonti sono
+  state inserite più volte.
+- **Stampare** inventari, elenchi di unità, struttura del complesso ed etichette, in PDF, RTF, CSV o XLS
+  secondo il tipo di report.
+- **Pubblicare** le schede, quando sono pronte, sul sito di consultazione.
+
+Ogni ente aderente (gruppo) vede e modifica solo le proprie schede. Un utente può avere il ruolo di
+amministratore, di autore o di supervisore, che consulta senza modificare.
+
+## Standard e scambio dei dati
+
+Le descrizioni seguono gli standard archivistici ISAD(G) e ISAAR(CPF) e si possono scambiare con altri
+sistemi:
+
+| Formato | A cosa serve |
 |---|---|
-| **Archimista** (questo repository) | backoffice: inventariazione, gestione utenti e gruppi, import/export, report PDF |
-| [**Archivista**](https://github.com/francesco74/archivista) | sito pubblico di consultazione delle schede pubblicate, con ricerca |
-| **MySQL** | database unico, condiviso dalle due applicazioni |
-| **Cantaloupe** (opzionale) | server IIIF che espone gli oggetti digitali, riutilizzabili ad esempio in mostre virtuali con Omeka S |
+| **AEF** | scambio completo, oggetti digitali compresi, con altre installazioni di Archimista, anche 3.1.1 |
+| **EAD** ed **EAC-CPF** | descrizione dei complessi e dei soggetti secondo gli standard internazionali |
+| **CAT-SAN** e **METS-SAN** | invio al Sistema Archivistico Nazionale |
+| **ICAR-IMPORT** | scambio con i sistemi dell'Istituto Centrale per gli Archivi |
 
-Ogni gruppo (ente aderente) vede e modifica solo le proprie schede; i ruoli sono superadmin,
-admin, author e supervisor (sola lettura).
+Prima di usare l'export per il SAN vanno inseriti i dati del proprio ente: lo fa chi gestisce
+l'installazione (vedi [README-TECH.md](README-TECH.md)).
 
-## Versione 4.0
+## La consultazione pubblica
 
-La 4.0 è un aggiornamento completo della 3.1.1, che si basava su software non più mantenuto da
-anni (Ruby 2.3, Rails 4.2, Debian 9). Il funzionamento per chi inventaria resta lo stesso.
+Le schede pubblicate si consultano su [**Archivista**](https://github.com/francesco74/archivista), il
+sito rivolto ai cittadini e agli studiosi: ricerca, albero dei complessi, immagini e documenti
+digitalizzati. Le schede in lavorazione restano visibili solo in Archimista.
 
-- **Piattaforma aggiornata**: Ruby 3.4, Rails 8.1, Debian 13, MySQL 8.4 LTS. Le immagini Docker
-  si costruiscono dai sorgenti, senza interventi manuali.
-- **Sicurezza**: corrette vulnerabilità di tipo SQL injection, cross-site scripting, escalation
-  dei privilegi tra gruppi e ruoli, esecuzione di comandi sul server, lettura di file arbitrari e
-  scrittura fuori cartella durante l'import di archivi. Aggiunti protezione CSRF, blocco
-  temporaneo dopo troppi login falliti, scadenza della sessione, password con bcrypt, solo HTTPS,
-  container senza privilegi di root, librerie JavaScript aggiornate.
-  **Chi usa ancora la 3.1.1 con accesso da Internet dovrebbe aggiornare.**
-- **Ricerca nel backoffice**: menu "Ricerca" su unità, complessi, soggetti produttori e
-  conservatori, per campo, con filtri per complesso e stato di pubblicazione; ognuno vede solo le
-  schede dei propri gruppi.
-- **Report PDF** prodotti con Chromium (wkhtmltopdf non è più mantenuto), con lo stesso aspetto di
-  prima; i report molto grandi (migliaia di pagine) vengono stampati a pezzi e uniti.
-- **Import/export ICAR** allineati alla versione in uso presso ICAR.
-- **Editor visuale** per i testi delle schede (contenuto, note, storia archivistica...) e per
-  descrizione e crediti dei gruppi. I testi delle schede restano nel formato di prima (Textile), quindi
-  export AEF, EAD e ICAR non cambiano.
-- La ricerca avanzata, prima affidata ai progetti separati archivista-ng e archimista-api, è ora
-  integrata in Archivista: quei due componenti non servono più.
+Gli oggetti digitali si possono anche riutilizzare altrove, per esempio in mostre virtuali con
+Omeka S, attraverso lo standard internazionale IIIF.
 
-Non sono più disponibili la versione *standalone*, i pacchetti per Windows e la macchina
-virtuale: per quelle si veda il [progetto ICAR](https://github.com/ProgettoArchimista/archimista).
+## Novità rispetto alla 3.1.1
+
+Il modo di inventariare resta lo stesso e gli archivi già descritti si conservano.
+
+- **Ricerca** su unità, complessi, soggetti produttori e conservatori: per campo, dentro un singolo
+  complesso, tra le schede pubblicate o ancora da pubblicare.
+- **Editor visuale** per i testi delle schede (contenuto, note, storia archivistica...): grassetti,
+  corsivi ed elenchi con un pulsante, senza scrivere codici. I file di scambio non cambiano.
+- **Report anche per fondi molto grandi**, con migliaia di unità, con lo stesso aspetto di prima.
+- **Scambio ICAR** allineato alla versione in uso presso l'Istituto.
+- **Logo e intestazione del sito pubblico** modificabili da Archimista.
+- **Sicurezza** molto rafforzata. **Chi usa ancora la 3.1.1 con accesso da Internet dovrebbe
+  aggiornare.**
+
+Con la **4.1**, in preparazione:
+
+- **Nuova grafica** secondo le linee guida di Designers Italia, con caratteri più grandi, uso da
+  tastiera e su schermi piccoli.
+- **Percorso sempre visibile** in alto: da un'unità si risale alla serie, al fondo e all'elenco.
+- **Eliminazione di grandi complessi** in pochi secondi, senza lasciare dati residui.
+- **Scorrimento automatico delle immagini** nella home page del sito pubblico, se lo si desidera.
+
+Non sono più disponibili la versione per singolo computer (*standalone*), i pacchetti per Windows e
+la macchina virtuale: per quelle si veda il
+[progetto ICAR](https://github.com/ProgettoArchimista/archimista).
 
 ## Installazione
 
-Serve Docker (o Kubernetes) e un database MySQL 8.4 LTS: il MySQL 5.7 della 3.1.1 va migrato,
-perché la 4.0 non parte con un database più vecchio. Le istruzioni complete, compresi
-l'aggiornamento dalla 3.1.1 e la configurazione, sono in **[README-TECH.md](README-TECH.md)**.
-
-In un database nuovo vengono creati due utenti, `admin_archimista` e `guest`, con password uguale
-al nome utente: **cambiarle (o eliminare `guest`) al primo accesso.**
-
-Prima di usare l'export SAN inserire i dati del proprio ente in
-`lib/exporter/Configurazione_dl.rb` (ora contiene i valori d'esempio di ICAR).
+Archimista si installa su un server e si usa dal browser. L'installazione, l'aggiornamento dalla 3.1.1 e
+la configurazione richiedono un tecnico informatico: le istruzioni sono in
+**[README-TECH.md](README-TECH.md)**.
 
 ## FAQ
 
