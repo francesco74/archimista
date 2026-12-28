@@ -6,8 +6,10 @@ module TreeExt
     attr_reader :params
     attr_accessor :model_class
 
-    def initialize(params, model_class)
+    # ids: i record da riordinare; servono solo agli ordini calcolati dal modello (computed_order)
+    def initialize(params, model_class, ids = nil)
       self.model_class = model_class
+      @ids = ids
       self.params = params
     end
 
@@ -157,10 +159,33 @@ module TreeExt
     # della tabella principale o di quelle collegate con has_many
     def reject_unknown_fields
       @params.select! do |field_params|
+        next true if computed_order?(field_params)
         columns = columns_of(field_params['table'])
         names   = [field_params['attr_name']] + filter_special_keys_from_params(field_params).keys
         columns.present? && names.all? { |name| columns.include?(name) }
       end
+    end
+
+    COMPUTED_ORDERS = %w[reference_order].freeze
+
+    def computed_order?(field_params)
+      COMPUTED_ORDERS.include?(field_params['attr_name']) && field_params['table'] == model_class.table_name &&
+        @ids.present? && model_class.respond_to?(:computed_order)
+    end
+
+    # L'ordine calcolato entra nella query come una tabella (id, posto), così si combina con gli altri
+    # campi. VALUES è una tabella derivata che MySQL indicizza: con JSON_TABLE il tempo cresce con il
+    # quadrato delle unità.
+    def add_computed_order(field_params)
+      name = field_params['attr_name']
+      return if order_options[:order].assoc("#{name}.place")
+      rows = model_class.computed_order(name, @ids).map { |id, place| "ROW(#{id.to_i},#{place ? place.to_i : 'NULL'})" }
+      return if rows.empty?
+      order_options[:joins] << "LEFT OUTER JOIN (VALUES #{rows.join(',')}) AS #{name} (record_id, place) " \
+                               "ON #{name}.record_id = #{model_class.table_name}.id"
+      order_options[:order] << ["CASE WHEN #{name}.place IS NULL THEN 1 ELSE 0 END"]
+      order_options[:order] << ["#{name}.place"]
+      order_options[:order].last << 'DESC' if field_params['direction'].to_s.upcase == 'DESC'
     end
 
     def columns_of(table)
@@ -262,11 +287,18 @@ module TreeExt
     end
 
     def add_field_options(field_params)
+      return add_computed_order(field_params) if computed_order?(field_params)
       update_order_joins_with( field_params )
       update_order_fields_with( field_params )
     end
 
     def finalize_order_options
+      # a parità dei campi scelti le unità mantengono l'ordine che hanno già
+      if order_options[:order].any?
+        %w[sequence_number position].each do |column|
+          order_options[:order] << ["#{model_class.table_name}.#{column}"] if model_class.column_names.include?(column)
+        end
+      end
       order_options[:joins] = order_options[:joins].join(' ')
       order_options[:order] = order_options[:order].map{ |opt| opt.join(' ') }.join(', ')
       if order_options[:conditions].empty?

@@ -92,7 +92,6 @@ class UnitsController < ApplicationController
 
   def reorder_rows
     @root_fond = Fond.find(params[:fond_id]).root
-    options = Unit.build_order_options(params['reorder_attributes'])
     filter = safe_id_list(params['filter_ids']).join(',') # finisce in "id IN (...)": solo interi
     if params['include_subtree'] == "include_subtree"
       is_include_subtree = true
@@ -106,13 +105,13 @@ class UnitsController < ApplicationController
       fonds = Fond.subtree_of(params[:fond_id])
       fonds.each do |f|
         filter = f.unit_ids.sort.join(",")
-        valid_and_saved = reorder_fond_rows(@root_fond, options, filter)
+        valid_and_saved = reorder_fond_rows(@root_fond, filter)
         if valid_and_saved == false
           break
         end
       end
     else
-      valid_and_saved = reorder_fond_rows(@root_fond, options, filter)
+      valid_and_saved = reorder_fond_rows(@root_fond, filter)
     end
 
     if valid_and_saved
@@ -124,10 +123,11 @@ class UnitsController < ApplicationController
     redirect_back(fallback_location: root_path)
   end
 
-  def reorder_fond_rows(root_fond, options, filter)
+  def reorder_fond_rows(root_fond, filter)
     valid_and_saved = false
     # senza filtro si riordinerebbe tutto il fondo principale; un livello senza unità si salta
     return true if filter.blank?
+    options = Unit.build_order_options(params['reorder_attributes'], filter.split(','))
     if options && options[:order].present?
       valid_and_saved = root_fond.rebuild_external_sequence_by(options[:order], { :joins => options[:joins], :conditions => options[:conditions] }, filter)
     end

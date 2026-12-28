@@ -498,8 +498,16 @@ class Unit < ActiveRecord::Base
     rel_unit_anagraphics.includes(:anagraphic).sort_by{|rel| rel.anagraphic.try(:name) || 'zz'}
   end
 
-  def self.build_order_options(params)
-    TreeExt::OrderOptionsBuilder.new(params, self).build_order_options
+  # ids: le unità da riordinare, necessarie per gli ordini calcolati (computed_order)
+  def self.build_order_options(params, ids = nil)
+    TreeExt::OrderOptionsBuilder.new(params, self, ids).build_order_options
+  end
+
+  # Ordini che non corrispondono a una colonna: { id => posto }, nil per chi va in fondo.
+  # "reference_order" è l'ordine archivistico della segnatura (vedi ReferenceOrder).
+  def self.computed_order(name, ids)
+    return unless name == 'reference_order'
+    ReferenceOrder.ranks(where(:id => ids).order(:id).pluck(:id, :reference_number, :folder_number, :file_number))
   end
 
   def self.classify(record_ids, new_external_parent_id)

@@ -115,6 +115,55 @@ class UnitsReorderTest < ActionDispatch::IntegrationTest
     assert Unit.table_exists?
   end
 
+  def by_reference(dir = 'asc')
+    [{ attr_name: 'reference_order', use_for_order: '1', direction: dir }]
+  end
+
+  test "segnatura in ordine numerico, dai campi busta e fascicolo o dalla segnatura" do
+    { 'e' => 'busta 10, fasc. 1', 'd' => 'b. 2, fasc. 10', 'g' => nil, 'c' => 'busta 2, fasc. 9', 'f' => 'registro 1' }.each do |title, ref|
+      create_unit(@a, title).update_columns(reference_number: ref)
+    end
+    create_unit(@a, 'b').update_columns(folder_number: 1, file_number: 2)
+    create_unit(@a, 'a').update_columns(folder_number: 1, file_number: 1)
+    reorder(@a, by_reference)
+    assert_response :redirect
+    assert_equal 'Ordine delle unità aggiornato', flash[:notice]
+    assert_equal %w[a b c d e f g], titles_by_sequence(@a)
+    reorder(@a, by_reference('desc'))
+    assert_equal %w[f e d c b a g], titles_by_sequence(@a), "senza segnatura in fondo anche in ordine decrescente"
+  end
+
+  test "segnatura in ordine numerico insieme a un altro campo e sui complessi discendenti" do
+    sub = fond_in_sequence('Sottoserie A1', @a)
+    [['Z', 'b. 2'], ['B', 'busta 1'], ['A', 'b. 001']].each { |t, ref| create_unit(@a, t).update_columns(reference_number: ref) }
+    [['N', 'X.1'], ['M', 'IX.1']].each { |t, ref| create_unit(sub, t).update_columns(reference_number: ref) }
+    reorder(@a, by_reference + by_title, subtree: true)
+    assert_equal %w[A B Z], titles_by_sequence(@a)
+    assert_equal %w[M N], titles_by_sequence(sub)
+    assert_equal all_numbers.size, all_numbers.uniq.size
+  end
+
+  test "segnatura in ordine numerico: tempi accettabili con migliaia di unità" do
+    now  = Time.current
+    rows = (1..6000).to_a.reverse.each_with_index.map do |n, i|
+      { title: "u#{n}", reference_number: "b. #{n}", fond_id: @a.id, root_fond_id: @root.id, ancestry_depth: 0,
+        position: i + 1, sequence_number: i + 1, created_at: now, updated_at: now }
+    end
+    Unit.insert_all!(rows)
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    Timeout.timeout(30) { reorder(@a, by_reference) }
+    assert_operator Process.clock_gettime(Process::CLOCK_MONOTONIC) - started, :<, 15
+    assert_equal (1..6000).map { |n| "u#{n}" }, titles_by_sequence(@a)
+  end
+
+  test "a parità del campo scelto le unità mantengono l'ordine che hanno" do
+    %w[C A B].each { |t| create_unit(@a, t).update_columns(reference_number: 'busta 1') }
+    [by_reference, by_reference('desc'), [{ attr_name: 'reference_number', use_for_order: '1', direction: 'asc' }]].each do |fields|
+      reorder(@a, fields)
+      assert_equal %w[C A B], titles_by_sequence(@a)
+    end
+  end
+
   test "la scheda di un'unità nel cestino si apre" do
     unit = create_unit(@a, 'Nel cestino')
     put "/fonds/#{@a.id}/move_to_trash", headers: { 'Accept' => 'application/json' }

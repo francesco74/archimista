@@ -73,6 +73,8 @@ Con la **4.1**, in preparazione:
 - **Nuova grafica** secondo le linee guida di Designers Italia, con caratteri più grandi, uso da
   tastiera e su schermi piccoli.
 - **Percorso sempre visibile** in alto: da un'unità si risale alla serie, al fondo e all'elenco.
+- **Riordino per segnatura in ordine archivistico**: la busta 2 viene prima della 10, la 5 bis dopo tutta la 5,
+  il titolo IX dopo il V; riconosce buste, fascicoli, registri, volumi, quaderni e le loro abbreviazioni.
 - **Scorrimento automatico delle immagini** nella home page del sito pubblico, se lo si desidera.
 
 Non sono più disponibili la versione per singolo computer (*standalone*), i pacchetti per Windows e

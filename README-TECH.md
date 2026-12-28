@@ -305,6 +305,15 @@ Su Kubernetes: `kubectl -n <namespace> exec deploy/archimista -- bundle exec rak
 La cancellazione è definitiva: prima serve una copia di sicurezza del database. Gli oggetti digitali
 senza unità vengono solo elencati; con `OGGETTI_DIGITALI=si` si cancellano anche loro, file compresi.
 
+### Riordino delle unità per segnatura
+
+La voce "Segnatura in ordine numerico" di "Riordina" non usa una colonna: `app/services/reference_order.rb`
+scompone in livelli le segnature del complesso e assegna a ogni unità un posto, che
+`lib/tree_ext/order_options_builder.rb` unisce alla query come tabella derivata. Le regole (tipi e abbreviazioni,
+bis, numeri romani o lettere) sono descritte all'inizio del primo file; un'abbreviazione nuova si aggiunge a
+`CONTAINERS`, con un caso in `test/services/reference_order_test.rb`. A parità dei campi scelti, qualunque
+siano, le unità mantengono l'ordine che hanno già.
+
 ## Sicurezza: note operative
 
 - **Sbloccare un utente** prima della scadenza del blocco:

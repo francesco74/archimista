@@ -25,6 +25,18 @@
       <div class="reorder-attributes available">
         <div class="reorder-attribute">
           <div class="reorder-label">
+            <%= reorder_tag( :hidden_field, :param => 'attr_name', :value => 'reference_order' ) %>
+            <%= reorder_tag :label,
+              :attr => 'reference_order',
+              :txt => "Segnatura in ordine numerico (busta, fascicolo...)" %>
+          </div>
+          <div class="reorder-checkbox"><%= reorder_tag( :check_box, :attr => 'reference_order' ) %></div>
+          <div class="reorder-direction"><%= reorder_tag( :direction_select ) %></div>
+          <div class="reorder-add"><%= link_to t('reorder_add'), '#' %></div>
+          <div class="reorder-remove"><%= link_to t('reorder_remove'), '#' %></div>
+        </div>
+        <div class="reorder-attribute">
+          <div class="reorder-label">
             <%= reorder_tag( :hidden_field, :param => 'attr_name', :value => 'id' ) %>
             <%= reorder_tag :label,
               :attr => 'id',
