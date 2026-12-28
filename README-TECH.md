@@ -1,6 +1,6 @@
-# Archimista 4.0 – documentazione tecnica
+# Archimista 4 – documentazione tecnica
 
-Per chi installa, aggiorna e mantiene Archimista. Cos'è l'applicazione e cosa cambia nella 4.0:
+Per chi installa, aggiorna e mantiene Archimista. Cos'è l'applicazione e cosa permette di fare:
 [README.md](README.md). Il sito pubblico ha una documentazione analoga nel repository
 [archivista](https://github.com/francesco74/archivista).
 
@@ -17,6 +17,31 @@ Per chi installa, aggiorna e mantiene Archimista. Cos'è l'applicazione e cosa c
 | Librerie JavaScript | jQuery 1.7, jQuery UI 1.8, Fancybox 1.3 | jQuery 3.7, jQuery UI 1.13, Magnific Popup 1.2, Quill 2.0 (editor visuale) |
 
 Le versioni delle gemme sono bloccate da `Gemfile.lock`, versionato.
+
+### Cosa cambia nella 4.x per chi gestisce il sistema
+
+- Le immagini Docker si costruiscono dai sorgenti, senza interventi manuali.
+- **Database**: uno solo, condiviso da Archimista e Archivista.
+- **Report PDF** con Chromium al posto di wkhtmltopdf, non più mantenuto, con lo stesso aspetto di prima;
+  i report molto grandi (migliaia di pagine) vengono stampati a pezzi e uniti con qpdf.
+- **Sicurezza**: corrette vulnerabilità di tipo SQL injection, cross-site scripting, escalation dei
+  privilegi tra gruppi e ruoli, esecuzione di comandi sul server, lettura di file arbitrari e
+  scrittura fuori cartella durante l'import di archivi. Aggiunti protezione CSRF, blocco temporaneo dopo
+  troppi login falliti, scadenza della sessione, password con bcrypt, solo HTTPS (`FORCE_SSL`),
+  container senza privilegi di root.
+- **Editor visuale**: i testi restano salvati in Textile, quindi gli export AEF, EAD e ICAR non cambiano.
+- **Ricerca avanzata**: integrata in Archivista; i progetti separati archivista-ng e archimista-api
+  non servono più.
+- **Oggetti digitali via IIIF**: un server come Cantaloupe (facoltativo) legge la stessa cartella
+  e li espone ad altri siti (`IIIF_SERVER_URL`).
+
+### Primo accesso ed export SAN
+
+In un database nuovo vengono creati due utenti, `admin_archimista` e `guest`, con password uguale al nome
+utente: **cambiarle (o eliminare `guest`) al primo accesso.**
+
+Prima di usare l'export SAN inserire i dati del proprio ente in `lib/exporter/Configurazione_dl.rb`
+(ora contiene i valori d'esempio di ICAR).
 
 ### File principali
 
