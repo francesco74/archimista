@@ -16,7 +16,7 @@ module Cleaner
 
   def clean_protocol_url(url_field, opts={})
     before_validation do |record|
-      conditions = [record.send(url_field.to_sym).match(/^https{0,1}:\/\//).nil?]
+      conditions = [record.send(url_field.to_sym).to_s.match(%r{\Ahttps?://}i).nil?]
       conditions << opts[:if].call(record) if opts[:if].is_a? Proc
       record.send("#{url_field}=", "http://#{record.send(url_field.to_sym)}") if conditions.all?
     end

@@ -117,7 +117,7 @@
         <% if @fond.fond_urls.present? %>
 					<ul>
 						<% @fond.fond_urls.each do |fu_name| %>
-							<li><%= link_to_unless(APP_EDITION == "standalone", fu_name.url, fu_name.url, { target: "_blank" }) %> <%= show_item(fu_name.note, ["[","]"]) %></li>
+							<li><%= external_link(fu_name.url) %> <%= show_item(fu_name.note, ["[","]"]) %></li>
 						<% end %>
 					</ul>
         <% else %>

@@ -395,7 +395,7 @@
         <% if @unit.unit_urls.present? %>
           <ul>
             <% @unit.unit_urls.each do |u_name| %>
-							<li><%= link_to_unless(APP_EDITION == "standalone",u_name.url, u_name.url, { target: "_blank" }) %> <%= show_item(u_name.note, ["[","]"]) %></li>
+							<li><%= external_link(u_name.url) %> <%= show_item(u_name.note, ["[","]"]) %></li>
             <% end %>
           </ul>
         <% else %>

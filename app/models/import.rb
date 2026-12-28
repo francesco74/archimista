@@ -3478,6 +3478,7 @@ class Import < ActiveRecord::Base
           end
           object.created_by = user.id if object.has_attribute? 'created_by'
           object.updated_by = user.id if object.has_attribute? 'updated_by'
+          prv_clean_imported_url(object)
 
           #object.send(:create_without_callbacks)
           object.sneaky_save!
@@ -4108,6 +4109,15 @@ class Import < ActiveRecord::Base
   end
 
   private
+
+  # URL delle schede (FondUrl, UnitUrl, CreatorUrl...): l'import aef salva con sneaky_save, senza le
+  # callback dei modelli, quindi qui la stessa pulizia dei form (Cleaner#clean_protocol_url):
+  # un indirizzo senza http:// o https:// iniziale (ad esempio javascript:...) diventa http://...
+  def prv_clean_imported_url(object)
+    return unless object.class.name.end_with?('Url') && object.has_attribute?('url') && object.url.present?
+    url = object.url.squish
+    object.url = url.match?(%r{\Ahttps?://}i) ? url : "http://#{url}"
+  end
 
   def prv_get_ref_root_fond_id
     if self.ref_root_fond_id.nil?
