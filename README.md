@@ -83,6 +83,11 @@ Con la **4.1**, in preparazione:
   Il programma segnala, decide l'archivista.
 - **Cronologia delle modifiche**: chi ha modificato una scheda, quando, che cosa c'era prima e che cosa c'è ora.
   Parte dall'installazione della 4.1.
+- **Avviso se due persone lavorano sulla stessa scheda**: chi salva per secondo non cancella più il lavoro
+  dell'altro. Se i campi sono diversi si conservano entrambe le modifiche; se è lo stesso campo, si sceglie.
+- **Titoli e descrizioni degli oggetti digitali in blocco**, da un modello con titolo, segnatura e data della
+  scheda, con l'anteprima prima di confermare.
+- **Elenco delle unità leggibile dal telefono**.
 - **Scorrimento automatico delle immagini** nella home page del sito pubblico, se lo si desidera.
 
 Non sono più disponibili la versione per singolo computer (*standalone*), i pacchetti per Windows e

@@ -61,7 +61,7 @@ Prima di usare l'export SAN inserire i dati del proprio ente in `lib/exporter/Co
 ## Costruire l'immagine
 
 ```bash
-docker build -t <registry>/archimista-plu:4.1.0-rc2 .
+docker build -t <registry>/archimista-plu:4.1.0-rc3 .
 ```
 
 La build fallisce se `Gemfile` e `Gemfile.lock` non sono allineati. Per cambiare una gemma si
@@ -140,7 +140,7 @@ dall'utente 1000. Se una cartella non è scrivibile il container non parte e il 
   ```yaml
   initContainers:
   - name: volume-permissions
-    image: <registry>/archimista-plu:4.1.0-rc2
+    image: <registry>/archimista-plu:4.1.0-rc3
     securityContext: { runAsUser: 0, runAsNonRoot: false }
     command: ["sh", "-c", "for d in /data/files/downloads /data/files/imports /data/files/exports /data/files/group_images /data/digital-objects/digital_objects; do mkdir -p $d; [ \"$(stat -c %u $d)\" = 1000 ] || chown -R 1000:1000 $d; done"]
     volumeMounts: [...]   # gli stessi volumi del container, montati sotto /data
@@ -469,7 +469,7 @@ note (`docker/audit-gems.sh`), anche una volta alla settimana sul branch predefi
 
 In `config/initializers/metadata.rb` ci sono due versioni:
 
-- `APP_VERSION` (`4.1.0-rc2`): quella mostrata nell'interfaccia (login, cruscotto, piè di pagina).
+- `APP_VERSION` (`4.1.0-rc3`): quella mostrata nell'interfaccia (login, cruscotto, piè di pagina).
 - `AEF_VERSION` (`3.1.1`): quella scritta nei metadati dei file `aef` esportati. Le installazioni
   3.1.1 rifiutano all'import le versioni che non conoscono; il formato dei dati non è cambiato,
   quindi resta `3.1.1` per mantenere lo scambio di file con le altre installazioni di Archimista.
