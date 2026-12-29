@@ -2,64 +2,54 @@
   <%= am_breadcrumb [t('anagraphics'), anagraphics_path], [t('import_anagraphic'), import_csv_anagraphics_path], ["Anteprima dell'importazione", nil] %>
 <% end %>
 
-<div class="span12">
-<%= form_tag '/anagraphics/save_csv' do -%>
-  <p>Sei sicuro di voler importare le seguenti anagrafiche?</p>
-  <p>
+<div class="span12 am-import-csv">
+<% if @people.any? %>
+  <%= form_tag '/anagraphics/save_csv', :class => "am-form am-form-card am-csv-confirm" do %>
+    <h2>Anteprima dell'importazione</h2>
+    <p>Anagrafiche lette dal file: <strong><%= @people.size %></strong>, con <strong><%= @identifiers.size %></strong> identificativi. Controlla l'elenco, poi conferma per importarle.</p>
     <%= hidden_field_tag 'anagraphic[group_id]', current_ability.target_group_id %>
+    <%= hidden_field_tag :csv_token, @csv_token %>
+    <div class="form-actions">
+      <%= submit_tag t('confirm'), :class => "btn btn-primary" %>
+      <%= link_to t('cancel'), anagraphics_path, :class => "btn" %>
+    </div>
+  <% end %>
 
-    <%= hidden_field_tag :csv_token, @csv_token -%>
-    <%= submit_tag t('confirm'), :class => "btn btn-primary" -%> oppure
-    <%= link_to t('cancel'), anagraphics_path -%>
-  </p>
-<% end -%>
-<% @breakrow = 0 %>
-<% if @csv.size > 0 %>
-  <table class="table table-striped">
+  <table class="table" id="csv-anagraphics">
     <thead>
-      <th><%= "#" %></th>
-      <th><%= t('anagraphic_name') %></th>
-      <th><%= t('anagraphic_surname') %></th>
-      <th><%= t('anagraphic_start_date_place') %></th>
-      <th><%= t('anagraphic_start_date') %></th>
-      <th><%= t('anagraphic_end_date_place') %></th>
-      <th><%= t('anagraphic_end_date') %></th>
-    </thead>
-  <% @csv.each_with_index do |row, index|  %>
-    <% if row.empty? 
-          @breakrow = index +1
-          break
-       else %>
       <tr>
-        <td><%= row[0] %></td>
-        <td><%= row[1] %></td>
-        <td><%= row[2] %></td>
-        <td><%= row[3] %></td>
-        <td><%= row[4] %></td>
-        <td><%= row[5] %></td>
-        <td><%= row[6] %></td>
+        <th scope="col"><abbr title="Numero">N.</abbr></th>
+        <% %w[anagraphic_name anagraphic_surname anagraphic_start_date_place anagraphic_start_date anagraphic_end_date_place anagraphic_end_date].each do |key| %>
+          <th scope="col"><%= t(key) %></th>
+        <% end %>
       </tr>
+    </thead>
+    <tbody>
+    <% @people.each do |row| %>
+      <tr><% 7.times do |i| %><td><%= row[i] %></td><% end %></tr>
     <% end %>
-  <% end %>
-  </table>
-  <p>Identificativi anagrafici</p>
-  <table class="table table-striped">
-    <thead>
-      <th><%= "#" %></th>
-      <th><%= t('anagraphic_identifier') %></th>
-      <th><%= t('anagraphic_qualifier') %></th>
-    </thead>
-  <% @csv.drop(@breakrow).each do |row|  %>
-      <tr>
-        <td><%= row[0] %></td>
-        <td><%= row[1] %></td>
-        <td><%= row[2] %></td>
-      </tr>
-  <% end %>
+    </tbody>
   </table>
 
+  <% if @identifiers.any? %>
+    <h2>Identificativi</h2>
+    <table class="table" id="csv-identifiers">
+      <thead>
+        <tr>
+          <th scope="col"><abbr title="Numero dell'anagrafica">N.</abbr></th>
+          <th scope="col"><%= t('anagraphic_identifier') %></th>
+          <th scope="col"><%= t('anagraphic_qualifier') %></th>
+        </tr>
+      </thead>
+      <tbody>
+      <% @identifiers.each do |row| %>
+        <tr><% 3.times do |i| %><td><%= row[i] %></td><% end %></tr>
+      <% end %>
+      </tbody>
+    </table>
+  <% end %>
 <% else %>
   <p><%= t('no_anagraphics') %></p>
+  <p><%= link_to "Scegli un altro file", import_csv_anagraphics_path, :class => "btn" %></p>
 <% end %>
-
 </div>

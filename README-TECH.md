@@ -293,8 +293,8 @@ la 4.0:
 
 ### Righe rimaste senza la loro unità
 
-Fino alla 4.0 eliminare un'unità lasciava nel database le righe collegate (schede speciali, lingue,
-compilatori, voci d'indice...). Dalla 4.1 non succede più; per quelle già presenti:
+Fino alla 4.0.0 eliminare un'unità lasciava nel database le righe collegate (schede speciali, lingue,
+compilatori, voci d'indice...). Dalla 4.0.1 non succede più; per quelle già presenti:
 
 ```bash
 docker compose exec archimista bundle exec rake repair:orphans             # le conta, non modifica nulla

@@ -887,3 +887,5 @@ a .badge.am-count { display: inline-block; min-width: 1.5em; margin-left: .25rem
 /* Conferma "Link IIIF copiato" accanto al pulsante */
 #content #sortable .actions:has(.am-copied:not(:empty)) { flex-wrap: wrap; }
 .am-copied:not(:empty) { display: block; order: 99; flex-basis: 100%; margin-top: .25rem; color: #00703c; font-size: .8125rem; font-weight: 600; }
+#content form.am-csv-confirm { max-width: 48rem; margin: 0 0 1.5rem; }
+#content .am-csv-confirm h2 { margin: 0 0 .5rem; font-size: 1.25rem; line-height: 1.3; }

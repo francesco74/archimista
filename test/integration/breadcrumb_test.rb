@@ -38,4 +38,15 @@ class BreadcrumbTest < ActionDispatch::IntegrationTest
     assert_select '#status-bar nav.am-breadcrumb a[href=?]', '/fonds', text: 'Complessi archivistici'
     assert_select '#status-bar a.to-index', count: 0
   end
+
+  test "albero di un sottolivello: le briciole mostrano anche i livelli superiori" do
+    child = create_fond(@group, 'Serie A1', parent: @fond)
+    get "/fonds/#{child.id}/treeview"
+    assert_response :success
+    assert_select '#status-bar nav.am-breadcrumb' do
+      assert_select 'li.am-tree-level a[href=?]', "/fonds/#{@fond.id}/treeview", text: 'Fondo A'
+      assert_select 'li.am-tree-level a[href=?]', "/fonds/#{child.id}", text: 'Serie A1'
+      assert_select 'li.active[aria-current=page]', text: 'Modifica'
+    end
+  end
 end

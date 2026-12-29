@@ -177,12 +177,26 @@ module ApplicationHelper
     case action_name
     when "new", "create" then am_breadcrumb [section, index_url], ["Nuova scheda", nil]
     when "show"          then am_breadcrumb [section, index_url], [name || t("show_record"), nil]
-    when "edit", "update", "treeview"
+    when "treeview"
+      treeview_breadcrumb(section, index_url, record, name)
+    when "edit", "update"
       name ? am_breadcrumb([section, index_url], [name, record_url], ["Modifica", nil]) :
              am_breadcrumb([section, index_url], [t("edit_record"), nil])
     else
       name ? am_breadcrumb([section, index_url], [name, nil]) : am_breadcrumb([section, nil])
     end
+  end
+
+  # Albero del complesso: anche i livelli superiori, ciascuno verso il proprio albero. Quando si
+  # sceglie un altro livello fonds-treeview.js riscrive le briciole am-tree-level.
+  def treeview_breadcrumb(section, index_url, fond, name)
+    level = lambda do |label, url|
+      content_tag(:li, class: "breadcrumb-item am-tree-level") { safe_join([link_to(label, url), breadcrumb_separator]) }
+    end
+    ancestors = fond.path_items.to_a[0..-2].map do |item|
+      level.call(truncate(item.name.to_s.squish, length: 70, separator: " "), treeview_fond_path(item.id))
+    end
+    am_breadcrumb [section, index_url], *ancestors, level.call(name || t("show_record"), fond_path(fond)), ["Modifica", nil]
   end
 
   def record_crumb_name(record)

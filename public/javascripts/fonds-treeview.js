@@ -171,6 +171,23 @@ $(document).ready(function () {
     }
   }; // end of NodeManipulation-namespaced functions
 
+  // Briciole di pane: i livelli superiori portano al loro albero, l'ultimo alla scheda
+  function updateBreadcrumb($node) {
+    var $current = $("#status-bar .am-breadcrumb li.active");
+    if (!$current.length) { return; }
+    var levels = [$node[0]].concat($node.parents("li[id^='node-']").get()).reverse();
+    $("#status-bar .am-breadcrumb .am-tree-level").remove();
+    $.each(levels, function (i, li) {
+      var id   = li.id.replace("node-", "");
+      var name = $.trim($("#tree").jstree("get_text", li));
+      if (name.length > 70) { name = name.substring(0, 67) + "..."; }
+      $("<li>", { "class": "breadcrumb-item am-tree-level" })
+        .append($("<a>", { href: "/fonds/" + id + (i < levels.length - 1 ? "/treeview" : ""), text: name }))
+        .append($("<span>", { "class": "separator", "aria-hidden": "true", text: "/" }))
+        .insertBefore($current);
+    });
+  }
+
   // EVENTS
 
   $(document).on("dblclick", "#tree ul li", function() {
@@ -247,6 +264,8 @@ $(document).ready(function () {
     var $ajax_form_wrapper  = $("#ajax-form-wrapper");
     var $ajax_form          = $("form[data-node-id]");
     var current_record_id   = $ajax_form.data('record-id'); // OPTIMIZE: ridondante ?
+
+    updateBreadcrumb($this.parent("li"));
 
     if (editing_record_id != current_record_id) {
       $ajax_form_wrapper.block({
