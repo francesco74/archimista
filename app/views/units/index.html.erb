@@ -89,7 +89,8 @@
 </div>
 
 <% if @units.size > 0 %>
-  <table id="units-index" class="table table-sortable table-bordered">
+  <%# role: sul telefono le righe diventano riquadri (archimista.css) e il browser non le leggerebbe più come tabella %>
+  <table id="units-index" class="table table-sortable table-bordered" role="table">
     <col style="width: 30px" />
     <col style="width: 80px" />
 <%# Colonna stato pubblicazione unità %>    
@@ -97,28 +98,28 @@
     <col style="width: auto" />
     <col style="width: 260px" />
     <col style="width: 150px" />
-    <thead>
-    <tr>
-      <th><%= check_box_tag 'select_all', nil, false, :id => 'select-all-records', :"aria-label" => "Seleziona tutte le unità della pagina" %></th>
-      <th><%= sortable("sequence_number", t('sequence_number_short')) %></th>
-      <th>&nbsp;</th>
-      <th><%= sortable("title", t('title')) %></th>
-      <th><%= sortable("order_date", "Estremi cronologici") %></th>
-      <th><%= sortable("reference_number", t('reference_number')) %></th>
+    <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader"><%= check_box_tag 'select_all', nil, false, :id => 'select-all-records', :"aria-label" => "Seleziona tutte le unità della pagina" %></th>
+      <th role="columnheader"><%= sortable("sequence_number", t('sequence_number_short')) %></th>
+      <th role="columnheader">&nbsp;</th>
+      <th role="columnheader"><%= sortable("title", t('title')) %></th>
+      <th role="columnheader"><%= sortable("order_date", "Estremi cronologici") %></th>
+      <th role="columnheader"><%= sortable("reference_number", t('reference_number')) %></th>
     </tr>
     </thead>
-    <tbody>
+    <tbody role="rowgroup">
     <% @units.each do |unit| %>
-      <tr class="<%= cycle("odd", "even") %>">
-        <td>
+      <tr class="<%= cycle("odd", "even") %>" role="row">
+        <td class="am-unit-select" role="cell">
           <%= check_box_tag 'record_ids[]', unit.id, false, :id => nil, :"aria-label" => "Seleziona: #{unit.title.to_s.truncate(80)}", :class => 'selected-record-id', :pid => unit.is_root? ? '' : unit.parent_id.to_s, :fid => unit.fond_id.to_s %>
         </td>
-        <td class="muted am-num">
+        <td class="muted am-num" role="cell">
           <%= unit.display_sequence_number_from_hash(@display_sequence_numbers) %>
         </td>
 <%# aggiunta visualizzazione stato pubblicazione %>
-        <td><%= publication_badge(unit.published) %></td>
-        <td>
+        <td class="am-unit-status" role="cell"><%= publication_badge(unit.published) %></td>
+        <td class="am-unit-title" role="cell">
 <%# TAI aggiunto raw() %>
           <%= raw("&mdash;" * unit.ancestry_depth) %>
           <%# if unit.is_iccd? %>
@@ -148,8 +149,8 @@
         </td>
         <%# OPTIMIZE: spostare fuori dalla vista %>
         <% preferred_display_date = [unit.preferred_start_date_display, unit.preferred_end_date_display].uniq.join(" - ") %>
-        <td><%= preferred_display_date %></td>
-        <td class="center"><%= unit.reference_number %></td>
+        <td class="am-unit-dates" role="cell"><%= preferred_display_date %></td>
+        <td class="center am-unit-reference" role="cell"><%= unit.reference_number %></td>
       </tr>
     <% end %>
     </tbody>

@@ -928,3 +928,33 @@ a .badge.am-count { display: inline-block; min-width: 1.5em; margin-left: .25rem
 #titling-help dt, #titling-help dd { margin: 0; font-weight: 400; }
 #titling-help p { margin: 0 0 .25rem; }
 .am-titling section { margin-top: 2rem; }
+
+/* Elenco delle unità sul telefono: ogni riga è un riquadro */
+@media (max-width: 767.98px) {
+  #content #units-index, #content #units-index :is(thead, tbody) { display: block; }
+  #content #units-index col { display: none; }
+  #content #units-index thead tr { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; padding: .5rem 0; border-bottom: 2px solid var(--am-ink); }
+  #content #units-index thead th { padding: .25rem 0; border: 0; }
+  #content #units-index thead th:nth-child(3) { display: none; }
+  #content #units-index tbody tr { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: .25rem .75rem; padding: .75rem 0; border-bottom: 1px solid #e3e4e6; }
+  #content #units-index tbody td { display: block; min-width: 0; padding: 0; border: 0; text-align: left; overflow-wrap: anywhere; }
+  #content #units-index tbody td, #content #units-index tbody tr:hover > td { background: none; }
+  #content #units-index .am-unit-status { justify-self: end; }
+  #content #units-index :is(.am-unit-title, .am-unit-dates, .am-unit-reference) { grid-column: 1 / -1; }
+  #content #units-index :is(.am-unit-dates, .am-unit-reference):empty { display: none; }
+  #content #units-index .am-unit-dates::before { content: "Date: "; color: var(--am-muted); }
+  #content #units-index .am-unit-reference::before { content: "Segnatura: "; color: var(--am-muted); }
+  #content #units-index .unit-actions { line-height: 2; }
+  #more-units-controls #form-units-filter { float: none; }
+  #more-units-controls #form-units-filter .search-query { width: 100%; box-sizing: border-box; height: auto; margin: 0 0 .5rem; }
+}
+
+/* Percorso sul telefono: con molti livelli copriva quasi tutto lo schermo, perché la testata resta
+   ferma in alto. Restano gli ultimi tre passi, su righe intere e accorciati. */
+@media (max-width: 575.98px) {
+  #header #status-bar { flex-wrap: wrap; gap: .25rem .75rem; }
+  #header #status-bar .am-breadcrumb { flex: 1 1 100%; }
+  #header #status-bar .breadcrumb-item:not(:nth-last-child(-n+3)) { display: none; }
+  #header #status-bar .breadcrumb-item { max-width: 100%; }
+  #header #status-bar .breadcrumb-item > a { display: inline-block; max-width: 70vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
