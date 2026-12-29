@@ -10,6 +10,7 @@
 <%# TAI aggiunto = prima di form_for %>
 <%= form_for @unit do |f| %>
   <%= f.hidden_field :parent_id,  :value => @unit.parent_id %>
+  <%= edit_version_field @unit %>
   <%= f.hidden_field :fond_id,    :value => @unit.fond_id %>
   <%= f.hidden_field :unit_type,  :value => "unità documentaria" %>
   <% @iccd_description = f.object.iccd_description || f.object.build_iccd_description %>

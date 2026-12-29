@@ -907,3 +907,14 @@ a .badge.am-count { display: inline-block; min-width: 1.5em; margin-left: .25rem
 .am-history-table td { white-space: pre-line; overflow-wrap: anywhere; }
 .am-history-link { display: inline-block; margin-top: .5rem; }
 .am-history-table tbody th { border-bottom: 1px solid #e3e4e6; vertical-align: top; }
+
+/* Scheda modificata da un'altra persona mentre era aperta: confronto delle due versioni */
+.am-conflict { max-width: 60rem; padding: 0 0 2rem; }
+#ajax-form-wrapper .am-conflict { padding: 1rem 1.25rem 2rem; }
+.am-conflict-field { margin: 0 0 1.25rem; padding: .75rem 1rem 1rem; border: 1px solid #e3e4e6; border-radius: 8px; }
+#content .am-conflict-field legend { float: none; width: auto; margin: 0; padding: 0 .4rem; line-height: 1.4; border: 0; font-size: 1rem; font-weight: 700; color: var(--am-ink); }
+#content .am-conflict-choice { display: flex; align-items: flex-start; gap: .6rem; margin: .5rem 0 0; padding: .6rem .75rem; border: 1px solid #d5d8dc; border-radius: 6px; cursor: pointer; }
+#content .am-conflict-choice:has(input:checked) { border-color: var(--am-primary); background: #f2f7fc; }
+#content .am-conflict-choice input { flex: none; margin: .25rem 0 0; }
+.am-conflict-value { display: block; font-weight: 400; white-space: pre-line; overflow-wrap: anywhere; }
+.am-conflict-actions { display: flex; flex-wrap: wrap; gap: .75rem; }

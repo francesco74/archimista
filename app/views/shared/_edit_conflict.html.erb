@@ -1,0 +1,63 @@
+<%# Due persone hanno modificato gli stessi campi (EditConflict): sceglie chi salva per secondo.
+    Nell'albero dei complessi questa form prende il posto di quella della scheda: data-* servono a
+    fonds-treeview.js per inviarla e per aggiornare il nome nell'albero. %>
+<%
+  record  = @edit_conflict.record
+  data    = record.is_a?(Fond) ? { :'node-id' => "node-#{record.id}", :'node-description' => record.name, :'record-id' => record.id } : {}
+  current = record.is_a?(Fond) && request.xhr? ? treeview_fond_path(record) : edit_polymorphic_path(record)
+%>
+<%= form_tag request.path, :method => :put, :class => "skip-prompt am-conflict", :data => data do %>
+  <%= edit_conflict_hidden_fields %>
+
+  <h2>Qualcun altro ha modificato questa scheda</h2>
+  <p>Mentre la scheda era aperta l'ha salvata <strong><%= @edit_conflict.authors %></strong> (<%= l @edit_conflict.last_change_at, :format => :long %>).
+    Le tue modifiche <strong>non sono ancora state salvate</strong>: scegli quale versione tenere dove sono diverse.</p>
+
+  <% @edit_conflict.fields.each_with_index do |field, i| %>
+    <fieldset class="am-conflict-field">
+      <legend><%= edit_conflict_field_label(field.name) %></legend>
+      <label class="am-conflict-choice">
+        <input type="radio" name="keep_theirs[f<%= i %>]" value="" required>
+        <span><strong>La tua versione</strong><span class="am-conflict-value"><%= history_value(field.name, field.key == 'parent_id' ? field.mine.to_s : field.mine) %></span></span>
+      </label>
+      <label class="am-conflict-choice">
+        <input type="radio" name="keep_theirs[f<%= i %>]" value="<%= field.key %>" required>
+        <span><strong>La versione già salvata</strong><span class="am-conflict-value"><%= history_value(field.name, field.theirs) %></span></span>
+      </label>
+    </fieldset>
+  <% end %>
+
+  <% @edit_conflict.parts.each_with_index do |part, i| %>
+    <fieldset class="am-conflict-field">
+      <legend><%= edit_conflict_part_label(part.type) %></legend>
+      <ul>
+        <% edit_conflict_part_changes(part.type).each do |change| %>
+          <li><%= [change.part_label, t(change.event, :scope => 'record_history.part_events')].compact.join(": ") %>
+            <% (change.details || {}).each do |name, (old, new)| %>
+              <br><%= history_field(change, name) %>: <%= history_value(name, old) %> → <%= history_value(name, new) %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+      <label class="am-conflict-choice">
+        <input type="radio" name="keep_theirs[p<%= i %>]" value="" required>
+        <span><strong>Salva come nella mia scheda</strong><span class="am-conflict-value">Le righe aggiunte da altri restano comunque.</span></span>
+      </label>
+      <label class="am-conflict-choice">
+        <input type="radio" name="keep_theirs[p<%= i %>]" value="<%= part.key %>" required>
+        <span><strong>Lascia quelle già salvate</strong><span class="am-conflict-value">Le modifiche che hai fatto a queste righe si perdono.</span></span>
+      </label>
+    </fieldset>
+  <% end %>
+
+  <% kept = @edit_conflict.kept.reject { |field| field.mine.to_s.gsub("\r\n", "\n").strip == field.theirs.to_s.gsub("\r\n", "\n").strip } %>
+  <% if kept.any? %>
+    <p>Restano inoltre le modifiche già salvate ai campi che non hai toccato: <%= kept.map { |field| edit_conflict_field_label(field.name) }.uniq.to_sentence %>.</p>
+  <% end %>
+
+  <div class="am-conflict-actions">
+    <%# non input: global.js li nasconde al clic, anche se manca una scelta %>
+    <button type="submit" class="btn btn-primary">Salva la scheda</button>
+    <%= link_to "Scarta le mie modifiche e riapri la scheda", current, :class => "btn" %>
+  </div>
+<% end %>

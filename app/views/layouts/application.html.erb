@@ -106,8 +106,8 @@
 
     <% flash.each do |key, message| %><%# OPTIMIZE: da rivedere, c'è anche in login e valutare se prendere lo shared %>
       <%# if [:notice, :alert].include?(key) && message.present? %>
-      <% if [:notice, :alert].include?(key.to_sym) && message.present? %>
-        <% status = key.to_s == "alert" ? "error" : "success" %>
+      <% if [:notice, :alert, :warning].include?(key.to_sym) && message.present? %>
+        <% status = { "alert" => "error", "warning" => "warning" }.fetch(key.to_s, "success") %>
         <div class="row">
           <div class="span9">
             <div class="alert alert-<%= status %>">

@@ -3,6 +3,7 @@
 <%= form_for @anagraphic do |f| %>
 
   <%= hidden_field_tag 'group_id', current_ability.target_group_id %>
+  <%= edit_version_field @anagraphic %>
 
   <div class="span9">
     <div id="anag_identifiers" class="row">

@@ -4,6 +4,7 @@
 <%= form_for @heading do |f| %>
 
   <%= hidden_field_tag 'group_id', current_ability.target_group_id %>
+  <%= edit_version_field @heading %>
 
   <div class="span9">
 <%# TAI aggiunto parametro per specificare nome e caption %>

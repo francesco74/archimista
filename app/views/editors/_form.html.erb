@@ -4,6 +4,7 @@
   <%= form_for @editor do |f| %>
 
   <%= hidden_field_tag 'group_id', current_ability.target_group_id %>
+  <%= edit_version_field @editor %>
 
 <%# TAI aggiunto parametro per specificare nome e caption, aggiunto raw() %>
     <%= f.label :first_name, raw(t('editors_first_name') + required_marker) %>

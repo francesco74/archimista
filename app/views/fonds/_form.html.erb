@@ -13,6 +13,7 @@
 
 <%# TAI aggiunto = prima di form_for %>
 <%= form_for @fond, {:url => {:action => 'ajax_update'}, :html => node_info} do |f| %>
+  <%= edit_version_field @fond %>
   <div id="main-form-controls" class="row" style="left: <%= css_size_by_cookie("tree_width", "281", 1) %>">
     <div class="span2" style="margin-left: 15px;">
       <%= f.submit t('save_and_continue'), :name => "save_and_continue", :class => "span2 btn btn-mini btn-primary" %>
@@ -59,6 +60,9 @@
             <% end %>
           </ul>
         </div>
+      <% end %>
+      <% if flash[:warning] %>
+        <div class="alert alert-warning" role="status"><%= flash[:warning] %></div>
       <% end %>
       <% if notice %>
         <div class="alert alert-success">

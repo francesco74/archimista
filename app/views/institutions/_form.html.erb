@@ -4,6 +4,7 @@
 <%= form_for @institution do |f| %>
 
   <%= hidden_field_tag 'group_id', current_ability.target_group_id %>
+  <%= edit_version_field @institution %>
 
   <div id="record-main" class="span9">
 

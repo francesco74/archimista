@@ -1,0 +1,6 @@
+<% content_for :status_bar do %>
+  <%= am_breadcrumb [t(controller_name), nil], ["Modifiche da confrontare", nil] %>
+<% end %>
+<div class="span12">
+  <%= render :partial => 'shared/edit_conflict' %>
+</div>

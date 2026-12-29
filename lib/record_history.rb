@@ -60,6 +60,13 @@ module RecordHistory
       [[parts[parent].first, parent.constantize.where(:id => record[key]).pick(parts[parent].last)]]
     end
 
+    # Associazioni di una scheda che contengono le parti di quel tipo ('UnitEvent' => [:events]);
+    # per le parti di una parte, quelle della parte che le contiene
+    def associations_for(owner, type)
+      type = grandchildren[type].first if grandchildren.key?(type)
+      owner.reflect_on_all_associations.select { |association| !association.polymorphic? && association.klass.name == type }.map(&:name)
+    end
+
     private
 
     def linked_items(record)

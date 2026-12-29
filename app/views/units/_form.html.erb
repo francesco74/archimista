@@ -26,6 +26,7 @@ function isNumberKey(evt)
 <%# TAI aggiunto = prima di form_for %>
 <%= form_for @unit do |f| %>
   <%= f.hidden_field :parent_id,  :value => @unit.parent_id %>
+  <%= edit_version_field @unit %>
   <%= f.hidden_field :fond_id,    :value => @unit.fond_id %>
   <%# TODO: spostare in callback before_save %>
   <%= f.hidden_field :tsk, :value => "" %>

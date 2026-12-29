@@ -12,6 +12,7 @@ class ApplicationController < ActionController::Base
   before_action { Current.user = current_user; Current.request_id = request.request_id }
   # Dopo l'autenticazione: gruppo dei record indicati nei parametri (vedi concerns/group_access.rb)
   include GroupAccess
+  include EditConflicts
   layout :layout_by_resource
 
   rescue_from CanCan::AccessDenied do |exception|
