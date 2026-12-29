@@ -26,6 +26,9 @@ Rails.application.configure do
   end
   config.log_tags = [:request_id]
 
+  # le richieste di controllo arrivano ogni pochi secondi: non si scrivono nel log
+  config.silence_healthcheck_path = %r{\A/up(/ready)?\z}
+
   # Don't care if the mailer can't send.
 
   # Print deprecation notices to the Rails logger.
@@ -54,4 +57,6 @@ Rails.application.configure do
   # Dietro l'Ingress (TLS terminato lì) serve l'header X-Forwarded-Proto: https,
   # altrimenti Rails vede HTTP e reindirizza all'infinito. Default spento (test locali in HTTP).
   config.force_ssl = (ENV['FORCE_SSL'] == 'true')
+  # i controlli di salute arrivano in HTTP direttamente al container, senza passare dal proxy
+  config.ssl_options = { :redirect => { :exclude => ->(request) { request.path.match?(%r{\A/up(/ready)?\z}) } } }
 end

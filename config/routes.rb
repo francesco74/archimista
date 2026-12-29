@@ -1,5 +1,9 @@
 Rails.application.routes.draw do
 
+  # Controlli di salute (Kubernetes, Docker)
+  get 'up',       :to => 'health#show'
+  get 'up/ready', :to => 'health#ready'
+
   devise_for :users, :path_names => { :sign_in => 'login', :sign_out => 'logout' }
 
   resources :users do
