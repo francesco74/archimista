@@ -80,6 +80,7 @@ Con la **4.1**, in preparazione:
   riordini si possono annullare.
 - **Controllo dei dati delle unità** (Strumenti, Controllo qualità): segnature ripetute, mancanti o con un numero
   fuori scala, unità senza titolo o senza data, date invertite, improbabili o fuori dagli estremi del complesso.
+  C'è anche l'elenco delle **date probabilmente sbagliate**, come un 1035 in mezzo a unità del 1935.
   Il programma segnala, decide l'archivista.
 - **Cronologia delle modifiche**: chi ha modificato una scheda, quando, che cosa c'era prima e che cosa c'è ora.
   Parte dall'installazione della 4.1.

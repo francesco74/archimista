@@ -4,7 +4,7 @@
 
 <div class="span12">
   <h2><%= @fond_root_name %></h2>
-  <p>Per segnature ripetute o fuori scala, titoli mancanti e date incoerenti:
+  <p>Per segnature ripetute o fuori scala, titoli mancanti e date incoerenti o probabilmente sbagliate:
     <%= link_to "controlla i dati delle unità", units_quality_check_path(params[:id]) %>.</p>
 
 <%# OPTIMIZE: [very low] dopo assestamento funzionalità e vista, i18n e inflection singolare/plurale %>

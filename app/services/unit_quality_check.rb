@@ -34,6 +34,7 @@ class UnitQualityCheck
       check(:untitled, untitled),
       check(:inverted_dates, dates("unit_events.start_date_from > unit_events.end_date_to")),
       check(:improbable_dates, dates("unit_events.start_date_from > CURDATE() OR unit_events.end_date_from > CURDATE() OR YEAR(unit_events.start_date_to) < #{OLDEST_YEAR}")),
+      check(:suspect_dates, SuspectDates.new(units).found),
       check(:dates_outside_fond, dates_outside_fond),
       check(:no_dates, units.where("NOT EXISTS (SELECT 1 FROM unit_events e WHERE e.unit_id = units.id)").order(:sequence_number).pluck(:id).to_h { |id| [id, nil] })
     ]

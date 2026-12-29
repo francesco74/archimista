@@ -323,7 +323,15 @@ unità, si ricostruisce l'ordine di prima e le unità nuove vanno in fondo al lo
 
 `app/services/unit_quality_check.rb`: un metodo per controllo, soglie nelle costanti in cima al file, testi in
 `unit_quality` di `config/locales/it.yml`. Le segnature sono lette da `ReferenceOrder`, come nel riordino. Per ogni
-controllo si elencano al massimo 200 unità; 45.000 unità si controllano in circa 2 secondi.
+controllo si elencano al massimo 200 unità; 45.000 unità si controllano in circa 3 secondi.
+
+Le date probabilmente sbagliate sono in `app/services/suspect_dates.rb`, con le soglie in cima al file. Un'unità è segnalata se:
+
+- l'unico anno del titolo differisce dalla data per una cifra, o per due cifre scambiate (non per un solo anno, e non
+  nelle liste di leva, dove è l'anno di nascita);
+- la data è lontana almeno 50 anni dalle 5 unità prima e dalle 5 dopo, se queste sono di uno stesso periodo e il titolo
+  non conferma la data. Se in un livello le date lontane sono più dell'1% (e più di 3), le unità non sono in ordine
+  cronologico e si segnalano solo distanze di almeno 150 anni.
 
 ### Stato di completezza
 

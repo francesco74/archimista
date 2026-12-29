@@ -85,6 +85,39 @@ class QualityChecksTest < ActionDispatch::IntegrationTest
     assert_equal ['senza data'], reported('no-dates')
   end
 
+  test "unità: date probabilmente sbagliate" do
+    (1..12).each { |n| date(unit("u#{n}"), year(1925 + n)) }
+    date(unit('refuso', content: '10 dicembre 1935'), year(1035))
+    date(unit('Nascite. Anno 1930', reference_number: '1414'), year(1414))
+    date(unit('estremi'), year(1036), year(1936))
+    (13..20).each { |n| date(unit("u#{n}"), year(1925 + n)) }
+    date(unit('Consuntivo 1943'), year(1934))                       # titolo: due cifre scambiate
+    # non sono segnalate
+    date(unit('Consuntivo 1944'), year(1945))                       # un anno di differenza
+    date(unit('Lista di leva 1925'), year(1945))                    # anno di nascita
+    date(unit('Carte dal 1845'), year(1845))                        # il titolo conferma la data
+    date(unit('citazione', content: 'legge del 3 ottobre 1941'), year(1945))
+    date(unit('Refuso nel cestino 1945'), year(1045)).then { Unit.find_by(title: 'Refuso nel cestino 1945').update_columns(sequence_number: nil) }
+
+    get "/quality_checks/#{@fond.id}/units"
+    assert_response :success
+    assert_equal ['Consuntivo 1943', 'Nascite. Anno 1930', 'estremi', 'refuso'], reported('suspect-dates')
+    details = css_select('#units-suspect-dates tbody tr').to_h { |tr| [tr.css('td')[1].text.strip, tr.css('td')[4].text] }
+    assert_match(/unità vicine sono tra il \d+ e il \d+; nel contenuto c'è 1935/, details['refuso'])
+    assert_match(/1414 è anche un numero della segnatura; nel titolo c'è 1930/, details['Nascite. Anno 1930'])
+    assert_match(/forse 1936/, details['estremi'])
+    assert_match(/nel titolo c'è 1943/, details['Consuntivo 1943'])
+  end
+
+  test "unità: in una raccolta senza ordine cronologico le date lontane non sono segnalate" do
+    # una lettera del 1870 ogni otto, il resto del 1930; il 1530 resta sospetto
+    40.times { |n| date(unit("r#{n}"), year(n % 8 == 4 ? 1870 : 1930)) }
+    date(unit('antichissima'), year(1530))
+    40.times { |n| date(unit("s#{n}"), year(1930)) }
+    get "/quality_checks/#{@fond.id}/units"
+    assert_equal ['antichissima'], reported('suspect-dates')
+  end
+
   test "unità: numeri molto diversi ma non pochi non sono fuori scala; complesso vuoto; altro gruppo" do
     get "/quality_checks/#{@fond.id}/units"
     assert_response :success

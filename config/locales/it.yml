@@ -164,6 +164,7 @@ it:
       untitled: "Unità senza titolo"
       inverted_dates: "Data iniziale successiva alla data finale"
       improbable_dates: "Date improbabili"
+      suspect_dates: "Date probabilmente sbagliate"
       dates_outside_fond: "Date fuori dagli estremi del complesso"
       no_dates: "Unità senza data"
     hints:
@@ -173,6 +174,7 @@ it:
       untitled: "Titolo vuoto oppure \"Senza titolo\": si può dare un titolo attribuito."
       inverted_dates: "L'unità finisce prima di cominciare."
       improbable_dates: "Date nel futuro o anteriori all'anno 500."
+      suspect_dates: "L'anno è molto lontano da quello delle unità vicine, oppure differisce per una cifra da quello scritto nel titolo: spesso è un errore di battitura (1035 al posto di 1935). L'anno proposto è solo un'ipotesi."
       dates_outside_fond: "L'unità è più antica o più recente del complesso che la contiene: può essere da correggere l'una o l'altro."
       no_dates: "Nessuna data compilata."
   blank_field: "[non compilato]"
