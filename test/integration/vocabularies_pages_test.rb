@@ -38,6 +38,7 @@ class VocabulariesPagesTest < ActionDispatch::IntegrationTest
     get "/about"
     assert_response :success
     assert_select '.am-about h2', minimum: 4
+    assert_select '.am-about li', text: /Bernardino Pasinelli/
     assert_select 'details.am-about-license summary'
     assert_select '.am-about [style]', 0
     assert_select '.am-about a[target=_blank]:not([rel~=noopener])', 0
