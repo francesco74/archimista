@@ -20,8 +20,9 @@ professionisti incaricati vi lavorano via web, anche da remoto.
 - **Indicizzare** con lemmi (voci d'indice) e schede anagrafiche, anche importati da elenchi CSV, e
   con vocabolari controllati.
 - **Collegare oggetti digitali** (JPEG, PDF e video MP4) a complessi, unità, soggetti e fonti.
-- **Controllare la qualità** delle descrizioni: quali campi importanti mancano, quali fonti sono
-  state inserite più volte.
+- **Controllare la qualità** delle descrizioni: quali campi importanti mancano, quali segnature sono
+  ripetute, quali date non tornano, quali fonti sono state inserite più volte.
+- **Sapere chi ha modificato cosa**: ogni scheda ha la sua cronologia.
 - **Stampare** inventari, elenchi di unità, struttura del complesso ed etichette, in PDF, RTF, CSV o XLS
   secondo il tipo di report.
 - **Pubblicare** le schede, quando sono pronte, sul sito di consultazione.
@@ -75,6 +76,13 @@ Con la **4.1**, in preparazione:
 - **Percorso sempre visibile** in alto: da un'unità si risale alla serie, al fondo e all'elenco.
 - **Riordino per segnatura in ordine archivistico**: la busta 2 viene prima della 10, la 5 bis dopo tutta la 5,
   il titolo IX dopo il V; riconosce buste, fascicoli, registri, volumi, quaderni e le loro abbreviazioni.
+- **Anteprima del riordino**: prima di confermare si vede il nuovo ordine e quali unità si spostano; gli ultimi
+  riordini si possono annullare.
+- **Controllo dei dati delle unità** (Strumenti, Controllo qualità): segnature ripetute, mancanti o con un numero
+  fuori scala, unità senza titolo o senza data, date invertite, improbabili o fuori dagli estremi del complesso.
+  Il programma segnala, decide l'archivista.
+- **Cronologia delle modifiche**: chi ha modificato una scheda, quando, che cosa c'era prima e che cosa c'è ora.
+  Parte dall'installazione della 4.1.
 - **Scorrimento automatico delle immagini** nella home page del sito pubblico, se lo si desidera.
 
 Non sono più disponibili la versione per singolo computer (*standalone*), i pacchetti per Windows e

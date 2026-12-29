@@ -314,6 +314,39 @@ bis, numeri romani o lettere) sono descritte all'inizio del primo file; un'abbre
 `CONTAINERS`, con un caso in `test/services/reference_order_test.rb`. A parità dei campi scelti, qualunque
 siano, le unità mantengono l'ordine che hanno già.
 
+L'anteprima (`UnitReordering#preview`) esegue il riordino vero in una transazione che poi annulla, quindi mostra
+esattamente il risultato. Prima di ogni riordino l'ordine di partenza è salvato in `unit_reorders` (gli ultimi 10
+per complesso di primo livello): si annulla dall'ultimo all'indietro. Se intanto sono state aggiunte, tolte o spostate
+unità, si ricostruisce l'ordine di prima e le unità nuove vanno in fondo al loro livello.
+
+### Controllo dei dati delle unità
+
+`app/services/unit_quality_check.rb`: un metodo per controllo, soglie nelle costanti in cima al file, testi in
+`unit_quality` di `config/locales/it.yml`. Le segnature sono lette da `ReferenceOrder`, come nel riordino. Per ogni
+controllo si elencano al massimo 200 unità; 45.000 unità si controllano in circa 2 secondi.
+
+### Cronologia delle modifiche
+
+Tabella `record_changes`. `lib/record_history.rb` registra creazioni, modifiche ed eliminazioni di tutte le schede e
+delle loro parti, nella stessa transazione; le scritture che non passano dai modelli (`update_all`, SQL) vanno
+registrate a mano con `RecordChange.log` o `RecordChange.log_many`. Un'importazione lascia una sola voce. Fanno
+eccezione l'unione delle fonti ripetute (Occorrenze multiple), di cui non si registrano i collegamenti spostati, e
+l'eliminazione di un complesso, che per le sue unità registra solo il numero.
+
+Ognuno vede solo le modifiche ai propri gruppi. La cronologia contiene nomi utente e testi delle schede, anche di
+quelle eliminate, e non si svuota da sola: per conservarne, per esempio, due anni
+
+```bash
+docker compose exec archimista bundle exec rake history:prune MESI=24
+```
+
+## Controlli di salute
+
+- `/up`: l'applicazione risponde (usare per *startup* e *liveness*);
+- `/up/ready`: risponde anche il database, altrimenti 503 (usare per *readiness*).
+
+Non richiedono accesso e non compaiono nei log.
+
 ## Sicurezza: note operative
 
 - **Sbloccare un utente** prima della scadenza del blocco:
@@ -428,6 +461,9 @@ docker/run-tests.sh test/integration/icar_test.rb     # un file
 
 Usa un MySQL 8.4 temporaneo e non legge né
 modifica dati reali. Dettagli e regole per scrivere un test: [test/README.md](test/README.md).
+
+Su GitHub `.github/workflows/controlli.yml` esegue gli stessi test a ogni push e cerca le librerie con vulnerabilità
+note (`docker/audit-gems.sh`), anche una volta alla settimana sul branch predefinito.
 
 ## Versione dell'applicazione
 
