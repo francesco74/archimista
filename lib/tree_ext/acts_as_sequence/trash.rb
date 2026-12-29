@@ -28,6 +28,7 @@ module TreeExt
       def restore_subtree
         transaction do
           self.class.where(restore_subtree_conditions).update_all(restore_subtree_statement)
+          RecordChange.log(self, 'update', :details => { 'trashed' => [true, false] })
         end
       end
 

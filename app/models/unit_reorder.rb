@@ -34,6 +34,7 @@ class UnitReorder < ActiveRecord::Base
     transaction do
       unchanged? ? restore_exactly : restore_order
       update_columns(:undone_at => Time.current)
+      RecordChange.log(fond, 'reorder', :note => "Annullato: #{description}") if fond
     end
     true
   end

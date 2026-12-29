@@ -106,6 +106,7 @@ module UnitSupport
         unit_ids = ids.map{|id| find(id).subtree_ids}.flatten.uniq
         fond_ids =  select("DISTINCT fond_id").where(id: unit_ids).
                     map{|u|u.fond_id} # warning: must be found *before* deletion
+        RecordChange.log_many('Unit', unit_ids, 'destroy')
         delete_with_dependents(unit_ids)
         bulk_update_fonds_units_count(fond_ids) # warning: must be updated *after* deletion
         unit_ids.size

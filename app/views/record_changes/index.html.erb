@@ -1,0 +1,74 @@
+<% label = @item_label || "scheda #{params[:item_id]}" %>
+<% content_for :status_bar do %>
+  <% if @single %>
+    <%= am_breadcrumb ["Cronologia", record_changes_path], [truncate(label, :length => 70, :separator => " "), nil] %>
+  <% else %>
+    <%= am_breadcrumb ["Cronologia", nil] %>
+  <% end %>
+<% end %>
+
+<div class="span12">
+  <h2><%= @single ? "Cronologia: #{label}" : "Cronologia delle modifiche" %></h2>
+  <% if @single %>
+    <p><%= history_item_type(params[:item_type]) %><% if @item %> · <%= link_to "vai alla scheda", polymorphic_path(@item) %><% else %> · la scheda non esiste più<% end %></p>
+  <% end %>
+
+  <%= form_tag record_changes_path, :method => :get, :class => "skip-prompt am-history-filters" do %>
+    <% if @single %>
+      <%= hidden_field_tag :item_type, params[:item_type], :id => nil %>
+      <%= hidden_field_tag :item_id, params[:item_id], :id => nil %>
+    <% else %>
+      <div><%= label_tag :item_type, "Tipo di scheda" %>
+        <%= select_tag :item_type, options_for_select(RecordHistory::ITEMS.map { |type| [history_item_type(type), type] }, params[:item_type]), :include_blank => "tutte" %></div>
+    <% end %>
+    <div><%= label_tag :user_id, "Utente" %>
+      <%= select_tag :user_id, options_for_select(@users.map { |id, name| [name, id] }, params[:user_id]), :include_blank => "tutti" %></div>
+    <div><%= label_tag :from, "Dal" %> <%= date_field_tag :from, params[:from] %></div>
+    <div><%= label_tag :to, "Al" %> <%= date_field_tag :to, params[:to] %></div>
+    <div><button type="submit" class="btn btn-small">Filtra</button></div>
+  <% end %>
+
+  <% if @entries.empty? %>
+    <p class="am-muted-note">Nessuna modifica registrata. La cronologia parte dall'installazione della versione 4.1: le modifiche precedenti non ci sono.</p>
+  <% else %>
+    <ol class="am-history">
+      <% @entries.each do |rows| %>
+        <% first = rows.first %>
+        <% record = @existing[first.item_type][first.item_id] %>
+        <% title = first.item_label || (record && RecordChange.label_of(record)) || "scheda #{first.item_id}" %>
+        <li class="am-history-entry">
+          <p class="am-history-head">
+            <strong><%= rows.any? { |r| r.part_type.nil? } ? t(first.event, :scope => 'record_history.events') : t('record_history.events.update') %></strong>
+            <% unless @single %>
+              · <%= history_item_type(first.item_type) %>
+              <%= record ? link_to(truncate(title, :length => 120, :separator => " "), polymorphic_path(record)) : truncate(title, :length => 120, :separator => " ") %>
+            <% end %>
+            <span class="am-history-when"><%= l first.created_at, :format => :long %>, <%= first.user_name || "procedura automatica" %></span>
+          </p>
+          <% rows.each do |change| %>
+            <% @history_change = change %>
+            <% if change.part_type || change.note.present? %>
+              <p class="am-history-part">
+                <% if change.part_type %><%= history_part(change) %> <span class="am-muted-note">(<%= t(change.event, :scope => 'record_history.part_events') %>)</span><% end %>
+                <%= change.note %>
+              </p>
+            <% end %>
+            <% if change.details.present? %>
+              <div class="table-responsive">
+                <table class="table am-history-table">
+                  <thead><tr><th scope="col">Campo</th><th scope="col">Prima</th><th scope="col">Dopo</th></tr></thead>
+                  <tbody>
+                    <% change.details.each do |field, (old, new)| %>
+                      <tr><th scope="row"><%= history_field(change, field) %></th><td><%= history_value(field, old) %></td><td><%= history_value(field, new) %></td></tr>
+                    <% end %>
+                  </tbody>
+                </table>
+              </div>
+            <% end %>
+          <% end %>
+        </li>
+      <% end %>
+    </ol>
+    <div class="pagination"><%= will_paginate @changes, :container => false %></div>
+  <% end %>
+</div>

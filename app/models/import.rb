@@ -4212,4 +4212,22 @@ class Import < ActiveRecord::Base
     end
     return key
   end
+
+  # Un'importazione scrive migliaia di righe: nella cronologia ne resta una sola voce, sulla scheda importata.
+  prepend(Module.new do
+    %i[import_aef_file import_xml_file import_csv_file].each do |name|
+      define_method(name) do |*args|
+        RecordHistory.pause { super(*args) }.tap do |done|
+          target = done && importable_type.present? && importable_id && [importable_type, importable_id]
+          RecordChange.log(target, 'import', :note => data_file_name) if target && RecordHistory::ITEMS.include?(importable_type)
+        end
+      end
+    end
+
+    def wipe_all_related_records(*args)
+      target = [importable_type, importable_id]
+      RecordChange.log(target, 'destroy', :note => "Importazione eliminata: #{data_file_name}") if importable_id && RecordHistory::ITEMS.include?(importable_type)
+      RecordHistory.pause { super }
+    end
+  end)
 end

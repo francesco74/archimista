@@ -210,6 +210,8 @@ Rails.application.routes.draw do
     end
   end
 
+  resources :record_changes, :only => [:index]
+
   resources :quality_checks, :only => [:index] do
     member do
       get :fond

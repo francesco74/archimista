@@ -8,6 +8,8 @@ class ApplicationController < ActionController::Base
   protect_from_forgery with: :exception, prepend: true
 
   before_action :authenticate_user!
+  # per la cronologia delle modifiche (RecordChange)
+  before_action { Current.user = current_user; Current.request_id = request.request_id }
   # Dopo l'autenticazione: gruppo dei record indicati nei parametri (vedi concerns/group_access.rb)
   include GroupAccess
   layout :layout_by_resource

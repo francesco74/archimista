@@ -21,7 +21,10 @@ class UnitReordering
       before = UnitReorder.snapshot_of(@groups.flatten)
       raise ActiveRecord::Rollback unless reorder
       outcome = before == UnitReorder.snapshot_of(@groups.flatten) ? :unchanged : :ok
-      UnitReorder.record!(@fond, user, description, before) if outcome == :ok
+      if outcome == :ok
+        UnitReorder.record!(@fond, user, description, before)
+        RecordChange.log(@fond, 'reorder', :note => description)
+      end
     end
     outcome
   end

@@ -892,3 +892,18 @@ a .badge.am-count { display: inline-block; min-width: 1.5em; margin-left: .25rem
 
 /* Tabelle larghe sul telefono: scorrono da sole, senza allargare la pagina */
 .table-responsive { position: relative; }
+
+/* Cronologia delle modifiche */
+.am-history-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem 1rem; margin-bottom: 1.5rem; }
+.am-history-filters label { display: block; margin: 0 0 .25rem; }
+.am-history-filters select, .am-history-filters input { margin: 0; }
+.am-history { list-style: none; margin: 0; padding: 0; }
+.am-history-entry { margin: 0 0 1rem; padding: .75rem 1rem; border: 1px solid #e3e4e6; border-radius: 8px; }
+.am-history-head { margin: 0; }
+.am-history-when { display: block; color: #455a64; font-size: .9375rem; }
+.am-history-part { margin: .5rem 0 0; }
+.am-history-table { margin: .5rem 0 0; table-layout: fixed; min-width: 34rem; }
+.am-history-table th:first-child { width: 22%; }
+.am-history-table td { white-space: pre-line; overflow-wrap: anywhere; }
+.am-history-link { display: inline-block; margin-top: .5rem; }
+.am-history-table tbody th { border-bottom: 1px solid #e3e4e6; vertical-align: top; }

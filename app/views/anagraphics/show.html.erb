@@ -13,6 +13,7 @@
     <dt><%= t('anagraphic_end_date') %></dt><dd><%= show_value(@anagraphic.end_date) %></dd>
     <dt><%= t('anagraphic_end_date_place') %></dt><dd><%= show_value(@anagraphic.end_date_place) %></dd>
   </dl>
+  <p><%= history_link(@anagraphic) %></p>
 
   <%= render "shared/linked_units", units: @units, empty_message: "Nessuna unità collegata a questa anagrafica." %>
 </div>

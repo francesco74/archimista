@@ -132,6 +132,7 @@
           <dt><%= t('updated_at') %></dt>
           <dd><%= l object.updated_at, :format => :long %></dd>
         </dl>
+        <%= history_link(object) %>
       <% end %>
     </div>
 

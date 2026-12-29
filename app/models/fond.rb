@@ -254,6 +254,8 @@ class Fond < ActiveRecord::Base
 
   def delete_subtree_units
     units_to_delete = Unit.where(:fond_id => subtree_ids)
+    count = units_to_delete.count
+    RecordChange.log(self, 'bulk_delete', :note => "Eliminate #{count} unità insieme al complesso") if count.positive?
     numbered        = units_to_delete.where.not(:sequence_number => nil).exists?
     Unit.delete_with_dependents(units_to_delete.pluck(:id))
     UnitReorder.where(:fond_id => subtree_ids).delete_all

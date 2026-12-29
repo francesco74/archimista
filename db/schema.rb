@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_29_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
   create_table "activities", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "identifier"
     t.string "identifier_source"
@@ -1011,6 +1011,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_100000) do
     t.boolean "published", default: true
     t.index ["db_source", "legacy_id"], name: "index_projects_on_source_and_legacy_id"
     t.index ["group_id"], name: "index_projects_on_group_id"
+  end
+
+  create_table "record_changes", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
+    t.string "item_type", limit: 40, null: false
+    t.integer "item_id", null: false
+    t.string "item_label"
+    t.string "part_type", limit: 40
+    t.string "part_label"
+    t.string "event", limit: 20, null: false
+    t.string "note"
+    t.text "details", size: :medium
+    t.integer "user_id"
+    t.string "user_name"
+    t.integer "group_id"
+    t.string "request_id", limit: 40
+    t.datetime "created_at", null: false
+    t.index ["created_at"], name: "index_record_changes_on_created_at"
+    t.index ["group_id", "id"], name: "index_record_changes_on_group_id_and_id"
+    t.index ["item_type", "item_id", "id"], name: "index_record_changes_on_item_type_and_item_id_and_id"
   end
 
   create_table "rel_creator_creators", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|

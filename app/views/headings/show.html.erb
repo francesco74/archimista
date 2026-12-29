@@ -14,6 +14,7 @@
     <dt><%= t('heading_dates') %></dt><dd><%= show_value(@heading.dates) %></dd>
     <dt><%= t('heading_qualifier') %></dt><dd><%= show_value(@heading.qualifier) %></dd>
   </dl>
+  <p><%= history_link(@heading) %></p>
 
   <%= render "shared/linked_units", units: @units, empty_message: "Nessuna unità collegata a questo lemma." %>
 </div>

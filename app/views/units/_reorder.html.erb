@@ -6,7 +6,7 @@
     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
   </div>
 
-  <div class="modal-body clearfix" id="reorder-row-dialog">
+  <div class="modal-body clearfix" id="reorder-row-dialog" tabindex="0">
     <% if (last_reorder = UnitReorder.last_undoable(@fond.root_id)) %>
       <div class="reorder-undo">
         <p>Ultimo riordino: <%= l last_reorder.created_at, :format => :long %><%= ", #{last_reorder.user.username}" if last_reorder.user %>,

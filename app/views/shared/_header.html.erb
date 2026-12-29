@@ -60,13 +60,14 @@
                 <%= main_nav_item t('projects'), projects_path %>
                 <%= main_nav_item t('editors'), editors_path %>
               <% end %>
-              <%= main_nav_dropdown "nav-tools", "Strumenti", %w[headings anagraphics quality_checks reports multiple_occours imports exports exports_batch users groups site_settings] do %>
+              <%= main_nav_dropdown "nav-tools", "Strumenti", %w[headings anagraphics quality_checks reports multiple_occours record_changes imports exports exports_batch users groups site_settings] do %>
                 <%= main_nav_item t('headings'), headings_path %>
                 <%= main_nav_item t('personal_details'), anagraphics_path %>
                 <%= main_nav_divider %>
                 <%= main_nav_item "Controllo qualità…", quality_checks_path %>
                 <%= main_nav_item "Report…", reports_path %>
                 <%= main_nav_item "Occorrenze multiple…", multiple_occours_path %>
+                <%= main_nav_item "Cronologia…", record_changes_path %>
                 <%= main_nav_divider %>
                 <%= main_nav_item "Importa…", imports_path %>
                 <%= main_nav_item "Esporta…", exports_path %>

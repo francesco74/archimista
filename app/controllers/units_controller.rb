@@ -59,6 +59,7 @@ class UnitsController < ApplicationController
     first_created = Unit.bulk_create( params[:number_of_rows], rows_params, :position_scope => [:fond_id, :ancestry], :sequence_number_scope => :fond_id )
 
     if first_created
+      RecordChange.log(first_created.fond, 'bulk_add', :note => "Aggiunte #{params[:number_of_rows]} unità")
       flash[:go_to_unit_id] = first_created.id
       flash[:notice] = "Aggiunte #{params[:number_of_rows]} unità"
     else
@@ -572,7 +573,10 @@ class UnitsController < ApplicationController
       return head(:unprocessable_entity)
     end
 
+    unit = Unit.find(params[:id])
+    before = unit[attribute]
     Unit.where({:id => params[:id]}).update_all(attribute => value)
+    RecordChange.log(unit, 'update', :details => { attribute => [before, value] }) if before.to_s != value.to_s
 
     respond_to do |format|
       format.json { render :json => {:status => 'success'} }
