@@ -918,3 +918,13 @@ a .badge.am-count { display: inline-block; min-width: 1.5em; margin-left: .25rem
 #content .am-conflict-choice input { flex: none; margin: .25rem 0 0; }
 .am-conflict-value { display: block; font-weight: 400; white-space: pre-line; overflow-wrap: anywhere; }
 .am-conflict-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* Titoli e descrizioni degli oggetti digitali in blocco */
+.am-titling { max-width: 60rem; }
+#content .am-titling input[type=text], #content .am-titling textarea { width: 100%; max-width: 100%; box-sizing: border-box; height: auto; }
+#content .am-titling form > label { display: block; margin: 1rem 0 .25rem; }
+#titling-help { margin-top: .75rem; }
+#titling-help dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: 0 0 1rem; }
+#titling-help dt, #titling-help dd { margin: 0; font-weight: 400; }
+#titling-help p { margin: 0 0 .25rem; }
+.am-titling section { margin-top: 2rem; }

@@ -77,6 +77,8 @@ Rails.application.routes.draw do
         put  :undo_reorder
       end
     end
+    get  'digital_objects/titles', :to => 'digital_object_titles#show', :as => :digital_objects_titles
+    post 'digital_objects/titles', :to => 'digital_object_titles#create'
     resources :digital_objects, :except => [:show, :destroy]
   end
 
@@ -107,6 +109,8 @@ Rails.application.routes.draw do
       collection do
       end
     end
+    get  'digital_objects/titles', :to => 'digital_object_titles#show', :as => :digital_objects_titles
+    post 'digital_objects/titles', :to => 'digital_object_titles#create'
     resources :digital_objects, :except => [:show, :destroy]
   end
 
@@ -114,6 +118,8 @@ Rails.application.routes.draw do
     collection do 
       get :list
     end
+    get  'digital_objects/titles', :to => 'digital_object_titles#show', :as => :digital_objects_titles
+    post 'digital_objects/titles', :to => 'digital_object_titles#create'
     resources :digital_objects, :except => [:show, :destroy]
   end
 
@@ -121,6 +127,8 @@ Rails.application.routes.draw do
     collection do
       get :list
     end
+    get  'digital_objects/titles', :to => 'digital_object_titles#show', :as => :digital_objects_titles
+    post 'digital_objects/titles', :to => 'digital_object_titles#create'
     resources :digital_objects, :except => [:show, :destroy]
   end
 
@@ -128,6 +136,8 @@ Rails.application.routes.draw do
     collection do
       get :list
     end
+    get  'digital_objects/titles', :to => 'digital_object_titles#show', :as => :digital_objects_titles
+    post 'digital_objects/titles', :to => 'digital_object_titles#create'
     resources :digital_objects, :except => [:show, :destroy]
   end
 

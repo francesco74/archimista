@@ -89,6 +89,8 @@ it:
       surname: "Cognome"
       code: "Codice"
       asset_file_name: "Nome del file"
+      digital_object_titles: "Titoli degli oggetti digitali"
+      digital_object_descriptions: "Descrizioni degli oggetti digitali"
       asset_content_type: "Tipo di file"
       asset_file_size: "Dimensione del file (byte)"
       edited_at: "Data"

@@ -1,0 +1,75 @@
+<% content_for :status_bar do %>
+  <%= am_breadcrumb owner_crumbs(@owner, (@owner.is_a?(Source) ? edit_polymorphic_path(@owner) : polymorphic_path(@owner))),
+        [t('index_digital_objects'), polymorphic_path([@owner, :digital_objects])], ["Titoli e descrizioni", nil] %>
+<% end %>
+<% path = polymorphic_path([@owner, :digital_objects_titles]) %>
+
+<div class="span12 am-titling">
+  <h2>Titoli e descrizioni degli oggetti digitali</h2>
+  <p>Scrivi un modello: il programma lo completa per ogni oggetto con i dati della scheda a cui è allegato.
+    Il titolo compare nel sito pubblico e viene letto a chi usa un lettore di schermo.</p>
+
+  <% if @error %><div class="alert alert-error" role="alert"><%= @error %></div><% end %>
+
+  <%= form_tag path, :method => :get, :class => "skip-prompt" do %>
+    <%= hidden_field_tag :preview, "1", :id => nil %>
+    <%= label_tag :title, "Modello del titolo" %>
+    <%= text_field_tag :title, params.key?(:title) ? params[:title] : DigitalObjectTitling::DEFAULT_TITLE, :'aria-describedby' => "titling-help" %>
+    <%= label_tag :description, "Modello della descrizione (facoltativo)" %>
+    <%= text_area_tag :description, params[:description], :rows => 3, :'aria-describedby' => "titling-help" %>
+
+    <div id="titling-help">
+      <p>Voci che si possono usare:</p>
+      <dl>
+        <% DigitalObjectTitling::PLACEHOLDERS.each do |name, meaning| %>
+          <dt><code>{<%= name %>}</code></dt><dd><%= meaning %></dd>
+        <% end %>
+      </dl>
+    </div>
+
+    <% if @owner.is_a?(Fond) %>
+      <div class="am-check"><%= check_box_tag :tree, "1", params.key?(:preview) ? params[:tree] == "1" : true, :id => "titling-tree" %>
+        <%= label_tag "titling-tree", "Anche gli oggetti digitali dei livelli inferiori e di tutte le unità" %></div>
+    <% end %>
+    <div class="am-check"><%= check_box_tag :overwrite, "1", params[:overwrite] == "1" %>
+      <%= label_tag :overwrite, "Sostituisci anche i titoli e le descrizioni già scritti" %></div>
+    <button type="submit" class="btn">Anteprima</button>
+  <% end %>
+
+  <% if @preview %>
+    <% rows = @preview.changes %>
+    <section aria-labelledby="titling-preview">
+      <h2 id="titling-preview">Anteprima</h2>
+      <% if rows.empty? %>
+        <p><%= @preview.rows.empty? ? "Non ci sono oggetti digitali." : "Non c'è nulla da compilare: gli oggetti hanno già questi testi." %></p>
+      <% else %>
+        <p>Verranno compilati <strong><%= number_with_delimiter(rows.size) %></strong> oggetti digitali su <%= number_with_delimiter(@preview.rows.size) %>, in <%= number_with_delimiter(@preview.owners_count) %>
+          <%= @preview.owners_count == 1 ? "scheda" : "schede" %>. Per ora non è stato modificato nulla.</p>
+        <% if @preview.overwritten.positive? %>
+          <div class="alert alert-warning" role="status">In <strong><%= number_with_delimiter(@preview.overwritten) %></strong> casi il testo già scritto viene sostituito.</div>
+        <% end %>
+        <div class="table-responsive">
+          <table class="table">
+            <% if rows.size > DigitalObjectTitlesController::PREVIEW_ROWS %><caption>I primi <%= DigitalObjectTitlesController::PREVIEW_ROWS %></caption><% end %>
+            <thead><tr><th scope="col">File</th><th scope="col">Titolo</th><% if params[:description].present? %><th scope="col">Descrizione</th><% end %></tr></thead>
+            <tbody>
+              <% rows.first(DigitalObjectTitlesController::PREVIEW_ROWS).each do |row| %>
+                <tr>
+                  <td><%= row.file %></td>
+                  <td><%= row.title %><% if !row.title? && row.title.present? %> <span class="am-muted-note">(non cambia)</span><% elsif row.old_title.present? %><br><span class="am-muted-note">prima: <%= row.old_title %></span><% end %></td>
+                  <% if params[:description].present? %>
+                    <td><%= row.description %><% if row.description? && row.old_description.present? %><br><span class="am-muted-note">prima: <%= truncate(row.old_description, :length => 200) %></span><% end %></td>
+                  <% end %>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+        <%= form_tag path, :method => :post, :class => "skip-prompt" do %>
+          <% %w[title description tree overwrite].each do |name| %><%= hidden_field_tag name, params[name], :id => nil %><% end %>
+          <button type="submit" class="btn btn-primary">Compila <%= number_with_delimiter(rows.size) %> oggetti digitali</button>
+        <% end %>
+      <% end %>
+    </section>
+  <% end %>
+</div>

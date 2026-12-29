@@ -4,4 +4,8 @@
   <%= am_breadcrumb owner_crumbs(@attachable, (@attachable.is_a?(Source) ? edit_polymorphic_path(@attachable) : polymorphic_path(@attachable))), [t('index_digital_objects'), polymorphic_path([@attachable, :digital_objects])], [t('new_digital_object'), nil] %>
 <% end %>
 
+<% if @attachable.is_a?(Fond) %>
+  <div class="span12"><p><%= link_to "Titoli e descrizioni degli oggetti digitali di tutto il complesso", polymorphic_path([@attachable, :digital_objects_titles]) %></p></div>
+<% end %>
+
 <%= render :partial => "form" %>
