@@ -210,7 +210,7 @@ class AnagraphicsController < ApplicationController
     if params[:upload].present?
       begin
 
-        @csv = CSV.read(params[:upload][:csv].path(), :col_sep => ";", :headers => headers)
+        @people, @identifiers = read_anagraphics_csv(params[:upload][:csv].path())
         @csv_token = stash_csv_upload(params[:upload][:csv])
 
       rescue Exception => e
@@ -226,58 +226,27 @@ class AnagraphicsController < ApplicationController
     terms
     csv_path = stashed_csv_path(params[:csv_token])
     if csv_path
-      @file = File.new(csv_path, "r")
+      people, identifiers = read_anagraphics_csv(csv_path)
+      group_id = current_user.is_multi_group_user?() ? current_ability.target_group_id : current_user.rel_user_groups[0].group_id
+      identifiers = identifiers.group_by { |row| row[0].to_s.strip }
 
-      @csv_anag = CSV.new(@file, :col_sep => ";", :headers => headers)
-      
-      @csv_identifiers = CSV.read(@file, :col_sep => ";", :headers => headers)
-
-      @csv_identifiers.each_with_index do |csvirow, index|
-        if csvirow.empty? 
-          @breakrow = index +1
-          break
-       end
-      end
-
-      @csv_anag.each do |row|
-        if row.empty?
-          break
-        else
-          aia = Hash.new(0)
-          @csv_identifiers.drop(@breakrow).each do |idrow|
-            if(idrow[0] == row[0])
-              id = rand(10 ** 10).to_s
-              aia[id] = {:identifier=> idrow[1], :qualifier=> idrow[2]}
-            end
-          end
-          if aia.size > 0
-            @record = Anagraphic.new(
-              :anag_identifiers_attributes => aia,
-              :anagraphic_type => nil,
-              :name => row[1],
-              :surname => row[2],
-              :start_date_place => row[3],
-              :start_date => row[4],
-              :end_date_place => row[5],
-              :end_date => row[6],
-              :group_id => if current_user.is_multi_group_user?() then current_ability.target_group_id else current_user.rel_user_groups[0].group_id end
-            )
-          else
-            @record = Anagraphic.new(
-              :anagraphic_type => nil,
-              :name => row[1],
-              :surname => row[2],
-              :start_date_place => row[3],
-              :start_date => row[4],
-              :end_date_place => row[5],
-              :end_date => row[6],
-              :group_id => if current_user.is_multi_group_user?() then current_ability.target_group_id else current_user.rel_user_groups[0].group_id end
-            )
-          end
-          @record.save
+      people.each do |row|
+        own = identifiers.fetch(row[0].to_s.strip, []).each_with_index.to_h do |id_row, i|
+          [i.to_s, { :identifier => id_row[1], :qualifier => id_row[2] }]
         end
+        attributes = {
+          :anagraphic_type => nil,
+          :name => row[1],
+          :surname => row[2],
+          :start_date_place => row[3],
+          :start_date => row[4],
+          :end_date_place => row[5],
+          :end_date => row[6],
+          :group_id => group_id
+        }
+        attributes[:anag_identifiers_attributes] = own if own.any?
+        Anagraphic.new(attributes).save
       end
-      @file.close
       discard_stashed_csv(params[:csv_token])
       redirect_to(anagraphics_url, :notice => "Anagrafiche importate")
     else
@@ -286,6 +255,16 @@ class AnagraphicsController < ApplicationController
   end
 
   private
+
+  # Il file ha due tabelle divise da una riga vuota (anche solo di separatori: ";;;"), ciascuna con
+  # la sua intestazione. Prima la riga vuota non era riconosciuta e gli identificativi venivano
+  # importati come anagrafiche.
+  def read_anagraphics_csv(path)
+    rows = CSV.read(path, :col_sep => ";").drop(1)
+    people = rows.take_while { |row| row.any?(&:present?) }
+    rest = rows.drop(people.size).drop_while { |row| row.none?(&:present?) }.drop(1)
+    [people, rest.select { |row| row.any?(&:present?) }]
+  end
 
   def sort_column
     safe_sort_column(params[:sort], "anagraphics.name")

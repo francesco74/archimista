@@ -11,16 +11,18 @@ Rails.application.routes.draw do
     collection do
       get :all
       get :disabled
-      get :sort
-      get :bulk_destroy
+      # modificano dati: POST, così li copre la protezione CSRF
+      post :sort
+      post :bulk_destroy
     end
   end
   resources :group_images, :only => [:destroy] do
     collection do
       get :all
       get :disabled
-      get :sort
-      get :bulk_destroy
+      # modificano dati: POST, così li copre la protezione CSRF
+      post :sort
+      post :bulk_destroy
     end
   end
 

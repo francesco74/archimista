@@ -49,12 +49,6 @@ module GroupAccess
   # Controller che leggono soltanto, anche con POST (report, export).
   GROUP_READ_ONLY_CONTROLLERS = %w[reports quality_checks exports exports_batch].freeze
 
-  # Azioni GET che modificano dati.
-  GROUP_WRITE_GET_ACTIONS = {
-    'digital_objects' => %w[sort bulk_destroy],
-    'group_images' => %w[sort bulk_destroy]
-  }.freeze
-
   # Entità ammesse in related_entity / target_class.
   GROUP_RELATED_MODELS = %w[Fond Unit Creator Custodian Source Project].freeze
 
@@ -117,7 +111,7 @@ module GroupAccess
 
   def group_write_request?
     return false if GROUP_READ_ONLY_CONTROLLERS.include?(controller_name)
-    !request.get? || Array(GROUP_WRITE_GET_ACTIONS[controller_name]).include?(action_name)
+    !request.get?
   end
 
   # { 'Fond' => [id, ...], ... } dai parametri della richiesta

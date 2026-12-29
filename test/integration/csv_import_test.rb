@@ -47,4 +47,37 @@ class CsvImportTest < ActionDispatch::IntegrationTest
       post '/headings/save_csv', params: { csv_token: token }
     end
   end
+
+  def preview_anagraphics(text)
+    File.write(@csv, text)
+    post '/anagraphics/preview_csv', params: { upload: { csv: Rack::Test::UploadedFile.new(@csv, 'text/csv') } }
+    assert_response :success
+    css_select('input[name=csv_token]').first['value']
+  end
+
+  test "anagrafiche: anteprima in due tabelle, poi importazione con gli identificativi" do
+    reset!
+    login create_user('admin_a', @group => 'admin')
+    token = preview_anagraphics("n;nome;cognome;luogo;data;luogo;data\n1;Mario;Rossi;Lucca;1900-05-01;Pisa;1950-06-02\n2;Anna;Bianchi;;;;\n\nn;id;qualifica\n1;RSSMRA;CF\n")
+    assert_select 'form.am-csv-confirm input[type=submit]'
+    assert_select '#csv-anagraphics tbody tr', 2
+    assert_select '#csv-identifiers tbody tr', 1
+    assert_select '#csv-identifiers tbody td', text: 'RSSMRA'
+    assert_difference -> { Anagraphic.count }, 2 do
+      post '/anagraphics/save_csv', params: { csv_token: token }
+    end
+    mario = Anagraphic.find_by!(surname: 'Rossi')
+    assert_equal %w[Lucca 1900-05-01], [mario.start_date_place, mario.start_date.to_s]
+    assert_equal ['RSSMRA'], mario.anag_identifiers.map(&:identifier)
+  end
+
+  test "anagrafiche senza la tabella degli identificativi" do
+    reset!
+    login create_user('admin_a', @group => 'admin')
+    token = preview_anagraphics("n;nome;cognome;luogo;data;luogo;data\n1;Mario;Rossi;Lucca;1900-05-01;Pisa;1950-06-02\n")
+    assert_select '#csv-identifiers', 0
+    assert_difference -> { Anagraphic.count }, 1 do
+      post '/anagraphics/save_csv', params: { csv_token: token }
+    end
+  end
 end
