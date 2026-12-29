@@ -1,0 +1,35 @@
+# A ogni push e richiesta di modifica: test automatici e librerie con vulnerabilità note.
+# Ogni lunedì solo sul branch predefinito (così funziona GitHub): le vulnerabilità si scoprono
+# anche quando il codice non cambia.
+name: Controlli
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: controlli-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test automatici
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker/run-tests.sh
+
+  librerie:
+    name: Librerie con vulnerabilità note
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker/audit-gems.sh
