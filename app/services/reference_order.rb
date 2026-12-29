@@ -83,6 +83,18 @@ class ReferenceOrder
     keys.transform_values { |key| order[key] }
   end
 
+  # { id => [[[livello, tipo], numero], ...] }: i numeri arabi di ogni segnatura; senza tipo
+  # valgono come busta e poi come fascicolo
+  def numbers
+    @rows.to_h do |id, tokens, folder, file|
+      levels = parse(tokens)
+      levels = with_fields(levels, folder, file) if folder || file
+      [id, levels.each_with_index.select { |level, _| level.type == NUMBER }.map do |level, i|
+        [[i, level.label.presence || (i.zero? ? 'busta' : 'fascicolo')], level.value]
+      end]
+    end
+  end
+
   private
 
   def tokenize(reference)

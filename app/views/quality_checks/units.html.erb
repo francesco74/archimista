@@ -1,0 +1,30 @@
+<% content_for :status_bar do %>
+  <%= am_breadcrumb ["Controllo qualità", quality_checks_path], [@fond.name, fond_quality_check_path(@fond)], ["Unità archivistiche", nil] %>
+<% end %>
+
+<div class="span12">
+  <h2>Unità archivistiche: dati da verificare</h2>
+  <p><strong><%= @fond.name %></strong> e livelli inferiori: <%= number_with_delimiter(@check.total) %> unità controllate.
+    Sono segnalazioni, non per forza errori: qui non si modifica nulla.</p>
+
+  <% if @check.total.zero? %>
+    <p class="am-muted-note">Il complesso non contiene unità.</p>
+  <% else %>
+    <% @check.checks.each_with_index do |check, i| %>
+      <% id = "units-#{check.key.to_s.dasherize}" %>
+      <h3 class="h4"><%= i + 1 %>. <%= t(check.key, :scope => 'unit_quality.titles') %></h3>
+      <% if check.count.zero? %>
+        <p class="am-qc am-qc-ok"><%= it_icon("check-circle", "icon-sm") %> Nessuna segnalazione</p>
+      <% else %>
+        <p class="am-qc am-qc-warn"><button type="button" class="am-qc-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#<%= id %>" aria-expanded="false" aria-controls="<%= id %>">
+          <%= it_icon("error", "icon-sm") %> <strong><%= number_with_delimiter(check.count) %></strong> unità
+          <span class="am-qc-more">Mostra</span></button></p>
+        <div id="<%= id %>" class="collapse">
+          <p class="am-muted-note"><%= t(check.key, :scope => 'unit_quality.hints') %>
+            <% if check.count > check.rows.size %>Sono elencate le prime <%= check.rows.size %>.<% end %></p>
+          <%= render :partial => "unit", :object => check.rows, :as => "rows" %>
+        </div>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

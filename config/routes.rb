@@ -213,6 +213,7 @@ Rails.application.routes.draw do
   resources :quality_checks, :only => [:index] do
     member do
       get :fond
+      get :units
       get :creator
       get :custodian
     end

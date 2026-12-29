@@ -32,4 +32,74 @@ class QualityChecksTest < ActionDispatch::IntegrationTest
     assert_select 'h2.am-qc-title', text: 'Comune di prova'
     assert_select 'a.am-qc-fix[href=?]', "/creators/#{creator.id}/edit"
   end
+
+  def unit(title, attributes = {})
+    Unit.create!({ title: title, fond_id: @fond.id, root_fond_id: @fond.id, sequence_number: Unit.count + 1 }.merge(attributes))
+  end
+
+  def date(unit, from, to = from)
+    event = UnitEvent.new(unit_id: unit.id, preferred: true, start_date_from: from[0], start_date_to: from[1], end_date_from: to[0], end_date_to: to[1])
+    event.save!(validate: false)
+  end
+
+  def year(number) = ["#{number}-01-01", "#{number}-12-31"]
+
+  def reported(key)
+    css_select("#units-#{key} tbody tr td:nth-child(2)").map { |td| td.text.strip }.sort
+  end
+
+  test "unità: segnature ripetute, fuori scala, mancanti" do
+    (1..12).each { |n| unit("u#{n}", reference_number: "b. #{n}") }
+    unit('doppia', reference_number: 'busta 003')
+    unit('refuso', reference_number: '20116')
+    unit('vuota')
+    parent = Unit.find_by(title: 'u1')
+    unit('figlia', reference_number: 'b. 2', parent: parent)          # altro livello: non è ripetuta
+    unit('cestino', reference_number: 'b. 4').update_columns(sequence_number: nil)
+
+    get "/quality_checks/#{@fond.id}/units"
+    assert_response :success
+    assert_equal %w[doppia u3], reported('duplicate-references')
+    assert_equal %w[refuso], reported('outlier-references')
+    assert_equal %w[vuota], reported('missing-references')
+    assert_select '#units-outlier-references td', text: /20116: gli altri numeri arrivano a 12/
+    assert_select '#units-outlier-references a[href=?]', "/units/#{Unit.find_by(title: 'refuso').id}/edit", text: 'modifica'
+  end
+
+  test "unità: titoli e date" do
+    FondEvent.new(fond_id: @fond.id, preferred: true, start_date_from: '1930-06-12', start_date_to: '1930-06-12',
+                  end_date_from: '1950-01-01', end_date_to: '1950-12-31').save!(validate: false)
+    date(unit('regolare'), year(1930), year(1950))
+    date(unit('(Senza Titolo)'), year(1940))
+    date(unit('Senza titolo di proprietà'), year(1940))
+    date(unit('invertita'), year(1945), year(1940))
+    date(unit('futura'), year(Date.current.year + 2))
+    date(unit('antica'), year(1810))
+    unit('senza data')
+
+    get "/quality_checks/#{@fond.id}/units"
+    assert_equal ['(Senza Titolo)'], reported('untitled')
+    assert_equal %w[invertita], reported('inverted-dates')
+    assert_equal %w[futura], reported('improbable-dates')
+    assert_equal %w[antica futura], reported('dates-outside-fond')
+    assert_equal ['senza data'], reported('no-dates')
+  end
+
+  test "unità: numeri molto diversi ma non pochi non sono fuori scala; complesso vuoto; altro gruppo" do
+    get "/quality_checks/#{@fond.id}/units"
+    assert_response :success
+    assert_select 'p', text: /non contiene unità/
+
+    (1..8).each { |n| unit("n#{n}", reference_number: n.to_s) }
+    (1931..1938).each { |n| unit("a#{n}", reference_number: n.to_s) }
+    get "/quality_checks/#{@fond.id}/units"
+    assert_equal [], reported('outlier-references')
+    get "/quality_checks/#{@fond.id}/fond"
+    assert_select 'a[href=?]', "/quality_checks/#{@fond.id}/units"
+
+    reset!
+    login create_user('estraneo', create_group('Gruppo B') => 'author')
+    get "/quality_checks/#{@fond.id}/units"
+    assert_redirected_to '/'
+  end
 end

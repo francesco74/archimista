@@ -69,6 +69,13 @@ class QualityChecksController < ApplicationController
       .group(:fond_id)
   end
 
+  # Dati delle unità del complesso: segnature, titoli, date (vedi UnitQualityCheck)
+  def units
+    @fond = Fond.find(params[:id])
+    @check = UnitQualityCheck.new(@fond)
+    @editable = group_access?(@fond.group_id, true)
+  end
+
   def creator
     @creator = Creator.find(params[:id])
   end

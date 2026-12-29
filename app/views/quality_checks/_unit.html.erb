@@ -1,0 +1,28 @@
+<div class="table-responsive">
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Segnatura</th>
+      <th scope="col">Titolo</th>
+      <th scope="col">Data</th>
+      <th scope="col">Complesso</th>
+      <th scope="col">Segnalazione</th>
+      <th scope="col"><span class="visually-hidden">Azioni</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% rows.each do |row| %>
+      <% unit = row[:unit] %>
+      <% title = unit.title.presence || t('blank_field') %>
+      <tr>
+        <td><%= unit.reference_number.presence || [unit.folder_number, unit.file_number].compact.join("/") %></td>
+        <td><%= link_to truncate(title, :length => 120, :separator => " "), unit_path(unit) %></td>
+        <td><%= unit.preferred_event.try(:full_display_date) %></td>
+        <td><%= unit.fond.name %></td>
+        <td><%= row[:detail] %></td>
+        <td><% if @editable %><%= link_to "modifica", edit_unit_path(unit), :"aria-label" => "modifica #{truncate(title, :length => 60)}" %><% end %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+</div>
