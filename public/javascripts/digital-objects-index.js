@@ -14,7 +14,7 @@ $(document).ready(function() {
     update : function () {
       var order = $('#sortable').sortable('serialize');
       var action = getEntitySortAction(getContext());
-      $.get(action+"?"+order, function(data) {});
+      $.post(action, order);
     }
   });
 
@@ -33,9 +33,9 @@ $(document).ready(function() {
 
   $(document).on("click", "#bulk-destroy", function (){
     if ($(this).prop('disabled') === false) {
-      var params = decodeURIComponent($('input:checkbox:checked').serialize());
+      var params = $('input:checkbox:checked').serialize();
       var action = getEntityBulkDestroyAction(getContext());
-      $.get(action+"?"+params, function(data) {
+      $.post(action, params, function(data) {
         window.location.reload();
       });
     }
