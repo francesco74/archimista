@@ -8,8 +8,8 @@ en:
   group_short_name: "Nome abbreviato"
   group_site_caption: "Nome del sito"
   group_description: "Descrizione"
-  group_credits_link_caption: "Etichetta per il link ai credits"
-  group_credits: "Credits"
+  group_credits_link_caption: "Etichetta per il link ai crediti"
+  group_credits: "Crediti dell'archivio"
   group_carousel_images: "Immagini rappresentative del gruppo"
   group_logo_images: "Loghi associati al gruppo"
   # nomi dei campi
@@ -30,8 +30,8 @@ it:
   group_short_name: "Nome abbreviato"
   group_site_caption: "Nome del sito"
   group_description: "Descrizione"
-  group_credits_link_caption: "Etichetta per il link ai credits"
-  group_credits: "Credits"
+  group_credits_link_caption: "Etichetta per il link ai crediti"
+  group_credits: "Crediti dell'archivio"
   group_carousel_images: "Immagini rappresentative del gruppo"
   group_logo_images: "Loghi associati al gruppo"
   # nomi dei campi

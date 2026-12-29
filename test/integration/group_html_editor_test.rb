@@ -13,6 +13,9 @@ class GroupHtmlEditorTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select 'textarea#group_description[data-html-editor]'
     assert_select 'textarea#group_credits[data-html-editor]'
+    # stessi nomi dei link di archivista
+    assert_select 'label[for=group_credits]', text: "Crediti dell'archivio"
+    assert_select 'label[for=group_credits_link_caption]', text: 'Etichetta per il link ai crediti'
     assert_select 'script[src^="/javascripts/quill/quill.js"]'
     assert_select 'script[src^="/javascripts/html-editor.js"]'
     assert_select 'link[href^="/stylesheets/quill/quill.snow.css"]'
