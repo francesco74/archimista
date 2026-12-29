@@ -8,6 +8,7 @@
     <% if true %>
 <%# TAI aggiunto = prima di form_tag %>
       <%= form_tag('/custodians', :method => :get, :class => "skip-prompt form-search pull-right") do %>
+        <%= completeness_filter %>
         <%= text_field_tag :q, params[:q], :class => "search-query", :placeholder => "Denominazione" %>
         <%= submit_tag "Cerca", :name => "", :class => "btn btn-small" %>
       <% end %>
@@ -44,7 +45,7 @@
       <tr class="<%= cycle("odd", "even") %>">
         <td><%= link_to custodian.name, edit_custodian_path(custodian) %></td>
 <%# aggiunta visualizzazione stato pubblicazione %>
-        <td><%= publication_badge(custodian.published) %></td>
+        <td><%= publication_badge(custodian.published) %> <%= completeness_badge(custodian.completeness) %></td>
         <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
           <td class="am-group-name"><%= custodian.group.short_name %></td>
         <% end %>
@@ -64,7 +65,7 @@
   </div>
 
 <% else %>
-  <p>Non sono presenti schede soggetto conservatore.</p>
+  <%= no_records_with_completeness(custodians_path) || content_tag(:p, "Non sono presenti schede soggetto conservatore.") %>
 <% end %>
 </div>
 

@@ -1,4 +1,5 @@
 class Creator < ActiveRecord::Base
+  include HasCompleteness
 
   before_validation :reset_associated_records_by_creator_type
 
@@ -123,7 +124,7 @@ class Creator < ActiveRecord::Base
 
   # Scopes
 
-  scope :list, -> { select("creators.id, creators.creator_type, creator_names.name, creators.residence, creators.updated_at, creators.published, group_id, groups.short_name").joins(:preferred_name, :group) }
+  scope :list, -> { select("creators.id, creators.creator_type, creator_names.name, creators.residence, creators.updated_at, creators.published, creators.completeness, group_id, groups.short_name").joins(:preferred_name, :group) }
 
   scope :export_list, -> { select("creators.id, creator_names.name, creators.updated_at, creators.db_source, count(creators.id) AS num").joins([:fonds, :preferred_name]).group("creators.id, creator_names.name").order("creator_names.name") }
 

@@ -161,6 +161,7 @@ class FondsController < ApplicationController
       roots.
       active.
       search(params[:q]).
+      with_completeness(params[:completeness]).
       accessible_by(current_ability, :read).
       order(sort_column + ' ' + sort_direction).includes(:preferred_event, :projects).page(params[:page])
     if @fonds.size > 0

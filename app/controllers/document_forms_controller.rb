@@ -28,7 +28,7 @@ class DocumentFormsController < ApplicationController
   end
 
   def index
-    @document_forms = DocumentForm.list.accessible_by(current_ability, :read).order(sort_column + ' ' + sort_direction).page(params[:page])
+    @document_forms = DocumentForm.list.with_completeness(params[:completeness]).accessible_by(current_ability, :read).order(sort_column + ' ' + sort_direction).page(params[:page])
   end
 
   def list

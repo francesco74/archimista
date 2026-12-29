@@ -4,6 +4,10 @@
 
 <div class="span12">
 <div id="index-controls">
+    <%= form_tag('/document_forms', :method => :get, :class => "skip-prompt form-search pull-right") do %>
+      <%= completeness_filter %>
+      <%= submit_tag "Filtra", :name => "", :class => "btn btn-small" %>
+    <% end %>
   <% if current_user.is_multi_group_user?() %>
     <%= link_to raw(t('new') + '&nbsp;&nbsp;&nbsp;'), "#select_document_form_group_modal", { :"data-bs-toggle" => "modal", :class => "btn btn-mini new" } %>
   <% else %>
@@ -32,7 +36,7 @@
   <tbody>
   <% @document_forms.each do |document_form| %>
     <tr class="<%= cycle("odd", "even") %>">
-      <td><%= link_to document_form.name, edit_document_form_path(document_form) %></td>
+      <td><%= link_to document_form.name, edit_document_form_path(document_form) %> <%= completeness_badge(document_form.completeness) %></td>
 
         <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
           <td class="am-group-name"><%= document_form.group.short_name %></td>
@@ -52,7 +56,7 @@
     <%= will_paginate @document_forms, :container => false %>
   </div>
 <% else %>
-  <p>Non sono presenti schede profilo documentario.</p>
+  <%= no_records_with_completeness(document_forms_path) || content_tag(:p, "Non sono presenti schede profilo documentario.") %>
 <% end %>
 </div>
 

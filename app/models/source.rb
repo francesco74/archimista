@@ -1,4 +1,5 @@
 class Source < ActiveRecord::Base
+  include HasCompleteness
 
   cattr_reader :per_page
   @@per_page = 100

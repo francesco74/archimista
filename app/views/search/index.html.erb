@@ -29,6 +29,10 @@
       <%= label_tag :published, "Stato" %>
       <%= select_tag :published, options_for_select([["pubblicate e non", ""], ["solo pubblicate", "1"], ["solo non pubblicate", "0"]], params[:published]) %>
     </div>
+    <div class="am-search-option">
+      <%= label_tag :completeness, "Completezza" %>
+      <%= completeness_filter(:class => nil, :"aria-label" => nil) %>
+    </div>
   </div>
   <% if @fond_choices.present? %>
     <% selected = Array(params[:fond_ids]).map(&:to_s) %>
@@ -66,7 +70,7 @@
     <ol class="search-results" start="<%= @results.offset + 1 %>">
       <% @results.each do |record| %>
         <li>
-          <% badge = record.published ? nil : content_tag(:span, "Non pubblicata", :class => "badge am-badge-unpublished") %>
+          <% badge = safe_join([(content_tag(:span, "Non pubblicata", :class => "badge am-badge-unpublished") unless record.published), completeness_badge(record.completeness)].compact, " ") %>
           <% case @scope %>
           <% when "units" %>
             <%= link_to search_highlight(record.title.presence || "[senza titolo]", @search.matcher), edit_unit_path(record), :class => "search-title" %><%= badge %>

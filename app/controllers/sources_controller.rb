@@ -27,7 +27,7 @@ class SourcesController < ApplicationController
   end
 
   def index
-    @sources = Source.accessible_by(current_ability, :read).search(params[:q]).
+    @sources = Source.accessible_by(current_ability, :read).search(params[:q]).with_completeness(params[:completeness]).
       includes(:source_type).order("short_title").page(params[:page])
   end
 

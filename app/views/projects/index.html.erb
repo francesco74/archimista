@@ -12,8 +12,9 @@
     <% if params[:q].present? then q_value = params[:q] else q_value = nil end %>
     <% if params[:qpt].present? then qpt_value = params[:qpt] else qpt_value = nil end %>
     <% if params[:qps].present? then qps_value = params[:qps] else qps_value = nil end %>
-    <% filter_used = (!q_value.nil? || !qpt_value.nil? || !qps_value.nil?) %>
+    <% filter_used = (!q_value.nil? || !qpt_value.nil? || !qps_value.nil? || params[:completeness].present?) %>
     <%= form_tag('/projects', :method => :get, :class => "skip-prompt form-search pull-right", :style => "margin-bottom: 0") do %>
+      <%= completeness_filter %>
       <%= text_field_tag :q, q_value, :class => "search-query", :placeholder => "Denominazione" %>
       <%= select_tag :qpt, options_for_select(project_type_voc_terms.map {|a| [ t(a.term_key), a.term_value ]},:selected=>qpt_value), { :class=>"span4", :prompt=>"--" + t('project_type') + "--", :"aria-label" => t('project_type')} %>
       <%= select_tag :qps, options_for_select(project_status_voc_terms.map {|a| [ t(a.term_key), a.term_value ]},:selected=>qps_value), { :class=>"span2", :prompt=>"--" + t('status') + "--", :"aria-label" => t('status') } %>
@@ -95,7 +96,7 @@
       </div>
     </td>
     <td><%= project.display_date %></td>
-    <td><%= publication_badge(project.published) %></td>
+    <td><%= publication_badge(project.published) %> <%= completeness_badge(project.completeness) %></td>
     <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
       <td class="am-group-name"><%= project.group.short_name %></td>
     <% end %>

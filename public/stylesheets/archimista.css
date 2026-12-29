@@ -482,9 +482,16 @@ body.am-hide-empty .am-empty-row, body.am-hide-empty .am-empty-section { display
 #units-index .unit-actions a[data-method="delete"] { color: #a32a2a; }
 
 /* Stato di pubblicazione */
-#content .badge.am-badge-published, #content .badge.am-badge-unpublished { display: inline-block; padding: .25em .55em; border-radius: 4px; font-size: .8125rem; font-weight: 600; line-height: 1.3; white-space: nowrap; text-shadow: none; }
+#content :is(.badge.am-badge-published, .badge.am-badge-unpublished, .badge.am-badge-state) { display: inline-block; padding: .25em .55em; border-radius: 4px; font-size: .8125rem; font-weight: 600; line-height: 1.3; white-space: nowrap; text-shadow: none; }
 .badge.am-badge-published { background: #e1f2e8; color: #00703c; border: 1px solid #a6d9bb; }
 .badge.am-badge-unpublished { background: #f2f3f4; color: #5d7083; border: 1px solid #d4d7da; }
+/* stato di completezza */
+.badge.am-badge-state { background: #f2f3f4; color: #455b71; border: 1px solid #c3c9cf; }
+.badge.am-badge-review { background: #fff4dc; color: #6f4a00; border-color: #e5c480; }
+.badge.am-badge-complete { background: #e5effa; color: #004a99; border-color: #a9c9ec; }
+#content .form-search .am-state-filter { width: auto; height: 2.5rem; margin: 0; }
+#side-completeness select { width: 100%; margin: 0; }
+#side-completeness p { margin: 0; }
 
 /* Colonna azioni */
 #content .table-sortable td.am-actions { white-space: nowrap; text-align: right; }

@@ -1,0 +1,24 @@
+<div class="modal fade" id="mass-completeness-modal" tabindex="-1" aria-labelledby="mass-completeness-modal-title" aria-hidden="true">
+<div class="modal-dialog">
+<div class="modal-content">
+  <%= form_tag set_completeness_fond_units_path(@fond), :method => :put, :id => "mass-completeness-form", :class => "skip-prompt" do %>
+    <div class="modal-header">
+      <h2 class="modal-title h5" id="mass-completeness-modal-title">Completezza delle unità selezionate</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+    </div>
+    <div class="modal-body">
+      <p>Unità selezionate: <strong class="am-selected-count"></strong></p>
+      <%= label_tag "mass_completeness", t('completeness') %>
+      <%= select_tag :completeness, options_for_select([["scegli...", ""]] + (HasCompleteness::STATES + [HasCompleteness::NONE]).map { |state| [completeness_label(state), state] }),
+            :id => "mass_completeness", :required => true %>
+      <p class="light">Serve a organizzare il lavoro: non cambia la pubblicazione e non si vede nel sito pubblico.</p>
+      <div class="fields-wrapper"><%# riempito da units-completeness.js %></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
+      <button type="submit" class="btn btn-primary">Applica</button>
+    </div>
+  <% end %>
+</div>
+</div>
+</div>

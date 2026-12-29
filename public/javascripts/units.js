@@ -57,11 +57,11 @@ $(document).ready(function(){
    function toggle_buttons($checkboxes) {
      if ( $checkboxes.filter(":checked").length > 0 ) {
        $("#mass-classify").removeClass("disabled").prop("disabled", false);
-       $("#mass-remove").removeClass("disabled").prop("disabled", false);
+       $("#mass-remove, #mass-completeness").removeClass("disabled").prop("disabled", false);
        $("#mass-export").removeClass("disabled").prop("disabled", false);
      } else {
        $("#mass-classify").addClass("disabled").prop("disabled", true);
-       $("#mass-remove").addClass("disabled").prop("disabled", true);
+       $("#mass-remove, #mass-completeness").addClass("disabled").prop("disabled", true);
        $("#mass-export").addClass("disabled").prop("disabled", true);
      }
    }

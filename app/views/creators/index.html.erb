@@ -8,6 +8,7 @@
     <% if true %>
 <%# TAI aggiunto = prima di form_tag %>
       <%= form_tag('/creators', :method => :get, :class => "skip-prompt form-search pull-right", :style => "margin-bottom: 0") do %>
+        <%= completeness_filter %>
         <%= text_field_tag :q, params[:q], :class => "search-query", :placeholder => "Denominazione" %>
         <%= submit_tag "Cerca", :name => "", :class => "btn btn-small" %>
       <% end %>
@@ -65,7 +66,7 @@
             
         </td>
 <%# aggiunta visualizzazione stato pubblicazione %>
-        <td><%= publication_badge(creator.published) %></td>
+        <td><%= publication_badge(creator.published) %> <%= completeness_badge(creator.completeness) %></td>
         <td><%= show_value(creator.creator_type, "t") %></td>
 
         <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
@@ -87,7 +88,7 @@
   </div>
 
 <% else %>
-  <p>Non sono presenti schede soggetto produttore.</p>
+  <%= no_records_with_completeness(creators_path) || content_tag(:p, "Non sono presenti schede soggetto produttore.") %>
 <% end %>
 </div>
 

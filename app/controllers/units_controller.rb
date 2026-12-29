@@ -91,6 +91,21 @@ class UnitsController < ApplicationController
     redirect_back(fallback_location: root_path)
   end
 
+  # Stato di completezza delle unità selezionate
+  def set_completeness
+    state = params[:completeness]
+    return head(:bad_request) unless (HasCompleteness::STATES + [HasCompleteness::NONE]).include?(state)
+    state = nil if state == HasCompleteness::NONE
+
+    before = Unit.where(:id => Array(params[:record_ids])).pluck(:id, :completeness).to_h.reject { |_, old| old == state }
+    Unit.transaction do
+      Unit.where(:id => before.keys).update_all(:completeness => state, :updated_by => current_user.id, :updated_at => Time.current)
+      RecordChange.log_many('Unit', before.keys, 'update', :details => before.transform_values { |old| { 'completeness' => [old, state] } })
+    end
+    flash[:notice] = "Stato di completezza aggiornato per #{before.size} unità"
+    redirect_back(fallback_location: fond_units_path(params[:fond_id]))
+  end
+
   def reorder_rows
     case unit_reordering.apply(current_user, reorder_description)
     when :ok
@@ -240,7 +255,7 @@ class UnitsController < ApplicationController
         @units = Unit.where(Unit.arel_table[:fond_id].in(@fond.subtree_ids))
       end
       select_clause = "units.id, units.fond_id, units.position, units.sequence_number,
-                    units.ancestry, units.ancestry_depth, units.published,  units.tsk,
+                    units.ancestry, units.ancestry_depth, units.published, units.completeness, units.tsk,
                     units.reference_number, units.tmp_reference_number, units.title,
                     unit_events.start_date_display AS preferred_start_date_display,
                     unit_events.end_date_display AS preferred_end_date_display,
@@ -251,6 +266,7 @@ class UnitsController < ApplicationController
       if params[:do_not_paginate].present?
         @units = @units.
           search(params[:q]).
+          with_completeness(params[:completeness]).
           select(select_clause).
           joins(join_clause).
           # :include => [:fond], # OPTIMIZE: esaminare attentamente. Forse migliora performance.
@@ -259,6 +275,7 @@ class UnitsController < ApplicationController
       else
         @units = @units.
           search(params[:q]).
+          with_completeness(params[:completeness]).
           select(select_clause).
           joins(join_clause).
           # :include => [:fond], # OPTIMIZE: esaminare attentamente. Forse migliora performance.

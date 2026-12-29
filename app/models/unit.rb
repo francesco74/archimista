@@ -1,6 +1,7 @@
 require 'csv'
 
 class Unit < ActiveRecord::Base
+  include HasCompleteness
 
 
   MAX_LEVEL_OF_NODES = 2

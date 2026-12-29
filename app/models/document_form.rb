@@ -1,4 +1,5 @@
 class DocumentForm < ActiveRecord::Base
+  include HasCompleteness
 
   extend Cleaner
 
@@ -32,7 +33,7 @@ class DocumentForm < ActiveRecord::Base
      limit(10)
    }
 
-  scope :list, -> { select("document_forms.id, document_forms.name, document_forms.updated_at, group_id, groups.short_name").joins(:group) }
+  scope :list, -> { select("document_forms.id, document_forms.name, document_forms.updated_at, document_forms.completeness, group_id, groups.short_name").joins(:group) }
 
 end
 

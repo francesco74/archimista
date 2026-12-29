@@ -6,7 +6,8 @@ class SearchController < ApplicationController
       order(:name).pluck(:id, :name)
     @search = RecordSearch.new(current_ability,
       :text => params[:q], :mode => params[:mode], :field => params[:field],
-      :published => params[:published], :fond_ids => Array(params[:fond_ids]) + [params[:fond_id]])
+      :published => params[:published], :completeness => params[:completeness],
+      :fond_ids => Array(params[:fond_ids]) + [params[:fond_id]])
     @scope_fond = Fond.accessible_by(current_ability, :read).find_by(:id => params[:fond_id]) if params[:fond_id].present?
     return if @search.blank?
 
@@ -25,16 +26,16 @@ class SearchController < ApplicationController
     rel = @search.relation(scope)
     case scope
     when "units"
-      rel.select("units.id, units.fond_id, units.title, units.reference_number, units.published, units.tsk").
+      rel.select("units.id, units.fond_id, units.title, units.reference_number, units.published, units.completeness, units.tsk").
         order("units.root_fond_id, units.sequence_number")
     when "fonds"
-      rel.select("fonds.id, fonds.name, fonds.ancestry, fonds.published, fonds.fond_type").order("fonds.name")
+      rel.select("fonds.id, fonds.name, fonds.ancestry, fonds.published, fonds.completeness, fonds.fond_type").order("fonds.name")
     when "creators"
-      rel.select("creators.id, creators.published, " \
+      rel.select("creators.id, creators.published, creators.completeness, " \
                  "(SELECT name FROM creator_names WHERE creator_names.creator_id = creators.id AND preferred = 1 LIMIT 1) AS display_label").
         order("display_label")
     when "custodians"
-      rel.select("custodians.id, custodians.published, " \
+      rel.select("custodians.id, custodians.published, custodians.completeness, " \
                  "(SELECT name FROM custodian_names WHERE custodian_names.custodian_id = custodians.id AND preferred = 1 LIMIT 1) AS display_label").
         order("display_label")
     end

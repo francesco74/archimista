@@ -74,6 +74,7 @@ Rails.application.routes.draw do
         get  :grid
         post :add_rows
         put  :remove_rows
+        put  :set_completeness
         put  :reorder_rows
         put  :reorder_preview
         put  :undo_reorder

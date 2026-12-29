@@ -82,6 +82,7 @@
             <%= f.label :published, t('published') %>
             <%= check_box("fond", "published")%>
           </div>
+          <div class="span3"><%= completeness_field(@fond) %></div>
         </div>
         <%= f.label :name, t('name') %>
         <%= f.text_field :name %>

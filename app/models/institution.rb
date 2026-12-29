@@ -1,4 +1,5 @@
 class Institution < ActiveRecord::Base
+  include HasCompleteness
 
   extend Cleaner
 

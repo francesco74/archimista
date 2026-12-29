@@ -1,4 +1,5 @@
 class Project < ActiveRecord::Base
+  include HasCompleteness
   # Modules
 
   extend Cleaner

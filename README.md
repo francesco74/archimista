@@ -87,6 +87,8 @@ Con la **4.1**, in preparazione:
   dell'altro. Se i campi sono diversi si conservano entrambe le modifiche; se è lo stesso campo, si sceglie.
 - **Titoli e descrizioni degli oggetti digitali in blocco**, da un modello con titolo, segnatura e data della
   scheda, con l'anteprima prima di confermare.
+- **Stato di completezza delle schede**: bozza, da rivedere o completa. Si vede e si filtra negli elenchi e nella
+  ricerca, si cambia anche per molte unità insieme; non dipende dalla pubblicazione e non si vede nel sito pubblico.
 - **Elenco delle unità leggibile dal telefono**.
 - **Scorrimento automatico delle immagini** nella home page del sito pubblico, se lo si desidera.
 

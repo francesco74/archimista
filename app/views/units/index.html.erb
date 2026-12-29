@@ -14,6 +14,7 @@
     "units-move.js",
     "units-reorder",
     "units-remove_rows",
+    "units-completeness",
     "units-exports",
     :cache => "/assets/units" %>
 <% end %>
@@ -32,6 +33,9 @@
     <div class="am-toolbar-group" aria-label="Unità selezionate">
       <button id="mass-classify" type="button" data-bs-target="#mass-classify-modal" data-bs-toggle="modal" class="btn btn-small disabled" disabled>
         <%= it_icon("folder", "icon-xs") %> <%= t('classify') %>
+      </button>
+      <button id="mass-completeness" type="button" data-bs-target="#mass-completeness-modal" data-bs-toggle="modal" class="btn btn-small disabled" disabled>
+        <%= it_icon("flag", "icon-xs") %> <%= t('completeness_short') %>
       </button>
       <button id="mass-remove" type="button" data-bs-target="#mass-remove-modal" data-bs-toggle="modal" class="btn btn-small disabled" disabled>
         <%= it_icon("delete", "icon-xs") %> <%= t('destroy') %>
@@ -59,6 +63,7 @@
 <%= render :partial => 'units/add_rows', :locals => {:fond => @fond, :vocabularies => @vocabularies } %>
 <%= render :partial => 'units/classify', :locals => {:fond => @fond, :root_fond => @root_fond} %>
 <%= render :partial => 'units/remove_rows' %>
+<%= render :partial => 'units/completeness' %>
 <%= render :partial => 'units/export_units' %>
 <%= render :partial => 'units/import_units' %>
 <%= render :partial => 'units/reorder' %>
@@ -81,6 +86,7 @@
           <%= label_tag "chk-select-top-level-units", "Mostra solo le unità del complesso di primo livello" %>
         </div>
       <% end %>
+      <%= completeness_filter %>
       <%= text_field_tag :q, params[:q], :size => "60", :class => "search-query", :placeholder => "Titolo" %>
       <%= submit_tag "cerca", :name => "", :class => "btn btn-small" %>
       <%= link_to "ricerca avanzata", search_path(:fond_id => @fond.id), :class => "btn btn-small", :title => "Cerca in tutti i campi delle schede di questo complesso" %>
@@ -94,7 +100,7 @@
     <col style="width: 30px" />
     <col style="width: 80px" />
 <%# Colonna stato pubblicazione unità %>    
-    <col style="width: 80px" />
+    <col style="width: 120px" />
     <col style="width: auto" />
     <col style="width: 260px" />
     <col style="width: 150px" />
@@ -118,7 +124,7 @@
           <%= unit.display_sequence_number_from_hash(@display_sequence_numbers) %>
         </td>
 <%# aggiunta visualizzazione stato pubblicazione %>
-        <td class="am-unit-status" role="cell"><%= publication_badge(unit.published) %></td>
+        <td class="am-unit-status" role="cell"><%= publication_badge(unit.published) %> <%= completeness_badge(unit.completeness) %></td>
         <td class="am-unit-title" role="cell">
 <%# TAI aggiunto raw() %>
           <%= raw("&mdash;" * unit.ancestry_depth) %>
@@ -167,7 +173,7 @@
   <% if params[:q].present? %>
     <p>La ricerca di <strong><%= params[:q] %></strong> non ha prodotto risultati. Vedi <%= link_to "tutte le unità del #{item}", fond_units_path(params[:fond_id]) %></p>
   <% else %>
-    <p>Non sono presenti unità archivistiche per questo <%= item %>.</p>
+    <%= no_records_with_completeness(fond_units_path(@fond)) || content_tag(:p, "Non sono presenti unità archivistiche per questo #{item}.") %>
   <% end %>
 <% end %>
 

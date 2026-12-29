@@ -4,6 +4,10 @@
 
 <div class="span12">
   <div id="index-controls">
+    <%= form_tag('/institutions', :method => :get, :class => "skip-prompt form-search pull-right") do %>
+      <%= completeness_filter %>
+      <%= submit_tag "Filtra", :name => "", :class => "btn btn-small" %>
+    <% end %>
 
     <% if current_user.is_multi_group_user?() %>
       <%= link_to raw(t('new') + '&nbsp;&nbsp;&nbsp;'), "#select_institution_group_modal", { :"data-bs-toggle" => "modal", :class => "btn btn-mini new" } %>
@@ -33,7 +37,7 @@
   <tbody>
   <% @institutions.each do |institution| %>
     <tr class="<%= cycle("odd", "even") %>">
-      <td><%= link_to institution.name, edit_institution_path(institution) %></td>
+      <td><%= link_to institution.name, edit_institution_path(institution) %> <%= completeness_badge(institution.completeness) %></td>
     <%# if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
   <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() || current_user.is_admin_for_some_group?() %>
       <td class="am-group-name"><%= institution.group.short_name %></td>
@@ -53,7 +57,7 @@
   </div>
 
 <% else %>
-  <p>Non sono presenti schede profilo istituzionale.</p>
+  <%= no_records_with_completeness(institutions_path) || content_tag(:p, "Non sono presenti schede profilo istituzionale.") %>
 <% end %>
 </div>
 

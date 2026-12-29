@@ -1009,7 +1009,7 @@ class Export
     conditionParam = "#{:id} IN (#{ids.join(',')})"
     ucsv = Unit.where(conditionParam).order("sequence_number")
     attributes_all = Unit.column_names
-    attributes_except = ["id", "fond_id", "root_fond_id", "position", "ancestry", "db_source", "created_by", "updated_by", "legacy_sequence_number", "legacy_parent_fond_id", "legacy_root_fond_id", "created_at", "updated_at"]
+    attributes_except = ["id", "fond_id", "root_fond_id", "position", "ancestry", "db_source", "created_by", "updated_by", "legacy_sequence_number", "legacy_parent_fond_id", "legacy_root_fond_id", "created_at", "updated_at", "completeness"]
     attributes = attributes_all - attributes_except
     attr_names = attributes.collect { |x| "units_" + x }
 

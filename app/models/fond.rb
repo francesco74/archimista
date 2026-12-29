@@ -1,4 +1,5 @@
 class Fond < ActiveRecord::Base
+  include HasCompleteness
 
   
   # Modules
@@ -162,7 +163,7 @@ class Fond < ActiveRecord::Base
     :note
 
   # Scopes
-   scope :list, -> {select("fonds.id, fonds.name, units_count, fond_type, fonds.updated_at, fonds.published, db_source, group_id, groups.short_name").joins(:group).includes(:preferred_event)}
+   scope :list, -> {select("fonds.id, fonds.name, units_count, fond_type, fonds.updated_at, fonds.published, fonds.completeness, db_source, group_id, groups.short_name").joins(:group).includes(:preferred_event)}
 
   scope :default_order, -> {order("fonds.name")}
 

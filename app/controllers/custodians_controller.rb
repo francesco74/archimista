@@ -29,7 +29,7 @@ class CustodiansController < ApplicationController
   end
 
   def index
-    @custodians = Custodian.list.search(params[:q]).accessible_by(current_ability, :read).order(sort_column + ' ' + sort_direction).page(params[:page])
+    @custodians = Custodian.list.search(params[:q]).with_completeness(params[:completeness]).accessible_by(current_ability, :read).order(sort_column + ' ' + sort_direction).page(params[:page])
     terms
   end
 

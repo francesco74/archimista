@@ -28,7 +28,7 @@ class InstitutionsController < ApplicationController
 
   def index
     terms
-    @institutions = Institution.accessible_by(current_ability, :read).order(Arel.sql('lower(name)')).page(params[:page])
+    @institutions = Institution.accessible_by(current_ability, :read).with_completeness(params[:completeness]).order(Arel.sql('lower(name)')).page(params[:page])
   end
 
   def list

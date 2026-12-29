@@ -30,6 +30,7 @@ module RecordChangesHelper
     when true then "sì"
     when false then "no"
     else
+      return completeness_label(value) if field == 'completeness' && HasCompleteness::STATES.include?(value)
       name = history_reference(field, value)
       truncate(name || value.to_s, :length => 1500, :separator => " ")
     end

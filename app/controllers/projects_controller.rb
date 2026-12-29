@@ -29,7 +29,7 @@ class ProjectsController < ApplicationController
   end
 
   def index
-    @projects = Project.search(params[:q],params[:qpt],params[:qps]).accessible_by(current_ability, :read).order("name").page(params[:page])
+    @projects = Project.search(params[:q],params[:qpt],params[:qps]).with_completeness(params[:completeness]).accessible_by(current_ability, :read).order("name").page(params[:page])
   end
 
   def list

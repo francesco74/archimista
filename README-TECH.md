@@ -325,6 +325,12 @@ unità, si ricostruisce l'ordine di prima e le unità nuove vanno in fondo al lo
 `unit_quality` di `config/locales/it.yml`. Le segnature sono lette da `ReferenceOrder`, come nel riordino. Per ogni
 controllo si elencano al massimo 200 unità; 45.000 unità si controllano in circa 2 secondi.
 
+### Stato di completezza
+
+Colonna `completeness` (`draft`, `review`, `complete` o vuota) di complessi, unità, soggetti, fonti, progetti e profili,
+aggiunta da una migrazione della 4.1. Regole in `app/models/concerns/has_completeness.rb`. È un dato interno: Archivista non
+lo mostra e i file di scambio (AEF e CSV delle unità) non lo contengono, perché la 3.1.1 rifiuterebbe un campo sconosciuto.
+
 ### Cronologia delle modifiche
 
 Tabella `record_changes`. `lib/record_history.rb` registra creazioni, modifiche ed eliminazioni di tutte le schede e

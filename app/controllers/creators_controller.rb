@@ -29,7 +29,7 @@ class CreatorsController < ApplicationController
   end
 
   def index
-    @creators = Creator.list.search(params[:q]).accessible_by(current_ability, :read).
+    @creators = Creator.list.search(params[:q]).with_completeness(params[:completeness]).accessible_by(current_ability, :read).
       order(sort_column + ' ' + sort_direction).
       includes(:preferred_event,:projects).page(params[:page])
   end

@@ -13,6 +13,7 @@
       <% # OPTIMIZE: questo forse potrebbe stare in helper, se ripetuto in tutti gli index %>
 <%# TAI aggiunto = prima di form_tag %>
       <%= form_tag('/fonds', :method => :get, :class => "skip-prompt form-search pull-right") do %>
+        <%= completeness_filter %>
         <%= text_field_tag :q, params[:q], :class => "search-query", :placeholder => "Denominazione" %>
         <%= submit_tag "Cerca", :name => "", :class => "btn btn-small" %>
       <% end %>
@@ -74,7 +75,7 @@
               </div>
             </td>
 <%# aggiunta visualizzazione stato pubblicazione %>
-            <td><%= publication_badge(fond.published) %></td>
+            <td><%= publication_badge(fond.published) %> <%= completeness_badge(fond.completeness) %></td>
             <% if current_user.is_multi_group_user?() || current_user.is_superadmin?() %>
               <td class="am-group-name"><%= fond.group.short_name %></td>
             <% end %>
@@ -123,7 +124,7 @@
     <% if params[:q].present? %>
       <p>La ricerca di <strong><%= params[:q] %></strong> non ha prodotto risultati. Vedi <%= link_to "tutti i complessi archivistici", fonds_path %></p>
     <% else %>
-      <p>Non sono presenti schede complesso archivistico.</p>
+      <%= no_records_with_completeness(fonds_path) || content_tag(:p, "Non sono presenti schede complesso archivistico.") %>
     <% end %>
   <% end %>
 <%# TODO: i18n per tutte le pagine index, a navigazione definita. Simile a config/locales/views/shared.yml no_related_records_available. Valutare se usare una sola key YAML %>

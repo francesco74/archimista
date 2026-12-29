@@ -80,20 +80,21 @@ class RecordSearch
   SCOPE_LABELS = { "units" => "Unità archivistiche", "fonds" => "Complessi archivistici",
                    "creators" => "Soggetti produttori", "custodians" => "Soggetti conservatori" }.freeze
 
-  attr_reader :text, :mode, :field, :published, :fond_ids, :words
+  attr_reader :text, :mode, :field, :published, :completeness, :fond_ids, :words
 
-  def initialize(ability, text:, mode: nil, field: nil, published: nil, fond_ids: [])
+  def initialize(ability, text:, mode: nil, field: nil, published: nil, completeness: nil, fond_ids: [])
     @ability = ability
     @text = text.to_s.squish.first(500)
     @mode = MODES.include?(mode) ? mode : "all"
     @field = FIELD_LABELS.key?(field) ? field : nil
     @published = PUBLISHED.include?(published.to_s) ? published.to_s : nil
+    @completeness = (HasCompleteness::STATES + [HasCompleteness::NONE]).include?(completeness) ? completeness : nil
     @fond_ids = Array(fond_ids).filter_map { |id| Integer(id.to_s, 10) rescue nil }.select(&:positive?).uniq.first(MAX_FONDS)
     @words = @mode == "phrase" ? [@text].reject(&:blank?) : @text.split.uniq.first(MAX_WORDS)
   end
 
   def blank?
-    @words.empty? && @fond_ids.empty?
+    @words.empty? && @fond_ids.empty? && @completeness.nil?
   end
 
   # ambiti in cui ha senso cercare con i filtri scelti
@@ -112,6 +113,7 @@ class RecordSearch
     table = scope
     base = send("#{scope}_base")
     base = base.where("#{table}.published" => @published == "1") if @published
+    base = base.with_completeness(@completeness) if @completeness
     condition = text_condition(scope)
     condition ? base.where(condition) : base
   end

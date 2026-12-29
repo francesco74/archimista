@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_120000) do
   create_table "activities", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "identifier"
     t.string "identifier_source"
@@ -194,6 +194,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
     t.boolean "published", default: true
+    t.string "completeness", limit: 20
     t.index ["creator_corporate_type_id"], name: "index_creators_on_creator_corporate_type_id"
     t.index ["creator_type"], name: "index_creators_on_creator_type"
     t.index ["db_source", "legacy_id"], name: "index_creators_on_source_and_legacy_id"
@@ -321,6 +322,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
     t.boolean "published", default: true
+    t.string "completeness", limit: 20
     t.index ["custodian_type_id"], name: "index_custodians_on_custodian_type_id"
     t.index ["db_source", "legacy_id"], name: "index_custodians_on_source_and_legacy_id"
     t.index ["group_id"], name: "index_custodians_on_group_id"
@@ -377,6 +379,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
     t.string "legacy_id"
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
+    t.string "completeness", limit: 20
     t.index ["db_source", "legacy_id"], name: "index_document_forms_on_source_and_legacy_id"
   end
 
@@ -648,6 +651,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
     t.boolean "published", default: true
+    t.string "completeness", limit: 20
     t.index ["ancestry"], name: "index_fonds_on_ancestry"
     t.index ["db_source", "legacy_id"], name: "index_fonds_on_source_and_legacy_id"
     t.index ["db_source", "legacy_parent_id"], name: "index_fonds_on_source_and_legacy_parent_id"
@@ -915,6 +919,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
     t.string "legacy_id"
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
+    t.string "completeness", limit: 20
     t.index ["db_source", "legacy_id"], name: "index_institutions_on_source_and_legacy_id"
   end
 
@@ -1009,6 +1014,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
     t.boolean "published", default: true
+    t.string "completeness", limit: 20
     t.index ["db_source", "legacy_id"], name: "index_projects_on_source_and_legacy_id"
     t.index ["group_id"], name: "index_projects_on_group_id"
   end
@@ -1434,6 +1440,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
     t.string "x_institution"
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
+    t.string "completeness", limit: 20
     t.index ["db_source", "legacy_id"], name: "index_sources_on_source_and_legacy_id"
     t.index ["source_subtype_code"], name: "index_sources_on_source_subtype_code"
     t.index ["source_type_code"], name: "index_sources_on_source_type_code"
@@ -1624,6 +1631,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
     t.string "file_type"
     t.text "fsc_name", size: :medium
     t.text "fsc_surname", size: :medium
+    t.string "completeness", limit: 20
     t.index ["ancestry"], name: "index_units_on_ancestry"
     t.index ["db_source", "legacy_id"], name: "index_units_on_source_and_legacy_id"
     t.index ["db_source", "legacy_parent_fond_id"], name: "index_units_on_source_and_legacy_parent_fond_id"

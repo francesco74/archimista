@@ -1,4 +1,5 @@
 class Custodian < ActiveRecord::Base
+  include HasCompleteness
 
   # Modules
 
@@ -98,7 +99,7 @@ class Custodian < ActiveRecord::Base
   remove_blank_other_names
 
   # Scopes
-  scope :list, -> { select("custodians.id, custodian_names.name, custodians.updated_at, custodians.published, group_id, groups.short_name").joins(:preferred_name, :group) }
+  scope :list, -> { select("custodians.id, custodian_names.name, custodians.updated_at, custodians.published, custodians.completeness, group_id, groups.short_name").joins(:preferred_name, :group) }
 
   scope :export_list, -> { select("custodians.id, custodian_names.name, custodians.updated_at, custodians.db_source, count(custodians.id) AS num").joins([:fonds, :preferred_name]).group("custodians.id, custodian_names.name").order("custodian_names.name") }
 

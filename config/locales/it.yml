@@ -50,6 +50,13 @@ it:
   PA: "denominazione parallela"
   AC: "acronimo"
   OT: "altra denominazione"
+  completeness: "Stato di completezza"
+  completeness_short: "Completezza"
+  completeness_states:
+    draft: "Bozza"
+    review: "Da rivedere"
+    complete: "Completa"
+    none: "Non indicato"
   record_history:
     events:
       create: "Creata"
@@ -70,6 +77,7 @@ it:
       preferred: "Voce principale"
       published: "Pubblicata"
       trashed: "Nel cestino"
+      completeness: "Stato di completezza"
       fond_id: "Complesso archivistico"
       group_id: "Gruppo"
       ancestry: "Livello superiore"

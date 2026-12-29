@@ -9,6 +9,7 @@
     <% if true %>
 <%# TAI aggiunto = prima di form_tag %>
       <%= form_tag('/sources', :method => :get, :class => "skip-prompt form-search pull-right", :style => "margin-bottom: 0") do %>
+        <%= completeness_filter %>
         <%= text_field_tag :q, params[:q], :class => "search-query", :placeholder => "Titolo" %>
         <%= submit_tag "Cerca", :name => "", :class => "btn btn-small" %>
       <% end %>
@@ -49,7 +50,7 @@
     <tbody>
     <% @sources.each do |source| %>
       <tr class="<%= cycle("odd", "even") %>">
-        <td><%= link_to source.short_title, edit_source_path(source) %></td>
+        <td><%= link_to source.short_title, edit_source_path(source) %> <%= completeness_badge(source.completeness) %></td>
         <td>
           <%=
             if source.source_type.present?
@@ -83,7 +84,7 @@
   </div>
 
 <% else %>
-  <p>Non sono presenti schede fonte.</p>
+  <%= no_records_with_completeness(sources_path) || content_tag(:p, "Non sono presenti schede fonte.") %>
 <% end %>
 </div>
 

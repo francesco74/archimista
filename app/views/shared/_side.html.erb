@@ -25,6 +25,17 @@
     </div>
     <hr />
 
+    <% if object.is_a?(HasCompleteness) %>
+      <div id="side-completeness">
+        <% if %w[show show_iccd].include?(action_name) %>
+          <p><strong><%= t('completeness') %>:</strong> <%= completeness_badge(object.completeness) || completeness_label(nil).downcase %></p>
+        <% else %>
+          <%= completeness_field(object) %>
+        <% end %>
+      </div>
+      <hr />
+    <% end %>
+
 <%# NOTE: dubbio che vada bene qui e non nella status-bar come prima %>
     <% if controller_name == "units" %>
       <% if %w[edit update show edit_iccd update_iccd show_iccd].include?(action_name) && @unit.sequence_number.nil? %>
