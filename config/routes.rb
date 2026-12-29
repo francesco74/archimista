@@ -73,6 +73,8 @@ Rails.application.routes.draw do
         post :add_rows
         put  :remove_rows
         put  :reorder_rows
+        put  :reorder_preview
+        put  :undo_reorder
       end
     end
     resources :digital_objects, :except => [:show, :destroy]

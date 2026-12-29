@@ -81,3 +81,13 @@
     min-height: 60px;
   }
 }
+
+/* Anteprima e annullamento */
+.reorder-undo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin: 0 0 1rem; padding: .75rem 1rem; border: 1px solid #e3e4e6; border-radius: 8px; background: #f5f6f7; }
+.reorder-undo[hidden] { display: none; }
+.reorder-undo p { flex: 1 1 18rem; margin: 0; font-size: .9375rem; }
+.reorder-undo form { margin: 0; }
+#reorder-preview h3:focus { outline: none; }
+.reorder-preview-table { overflow-x: auto; }
+#reorder-preview .reorder-moved > td { background: #fff7e0; box-shadow: none; }
+.reorder-moved-label { display: inline-block; margin-left: .25rem; padding: 0 .4rem; border-radius: 4px; background: #17324d; color: #fff; font-size: .75rem; white-space: nowrap; }

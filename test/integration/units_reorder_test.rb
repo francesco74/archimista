@@ -40,7 +40,7 @@ class UnitsReorderTest < ActionDispatch::IntegrationTest
     %w[C A B].each { |t| create_unit(@a, t) }
     reorder(@a, by_title)
     assert_response :redirect
-    assert_equal 'Ordine delle unità aggiornato', flash[:notice]
+    assert_match(/\AOrdine delle unità aggiornato/, flash[:notice])
     assert_equal %w[A B C], titles_by_sequence(@a)
     assert_equal %w[A B C], @a.units.reload.order(:position).pluck(:title)
   end
@@ -58,7 +58,7 @@ class UnitsReorderTest < ActionDispatch::IntegrationTest
     end
     reorder(@a, [{ attr_name: 'start_date_from', table: 'unit_events', preferred: 'true', use_for_order: '1', direction: 'asc' }])
     assert_response :redirect
-    assert_equal 'Ordine delle unità aggiornato', flash[:notice]
+    assert_match(/\AOrdine delle unità aggiornato/, flash[:notice])
     assert_equal %w[B C A], titles_by_sequence(@a)
   end
 
@@ -68,7 +68,7 @@ class UnitsReorderTest < ActionDispatch::IntegrationTest
     %w[N M].each { |t| create_unit(sub, t) }
     reorder(@a, by_title, subtree: true)
     assert_response :redirect
-    assert_equal 'Ordine delle unità aggiornato', flash[:notice]
+    assert_match(/\AOrdine delle unità aggiornato/, flash[:notice])
     assert_equal %w[Y Z], titles_by_sequence(@a)
     assert_equal %w[M N], titles_by_sequence(sub)
     assert_equal all_numbers.size, all_numbers.uniq.size
@@ -127,7 +127,7 @@ class UnitsReorderTest < ActionDispatch::IntegrationTest
     create_unit(@a, 'a').update_columns(folder_number: 1, file_number: 1)
     reorder(@a, by_reference)
     assert_response :redirect
-    assert_equal 'Ordine delle unità aggiornato', flash[:notice]
+    assert_match(/\AOrdine delle unità aggiornato/, flash[:notice])
     assert_equal %w[a b c d e f g], titles_by_sequence(@a)
     reorder(@a, by_reference('desc'))
     assert_equal %w[f e d c b a g], titles_by_sequence(@a), "senza segnatura in fondo anche in ordine decrescente"
@@ -174,5 +174,116 @@ class UnitsReorderTest < ActionDispatch::IntegrationTest
     assert_includes response.body, 'Unità nel cestino'
     get "/units/#{unit.id}/edit"
     assert_response :success
+  end
+
+  def state(*fonds)
+    Unit.where(fond_id: fonds.map(&:id)).order(:id).pluck(:id, :position, :sequence_number)
+  end
+
+  def preview(fond, attributes, subtree: false)
+    params = { reorder_attributes: attributes, filter_ids: fond.unit_ids.join(',') }
+    params[:include_subtree] = 'include_subtree' if subtree
+    put "/fonds/#{fond.id}/units/reorder_preview", params: params
+    assert_response :success
+  end
+
+  def undo(fond, id = UnitReorder.last_undoable(@root.id)&.id)
+    put "/fonds/#{fond.id}/units/undo_reorder", params: { reorder_id: id }
+    assert_response :redirect
+  end
+
+  test "anteprima: mostra il nuovo ordine e non modifica nulla" do
+    %w[B C D A].each { |t| create_unit(@a, t) }
+    before = state(@a)
+    preview(@a, by_title)
+    # si sposta solo A: gli altri restano nello stesso ordine tra loro
+    assert_select 'tbody tr', 4
+    assert_select 'tr.reorder-moved', 1
+    assert_equal %w[A B C D], css_select('tbody tr td:last-child').map { |td| td.text.strip }
+    assert_select 'tr.reorder-moved td:nth-child(2)', text: '4'
+    assert_equal before, state(@a)
+    assert_equal 0, UnitReorder.count
+
+    reorder(@a, by_title)
+    preview(@a, by_title)
+    assert_select '[data-reorder-unchanged]'
+    preview(@a, [{ attr_name: 'inesistente', use_for_order: '1' }])
+    assert_select 'p', text: /non è possibile/
+  end
+
+  test "annullare riporta posizioni e numeri di prima, un riordino alla volta" do
+    sub = fond_in_sequence('Sottoserie A1', @a)
+    %w[Z X Y].each { |t| create_unit(@a, t) }
+    parent = create_unit(sub, 'N')
+    %w[n2 n1].each { |t| create_unit(sub, t, parent: parent) }
+    create_unit(sub, 'M')
+    start = state(@a, sub)
+    reorder(@a, by_title, subtree: true)
+    middle = state(@a, sub)
+    assert_not_equal start, middle
+    reorder(@a, by_title('desc'))
+    assert_not_equal middle, state(@a, sub)
+
+    get "/fonds/#{@a.id}/units"
+    assert_select '.reorder-undo form input[name=reorder_id][value=?]', UnitReorder.last.id.to_s
+    assert_select '.reorder-undo', text: /Titolo \(decrescente\)/
+
+    undo(@a)
+    assert_equal middle, state(@a, sub)
+    undo(@a)
+    assert_equal start, state(@a, sub)
+    undo(@a, UnitReorder.last.id)
+    assert_match(/non si può annullare/, flash[:alert])
+    assert_equal start, state(@a, sub)
+  end
+
+  test "annullare dopo aver aggiunto, tolto o spostato unità" do
+    c, a, b = %w[C A B].map { |t| create_unit(@a, t) }
+    create_unit(@b, 'altro')
+    reorder(@a, by_title)
+    b.destroy
+    create_unit(@a, 'nuova')
+    undo(@a)
+    assert_equal %w[C A nuova], titles_by_sequence(@a)
+    assert_equal all_numbers.size, all_numbers.uniq.size
+  end
+
+  test "annullare dopo aver spostato il complesso sotto un altro di primo livello; eliminarlo toglie lo storico" do
+    %w[C A B].each { |t| create_unit(@a, t) }
+    reorder(@a, by_title)
+    record = UnitReorder.last
+    other = Fond.create!(name: 'Altro fondo', group_id: @group.id, sequence_number: 1)
+    create_unit(other, 'primo')
+    @a.update!(parent: other)
+    record.undo!
+    assert_equal %w[C A B], titles_by_sequence(@a.reload)
+    numbers = Unit.where(root_fond_id: other.id).pluck(:sequence_number).compact
+    assert_equal numbers.uniq, numbers
+
+    @a.destroy
+    assert_equal 0, UnitReorder.count
+  end
+
+  test "riordino che non cambia nulla: niente da annullare; restano gli ultimi 10" do
+    %w[A B].each { |t| create_unit(@a, t) }
+    reorder(@a, by_title)
+    assert_equal "Le unità erano già in quest'ordine", flash[:notice]
+    assert_equal 0, UnitReorder.count
+    12.times { |i| reorder(@a, by_title(i.even? ? 'desc' : 'asc')) }
+    assert_equal UnitReorder::KEEP, UnitReorder.count
+  end
+
+  test "chi legge soltanto non vede l'anteprima né annulla" do
+    %w[B A].each { |t| create_unit(@a, t) }
+    reorder(@a, by_title)
+    after = state(@a)
+    id = UnitReorder.last.id
+    reset!
+    login create_user('lettore_r', @group => 'supervisor')
+    put "/fonds/#{@a.id}/units/undo_reorder", params: { reorder_id: id }
+    assert_redirected_to '/'
+    put "/fonds/#{@a.id}/units/reorder_preview", params: { reorder_attributes: by_title, filter_ids: @a.unit_ids.join(',') }
+    assert_redirected_to '/'
+    assert_equal after, state(@a)
   end
 end

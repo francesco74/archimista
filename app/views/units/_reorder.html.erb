@@ -7,8 +7,18 @@
   </div>
 
   <div class="modal-body clearfix" id="reorder-row-dialog">
+    <% if (last_reorder = UnitReorder.last_undoable(@fond.root_id)) %>
+      <div class="reorder-undo">
+        <p>Ultimo riordino: <%= l last_reorder.created_at, :format => :long %><%= ", #{last_reorder.user.username}" if last_reorder.user %>,
+          nel complesso <strong><%= last_reorder.fond.try(:name) %></strong><%= " (#{last_reorder.description})" if last_reorder.description.present? %></p>
+        <%= form_tag undo_reorder_fond_units_path(@fond), :method => :put, :class => "skip-prompt" do %>
+          <%= hidden_field_tag :reorder_id, last_reorder.id %>
+          <button type="submit" class="btn btn-small">Annulla l'ultimo riordino</button>
+        <% end %>
+      </div>
+    <% end %>
 <%# TAI aggiunto = prima di form_tag %>
-    <%= form_tag({:action => 'reorder_rows'}, {:method => :put, :id => "reorder-rows-form", :class => "skip-prompt modal-form"}) do %>
+    <%= form_tag(reorder_rows_fond_units_path(@fond), {:method => :put, :id => "reorder-rows-form", :class => "skip-prompt modal-form", :"data-preview-url" => reorder_preview_fond_units_path(@fond)}) do %>
       <p>Seleziona uno o più campi per il riordino.<br />
         Il riordino si applicherà a tutte le unità del complesso archivistico <strong><%= @fond.name %></strong></p>
   <%#= @fond.unit_ids.sort.inspect # Solo per debug %>
@@ -134,11 +144,15 @@
       </div>
       </div>
     <% end %>
+    <%# riempito da units-reorder.js %>
+    <div id="reorder-preview" aria-live="polite" hidden></div>
   </div>
 
   <div class="modal-footer">
-    <button id="close-mass-reorder" class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
-    <button id="confirm-reorder" class="submit btn btn-primary disabled"><%= t('reorder') %></button>
+    <button type="button" id="close-mass-reorder" class="btn" data-bs-dismiss="modal"><%= t('cancel') %></button>
+    <button type="button" id="back-reorder" class="btn" hidden>Cambia i campi</button>
+    <button type="button" id="preview-reorder" class="btn btn-primary disabled" disabled>Anteprima</button>
+    <button type="button" id="confirm-reorder" class="submit btn btn-primary" hidden><%= t('reorder') %></button>
   </div>
 </div>
 </div>

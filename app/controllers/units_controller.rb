@@ -91,31 +91,11 @@ class UnitsController < ApplicationController
   end
 
   def reorder_rows
-    @root_fond = Fond.find(params[:fond_id]).root
-    filter = safe_id_list(params['filter_ids']).join(',') # finisce in "id IN (...)": solo interi
-    if params['include_subtree'] == "include_subtree"
-      is_include_subtree = true
-    else
-      is_include_subtree = false
-    end
-
-    valid_and_saved = true
-
-    if is_include_subtree == true
-      fonds = Fond.subtree_of(params[:fond_id])
-      fonds.each do |f|
-        filter = f.unit_ids.sort.join(",")
-        valid_and_saved = reorder_fond_rows(@root_fond, filter)
-        if valid_and_saved == false
-          break
-        end
-      end
-    else
-      valid_and_saved = reorder_fond_rows(@root_fond, filter)
-    end
-
-    if valid_and_saved
-      flash[:notice] = "Ordine delle unità aggiornato"
+    case unit_reordering.apply(current_user, reorder_description)
+    when :ok
+      flash[:notice] = "Ordine delle unità aggiornato. Per tornare all'ordine di prima: Riordina, poi Annulla l'ultimo riordino."
+    when :unchanged
+      flash[:notice] = "Le unità erano già in quest'ordine"
     else
       flash[:alert] = "Errore durante l'aggiornamento dell'ordine delle unità"
     end
@@ -123,15 +103,23 @@ class UnitsController < ApplicationController
     redirect_back(fallback_location: root_path)
   end
 
-  def reorder_fond_rows(root_fond, filter)
-    valid_and_saved = false
-    # senza filtro si riordinerebbe tutto il fondo principale; un livello senza unità si salta
-    return true if filter.blank?
-    options = Unit.build_order_options(params['reorder_attributes'], filter.split(','))
-    if options && options[:order].present?
-      valid_and_saved = root_fond.rebuild_external_sequence_by(options[:order], { :joins => options[:joins], :conditions => options[:conditions] }, filter)
+  # Anteprima del riordino, senza modificare nulla
+  def reorder_preview
+    render :partial => 'units/reorder_preview', :locals => { :preview => unit_reordering.preview }
+  end
+
+  # Annulla l'ultimo riordino del complesso di primo livello. reorder_id: quello che l'utente ha
+  # visto nella finestra; se nel frattempo ce n'è stato un altro non si annulla quello sbagliato.
+  def undo_reorder
+    root_id = Fond.find(params[:fond_id]).root_id
+    last = UnitReorder.last_undoable(root_id)
+    if last && last.id == params[:reorder_id].to_i
+      UnitReorder.find(last.id).undo!
+      flash[:notice] = "Riordino annullato: le unità sono tornate nell'ordine precedente"
+    else
+      flash[:alert] = "Il riordino non si può annullare: è già stato annullato o ne è stato fatto un altro"
     end
-    return valid_and_saved
+    redirect_back(fallback_location: root_path)
   end
 
   def classify
@@ -634,6 +622,30 @@ class UnitsController < ApplicationController
 	end
 
   private
+
+  def unit_reordering
+    fond = Fond.find(params[:fond_id])
+    ids = if params['include_subtree'] == "include_subtree"
+      Fond.subtree_of(params[:fond_id]).map { |f| f.unit_ids.sort }
+    else
+      [safe_id_list(params['filter_ids']) & fond.unit_ids]
+    end
+    UnitReordering.new(fond, params['reorder_attributes'], ids)
+  end
+
+  # "Titolo, Data iniziale (decrescente)": per riconoscere il riordino da annullare
+  def reorder_description
+    Array(params['reorder_attributes']).filter_map do |field|
+      name = field['attr_name'].to_s
+      next if field['use_for_order'].blank? || name.blank?
+      label = case name
+        when 'reference_order' then "Segnatura in ordine numerico"
+        when 'id' then "Ordine di inserimento"
+        else t(name, :scope => field['table'] == 'unit_events' ? 'activerecord.attributes.unit_event' : 'activerecord.attributes.unit', :default => name)
+      end
+      field['direction'].to_s.casecmp?('desc') ? "#{label} (decrescente)" : label
+    end.join(", ")
+  end
 
   def fond
     @fond ||= Fond.find(params[:fond_id]) if params[:fond_id].present?

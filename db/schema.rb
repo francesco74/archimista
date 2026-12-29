@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_27_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_100000) do
   create_table "activities", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "identifier"
     t.string "identifier_source"
@@ -1526,6 +1526,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_120000) do
     t.datetime "updated_at", precision: nil
     t.index ["db_source", "legacy_id"], name: "index_unit_other_reference_numbers_on_source_and_legacy_id"
     t.index ["unit_id"], name: "index_unit_other_reference_numbers_on_unit_id"
+  end
+
+  create_table "unit_reorders", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
+    t.integer "root_fond_id", null: false
+    t.integer "fond_id", null: false
+    t.integer "user_id"
+    t.string "description"
+    t.integer "units_count", default: 0, null: false
+    t.text "snapshot", size: :medium
+    t.datetime "undone_at"
+    t.datetime "created_at", null: false
+    t.index ["root_fond_id", "id"], name: "index_unit_reorders_on_root_fond_id_and_id"
   end
 
   create_table "unit_urls", id: :integer, charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|

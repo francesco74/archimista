@@ -1,0 +1,30 @@
+<%# Anteprima del riordino, caricata nella finestra "Riordina unità" (units-reorder.js) %>
+<h3 id="reorder-preview-title" tabindex="-1">Anteprima</h3>
+<% if preview.nil? %>
+  <p>Con i campi scelti non è possibile riordinare le unità.</p>
+<% elsif preview.moved_count.zero? %>
+  <p data-reorder-unchanged="true">Le unità sono già in quest'ordine: non cambia nulla.</p>
+<% else %>
+  <p>Cambiano posto <strong><%= number_with_delimiter(preview.moved_count) %></strong> unità su <%= number_with_delimiter(preview.total) %>.
+    Per ora non è stato modificato nulla.</p>
+  <% unless preview.shown_all %>
+    <p class="am-muted-note">Il complesso è grande: qui sotto ci sono solo le unità che si spostano<%= ", le prime #{preview.rows.size}" if preview.moved_count > preview.rows.size %>.</p>
+  <% end %>
+  <div class="reorder-preview-table">
+  <table class="table">
+    <thead>
+      <tr><th scope="col">Nuovo posto</th><th scope="col">Posto attuale</th><th scope="col"><%= t('activerecord.attributes.unit.reference_number') %></th><th scope="col"><%= t('activerecord.attributes.unit.title') %></th></tr>
+    </thead>
+    <tbody>
+      <% preview.rows.each do |row| %>
+        <tr<%= raw(' class="reorder-moved"') if row[:moved] %>>
+          <td><%= row[:place] %><% if row[:moved] && preview.shown_all %> <span class="reorder-moved-label">si sposta</span><% end %></td>
+          <td><%= row[:old_place] %></td>
+          <td><%= row[:unit].reference_number %></td>
+          <td><%= "— " * row[:unit].ancestry_depth.to_i %><%= truncate(row[:unit].title.to_s, :length => 120, :separator => " ") %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  </div>
+<% end %>

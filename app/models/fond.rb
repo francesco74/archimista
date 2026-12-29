@@ -256,6 +256,7 @@ class Fond < ActiveRecord::Base
     units_to_delete = Unit.where(:fond_id => subtree_ids)
     numbered        = units_to_delete.where.not(:sequence_number => nil).exists?
     Unit.delete_with_dependents(units_to_delete.pluck(:id))
+    UnitReorder.where(:fond_id => subtree_ids).delete_all
     root.update_full_external_sequence if numbered && !is_root?
   end
 

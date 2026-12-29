@@ -2,8 +2,38 @@
 
 $(document).ready(function(){
   $("#confirm-reorder").click(function() {
+    $(this).prop('disabled', true);
     $("#reorder-rows-form").trigger('submit');
   });
+
+  // Due passi: scelta dei campi, poi anteprima (calcolata dal server, senza modificare nulla)
+  function showStep(preview) {
+    $("#reorder-rows-form, .reorder-undo, #preview-reorder").prop('hidden', preview);
+    $("#reorder-preview, #back-reorder").prop('hidden', !preview);
+    $("#confirm-reorder").prop('hidden', true).prop('disabled', false);
+  }
+
+  $("#preview-reorder").click(function() {
+    var $form = $("#reorder-rows-form"), $preview = $("#reorder-preview");
+    $preview.html('<p>Calcolo del nuovo ordine...</p>');
+    showStep(true);
+    $.ajax({ url: $form.data('preview-url'), type: 'POST', data: $form.serialize(), dataType: 'html' })
+      .done(function(html) {
+        $preview.html(html);
+        $("#confirm-reorder").prop('hidden', $preview.find('.reorder-moved').length === 0);
+        $("#reorder-preview-title").trigger('focus');
+      })
+      .fail(function() {
+        $preview.html("<p>Non è stato possibile calcolare l'anteprima. Riprova.</p>");
+      });
+  });
+
+  $("#back-reorder").click(function() {
+    showStep(false);
+    $("#preview-reorder").trigger('focus');
+  });
+
+  $("#mass-reorder-modal").on('hidden.bs.modal', function() { showStep(false); });
 
   $(".reorder-attributes.available").find('input, select').prop('disabled', true);
   $(".reorder-checkbox, .reorder-direction, .reorder-remove").hide();
@@ -46,7 +76,7 @@ $(document).ready(function(){
 
     $attribute.addClass('uid-'+uid).hide();
 
-    $("#confirm-reorder").prop("disabled", false).removeClass("disabled");
+    $("#preview-reorder").prop("disabled", false).removeClass("disabled");
 
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -65,7 +95,7 @@ $(document).ready(function(){
     $attribute.removeClass("uid-"+uid).fadeIn(300);
 
     if ($(".reorder-attributes.selected .reorder-attribute").length === 0) {
-      $("#confirm-reorder").prop("disabled", true).addClass("disabled");
+      $("#preview-reorder").prop("disabled", true).addClass("disabled");
     }
 
     event.preventDefault();
